@@ -19,7 +19,7 @@ function diagReport() {
 
 // ---- the first-run tour: a few sheets, then the app (S.set.onboarded) ----
 // A new install gets it once; someone updating from 1.x already has data, so they get "What's new" instead.
-const NEWS_VERSION = '2.1';
+const NEWS_VERSION = '2.2';
 function startFlow() {
   if (S.set.onboarded) { if (S.set.seenNews !== NEWS_VERSION && hasData()) setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
   if (hasData()) { S.set.onboarded = true; saveSettings(); setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
@@ -80,11 +80,12 @@ function sheetNews() {
   const row = (ic, title, line) => `<li><span class="tic">${ICON[ic]}</span><span><b>${t(title)}</b><span class="small muted">${t(line)}</span></span></li>`;
   S.set.seenNews = NEWS_VERSION; saveSettings();
   openSheet(`<p class="eyebrow">${t('Zekreet board {v}', { v: APP_VERSION })}</p><h2>${t('What’s new')}</h2>
-  <ul class="tourtabs">${row('holds', N('Set 01 v8 holds'), N('All 180 holds rebuilt as true 3-D solids: deeper jug buckets, washer seats and anti-spin screws. Same hold numbers and grades.'))}
-  ${row('board', N('A layout for every angle'), N('The holds have new places, so 0°, 10°, 20°, 30° and 40° each have easy, medium and hard holds all over the board.'))}
-  ${row('list', N('30 new starter problems'), N('Six at each of 0°, 10°, 20°, 30° and 40°. Problems set on the old layout are hidden and kept in your backups.'))}
-  ${row('gear', N('New Arabic fonts'), N('Cairo for headlines and IBM Plex Sans Arabic for reading.'))}</ul>
-  <div class="foot"><button class="btn" data-act="closeSheet">${t('Close')}</button><button class="btn primary" data-act="newsTrain">${ICON.train}${t('Show me')}</button></div>`);
+  <ul class="tourtabs">${row('list', N('500 problems'), N('100 at each of 0°, 10°, 20°, 30° and 40°, from V0 to V8, with a benchmark for every grade.'))}
+  ${row('holds', N('Pictures of every hold'), N('Each hold card shows the hold as it sits on the board and from above the grip. The Board tab has all 180 in a gallery.'))}
+  ${groupsOn() ? row('cloud', N('Sync between phones'), N('Start a board group on one phone and join it on the others. Problems, logbooks, lists and sessions then match on all of them.')) : ''}
+  ${row('bulb', N('Board light updates'), N('A controller on firmware 1.1 or newer can be updated from the Board lights sheet, over Bluetooth.'))}
+  ${row('angle', N('Five board angles'), N('0°, 10°, 20°, 30° and 40°, the board’s settings. Problems saved at other angles keep their angle.'))}</ul>
+  <div class="foot"><button class="btn" data-act="closeSheet">${t('Close')}</button><button class="btn primary" data-act="newsClimb">${ICON.climb}${t('Show me')}</button></div>`);
 }
 
 const START_ACTIONS = {
@@ -94,5 +95,5 @@ const START_ACTIONS = {
   tourAngle(el) { S.set.angle = +el.dataset.v; saveSettings(); $$('[data-act="tourAngle"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === el.dataset.v)); },
   showTour() { sheetTour(1); },
   showNews() { sheetNews(); },
-  newsTrain() { closeSheet(); V.tab = 'train'; V.route = 'list'; render(true); },
+  newsClimb() { closeSheet(); V.tab = 'climb'; V.route = 'list'; render(true); },
 };

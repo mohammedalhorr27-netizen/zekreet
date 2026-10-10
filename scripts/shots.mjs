@@ -68,7 +68,7 @@ const SCREENS = [
 
 async function shootLang(page, url, lang) {
   await page.goto(url);
-  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.1', restoreSeen: true, angle: 30, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
+  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.2', restoreSeen: true, angle: 30, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
   await page.goto(url);
   await page.eval(SEED(lang));
   for (const [kind, size] of Object.entries(SIZES)) {
