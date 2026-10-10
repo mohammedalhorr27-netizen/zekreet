@@ -9,7 +9,7 @@ const V = {
   inst: null,   // install mode on the Board tab: { i } (install.js)
   ledck: null,  // LED check on the Board tab: { n, auto, speed, str } (install.js)
   edit: { id: null, roles: new Map(), undo: [], meta: null },
-  bt: { color: 'family', mine: 'sent', fams: new Set(Object.keys(ZK.FAM)), grades: new Set([0, 1, 2, 3, 4]), sel: null },
+  bt: { color: 'family', mine: 'sent', fams: new Set(Object.keys(ZK.FAM)), grades: new Set([0, 1, 2, 3, 4]), sel: null, gal: false },
 };
 const isDesk = () => matchMedia('(min-width: 900px)').matches;
 const fmtG = g => g < -0.5 ? 'V0−' : 'V' + Math.max(0, Math.round(g));

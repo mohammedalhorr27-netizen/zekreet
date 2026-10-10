@@ -307,6 +307,8 @@ const A = {
   btFam(el) { const k = el.dataset.k, s = V.bt.fams; if (s.has(k) && s.size === 8) { s.clear(); s.add(k); } else if (s.has(k)) { s.delete(k); if (!s.size) Object.keys(ZK.FAM).forEach(x => s.add(x)); } else s.add(k); render(); },
   btGrade(el) { const g = +el.dataset.g, s = V.bt.grades; if (s.has(g) && s.size === 5) { s.clear(); s.add(g); } else if (s.has(g)) { s.delete(g); if (!s.size) [0, 1, 2, 3, 4].forEach(x => s.add(x)); } else s.add(g); render(); },
   btColor(el) { V.bt.color = el.dataset.v; render(); },
+  btGal() { V.bt.gal = !V.bt.gal; render(); },
+  btPick(el) { V.bt.sel = +el.dataset.h; render(); $('#panel').scrollTop = 0; },
   closeHold() { if (sheetOpen()) closeSheet(); else { V.bt.sel = null; render(); } },
   holdProblems(el) { V.f.holds = [+el.dataset.h]; V.f.angle = 'any'; V.f.list = null; V.f.gmin = 0; V.f.gmax = 17; V.tab = 'climb'; V.route = 'list'; V.pick = false; closeSheet(); render(true); },
   dlInstall() { download('zekreet-set01-install-sheet.csv', installCSV()); },

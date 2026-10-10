@@ -41,7 +41,12 @@ const i18nJs = `const I18N = ${JSON.stringify(I18N)};\n` + src('i18n.js');
 const vendor = f => transformSync(fs.readFileSync(path.join(root, 'node_modules', f), 'utf8'), { minify: true, legalComments: 'none' }).code;
 const vendorJs = '/* qrcode-generator (c) Kazuhiko Arase, MIT licence. jsQR (c) Cosmo Wolfe, Apache License 2.0. See assets/THIRD-PARTY.txt */\n'
   + vendor('qrcode-generator/dist/qrcode.js') + '\n' + vendor('jsqr/dist/jsQR.js');
-const appJs = [i18nJs, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'app5.js'].map(src)].join('\n');
+const appJs = [i18nJs, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'holdpics.js', 'app5.js'].map(src)].join('\n');
+
+// hold pictures: the phone app reads src/holds/*.webp from www/holds; the web build is one file, so it carries them inline
+const picDir = path.join(root, 'src', 'holds');
+const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^H\d{3}\.webp$/.test(f)).sort() : [];
+const picsJs = 'const ZK_PICS = ' + JSON.stringify(Object.fromEntries(picFiles.map(f => [f.slice(0, 4), fs.readFileSync(path.join(picDir, f)).toString('base64')]))) + ';';
 
 function page({ native }) {
   const fonts = native
@@ -69,7 +74,7 @@ ${src('style.css')}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${logo}</svg>
 <div class="app" data-layout="panel">
   <header class="bar">
-    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 01 ASA v6</small></div>
+    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 01 ASA v8</small></div>
     <span class="grow"></span>
     <button class="lightsbtn" id="lightsBtn" data-act="lights" data-s="off" hidden></button>
     <button class="sync" id="sync" data-act="syncInfo" data-s="local"></button>
@@ -79,7 +84,7 @@ ${src('style.css')}
   </header>
   <main class="main">
     <section class="stage" data-i18n-aria="Board">
-      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board with Set 01 ASA v6 holds"></svg>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board with Set 01 ASA v8 holds"></svg>
       <div class="stage-tag" id="stageTag"></div>
       <div class="timer" id="timer" role="timer" aria-live="off"></div>
       <div class="zoom" id="zoom"></div>
@@ -95,6 +100,7 @@ ${native ? '<script src="native.js"></script>' : ''}
 <script>
 ${vendorJs}
 </script>
+${native ? '' : `<script>\n${picsJs}\n</script>`}
 <script>
 ${appJs}
 </script>
@@ -106,6 +112,9 @@ ${appJs}
 fs.rmSync(path.join(root, 'www', 'fonts'), { recursive: true, force: true }); // drop fonts that are no longer used
 fs.mkdirSync(path.join(root, 'www', 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'src', 'fonts'))) fs.copyFileSync(path.join(root, 'src', 'fonts', f), path.join(root, 'www', 'fonts', f));
+fs.rmSync(path.join(root, 'www', 'holds'), { recursive: true, force: true });
+fs.mkdirSync(path.join(root, 'www', 'holds'), { recursive: true });
+for (const f of picFiles) fs.copyFileSync(path.join(picDir, f), path.join(root, 'www', 'holds', f));
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 await build({
   entryPoints: [path.join(root, 'src', 'native.js')],
