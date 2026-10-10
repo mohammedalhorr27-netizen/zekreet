@@ -4,11 +4,13 @@
 //   node scripts/check.mjs           everything
 //   node scripts/check.mjs backup    only the checks whose name contains "backup"
 //   node scripts/check.mjs --draft   while building: missing translations are listed but don't fail
+//   node scripts/check.mjs sync      only sync between phones (needs Java and firebase-tools, see scripts/sync-check.mjs)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, serve } from './cdp.mjs';
+import { syncChecks } from './sync-check.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const draft = process.argv.includes('--draft'), only = process.argv.slice(2).find(a => !a.startsWith('--')) || '';
@@ -151,6 +153,12 @@ const PAGE = {
     A.ledckStep({ dataset: { d: -1 } }); if (V.ledck.n !== ZK.LED_COUNT - 1) return 'LED wrap';
     A.ledckString({ dataset: { v: 9 } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 450) return 'string 10 size ' + tl.list.length;
     A.ledckEnd(); V.tab = 'climb'; render(true);`,
+  'sync between phones: the Settings section': `
+    V.tab = 'more'; render(true);
+    if (!CLOUD_CFG && !$('#panel').textContent.includes(t('Sync between phones isn’t set up in this version of the app. Backups and Share my problems still move things from one phone to another.'))) return 'no note that sync isn’t set up';
+    if (CLOUD_CFG && !$('[data-act="grpStart"]')) return 'no Start a board group button';
+    if (window.ZK_FB) return 'the Firebase SDK was loaded without a board group';
+    V.tab = 'climb'; render(true);`,
   'backup and restore into a fresh install': `
     const text = backupText(), o = JSON.parse(text), count = bkCount(o);
     S.mine = new Map(); S.logs = new Map(); S.sessions = []; S.plans = {}; S.climbers = [{ id: 'me', name: 'Me', height: 175 }]; S.set.restoreSeen = false;
@@ -183,6 +191,7 @@ async function pageChecks() {
 
 nodeChecks();
 await pageChecks();
+await syncChecks(root, report, only, draft); // app 2.2: two pages sync through the Firebase emulators (skipped without Java and firebase-tools)
 const failed = results.filter(r => r.err);
 console.log(failed.length ? `\n${failed.length} of ${results.length} checks failed.` : `\nAll ${results.length} checks passed.`);
 process.exit(failed.length ? 1 : 0);

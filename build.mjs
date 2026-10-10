@@ -2,6 +2,11 @@
 //   www/index.html            -> the phone app (Capacitor copies www/ into iOS and Android)
 //   dist/zekreet-board-web.html -> the single-file web version (the one published on claude.ai)
 // Run: npm run build
+// Sync between phones (app 2.2, SYNC.md): with a cloud-config.json (the Firebase web config) in the project folder, the
+// config goes into the app and the Firebase SDK into its own script, www/zk-firebase.js (inside the web page, kept from
+// running until a board group needs it). Without the file the app is built exactly as before and says sync isn't set up.
+// For the automatic checks: ZK_CLOUD_CONFIG=<file> uses another config (with emulator addresses), and
+// ZK_WEB_OUT=<folder> writes the phone page and the web page into that folder instead of www/ and dist/.
 import { build, transformSync } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,7 +46,29 @@ const i18nJs = `const I18N = ${JSON.stringify(I18N)};\n` + src('i18n.js');
 const vendor = f => transformSync(fs.readFileSync(path.join(root, 'node_modules', f), 'utf8'), { minify: true, legalComments: 'none' }).code;
 const vendorJs = '/* qrcode-generator (c) Kazuhiko Arase, MIT licence. jsQR (c) Cosmo Wolfe, Apache License 2.0. See assets/THIRD-PARTY.txt */\n'
   + vendor('qrcode-generator/dist/qrcode.js') + '\n' + vendor('jsqr/dist/jsQR.js');
-const appJs = [i18nJs, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'app5.js'].map(src)].join('\n');
+// ---- sync between phones: the Firebase web config, if there is one ----
+function cloudConfig() {
+  const test = process.env.ZK_CLOUD_CONFIG, file = test ? path.resolve(test) : path.join(root, 'cloud-config.json');
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  let o = null;
+  try { o = JSON.parse(text); } catch (e) { // or the snippet as the Firebase console shows it: const firebaseConfig = { apiKey: "…", … };
+    const m = text.match(/\{[\s\S]*\}/);
+    if (m) try { o = JSON.parse(m[0].replace(/^\s*\/\/.*$/gm, '').replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}')); } catch (err) { o = null; }
+  }
+  if (!o || typeof o.apiKey !== 'string' || typeof o.projectId !== 'string' || typeof o.appId !== 'string') {
+    throw new Error(`${path.basename(file)} isn't a Firebase web config: it needs apiKey, projectId and appId. See SYNC.md, or delete the file to build without sync.`);
+  }
+  const keep = {};
+  for (const k of ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId']) if (typeof o[k] === 'string') keep[k] = o[k];
+  if (test && o.emulator) keep.emulator = o.emulator; // the checks' local Firebase emulators
+  return keep;
+}
+const cloudCfg = cloudConfig();
+// the Firebase SDK (Apache License 2.0, see assets/THIRD-PARTY.txt), only for a build with sync
+const cloudLib = cloudCfg ? '/* Firebase JavaScript SDK (c) Google LLC, Apache License 2.0; idb (c) Jake Archibald, ISC; re2js (c) Oleksii Vasyliev, MIT. See assets/THIRD-PARTY.txt */\n'
+  + (await build({ entryPoints: [path.join(root, 'src', 'firebase.mjs')], bundle: true, format: 'iife', minify: true, target: 'es2020', write: false, legalComments: 'none', logLevel: 'warning' })).outputFiles[0].text.replace(/<\/script/gi, '<\\/script') : '';
+const appJs = [i18nJs, `const CLOUD_CFG = ${JSON.stringify(cloudCfg)};`, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'cloud.js', 'app5.js'].map(src)].join('\n');
 
 function page({ native }) {
   const fonts = native
@@ -95,7 +122,7 @@ ${native ? '<script src="native.js"></script>' : ''}
 <script>
 ${vendorJs}
 </script>
-<script>
+${cloudLib && !native ? `<script type="text/plain" id="zkFirebase">\n${cloudLib}\n</script>\n` : ''}<script>
 ${appJs}
 </script>
 </body>
@@ -103,15 +130,21 @@ ${appJs}
 `;
 }
 
-fs.rmSync(path.join(root, 'www', 'fonts'), { recursive: true, force: true }); // drop fonts that are no longer used
-fs.mkdirSync(path.join(root, 'www', 'fonts'), { recursive: true });
-for (const f of fs.readdirSync(path.join(root, 'src', 'fonts'))) fs.copyFileSync(path.join(root, 'src', 'fonts', f), path.join(root, 'www', 'fonts', f));
-fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+// where the phone app goes, and the web page; the checks (ZK_WEB_OUT) put both in one folder of their own
+const out = process.env.ZK_WEB_OUT ? path.resolve(process.env.ZK_WEB_OUT) : null, www = out || path.join(root, 'www');
+fs.rmSync(path.join(www, 'fonts'), { recursive: true, force: true }); // drop fonts that are no longer used
+fs.mkdirSync(path.join(www, 'fonts'), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'src', 'fonts'))) fs.copyFileSync(path.join(root, 'src', 'fonts', f), path.join(www, 'fonts', f));
 await build({
   entryPoints: [path.join(root, 'src', 'native.js')],
   bundle: true, format: 'iife', minify: true, target: 'es2020',
-  outfile: path.join(root, 'www', 'native.js'), logLevel: 'warning',
+  outfile: path.join(www, 'native.js'), logLevel: 'warning',
 });
-fs.writeFileSync(path.join(root, 'www', 'index.html'), page({ native: true }));
-fs.writeFileSync(path.join(root, 'dist', 'zekreet-board-web.html'), page({ native: false }));
-console.log('Built www/index.html (phone app) and dist/zekreet-board-web.html (web)');
+fs.writeFileSync(path.join(www, 'index.html'), page({ native: true }));
+if (cloudLib) fs.writeFileSync(path.join(www, 'zk-firebase.js'), cloudLib + '\n');
+else fs.rmSync(path.join(www, 'zk-firebase.js'), { force: true }); // left from a build with sync
+const web = out ? path.join(out, 'zekreet-board-web.html') : path.join(root, 'dist', 'zekreet-board-web.html');
+fs.mkdirSync(path.dirname(web), { recursive: true });
+fs.writeFileSync(web, page({ native: false }));
+console.log(out ? `Built the phone and web pages in ${out}` + (cloudCfg ? ' with sync' : '')
+  : 'Built www/index.html (phone app) and dist/zekreet-board-web.html (web)' + (cloudCfg ? `, with sync between phones (Firebase project ${cloudCfg.projectId})` : ', without sync between phones (no cloud-config.json)'));

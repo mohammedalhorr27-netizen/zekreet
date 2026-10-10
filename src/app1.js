@@ -81,7 +81,7 @@ const DEFAULTS = { palette: 'maroon', mode: 'auto', cb: false, dim: true, name: 
   ledAuto: true, ledBright: 40, ledIdle: 30, ledDev: null, // board lights: follow the app, brightness %, minutes to idle-off, last controller
   autoBackup: true, // app 1.9: the phone app saves backup files by itself (backup.js)
   remind: false, remindAt: '17:00', remindDays: null }; // app 2.0: training-day reminders (remind.js)
-const S = { set: Object.assign({}, DEFAULTS), mine: new Map(), logs: new Map(), pending: new Set(), db: null, uid: null, canWrite: true, cloud: 'local',
+const S = { set: Object.assign({}, DEFAULTS), mine: new Map(), logs: new Map(), pending: new Set(), db: null, paths: null, uid: null, canWrite: true, cloud: 'local',
   climbers: [], lists: [], projects: {}, sessions: [], active: null, beta: {}, videos: {}, plans: {}, care: {}, hangs: {} };
 function loadState() { // runs in init(), after the phone app has restored saved data
   S.set = Object.assign({}, DEFAULTS, LS.get('settings', {}));
@@ -102,16 +102,20 @@ function loadState() { // runs in init(), after the phone app has restored saved
   S.plans = LS.get('plans', {}) || {};   // { climberId: 4-week training plan } (plan.js)
   S.care = LS.get('care', {}) || {};     // { holdId: hold-care report } (care.js, app 2.0)
   S.hangs = LS.get('hangs', {}) || {};   // { climberId: { repeat, max: { k, lvl }, test: { a, b } } } (strength.js, app 2.0)
+  groupLoad();                           // the board group this phone is in, if any (cloud.js, app 2.2)
 }
 function saveLocal() { bumpData(); LS.set('problems', Object.fromEntries(S.mine)); LS.set('logs', Object.fromEntries(S.logs)); LS.set('pending', [...S.pending]); autoBackupSoon(); }
 function saveSettings() { LS.set('settings', S.set); autoBackupSoon(); remindSoon(); }
-function saveExtras() { bumpData(); LS.set('climbers', S.climbers); LS.set('lists', S.lists); LS.set('projects', S.projects); LS.set('sessions', S.sessions); LS.set('active', S.active); LS.set('beta', S.beta); LS.set('videos', S.videos); LS.set('plans', S.plans); LS.set('care', S.care); LS.set('hangs', S.hangs); autoBackupSoon(); remindSoon(); }
+function saveExtras() { bumpData(); LS.set('climbers', S.climbers); LS.set('lists', S.lists); LS.set('projects', S.projects); LS.set('sessions', S.sessions); LS.set('active', S.active); LS.set('beta', S.beta); LS.set('videos', S.videos); LS.set('plans', S.plans); LS.set('care', S.care); LS.set('hangs', S.hangs); cloudDiff(); autoBackupSoon(); remindSoon(); }
 
 // ================= climbers =================
 const me = () => S.climbers.find(c => c.id === S.set.climber) || S.climbers[0];
 const cidOf = e => e.cid || 'me'; // entries logged before climbers existed belong to the first climber
-// a climber's name; the first climber starts out as "Me", shown in the current language
-const cn = c => c.id === 'me' && c.name === 'Me' ? t('Me') : c.name;
+const impCid = id => S.set.meId && (!id || id === 'me') ? S.set.meId : id; // a backup's "me" is this phone's first climber (doImport)
+// a climber's name; the first climber starts out as "Me", shown in the current language. Joining a board group gives
+// that climber an id of its own (S.set.meId, cloud.js), since every phone starts with a "me".
+const isMeDefault = c => c.name === 'Me' && (c.id === 'me' || c.id === S.set.meId);
+const cn = c => isMeDefault(c) ? t('Me') : c.name;
 // problem names: built-in ones (place names) are translated, names people typed are left alone
 const pname = p => p.builtin ? t(p.name) : p.name;
 const initials = n => (String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
@@ -156,7 +160,7 @@ function statusOf(pid) {
 function starsOf(pid) { const e = logOf(pid).filter(x => x.stars); return e.length ? Math.round(e.reduce((a, x) => a + x.stars, 0) / e.length) : 0; }
 
 function putProblem(p) {
-  p.updatedAt = Date.now(); if (!p.set) p.set = ZK.SET.id;
+  p.updatedAt = Math.max(Date.now(), (p.updatedAt || 0) + 1); if (!p.set) p.set = ZK.SET.id; // an edit always counts as newer than what it changed, even on a phone whose clock is behind
   S.mine.set(p.id, p);
   S.pending.add('p:' + p.id);
   saveLocal(); flushPending();
@@ -168,7 +172,18 @@ function putLog(pid, entries) {
   saveLocal(); flushPending();
 }
 
-// ================= cloud sync (claude db) =================
+// ================= cloud sync =================
+// One engine for two backends that look like Firestore: db.collection(path).onSnapshot(onSnap, onErr),
+// db.doc(path).set(data) and db.collection(path).doc(id).set(data).
+//  - Claude's storage on the claude.ai page (initCloud below): problems shared by everyone with the app, each person's
+//    logbook under their own account.
+//  - a board group in Google Firebase (cloud.js, app 2.2): the phones that joined one group share everything under
+//    boards/{group}/: problems, logbooks and the CLOUD_EXTRA kinds (climbers, lists, projects, beta, sessions, plans,
+//    hangs, hold care, videos).
+// Changes wait in S.pending ('p:' + problem id, 'l:' + problem id for its logbook, plus the CLOUD_EXTRA keys), which is
+// saved with the data, so nothing is lost offline or when the app is closed; flushPending writes them when there's a
+// connection. Snapshots merge in: the newest updatedAt wins for a problem, logbook entries are joined by id (a deletion
+// wins). S.paths says where each kind lives; S.cloud is local, connecting, cloud, readonly, offline or error.
 let flushing = false, flushAgain = false;
 async function initCloud() {
   if (!window.claude || typeof window.claude.use !== 'function') return;
@@ -181,9 +196,10 @@ async function initCloud() {
     try { S.uid = await user.id(); } catch (e) { S.uid = null; }
     try { if ((await user.can('data.write')) === false) S.canWrite = false; } catch (e) { /* unknown: keep inputs */ }
   }
+  S.paths = { p: 'problems', l: S.uid ? 'data/users/' + S.uid : null, lp: 'log-' };
   S.cloud = S.canWrite ? 'cloud' : 'readonly';
   try { db.collection('problems').onSnapshot(mergeProblems, cloudError); } catch (e) { cloudError(e); }
-  if (S.uid) { try { db.collection('data/users/' + S.uid).onSnapshot(mergeLogs, cloudError); } catch (e) { S.uid = null; } }
+  if (S.uid) { try { db.collection('data/users/' + S.uid).onSnapshot(mergeLogs, cloudError); } catch (e) { S.uid = null; S.paths.l = null; } }
   renderSync(); flushPending();
 }
 function mergeProblems(snap) {
@@ -194,7 +210,7 @@ function mergeProblems(snap) {
     if (!loc || (data.updatedAt || 0) > (loc.updatedAt || 0)) { S.mine.set(d.id, clone(data)); S.pending.delete('p:' + d.id); changed = true; }
     else if ((loc.updatedAt || 0) > (data.updatedAt || 0)) S.pending.add('p:' + d.id);
   }
-  if (!snap.metadata || !snap.metadata.fromCache) {
+  if (!snap.metadata || !snap.metadata.fromCache) { // the whole collection (a board group's update-only snapshots say fromCache)
     const ids = new Set(snap.docs.map(d => d.id));
     for (const id of S.mine.keys()) if (!ids.has(id)) S.pending.add('p:' + id);
   }
@@ -217,32 +233,46 @@ function mergeLogs(snap) {
   saveLocal(); if (changed) scheduleRender(); flushPending();
 }
 async function flushPending() {
-  if (!S.db) return;
+  if (!S.db || S.db.ready === false || S.cloud === 'offline') return; // a board group waits for its first look at the group, and for a connection
   if (flushing) { flushAgain = true; return; }
   flushing = true;
   try {
-    for (const key of [...S.pending]) {
-      const kind = key[0], id = key.slice(2);
-      if (kind === 'p') {
-        if (!S.canWrite) continue;
-        const p = S.mine.get(id); if (!p) { S.pending.delete(key); continue; }
-        await S.db.doc('problems/' + id).set(clone(p));
-      } else if (kind === 'l') {
-        if (!S.uid) continue;
-        const l = S.logs.get(id); if (!l) { S.pending.delete(key); continue; }
-        await S.db.collection('data/users/' + S.uid).doc('log-' + id).set(clone(l));
-      }
-      S.pending.delete(key);
-    }
+    const keys = [...S.pending], n = S.db.parallel || 1; // Claude's storage one at a time
+    for (let i = 0; i < keys.length && S.db; i += n) await Promise.all(keys.slice(i, i + n).map(cloudWrite));
   } catch (e) { cloudError(e); }
   finally {
     flushing = false; saveLocal(); renderSync();
     if (flushAgain) { flushAgain = false; setTimeout(flushPending, 30); }
   }
 }
+// what a queued key writes: { ref, data }; null when there's nothing to write (the key is dropped); false to keep it for later
+function cloudDoc(key) {
+  const kind = key[0], id = key.slice(2);
+  if (!S.db || !S.paths) return false; // left the group meanwhile
+  if (S.paths.x && !okId(id)) return null; // a board group can't store an id Firestore doesn't allow (cloud.js)
+  if (kind === 'p') { if (!S.canWrite) return false; const p = S.mine.get(id); return p ? { ref: S.db.doc(S.paths.p + '/' + id), data: clone(p) } : null; }
+  if (kind === 'l') { if (!S.paths.l) return false; const l = S.logs.get(id); return l ? { ref: S.db.collection(S.paths.l).doc(S.paths.lp + id), data: clone(l) } : null; }
+  return S.paths.x && typeof CLOUD_EXTRA !== 'undefined' && CLOUD_EXTRA[kind] ? extraDoc(kind, id) : false;
+}
+async function cloudWrite(key) {
+  const d = cloudDoc(key); if (d === false) return;
+  if (!d) { S.pending.delete(key); return; }
+  const sent = JSON.stringify(d.data);
+  if (S.db.refused && S.db.refused.get(key) === sent) return; // refused once already (below), unchanged since
+  try { await d.ref.set(d.data); }
+  catch (e) { // a board group's rules refused it (the group has a newer copy, or it's too big): keep the key and don't
+    // send this same copy again until the app restarts; a newer copy from the group clears the key (mergeProblems...)
+    if (!S.db || !S.db.refused || !S.db.isRefusal(e)) throw e;
+    S.db.refused.set(key, sent); logError('Sync refused ' + key + ': ' + (e.code || e.message)); return;
+  }
+  if (!S.db) return;
+  const now = cloudDoc(key);
+  if (!now || JSON.stringify(now.data) === sent) S.pending.delete(key); // changed while it was on its way: send it again
+}
 let retried = false;
 function cloudError(e) {
   const code = e && e.code;
+  if (S.db && S.db.onError && S.db.onError(e)) { renderSync(); return; } // a board group handles its own errors (cloud.js)
   if (code === 'invalid_argument') { S.canWrite = false; S.cloud = 'readonly'; }
   else if (code === 'quota_exceeded') toast(t('Account storage is full. New problems stay on this device.'));
   else if (code === 'unavailable' && !retried) { retried = true; setTimeout(flushPending, 1500 + Math.random() * 1000); }

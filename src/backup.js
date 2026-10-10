@@ -104,7 +104,7 @@ function backupSettings() {
 // ---- reminders ----
 // Progress tab: every two weeks, if something changed since the last copy off the phone (or download, on the web)
 function backupNudge() {
-  if (window.claude || S.cloud !== 'local' || !hasData()) return '';
+  if (window.claude || (S.cloud !== 'local' && !inGroup()) || !hasData()) return ''; // a board group is no backup: a deletion reaches every phone
   const m = bkMeta(), now = Date.now(), last = m.shared || 0;
   if ((m.snooze && now < m.snooze) || now - last < BK_REMIND * 864e5) return '';
   const changed = [...S.logs.values()].some(l => (l.updatedAt || 0) > last) || [...S.mine.values()].some(p => (p.updatedAt || 0) > last);

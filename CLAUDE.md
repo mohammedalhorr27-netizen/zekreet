@@ -123,6 +123,27 @@ round initials button next to it switches climber.
       lights.js and boardState. Lights entries may carry their own `rgb`.
     - `start.js`: the first-run tour (`startFlow()` at init: a new install gets `sheetTour`, 5 steps, `S.set.onboarded`;
       an update gets `sheetNews()` once per `NEWS_VERSION`), and `diagReport()` for Settings > Help > Copy a report.
+  - Sync between phones (app 2.2, owner's guide: SYNC.md). `cloud.js` (before app5.js): board groups in the owner's
+    Google Firebase project (Cloud Firestore + anonymous sign-in). `CLOUD_CFG` is the Firebase web config build.mjs
+    embeds from `cloud-config.json` (null without the file: no sync, Settings says it isn't set up; `groupsOn()`).
+    The sync engine in app1.js (`flushPending`, `mergeProblems`, `mergeLogs`, the `S.pending` queue, `S.paths`) is
+    shared with the claude.ai version; `fbAdapter()` makes Firestore look like the claude.ai db (collection().onSnapshot,
+    doc().set): it adds `ts` (server time) to every write and listens only for documents with a newer `ts` than the
+    phone last saw (`seen` per collection), writes logbooks as `{ pid, e: { entryId: entry JSON } }` merges, and waits
+    for every collection's first server snapshot before sending (`db.ready`). `CLOUD_EXTRA` adds climbers, lists,
+    projects, beta, sessions, plans, hangs, care and videos as `{ id, v: JSON, at }` documents (newest `at` wins):
+    `saveExtras()` calls `cloudDiff()`, which compares each item's hash with `meta` and stamps and queues what changed
+    (keys like `c:`, `s:`, `x:`). Starting or joining gives the climber "me" its own id (`rekeyMe`, `S.set.meId`;
+    `impCid()` maps a backup's "me" onto it); a phone with nothing on it takes the group's climbers. Joining lets the
+    group's copy win where both have one (`joining` until `groupReady`). The group code is 24 Crockford base-32
+    characters (QR `zkg1:` + code; the scanner and Import open the join sheet). States in `S.cloud`: connecting,
+    cloud, offline, error. Leaving keeps everything and clears the queue. `firestore.rules` (published by the owner in
+    the console) allow signed-in users to get a group by id (no listing), read and write its known collections with
+    `ts == request.time`, never delete, and never put back an older problem or item.
+  - `firebase.mjs`: the parts of the Firebase SDK the app uses, as `window.ZK_FB`. build.mjs bundles it only with a
+    `cloud-config.json`: `www/zk-firebase.js` for the phone, and inside the web page as `<script type="text/plain"
+    id="zkFirebase">`; `loadCloudLib()` runs it only once the phone is in a group. Uses `initializeAuth` (not
+    `getAuth`, which hangs in the iPhone web view).
   - Train tab (train.js, app 2.0): `todayCard()` on top (the plan's day via `planToday()`/`planHeadHTML()`, or
     `todayPick()`: technique after a hard day or a heavy week, else limit, grip school, 4x4, pyramid in turn; plus
     `hangsDue()`), then folding `sect()` sections whose open state is in localStorage `zk2.ui` (not backed up).
@@ -149,7 +170,9 @@ round initials button next to it switches climber.
     calls `ZK_NATIVE.*` when `NATIVE` is true, so the web build keeps working without Capacitor.
     To test phone-only screens (backups) in a desktop browser, serve `www/index.html` with `native.js` swapped for a
     small fake `ZK_NATIVE` that keeps files in localStorage.
-- `build.mjs` builds `www/index.html` + `www/native.js` (phone) and `dist/zekreet-board-web.html` (web).
+- `build.mjs` builds `www/index.html` + `www/native.js` (phone) and `dist/zekreet-board-web.html` (web), plus
+  `www/zk-firebase.js` when `cloud-config.json` is there (SYNC.md). `ZK_CLOUD_CONFIG` and `ZK_WEB_OUT` are for the
+  checks (another config with emulator addresses, and an output folder of their own).
 - `tools/holds/`: the hold-set pipeline (hold file → holds → placement → `src/data.js` and `src/starters.js`).
   `leds.py` puts each LED 15 mm below its hold (60 mm below empty and offset holes) and writes the LED drill map.
   LED numbers follow the wiring order: main column c row r = 37c + r − 1; offset column c row j = 37c + 19 + 18 − j.
@@ -170,6 +193,10 @@ round initials button next to it switches climber.
   screen in every language, sessions, drills, hangs, the tour, sharing, backups, reminders, hold care and the board
   tools. Run it before every APK or store upload; `--draft` lists missing translations without failing while building;
   a word after it runs only the checks whose name contains it. Add a check for every new feature.
+  App 2.2: the `sync:` checks (scripts/sync-check.mjs) run two pages (the web page and the phone page) against the
+  Firebase emulators with `firestore.rules`: start and join, problems, logbooks from two phones, the other kinds,
+  offline and reopening, the rules, leaving and rejoining. They need Java 21+ and firebase-tools (`npm install
+  --no-save firebase-tools`, about 300 MB, or the `FIREBASE_TOOLS` variable); without them they're skipped with a note.
 - `npm run shots` (app 2.0): store screenshots (Play 1080 × 1920, iPhone 6.9-inch 1320 × 2868) and the Play feature
   graphic and icon, English and Arabic, from the phone build with a demo climber, into `store/`.
 - Store builds: see STORE.md. Release signing reads `Documents/Zekreet signing/keystore.properties` (or
@@ -177,13 +204,20 @@ round initials button next to it switches climber.
 - Quick check in a desktop browser: open `www/index.html` directly (the phone bridge stays off there).
 
 ## Data (localStorage keys, prefix zk2., mirrored to Preferences on the phone)
+Everything stays on the phone unless the phone is in a board group (app 2.2, only in a build with `cloud-config.json`):
+then problems, logbooks, climbers, lists, projects, beta, videos, sessions, plans, hangs and care also go to the
+owner's Firebase project under `boards/{group}/` (layout in SYNC.md and cloud.js). Settings, the running session,
+backups meta, ui and errors never leave the phone.
 settings (including `lang`: `auto` or a language code, `oldSetNoted` (Set 02 Stone) and `oldV6Noted` (app 2.1, Set 01 v6), the board lights: `ledAuto`, `ledBright` %,
 `ledIdle` minutes, `ledDev` {id, name} of the last controller, and app 1.9's `autoBackup` (on by default) and
-`restoreSeen`, and app 2.0's `remind`, `remindAt`, `remindDays`, `onboarded`, `seenNews`), care and hangs (app 2.0,
+`restoreSeen`, and app 2.0's `remind`, `remindAt`, `remindDays`, `onboarded`, `seenNews`, and app 2.2's `meId`: the id the
+first climber "me" got when the phone first started or joined a board group), cloud (app 2.2, not in backups: `{ group,
+seen: { collection: server ms }, meta: { key: [hash, at] }, joining }`, the board group this phone is in), care and hangs (app 2.0,
 in backups: hold-care reports and hang ladders, see strength.js and care.js), ui and errors (app 2.0, not in backups:
 open Train sections and the install-mode position; the error log), backup (app 1.9, not itself backed up: `{ at, name, where, hash, err, shared, snooze }` = the last
 automatic backup, the last copy off the phone and the reminder snooze), problems (each has `set`: the hold set id,
-`S01`; problems without it were set on Set 02 Stone and are hidden but kept in storage and backups), logs, pending (cloud queue), climbers, lists, projects ({climberId: [pid]}),
+`S01`; problems without it were set on Set 02 Stone and are hidden but kept in storage and backups), logs, pending (cloud queue: `p:`/`l:` keys, plus a
+board group's `c: s: j: b: x: n: h: k: v:` keys), climbers, lists, projects ({climberId: [pid]}),
 sessions (a technique drill has `type: 'tech'`, the drill in `style` and the climber's rating in `feel`; a hang session
 has `type: 'hang'` and `hang`), active
 (the running session; `style` for grip school or the drill, `plan: { id, i }` when started from the plan),
@@ -259,6 +293,9 @@ Privacy answers, screenshots and graphics. Still the owner's: the final app id (
 name, contact email, support and privacy-policy web addresses, hosting the privacy policy, the store accounts and fees,
 and a Mac for the iPhone build. For every update: raise versionCode/versionName (and the iOS MARKETING_VERSION and
 CURRENT_PROJECT_VERSION in project.pbxproj), `npm run check`, `npm run shots` if screens changed, then build.
+From app 2.2 a build includes sync between phones when `cloud-config.json` is in the project folder: decide before a
+store build (SYNC.md, "Store builds"; the store privacy files have "with sync" answers, and a sync build needs the
+collected data types in `PrivacyInfo.xcprivacy`).
 Store fees and review rules change. Look up the current ones rather than quoting from memory.
 
 ## Roadmap
@@ -271,12 +308,12 @@ finger-load guard (app 1.8), automatic backups plus technique drills (app 1.9), 
 card, hold care, QR sharing, reminders, install mode and LED check, tour, error log, checks, store release with the iOS
 project) are built. App 2.1: the Set 01 ASA v8 holds (tools/holds/v8.py brings in the owner's rebuilt solids), a new
 layout tuned for 0°, 10°, 20°, 30° and 40° (place.py's angle check), 30 starters at those angles, and the Arabic fonts
-Cairo and IBM Plex Sans Arabic. The LED hardware plan is the owner's doc "Zekreet board LED lights: the full integration plan".
+Cairo and IBM Plex Sans Arabic. App 2.2: sync between phones (board groups, SYNC.md). The LED hardware plan is the owner's doc "Zekreet board LED lights: the full integration plan".
 
 ## Not in this version (ask before building)
-- Sync between devices. The claude.ai version syncs through Claude's storage, which doesn't exist
-  inside the phone app. Options: backups through the share sheet, "Share my problems" files and the automatic backup
-  files (work now), iCloud/Google backup, or a small backend such as Supabase (needs an account and decisions).
+- Sync between devices is built (app 2.2, board groups through Firebase, SYNC.md), but it needs the owner's own
+  Firebase project and `cloud-config.json`. Not built: removing one phone from a group (start a new group instead),
+  per-person accounts, deleting a group from inside the app.
 - Firmware updates over Bluetooth (planned in the LED doc). The light protocol is unchanged in 2.0, so the firmware
   binary from 1.6 still fits; `npm run check` confirms the app still sends the bytes the firmware tests expect.
 - Arabic and other languages for the iOS permission prompts (InfoPlist.strings); they're English for now.

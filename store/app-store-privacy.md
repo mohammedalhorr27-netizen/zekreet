@@ -1,4 +1,4 @@
-# App Store Connect: App Privacy, export compliance, age rating and review notes (Zekreet Board 2.0)
+# App Store Connect: App Privacy, export compliance, age rating and review notes (Zekreet Board 2.0, sync answers from 2.2)
 
 ## Fill these in first
 - `[PRIVACY POLICY URL]`: the web address where you put `privacy-policy.html`.
@@ -8,6 +8,11 @@
 
 Apple sometimes renames a button or moves a question. If the wording on screen differs a little,
 pick the answer with the same meaning.
+
+**Two kinds of build (app 2.2).** Sync between phones (board groups, see SYNC.md) is only in a build made with
+`cloud-config.json` in the project folder. The answers below are for a build **without** sync, the simplest choice
+for the store (SYNC.md, "Store builds"). If the build you upload **has** sync, use section **1B** instead of
+section 1, and the "with sync" notes in sections 2, 3 and 4.
 
 ---
 
@@ -59,6 +64,48 @@ If Apple sends an email about a missing reason after upload, Claude Code can add
 
 ---
 
+## 1B. App Privacy for a build with sync between phones
+Sync is optional: nothing leaves the phone until a user starts or joins a board group in Settings. Then the group's
+data is stored in your Google Firebase project (Cloud Firestore), sent over HTTPS.
+
+1. **Privacy Policy URL:** `[PRIVACY POLICY URL]` (the policy's section 4 covers board groups).
+2. "Do you or your third-party partners collect data from this app?" **Yes, we collect data from this app.**
+3. Tick these data types, and nothing else:
+
+| Apple's data type | What it is in the app |
+|---|---|
+| Contact Info: **Name** | Climbers' names in a board group. |
+| Health & Fitness: **Fitness** | Logbooks, training sessions and plans, finger-strength results, heights and levels. |
+| User Content: **Other User Content** | Problems, lists, logbook notes, beta notes, video links, hold-care reports. |
+| Identifiers: **User ID** | The random ID Firebase gives each phone when it signs in anonymously. |
+
+4. For each of the four, answer the same:
+   - Purpose: **App Functionality** only.
+   - Linked to the user's identity: **Yes** (the data belongs to a climber and a phone in a group).
+   - Used for tracking: **No**.
+5. Press **Save**, then **Publish**. The App Store page then shows these under "Data Linked to You", and "Data Used
+   to Track You" stays empty.
+
+Privacy manifest: a sync build also has to list the same four types in `ios/App/App/PrivacyInfo.xcprivacy` under
+`NSPrivacyCollectedDataTypes` (keep tracking false and no tracking domains). Ask Claude Code to add this before a
+sync build goes to the App Store:
+
+```xml
+<key>NSPrivacyCollectedDataTypes</key>
+<array>
+  <dict>
+    <key>NSPrivacyCollectedDataType</key><string>NSPrivacyCollectedDataTypeName</string>
+    <key>NSPrivacyCollectedDataTypeLinked</key><true/>
+    <key>NSPrivacyCollectedDataTypeTracking</key><false/>
+    <key>NSPrivacyCollectedDataTypePurposes</key><array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
+  </dict>
+  <!-- the same dict again with NSPrivacyCollectedDataTypeFitness, NSPrivacyCollectedDataTypeOtherUserContent and
+       NSPrivacyCollectedDataTypeUserID -->
+</array>
+```
+
+---
+
 ## 2. Export compliance (encryption)
 The app uses no encryption of its own (it makes no network requests; Bluetooth security is handled
 by iOS itself). Put this in the iPhone app's `Info.plist`, so App Store Connect stops asking for
@@ -74,6 +121,9 @@ In words: **ITSAppUsesNonExemptEncryption = NO**.
 If App Store Connect asks anyway ("What type of encryption algorithms does your app implement?"),
 choose **None of the algorithms mentioned above**. No export documents are needed.
 
+*With sync:* the same answer still holds. A phone in a board group talks to Firebase over HTTPS, using the encryption
+built into iOS, which Apple treats as exempt.
+
 ---
 
 ## 3. Age rating questionnaire
@@ -84,6 +134,9 @@ Answer **None** or **No** to every question:
 - Unrestricted web access (a built-in web browser): No.
 - User-generated content shared with other users: No. (There is no server and no chat. A problem can
   be sent as a code or file through the phone's share sheet, like sending any file.)
+  *With sync:* people whose phones are in the same board group see each other's problems, climber names and notes.
+  Nothing is public and there is no chat; only phones given the group's code can join. If the form asks about
+  user-generated content, answer **Yes** and look at the rating it shows before you save.
 - Messaging and chat: No.
 - Advertising: No.
 - Profanity or crude humour: None.
@@ -126,6 +179,13 @@ How to try it:
 Hardware: the board lights (the bulb icon in the top bar) need an ESP32 LED controller mounted behind the physical board, connected over Bluetooth Low Energy. Without that hardware the lights simply cannot connect; every other feature works without it. Bluetooth is used only for this.
 
 Notifications: optional training-day reminders in Settings, scheduled locally on the device.
+```
+
+*With sync,* replace the sentence "It has no server, no analytics, no ads and no tracking, and all data stays on the
+device." with:
+
+```text
+It has no accounts, no analytics, no ads and no tracking. Data stays on the device unless the user turns on Settings > Sync between phones: phones that join the same board group (by scanning its QR code) share their problems and logbooks through the developer's Google Firebase project, with anonymous sign-in. To try it you need two devices; every other feature works without it.
 ```
 
 ---

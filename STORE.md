@@ -39,7 +39,7 @@ that key. If it's ever lost, Google can reset it for you (Play App Signing), but
 
 1. Sign in to Play Console and **Create app**: name "Zekreet Board", default language (English or Arabic), App, Free.
 2. **Set up your app** (left menu, Policy > App content): fill each form from `store/play-data-safety.md`: privacy
-   policy, app access, ads (none), content rating, target audience, data safety (no data collected or shared),
+   policy, app access, ads (none), content rating, target audience, data safety (no data collected or shared; a build with sync between phones has its own answers, see SYNC.md, "Store builds"),
    government apps (no), financial features (none), health (fitness, not medical).
 3. **Store listing** (Grow > Store presence > Main store listing): paste from `store/listing-en.md`. Add the Arabic
    listing with **Manage translations** and paste from `store/listing-ar.md`. Upload the icon
@@ -64,7 +64,7 @@ that key. If it's ever lost, Google can reset it for you (Play App Signing), but
    iPhone, pick it at the top and press **Run** to try it.
 4. In App Store Connect: **My Apps > + > New App**: iOS, name "Zekreet Board", primary language, bundle ID
    `qa.zekreet.board`, SKU `zekreet-board`.
-5. Fill in **App Privacy** ("Data Not Collected"), **Age Rating** and **Pricing** (free) from
+5. Fill in **App Privacy** ("Data Not Collected", or the "with sync" answers for a build with sync between phones), **Age Rating** and **Pricing** (free) from
    `store/app-store-privacy.md`, and the listing from `store/listing-en.md` (add Arabic as a localization from
    `listing-ar.md`). Screenshots: `store/screenshots/ios/en` (6.9-inch size). The app is iPhone only, so no iPad
    screenshots are needed.
