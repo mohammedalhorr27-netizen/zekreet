@@ -408,7 +408,10 @@ function init() {
   render(true);
   startFlow(); // app 2.0: the first-run tour on a new install, or What's new after an update (start.js)
   const old = oldSetCount(); // once: say where the problems set on the previous hold set went
-  if (old && !S.set.oldSetNoted) { S.set.oldSetNoted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 02 Stone holds. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 02 Stone holds. They’re hidden now and kept in your backups.', old)), 900); }
+  const stone = [...S.mine.values()].filter(p => !p.deleted && !p.set).length, v6 = old - stone, sayStone = stone > 0 && !S.set.oldSetNoted;
+  if (sayStone) { S.set.oldSetNoted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 02 Stone holds. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 02 Stone holds. They’re hidden now and kept in your backups.', stone)), 900); }
+  // app 2.1: the v8 holds have a new layout, so problems set on the v6 layout point at the wrong holds
+  if (v6 > 0 && !S.set.oldV6Noted) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

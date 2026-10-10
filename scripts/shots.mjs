@@ -68,7 +68,7 @@ const SCREENS = [
 
 async function shootLang(page, url, lang) {
   await page.goto(url);
-  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.0', restoreSeen: true, angle: 25, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
+  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.1', restoreSeen: true, angle: 25, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
   await page.goto(url);
   await page.eval(SEED(lang));
   for (const [kind, size] of Object.entries(SIZES)) {
@@ -91,7 +91,7 @@ async function shootLang(page, url, lang) {
     const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;z-index:99;background:#1A0D10;display:flex;align-items:center;gap:40px;padding:0 56px;direction:ltr';
     o.innerHTML = '<div style="flex:1;display:grid;gap:14px;color:#F4ECDE"><svg style="width:96px;height:96px"><use href="#zk-logo"/></svg><div class="wm" style="font-size:58px;line-height:1"><b style="color:#F4ECDE">Zekreet</b><i style="color:#E8D5B0">Board</i></div>'
       + '<div style="font:700 italic 30px var(--display);text-transform:uppercase;color:#E8D5B0;letter-spacing:.02em">${lang === 'ar' ? '' : 'Train on your own board'}</div>'
-      + '${lang === 'ar' ? '<div lang="ar" dir="rtl" style="font:700 40px Reem Kufi, sans-serif;color:#E8D5B0;text-align:left">درّب على لوحتك الخاصة</div>' : ''}</div>';
+      + '${lang === 'ar' ? '<div lang="ar" dir="rtl" style="font:800 40px Cairo, sans-serif;color:#E8D5B0;text-align:left">درّب على لوحتك الخاصة</div>' : ''}</div>';
     const box = document.createElement('div'); box.style.cssText = 'height:500px;display:flex;align-items:center;background:#2A1519;padding:0 26px;border-left:4px solid #8A1538'; box.appendChild(svg); o.appendChild(box);
     document.body.appendChild(o); await new Promise(r => setTimeout(r, 300));`);
   const gdir = path.join(root, 'store', 'graphics'); fs.mkdirSync(gdir, { recursive: true });

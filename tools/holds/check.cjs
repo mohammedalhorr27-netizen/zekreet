@@ -1,6 +1,7 @@
 const { ZK } = require('./load.cjs');
-const out = {}, use = new Map(), useAt = { 0: new Map(), 20: new Map(), 40: new Map() };
-for (const deg of [0, 20, 40]) {
+const DEGS = [0, 10, 20, 30, 40];   // app 2.1: the board's main angles
+const out = {}, use = new Map(), useAt = Object.fromEntries(DEGS.map(d => [d, new Map()]));
+for (const deg of DEGS) {
   const row = [];
   for (let G = 0; G <= 8; G++) {
     let ok = 0, err = 0, n = 30, side = { L: 0, C: 0, R: 0 };
@@ -20,6 +21,6 @@ for (const deg of [0, 20, 40]) {
 for (const d in out) { console.log('--- ' + d + '°'); out[d].forEach(x => console.log('  ' + x)); }
 const unused = ZK.placed.filter(h => !use.get(h.id));
 console.log('holds never used by the auto-setter:', unused.length, unused.map(h => h.label + ' ' + h.hold.id + ' ' + h.hold.cls).join(', '));
-for (const d of [0, 20, 40]) console.log(d + '°: holds used', [...useAt[d].keys()].length);
+for (const d of DEGS) console.log(d + '°: holds used', [...useAt[d].keys()].length);
 // easiest hand hold per angle and hardest
-for (const d of [0, 20, 40]) { const g = ZK.holds.map(h => ZK.handGrade(h, d)); console.log(d + '°', 'hold grades min', Math.min(...g), 'max', Math.max(...g)); }
+for (const d of DEGS) { const g = ZK.holds.map(h => ZK.handGrade(h, d)); console.log(d + '°', 'hold grades min', Math.min(...g), 'max', Math.max(...g)); }

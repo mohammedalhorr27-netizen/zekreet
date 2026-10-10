@@ -1,7 +1,7 @@
 {
   "name": "zekreet-board",
-  "version": "2.0.0",
-  "description": "Zekreet board: a Kilter-style training board app for the Set 01 ASA v6 holds",
+  "version": "2.1.0",
+  "description": "Zekreet board: a Kilter-style training board app for the Set 01 ASA v8 holds",
   "private": true,
   "type": "module",
   "scripts": {

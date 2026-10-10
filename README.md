@@ -20,6 +20,11 @@ holds of your board (with a strength test and a 5-minute warm-up), hold-care rep
 a scanner, training-day reminders, Install mode and an LED check for the board lights, a first-run tour, and a
 report to copy from Settings if something goes wrong. Everything for Google Play and the App Store is ready:
 see STORE.md and the `store/` folder. `npm run check` tests the whole app before every build.
+Version 2.1 carries the Set 01 ASA v8 holds: the same 180 holds (numbers, grades and footprints) rebuilt as true 3-D
+solids with deeper jug buckets, an M10 washer seat and an anti-spin screw on every bolt-on hold. They sit on a new layout
+tuned so 0°, 10°, 20°, 30° and 40° each have easy, medium and hard holds all over the board, with 30 new starter
+problems (six per angle). Problems set on the v6 layout are hidden and kept in backups. Arabic now uses Cairo for
+headlines and IBM Plex Sans Arabic for reading.
 
 ## What you need
 - Node.js (the free "LTS" version from nodejs.org).

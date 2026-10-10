@@ -35,7 +35,7 @@ for h in H:
 
 D = drops(H, P)  # LED hole: mm below each held T-nut (leds.py)
 P = [[hid, c, r, rot, D[(c, r)]] for hid, c, r, rot in P]
-data = {'set': {'id': 'S01', 'name': 'Set 01 ASA v6'},
+data = {'set': {'id': 'S01v8', 'name': 'Set 01 ASA v8'},   # app 2.1: v8 holds, new layout (S01 problems are hidden)
         'fam': {k: {'name': v[0], 'hex': v[1], 'base': v[2], 'blurb': v[3]} for k, v in FAM.items()},
         'holds': holds, 'place': P}
 js = 'const ZK_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'

@@ -100,7 +100,9 @@ by_zone = collections.defaultdict(list)
 for c, r, ch in free_cells:
     if (c, r) in SIDE_J: ORIENT[(c, r)] = [SIDE_J[(c, r)]]; continue
     by_zone[zone(r)].append((c, r, ch))
-QUOTA = {'start': {'under': 0.50, 'side': 0.20, 'angled': 0.12}, 'core': {'under': 0.30, 'side': 0.30, 'angled': 0.20},
+# app 2.1: fewer underclings above the start zone. The board runs 0-40 deg and an undercling higher up is
+# near-useless for V0-V4 climbers at 30-40 deg; low underclings still make good starts on a steep board.
+QUOTA = {'start': {'under': 0.30, 'side': 0.20, 'angled': 0.15}, 'core': {'under': 0.12, 'side': 0.28, 'angled': 0.20},
          'top': {'under': 0.0, 'side': 0.15, 'angled': 0.30}}
 for z, lst in by_zone.items():
     rng.shuffle(lst); n = len(lst); q = QUOTA[z]
@@ -180,8 +182,31 @@ def solve_rot(place):
     return full_rot, col
 
 FAM_OF = {h['n']: h['fam'] for h in H}
+
+# ---- app 2.1: the board is adjustable 0-40 deg, so check the grade mix at 0, 10, 20, 30 and 40 deg ----
+import numpy as np
+ANGLES = (0, 10, 20, 30, 40)
+def grade_at(h, a):
+    g0, g20, g40 = (int(x[1:]) for x in h['Z']['gc'])
+    return g0 + (g20 - g0) * a / 20 if a <= 20 else g20 + (g40 - g20) * (a - 20) / 20
+GA = {h['n']: np.array([grade_at(h, a) for a in ANGLES]) for h in H}
+TIER_W = np.array([1.0, 0.6, 0.3])
+def angle_mix(place):
+    """Every 3x3-hole patch (600 mm) of the hand zone should hold an easy (<= V1), a medium (V1-V3)
+    and, up to 20 deg, a hard (> V3) hand hold at every board angle."""
+    T = np.zeros((len(ANGLES), 3, 13, 20))
+    for (cc, r), n in place.items():
+        if r < 4 or n in foot_ids: continue
+        g = GA[n]
+        T[:, 0, cc, r] += g <= 1.0; T[:, 1, cc, r] += (g > 1.0) & (g <= 3.0); T[:, 2, cc, r] += g > 3.0
+    W = sum(T[:, :, 1 + dc:12 + dc, 5 + dr:19 + dr] for dc in (-1, 0, 1) for dr in (-1, 0, 1))   # windows centred on B5..L18
+    miss = (W == 0).astype(float)
+    miss[3:, 2] = 0   # hard holds are plentiful at 30-40 deg; no need to ask for them
+    return float((miss * TIER_W[None, :, None, None]).sum())
+ANGLE_W = 0.6
+
 def cost(state):
-    place = build(state); c = 0.0
+    place = build(state); c = ANGLE_W * angle_mix(place)
     for k in state:
         pc, sc = pair_cells[k], single_cells[k]; ids = state[k]
         for i, (cc, r) in enumerate(pc):

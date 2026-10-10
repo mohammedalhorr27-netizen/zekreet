@@ -18,7 +18,7 @@ function diagReport() {
 
 // ---- the first-run tour: a few sheets, then the app (S.set.onboarded) ----
 // A new install gets it once; someone updating from 1.x already has data, so they get "What's new" instead.
-const NEWS_VERSION = '2.0';
+const NEWS_VERSION = '2.1';
 function startFlow() {
   if (S.set.onboarded) { if (S.set.seenNews !== NEWS_VERSION && hasData()) setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
   if (hasData()) { S.set.onboarded = true; saveSettings(); setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
@@ -79,12 +79,10 @@ function sheetNews() {
   const row = (ic, title, line) => `<li><span class="tic">${ICON[ic]}</span><span><b>${t(title)}</b><span class="small muted">${t(line)}</span></span></li>`;
   S.set.seenNews = NEWS_VERSION; saveSettings();
   openSheet(`<p class="eyebrow">${t('Zekreet board {v}', { v: APP_VERSION })}</p><h2>${t('What’s new')}</h2>
-  <ul class="tourtabs">${row('train', N('Today on the Train tab'), N('What to climb today sits at the top. Everything else folds away until you need it.'))}
-  ${row('holds', N('Finger strength'), N('Hangs on two matching holds of your board, with a strength test and a 5-minute warm-up. They get harder as you do.'))}
-  ${row('flag', N('Hold care'), N('Report a spinning, loose or cracked hold. Problems that use it show a warning until it’s fixed.'))}
-  ${row('qr', N('Share by QR code'), N('Show a problem’s code, and scan one from another phone with the camera.'))}
-  ${row('bulb', N('Board tools'), N('Install mode lights each hole as you mount the holds. LED check finds a dead LED.'))}
-  ${row('gear', N('Reminders and help'), N('A notification on training days, and a report to copy from Settings if something goes wrong.'))}</ul>
+  <ul class="tourtabs">${row('holds', N('Set 01 v8 holds'), N('All 180 holds rebuilt as true 3-D solids: deeper jug buckets, washer seats and anti-spin screws. Same hold numbers and grades.'))}
+  ${row('board', N('A layout for every angle'), N('The holds have new places, so 0°, 10°, 20°, 30° and 40° each have easy, medium and hard holds all over the board.'))}
+  ${row('list', N('30 new starter problems'), N('Six at each of 0°, 10°, 20°, 30° and 40°. Problems set on the old layout are hidden and kept in your backups.'))}
+  ${row('gear', N('New Arabic fonts'), N('Cairo for headlines and IBM Plex Sans Arabic for reading.'))}</ul>
   <div class="foot"><button class="btn" data-act="closeSheet">${t('Close')}</button><button class="btn primary" data-act="newsTrain">${ICON.train}${t('Show me')}</button></div>`);
 }
 

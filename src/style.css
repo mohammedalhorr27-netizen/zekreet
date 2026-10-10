@@ -7,7 +7,7 @@
   --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --display: 'Barlow Condensed', 'Barlow', 'Arial Narrow', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --arabic: 'Reem Kufi', 'Geeza Pro', 'Noto Kufi Arabic', sans-serif;
+  --arabic: 'Cairo', 'IBM Plex Sans Arabic', 'Geeza Pro', sans-serif;
   --r-s: 6px; --r-m: 10px; --r-l: 16px;
   --tabs-h: 60px; --bar-h: 50px;
   --start: #00C853; --hand: #00B8D4; --finish: #D500F9; --foot: #FFAB00;
@@ -221,7 +221,7 @@ body.walling .toast { bottom: calc(var(--wallpanel-h, 170px) + 12px + env(safe-a
 .about { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 14px; border-top: 2px solid var(--primary); }
 .about .logo { width: 64px; height: 64px; flex: none; }
 .about .wm { font-size: 28px; }
-.about .ar { font-family: var(--arabic); font-weight: 700; font-size: 20px; color: var(--brandB); margin-top: 2px; text-align: start; }
+.about .ar { font-family: var(--arabic); font-weight: 800; font-size: 20px; color: var(--brandB); margin-top: 2px; text-align: start; }
 .levelrow .eyebrow { margin-bottom: 2px; }
 .menu .btn { justify-content: flex-start; }
 
@@ -602,15 +602,15 @@ input[type="url"], input[type="date"], .code { direction: ltr; text-align: start
 :root[dir="rtl"] .switch input:checked + i::after { transform: translateX(-20px); }
 :root[dir="rtl"] .toggle p, :root[dir="rtl"] .small { text-align: start; }
 
-/* Arabic and Urdu: Noto Sans Arabic for reading, Reem Kufi for headlines. Hindi: Noto Sans Devanagari.
+/* Arabic and Urdu: IBM Plex Sans Arabic for reading, Cairo for headlines (Arabic). Hindi: Noto Sans Devanagari.
    These scripts have no capitals or italics, and letter-spacing breaks Arabic letters apart, so the
    uppercase italic headline style becomes plain bold and the spaced-out labels lose their spacing. */
 :root[data-script="arabic"] {
-  --font: 'Noto Sans Arabic', 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --display: 'Reem Kufi', 'Noto Sans Arabic', 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
-  --mono: 'Noto Sans Arabic', 'JetBrains Mono', system-ui, sans-serif;
+  --font: 'IBM Plex Sans Arabic', 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --display: 'Cairo', 'IBM Plex Sans Arabic', 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --mono: 'IBM Plex Sans Arabic', 'JetBrains Mono', system-ui, sans-serif;
 }
-:root[data-lang="ur"] { --display: 'Noto Sans Arabic', 'Barlow Condensed', 'Barlow', system-ui, sans-serif; }
+:root[data-lang="ur"] { --display: 'IBM Plex Sans Arabic', 'Barlow Condensed', 'Barlow', system-ui, sans-serif; }
 :root[data-script="deva"] {
   --font: 'Noto Sans Devanagari', 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --display: 'Noto Sans Devanagari', 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
