@@ -160,7 +160,7 @@ function viewMore() {
   const modeName = { auto: N('Match device'), light: N('Light'), dark: N('Dark') };
   const langOpts = `<option value="auto"${s.lang === 'auto' ? ' selected' : ''}>${t('Automatic (same as the device)')}</option>` + LANGS.map(l => `<option value="${l.c}"${s.lang === l.c ? ' selected' : ''}>${l.name}</option>`).join('');
   return `<div class="panel-in">
-  <p class="eyebrow">${esc(cn(me()))} · ${S.set.angle}°</p><h1 class="h1">${t('Settings')}</h1>
+  <p class="eyebrow">${esc(cn(me()))} · ${deg(S.set.angle)}</p><h1 class="h1">${t('Settings')}</h1>
   <h3 class="h2">Language · اللغة</h3>
   <label class="field" style="margin-top:0"><span class="sr">Language</span><select data-set="lang" aria-label="Language · اللغة">${langOpts}</select></label>
   <h3 class="h2">${t('Colours')}</h3>

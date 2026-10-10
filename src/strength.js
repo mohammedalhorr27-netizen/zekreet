@@ -256,7 +256,7 @@ function chartStrength() {
 // a hang session in the sessions lists
 function hangRow(s) {
   const h = s.hang, what = s.style === 'test' ? t('held {s} s', { s: h.held }) : tp('{n} set|{n} sets', h.done);
-  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${t(HANG_TYPES[s.style].name)}</b><span class="muted small">${joinList([s.angle + '°', what, (hangHole(h.a) ? hangHole(h.a).hold.id + ' + ' + hangHole(h.b).hold.id : ''), h.feet === 'on' ? t('feet on the board') : t('feet off')])}</span></span><span class="g gnum">V${Math.round(h.g)}</span></li>`;
+  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${t(HANG_TYPES[s.style].name)}</b><span class="muted small">${joinList([deg(s.angle), what, (hangHole(h.a) ? hangHole(h.a).hold.id + ' + ' + hangHole(h.b).hold.id : ''), h.feet === 'on' ? t('feet on the board') : t('feet off')])}</span></span><span class="g gnum">V${Math.round(h.g)}</span></li>`;
 }
 
 const STRENGTH_ACTIONS = {

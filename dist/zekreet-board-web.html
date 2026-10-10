@@ -186,6 +186,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 .filters .row select { width: auto; min-height: 36px; padding: 5px 8px; }
 .filters .grades { display: inline-flex; align-items: center; gap: 6px; }
 .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.plist li { content-visibility: auto; contain-intrinsic-size: auto 66px; } /* 500 built-in problems: rows off screen skip layout */
 .plist li button { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: start; display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px; padding: 11px 2px; }
 .plist .g { font-size: 34px; }
 .plist .g small { display: block; font-family: var(--mono); font-style: normal; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
@@ -747,7 +748,11 @@ const N = s => s;                         // marker: this English text is transl
 const MISSING = new Set();                // English texts that had no translation in the current language (for testing)
 const fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m) : s;
 function tr(k) { const d = typeof I18N !== 'undefined' ? I18N[LANG] : null; const s = d && d[k]; if (s == null || s === '') { if (LANG !== 'en') MISSING.add(k); return k; } return s; }
-const t = (k, v) => fill(tr(k), v);
+// right to left: "20°" after Arabic letters would show as "°20" (the number takes the sentence's direction), so angles
+// are kept in a left-to-right isolate. deg() does the same for angles the code puts into a sentence itself.
+const isoDeg = s => LN.dir === 'rtl' ? s.replace(/(^|[^\u2066\d.,])(\d+(?:[.,]\d+)?°)/g, '$1\u2066$2\u2069') : s;
+const deg = a => LN.dir === 'rtl' ? '\u2066' + a + '°\u2069' : a + '°';
+const t = (k, v) => isoDeg(fill(tr(k), v));
 const prCache = {};
 function tp(k, n, v) {
   const s = tr(k), forms = s.split('|'), translated = s !== k;   // untranslated text uses the English one/other forms
@@ -755,7 +760,7 @@ function tp(k, n, v) {
   if (translated) try { const p = prCache[LANG] || (prCache[LANG] = new Intl.PluralRules(LN.loc)); cat = p.select(n); } catch (e) { /* old WebView: one/other */ }
   const order = translated ? LN.plural : ['one', 'other'];
   let i = order.indexOf(cat); if (i < 0) i = order.length - 1;
-  return fill(forms[Math.min(i, forms.length - 1)], Object.assign({ n }, v));
+  return isoDeg(fill(forms[Math.min(i, forms.length - 1)], Object.assign({ n }, v)));
 }
 // text with numbers in it, such as the hold notes from data.js: '47 mm incut lip' -> look up '{0} mm incut lip'
 function tnum(s) {
@@ -1048,7 +1053,8 @@ const uid = () => 'u' + Date.now().toString(36) + Math.random().toString(36).sli
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const fmtDate = s => { try { return new Date(s + 'T12:00:00').toLocaleDateString(numLoc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep'); } catch (e) { return s; } };
 const clone = o => JSON.parse(JSON.stringify(o));
-const ANGLES = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+const ANGLES = [0, 10, 20, 30, 40];   // the board's five settings (app 2.2; up to 2.1 the app also offered 5° steps)
+const nearAngle = x => ANGLES.reduce((b, a) => Math.abs(a - x) < Math.abs(b - x) ? a : b); // ties go to the flatter angle
 const GRADES = Array.from({ length: 18 }, (_, i) => i);
 
 const I = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
@@ -1112,6 +1118,7 @@ const S = { set: Object.assign({}, DEFAULTS), mine: new Map(), logs: new Map(), 
   climbers: [], lists: [], projects: {}, sessions: [], active: null, beta: {}, videos: {}, plans: {}, care: {}, hangs: {} };
 function loadState() { // runs in init(), after the phone app has restored saved data
   S.set = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+  if (!ANGLES.includes(S.set.angle)) S.set.angle = nearAngle(+S.set.angle || 20);
   S.mine = new Map(Object.entries(LS.get('problems', {}) || {}));
   S.logs = new Map(Object.entries(LS.get('logs', {}) || {}));
   S.pending = new Set(LS.get('pending', []) || []);
@@ -1472,7 +1479,7 @@ const V = {
 const isDesk = () => matchMedia('(min-width: 900px)').matches;
 const fmtG = g => g < -0.5 ? 'V0−' : 'V' + Math.max(0, Math.round(g));
 const gradeOptions = (sel, from = 0, to = 17) => GRADES.filter(g => g >= from && g <= to).map(g => `<option value="${g}"${g === sel ? ' selected' : ''}>V${g} (${ZK.fontLabel(g)})</option>`).join('');
-const angleOptions = sel => ANGLES.map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}°</option>`).join('');
+const angleOptions = sel => (ANGLES.includes(sel) || sel == null ? ANGLES : [...ANGLES, sel].sort((a, b) => a - b)).map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}°</option>`).join('');
 const roleCounts = list => { const c = { 12: 0, 13: 0, 14: 0, 15: 0 }; for (const o of list) c[o.role]++; return c; };
 const countText = c => { const p = []; if (c[12]) p.push(tp('{n} start|{n} starts', c[12])); if (c[13]) p.push(tp('{n} hand|{n} hands', c[13])); if (c[14]) p.push(tp('{n} finish|{n} finishes', c[14])); if (c[15]) p.push(tp('{n} foot|{n} feet', c[15])); return p.length ? joinList(p) : t('No holds yet'); };
 const notesText = n => n.map(tnum).join(DOT()) + END(); // the setter's notes from the grade estimate, e.g. "One long reach."
@@ -1600,7 +1607,7 @@ function rowHTML(p) {
   const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(p.setter || t('you')) });
   const by = joinList([byTxt, vt]);
   return `<li><button data-act="open" data-id="${p.id}"><span class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></span>`
-    + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${p.angle}°${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
+    + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
     + `<span>${st ? `<span class="st ${st}">${st === 'flash' ? t('Flashed') : st === 'sent' ? t('Sent') : t('Tried')}</span>` : ''}${stars ? `<div class="stars" aria-label="${tp('{n} star|{n} stars', stars)}">${'★'.repeat(stars)}</div>` : ''}</span></button></li>`;
 }
 function listBody() {
@@ -1689,7 +1696,7 @@ function viewProblem() {
   <div class="pv-nav"><button class="btn ghost" data-act="back">${ICON.left}${t('Problems')}</button><span class="spacer"></span>
     ${nav ? `<button class="btn ghost" data-act="step" data-d="-1" aria-label="${t('Previous problem')}">${ICON.left}</button><span class="muted small" dir="ltr">${idx + 1} / ${list.length}</span><button class="btn ghost" data-act="step" data-d="1" aria-label="${t('Next problem')}">${ICON.right}</button>` : ''}</div>
   <div class="pv-head"><div class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></div>
-    <div><h2>${esc(pname(p))}</h2><p>${p.angle}°${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</p>${vt ? `<p class="eyebrow" style="margin-top:4px">${t('Grade from votes · {votes}', { votes: esc(vt) })}</p>` : ''}</div></div>
+    <div><h2>${esc(pname(p))}</h2><p>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</p>${vt ? `<p class="eyebrow" style="margin-top:4px">${t('Grade from votes · {votes}', { votes: esc(vt) })}</p>` : ''}</div></div>
   <div class="actions five">
     <button class="btn primary" data-act="wallOne">${ICON.wall}${t('Wall view')}</button>
     <button class="btn" data-act="log">${ICON.check}${t('Log')}</button>
@@ -1707,7 +1714,7 @@ function viewProblem() {
   <p class="small muted" style="margin-top:8px">${joinList([estTxt, V.mirror ? t('mirrored') : ''])}${DOT()}${estEnd}${here.notes.length ? ' ' + notesText(here.notes) : ''}</p>
   ${feltAvg != null ? `<p class="small" style="margin-top:6px">${t('You logged it as V{g} on average.', { g: feltAvg })}</p>` : ''}
   <h3 class="h2">${t('Your ascents')}</h3>
-  ${entries.length ? `<ul class="hist">${entries.map(e => `<li><span>${fmtDate(e.date)}</span><b>${e.flash ? t('Flashed') : e.sent ? t('Sent') : t('Tried')}</b><span class="muted small">${joinList([tp('{n} try|{n} tries', e.tries), e.angle !== p.angle ? e.angle + '°' : '', e.felt != null ? t('felt V{g}', { g: e.felt }) : ''])}</span><span class="spacer"></span>${e.stars ? `<span class="stars">${'★'.repeat(e.stars)}</span>` : ''}<button data-act="delEntry" data-id="${e.id}" aria-label="${t('Delete this entry')}">${ICON.close.replace('<svg', '<svg width="16" height="16"')}</button></li>`).join('')}</ul>`
+  ${entries.length ? `<ul class="hist">${entries.map(e => `<li><span>${fmtDate(e.date)}</span><b>${e.flash ? t('Flashed') : e.sent ? t('Sent') : t('Tried')}</b><span class="muted small">${joinList([tp('{n} try|{n} tries', e.tries), e.angle !== p.angle ? deg(e.angle) : '', e.felt != null ? t('felt V{g}', { g: e.felt }) : ''])}</span><span class="spacer"></span>${e.stars ? `<span class="stars">${'★'.repeat(e.stars)}</span>` : ''}<button data-act="delEntry" data-id="${e.id}" aria-label="${t('Delete this entry')}">${ICON.close.replace('<svg', '<svg width="16" height="16"')}</button></li>`).join('')}</ul>`
     : `<p class="muted small">${t('Nothing logged yet. Tap Log after a session on it.')}</p>`}
   ${canEditProblem(p) ? `<hr class="sep"><button class="btn danger" data-act="deleteProblem">${ICON.clear}${t('Delete problem')}</button>` : ''}
 </div>`;
@@ -1770,7 +1777,7 @@ function holdCard(hole) {
   <div class="row"><span class="swatchbig" style="${famSw(F)}"></span><div><h3>${esc(holdName(h))}</h3><div class="sub">${t('{hold}, {kind}, set grade V{g} at 20°', { hold: h.id, kind, g: h.g })}</div></div><span class="spacer"></span><button class="btn ghost" data-act="closeHold" aria-label="${t('Close')}">${ICON.close}</button></div>
   ${holdPic(h.id) ? `<div class="holdpics"><figure>${holdPicHTML(h, 'face', h.rot)}<figcaption>${t('On the board')}</figcaption></figure><figure>${holdPicHTML(h, 'three')}<figcaption>${t('From above the grip')}</figcaption></figure></div>` : ''}
   ${careCardHTML(hole)}
-  <p class="small" style="margin-bottom:6px">${h.foot ? t('Foot difficulty by board angle') : t('Hand difficulty by board angle')}${h.low ? ' ' + t('It sits in the foot band, so it’s mostly a foothold.') : ''}</p>
+  <p class="small" style="margin-bottom:6px">${h.foot ? t('Foot difficulty by board angle') : t('Hand difficulty by board angle')}${h.low ? t('. ') + t('It sits in the foot band, so it’s mostly a foothold.') : ''}</p>
   <div class="angles">${at}</div>
   <dl class="kv" style="margin-top:12px">
     <dt>${t('Position')}</dt><dd>${t('{spot}, {x} mm from the left edge, {y} mm up from the bottom edge', { spot: hole.label, x: hole.x, y: hole.y })}</dd>
@@ -1875,7 +1882,7 @@ function viewMore() {
   const modeName = { auto: N('Match device'), light: N('Light'), dark: N('Dark') };
   const langOpts = `<option value="auto"${s.lang === 'auto' ? ' selected' : ''}>${t('Automatic (same as the device)')}</option>` + LANGS.map(l => `<option value="${l.c}"${s.lang === l.c ? ' selected' : ''}>${l.name}</option>`).join('');
   return `<div class="panel-in">
-  <p class="eyebrow">${esc(cn(me()))} · ${S.set.angle}°</p><h1 class="h1">${t('Settings')}</h1>
+  <p class="eyebrow">${esc(cn(me()))} · ${deg(S.set.angle)}</p><h1 class="h1">${t('Settings')}</h1>
   <h3 class="h2">Language · اللغة</h3>
   <label class="field" style="margin-top:0"><span class="sr">Language</span><select data-set="lang" aria-label="Language · اللغة">${langOpts}</select></label>
   <h3 class="h2">${t('Colours')}</h3>
@@ -2117,7 +2124,7 @@ function sessionTotals(s) { // added up from the logbook, so deleting an entry f
 function sessionRow(s) {
   if (s.type === 'hang') return hangRow(s);
   const tot = sessionTotals(s), T = SESSION_TYPES[s.type] || SESSION_TYPES.free;
-  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${sessName(s.type, s.style)}</b><span class="muted small">${joinList([s.angle + '°', fmtDur((s.endedAt || Date.now()) - s.startedAt), tp('{n} try|{n} tries', tot.tries), tp('{n} send|{n} sends', tot.sends)])}</span></span><span class="g gnum">${tot.hardest == null ? '–' : 'V' + tot.hardest}</span></li>`;
+  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${sessName(s.type, s.style)}</b><span class="muted small">${joinList([deg(s.angle), fmtDur((s.endedAt || Date.now()) - s.startedAt), tp('{n} try|{n} tries', tot.tries), tp('{n} send|{n} sends', tot.sends)])}</span></span><span class="g gnum">${tot.hardest == null ? '–' : 'V' + tot.hardest}</span></li>`;
 }
 function sessionBanner(big) {
   const a = S.active; if (!a) return '';
@@ -2237,7 +2244,7 @@ function viewWall() {
   const a = S.active, inSess = w.source === 'session' && a;
   const where = inSess && a.type === 'fourx4' ? t('round {r}/{n}, {i}/{m}', { r: a.round, n: a.rounds, i: w.idx + 1, m: w.queue.length }) : t('{i} of {n}', { i: w.idx + 1, n: w.queue.length });
   const st = statusOf(pid);
-  const sub = [p.angle + '°' + (w.mirror ? ' ' + t('mirrored') : ''), esc(w.title), where, st === 'sent' || st === 'flash' ? t('sent before') : ''].filter(Boolean).join(' · ');
+  const sub = [deg(p.angle) + (w.mirror ? ' ' + t('mirrored') : ''), esc(w.title), where, st === 'sent' || st === 'flash' ? t('sent before') : ''].filter(Boolean).join(' · ');
   return `<div class="wall">
   <div class="wtop">
     <button class="btn ghost icon" data-act="closeWall" aria-label="${t('Close wall view')}">${ICON.close}</button>
@@ -2418,7 +2425,7 @@ function viewProgress() {
   // history by day
   const byDay = {};
   for (const r of rows) (byDay[r.e.date] = byDay[r.e.date] || []).push(r);
-  const hist = Object.keys(byDay).sort().reverse().slice(0, 45).map(d => `<div class="day">${fmtDate(d)}</div><ul class="loglist">${byDay[d].map(r => `<li><button data-act="open" data-id="${r.pid}" ${r.p ? '' : 'disabled'}><span class="g gnum">${r.p ? 'V' + gradeOf(r.p) : '–'}</span><span><b>${r.p ? esc(pname(r.p)) : t('Deleted problem')}</b><br><span class="muted small">${joinList([r.e.angle + '°', tp('{n} try|{n} tries', r.e.tries), r.e.felt != null ? t('felt V{g}', { g: r.e.felt }) : '', r.e.sid ? t('in a session') : ''])}</span></span><span class="st ${r.e.flash ? 'flash' : r.e.sent ? 'sent' : 'tried'}">${r.e.flash ? t('Flashed') : r.e.sent ? t('Sent') : t('Tried')}</span></button></li>`).join('')}</ul>`).join('');
+  const hist = Object.keys(byDay).sort().reverse().slice(0, 45).map(d => `<div class="day">${fmtDate(d)}</div><ul class="loglist">${byDay[d].map(r => `<li><button data-act="open" data-id="${r.pid}" ${r.p ? '' : 'disabled'}><span class="g gnum">${r.p ? 'V' + gradeOf(r.p) : '–'}</span><span><b>${r.p ? esc(pname(r.p)) : t('Deleted problem')}</b><br><span class="muted small">${joinList([deg(r.e.angle), tp('{n} try|{n} tries', r.e.tries), r.e.felt != null ? t('felt V{g}', { g: r.e.felt }) : '', r.e.sid ? t('in a session') : ''])}</span></span><span class="st ${r.e.flash ? 'flash' : r.e.sent ? 'sent' : 'tried'}">${r.e.flash ? t('Flashed') : r.e.sent ? t('Sent') : t('Tried')}</span></button></li>`).join('')}</ul>`).join('');
   const charts = [chartHardest(rows), chartWeekly(rows), chartLoad(rows), chartStrength(), chartAngles(rows), chartStyles(styleProfile(c.id)), chartModel(gradeModel(c.id))].filter(Boolean).join('');
   return `<div class="panel-in">${who}<h1 class="h1">${t('Progress')}</h1>${backupNudge()}
   <div class="stats" style="margin-top:14px"><div><b>${firstSends.size}</b><span>${t('Problems sent')}</span></div><div><b>${flashes}</b><span>${t('Flashed')}</span></div><div><b>${hardest == null ? '–' : 'V' + hardest}</b><span>${t('Hardest')}</span></div><div><b>${thisMonth}</b><span>${t('Sends this month')}</span></div></div>
@@ -3484,7 +3491,7 @@ function chartStrength() {
 // a hang session in the sessions lists
 function hangRow(s) {
   const h = s.hang, what = s.style === 'test' ? t('held {s} s', { s: h.held }) : tp('{n} set|{n} sets', h.done);
-  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${t(HANG_TYPES[s.style].name)}</b><span class="muted small">${joinList([s.angle + '°', what, (hangHole(h.a) ? hangHole(h.a).hold.id + ' + ' + hangHole(h.b).hold.id : ''), h.feet === 'on' ? t('feet on the board') : t('feet off')])}</span></span><span class="g gnum">V${Math.round(h.g)}</span></li>`;
+  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${t(HANG_TYPES[s.style].name)}</b><span class="muted small">${joinList([deg(s.angle), what, (hangHole(h.a) ? hangHole(h.a).hold.id + ' + ' + hangHole(h.b).hold.id : ''), h.feet === 'on' ? t('feet on the board') : t('feet off')])}</span></span><span class="g gnum">V${Math.round(h.g)}</span></li>`;
 }
 
 const STRENGTH_ACTIONS = {
@@ -4445,7 +4452,7 @@ function doImport(text) {
       const o = JSON.parse(b64d(text.slice(4).trim()));
       if (!ZK.parse(o.f).length) throw new Error('no holds');
       if ((o.st || 'S02') !== ZK.SET.id) { toast(t('That code is for a different hold set, so its holds don’t match this board.')); return; }
-      const p = { id: uid(), name: uniqueName(String(o.n || t('Imported')).slice(0, 60)), grade: Math.max(0, Math.min(17, +o.g || 0)), angle: ANGLES.includes(+o.a) ? +o.a : 20, frames: ZK.encode(ZK.parse(o.f)), feet: o.fe === 'open' ? 'open' : 'follow', notes: String(o.nt || '').slice(0, 2000), setter: String(o.s || t('Imported')).slice(0, 40), setterId: S.uid || null, tags: [], createdAt: Date.now() };
+      const p = { id: uid(), name: uniqueName(String(o.n || t('Imported')).slice(0, 60)), grade: Math.max(0, Math.min(17, +o.g || 0)), angle: +o.a >= 0 && +o.a <= 40 && +o.a % 5 === 0 ? +o.a : 20, frames: ZK.encode(ZK.parse(o.f)), feet: o.fe === 'open' ? 'open' : 'follow', notes: String(o.nt || '').slice(0, 2000), setter: String(o.s || t('Imported')).slice(0, 40), setterId: S.uid || null, tags: [], createdAt: Date.now() };
       putProblem(p); closeSheet(); V.tab = 'climb'; V.route = 'problem'; V.pid = p.id; V.mirror = false; render(true); toast(t('Imported {name}', { name: iso(p.name) })); return;
     }
     const o = JSON.parse(text);
@@ -4462,7 +4469,7 @@ function doImport(text) {
     const theirs = (o.climbers || []).filter(c => c && c.id && c.name);
     if (fresh && theirs.length) {
       S.climbers = theirs.map(climber);
-      if (o.settings && typeof o.settings === 'object') S.set = Object.assign({}, DEFAULTS, o.settings);
+      if (o.settings && typeof o.settings === 'object') { S.set = Object.assign({}, DEFAULTS, o.settings); if (!ANGLES.includes(S.set.angle)) S.set.angle = nearAngle(+S.set.angle || 20); }
       if (!S.climbers.some(c => c.id === S.set.climber)) S.set.climber = S.climbers[0].id;
       const c = me(); S.set.height = c.height; S.set.name = c.name === 'Me' ? '' : c.name;
       applyTheme(); applyLang(); renderChrome();

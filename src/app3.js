@@ -14,7 +14,7 @@ const V = {
 const isDesk = () => matchMedia('(min-width: 900px)').matches;
 const fmtG = g => g < -0.5 ? 'V0−' : 'V' + Math.max(0, Math.round(g));
 const gradeOptions = (sel, from = 0, to = 17) => GRADES.filter(g => g >= from && g <= to).map(g => `<option value="${g}"${g === sel ? ' selected' : ''}>V${g} (${ZK.fontLabel(g)})</option>`).join('');
-const angleOptions = sel => ANGLES.map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}°</option>`).join('');
+const angleOptions = sel => (ANGLES.includes(sel) || sel == null ? ANGLES : [...ANGLES, sel].sort((a, b) => a - b)).map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}°</option>`).join('');
 const roleCounts = list => { const c = { 12: 0, 13: 0, 14: 0, 15: 0 }; for (const o of list) c[o.role]++; return c; };
 const countText = c => { const p = []; if (c[12]) p.push(tp('{n} start|{n} starts', c[12])); if (c[13]) p.push(tp('{n} hand|{n} hands', c[13])); if (c[14]) p.push(tp('{n} finish|{n} finishes', c[14])); if (c[15]) p.push(tp('{n} foot|{n} feet', c[15])); return p.length ? joinList(p) : t('No holds yet'); };
 const notesText = n => n.map(tnum).join(DOT()) + END(); // the setter's notes from the grade estimate, e.g. "One long reach."
@@ -142,7 +142,7 @@ function rowHTML(p) {
   const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(p.setter || t('you')) });
   const by = joinList([byTxt, vt]);
   return `<li><button data-act="open" data-id="${p.id}"><span class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></span>`
-    + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${p.angle}°${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
+    + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
     + `<span>${st ? `<span class="st ${st}">${st === 'flash' ? t('Flashed') : st === 'sent' ? t('Sent') : t('Tried')}</span>` : ''}${stars ? `<div class="stars" aria-label="${tp('{n} star|{n} stars', stars)}">${'★'.repeat(stars)}</div>` : ''}</span></button></li>`;
 }
 function listBody() {
@@ -231,7 +231,7 @@ function viewProblem() {
   <div class="pv-nav"><button class="btn ghost" data-act="back">${ICON.left}${t('Problems')}</button><span class="spacer"></span>
     ${nav ? `<button class="btn ghost" data-act="step" data-d="-1" aria-label="${t('Previous problem')}">${ICON.left}</button><span class="muted small" dir="ltr">${idx + 1} / ${list.length}</span><button class="btn ghost" data-act="step" data-d="1" aria-label="${t('Next problem')}">${ICON.right}</button>` : ''}</div>
   <div class="pv-head"><div class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></div>
-    <div><h2>${esc(pname(p))}</h2><p>${p.angle}°${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</p>${vt ? `<p class="eyebrow" style="margin-top:4px">${t('Grade from votes · {votes}', { votes: esc(vt) })}</p>` : ''}</div></div>
+    <div><h2>${esc(pname(p))}</h2><p>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</p>${vt ? `<p class="eyebrow" style="margin-top:4px">${t('Grade from votes · {votes}', { votes: esc(vt) })}</p>` : ''}</div></div>
   <div class="actions five">
     <button class="btn primary" data-act="wallOne">${ICON.wall}${t('Wall view')}</button>
     <button class="btn" data-act="log">${ICON.check}${t('Log')}</button>
@@ -249,7 +249,7 @@ function viewProblem() {
   <p class="small muted" style="margin-top:8px">${joinList([estTxt, V.mirror ? t('mirrored') : ''])}${DOT()}${estEnd}${here.notes.length ? ' ' + notesText(here.notes) : ''}</p>
   ${feltAvg != null ? `<p class="small" style="margin-top:6px">${t('You logged it as V{g} on average.', { g: feltAvg })}</p>` : ''}
   <h3 class="h2">${t('Your ascents')}</h3>
-  ${entries.length ? `<ul class="hist">${entries.map(e => `<li><span>${fmtDate(e.date)}</span><b>${e.flash ? t('Flashed') : e.sent ? t('Sent') : t('Tried')}</b><span class="muted small">${joinList([tp('{n} try|{n} tries', e.tries), e.angle !== p.angle ? e.angle + '°' : '', e.felt != null ? t('felt V{g}', { g: e.felt }) : ''])}</span><span class="spacer"></span>${e.stars ? `<span class="stars">${'★'.repeat(e.stars)}</span>` : ''}<button data-act="delEntry" data-id="${e.id}" aria-label="${t('Delete this entry')}">${ICON.close.replace('<svg', '<svg width="16" height="16"')}</button></li>`).join('')}</ul>`
+  ${entries.length ? `<ul class="hist">${entries.map(e => `<li><span>${fmtDate(e.date)}</span><b>${e.flash ? t('Flashed') : e.sent ? t('Sent') : t('Tried')}</b><span class="muted small">${joinList([tp('{n} try|{n} tries', e.tries), e.angle !== p.angle ? deg(e.angle) : '', e.felt != null ? t('felt V{g}', { g: e.felt }) : ''])}</span><span class="spacer"></span>${e.stars ? `<span class="stars">${'★'.repeat(e.stars)}</span>` : ''}<button data-act="delEntry" data-id="${e.id}" aria-label="${t('Delete this entry')}">${ICON.close.replace('<svg', '<svg width="16" height="16"')}</button></li>`).join('')}</ul>`
     : `<p class="muted small">${t('Nothing logged yet. Tap Log after a session on it.')}</p>`}
   ${canEditProblem(p) ? `<hr class="sep"><button class="btn danger" data-act="deleteProblem">${ICON.clear}${t('Delete problem')}</button>` : ''}
 </div>`;

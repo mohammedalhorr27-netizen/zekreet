@@ -46,10 +46,10 @@ const PAGE = {
     for (let i = 0; i < 40 && !(SH && SH.tour); i++) await new Promise(r => setTimeout(r, 50));
     if (!SH.tour) return 'the tour did not open on a fresh install';
     A.tourGo({ dataset: { v: 2 } }); $('#tourName').value = 'Mo'; $('#tourHeight').value = '181';
-    A.tourGo({ dataset: { v: 3 } }); A.tourAngle({ dataset: { v: '25' } }); $('#tourLevel').value = '3';
+    A.tourGo({ dataset: { v: 3 } }); A.tourAngle({ dataset: { v: '30' } }); $('#tourLevel').value = '3';
     A.tourGo({ dataset: { v: 4 } }); A.tourGo({ dataset: { v: 5 } }); if (!$('.tourtabs li')) return 'no tab tour';
     A.tourDone();
-    if (!S.set.onboarded || me().name !== 'Mo' || me().height !== 181 || S.set.angle !== 25 || me().level !== 3) return 'tour answers not kept: ' + JSON.stringify([me().name, me().height, S.set.angle, me().level]);
+    if (!S.set.onboarded || me().name !== 'Mo' || me().height !== 181 || S.set.angle !== 30 || me().level !== 3) return 'tour answers not kept: ' + JSON.stringify([me().name, me().height, S.set.angle, me().level]);
     S.set.angle = 20; delete me().level; saveSettings(); saveExtras();
     sheetNews(); if (!$('.tourtabs li') || S.set.seenNews !== NEWS_VERSION) return 'what is new'; closeSheet();`,
   'every screen in every language': `

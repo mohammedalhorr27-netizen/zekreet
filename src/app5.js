@@ -122,7 +122,7 @@ function doImport(text) {
       const o = JSON.parse(b64d(text.slice(4).trim()));
       if (!ZK.parse(o.f).length) throw new Error('no holds');
       if ((o.st || 'S02') !== ZK.SET.id) { toast(t('That code is for a different hold set, so its holds don’t match this board.')); return; }
-      const p = { id: uid(), name: uniqueName(String(o.n || t('Imported')).slice(0, 60)), grade: Math.max(0, Math.min(17, +o.g || 0)), angle: ANGLES.includes(+o.a) ? +o.a : 20, frames: ZK.encode(ZK.parse(o.f)), feet: o.fe === 'open' ? 'open' : 'follow', notes: String(o.nt || '').slice(0, 2000), setter: String(o.s || t('Imported')).slice(0, 40), setterId: S.uid || null, tags: [], createdAt: Date.now() };
+      const p = { id: uid(), name: uniqueName(String(o.n || t('Imported')).slice(0, 60)), grade: Math.max(0, Math.min(17, +o.g || 0)), angle: +o.a >= 0 && +o.a <= 40 && +o.a % 5 === 0 ? +o.a : 20, frames: ZK.encode(ZK.parse(o.f)), feet: o.fe === 'open' ? 'open' : 'follow', notes: String(o.nt || '').slice(0, 2000), setter: String(o.s || t('Imported')).slice(0, 40), setterId: S.uid || null, tags: [], createdAt: Date.now() };
       putProblem(p); closeSheet(); V.tab = 'climb'; V.route = 'problem'; V.pid = p.id; V.mirror = false; render(true); toast(t('Imported {name}', { name: iso(p.name) })); return;
     }
     const o = JSON.parse(text);
@@ -139,7 +139,7 @@ function doImport(text) {
     const theirs = (o.climbers || []).filter(c => c && c.id && c.name);
     if (fresh && theirs.length) {
       S.climbers = theirs.map(climber);
-      if (o.settings && typeof o.settings === 'object') S.set = Object.assign({}, DEFAULTS, o.settings);
+      if (o.settings && typeof o.settings === 'object') { S.set = Object.assign({}, DEFAULTS, o.settings); if (!ANGLES.includes(S.set.angle)) S.set.angle = nearAngle(+S.set.angle || 20); }
       if (!S.climbers.some(c => c.id === S.set.climber)) S.set.climber = S.climbers[0].id;
       const c = me(); S.set.height = c.height; S.set.name = c.name === 'Me' ? '' : c.name;
       applyTheme(); applyLang(); renderChrome();

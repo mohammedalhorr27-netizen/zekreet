@@ -26,7 +26,11 @@ const N = s => s;                         // marker: this English text is transl
 const MISSING = new Set();                // English texts that had no translation in the current language (for testing)
 const fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m) : s;
 function tr(k) { const d = typeof I18N !== 'undefined' ? I18N[LANG] : null; const s = d && d[k]; if (s == null || s === '') { if (LANG !== 'en') MISSING.add(k); return k; } return s; }
-const t = (k, v) => fill(tr(k), v);
+// right to left: "20°" after Arabic letters would show as "°20" (the number takes the sentence's direction), so angles
+// are kept in a left-to-right isolate. deg() does the same for angles the code puts into a sentence itself.
+const isoDeg = s => LN.dir === 'rtl' ? s.replace(/(^|[^\u2066\d.,])(\d+(?:[.,]\d+)?°)/g, '$1\u2066$2\u2069') : s;
+const deg = a => LN.dir === 'rtl' ? '\u2066' + a + '°\u2069' : a + '°';
+const t = (k, v) => isoDeg(fill(tr(k), v));
 const prCache = {};
 function tp(k, n, v) {
   const s = tr(k), forms = s.split('|'), translated = s !== k;   // untranslated text uses the English one/other forms
@@ -34,7 +38,7 @@ function tp(k, n, v) {
   if (translated) try { const p = prCache[LANG] || (prCache[LANG] = new Intl.PluralRules(LN.loc)); cat = p.select(n); } catch (e) { /* old WebView: one/other */ }
   const order = translated ? LN.plural : ['one', 'other'];
   let i = order.indexOf(cat); if (i < 0) i = order.length - 1;
-  return fill(forms[Math.min(i, forms.length - 1)], Object.assign({ n }, v));
+  return isoDeg(fill(forms[Math.min(i, forms.length - 1)], Object.assign({ n }, v)));
 }
 // text with numbers in it, such as the hold notes from data.js: '47 mm incut lip' -> look up '{0} mm incut lip'
 function tnum(s) {

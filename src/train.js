@@ -201,7 +201,7 @@ function sessionTotals(s) { // added up from the logbook, so deleting an entry f
 function sessionRow(s) {
   if (s.type === 'hang') return hangRow(s);
   const tot = sessionTotals(s), T = SESSION_TYPES[s.type] || SESSION_TYPES.free;
-  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${sessName(s.type, s.style)}</b><span class="muted small">${joinList([s.angle + '°', fmtDur((s.endedAt || Date.now()) - s.startedAt), tp('{n} try|{n} tries', tot.tries), tp('{n} send|{n} sends', tot.sends)])}</span></span><span class="g gnum">${tot.hardest == null ? '–' : 'V' + tot.hardest}</span></li>`;
+  return `<li><span class="sd">${fmtDate(new Date(s.startedAt).toISOString().slice(0, 10))}</span><span class="t"><b>${sessName(s.type, s.style)}</b><span class="muted small">${joinList([deg(s.angle), fmtDur((s.endedAt || Date.now()) - s.startedAt), tp('{n} try|{n} tries', tot.tries), tp('{n} send|{n} sends', tot.sends)])}</span></span><span class="g gnum">${tot.hardest == null ? '–' : 'V' + tot.hardest}</span></li>`;
 }
 function sessionBanner(big) {
   const a = S.active; if (!a) return '';
@@ -321,7 +321,7 @@ function viewWall() {
   const a = S.active, inSess = w.source === 'session' && a;
   const where = inSess && a.type === 'fourx4' ? t('round {r}/{n}, {i}/{m}', { r: a.round, n: a.rounds, i: w.idx + 1, m: w.queue.length }) : t('{i} of {n}', { i: w.idx + 1, n: w.queue.length });
   const st = statusOf(pid);
-  const sub = [p.angle + '°' + (w.mirror ? ' ' + t('mirrored') : ''), esc(w.title), where, st === 'sent' || st === 'flash' ? t('sent before') : ''].filter(Boolean).join(' · ');
+  const sub = [deg(p.angle) + (w.mirror ? ' ' + t('mirrored') : ''), esc(w.title), where, st === 'sent' || st === 'flash' ? t('sent before') : ''].filter(Boolean).join(' · ');
   return `<div class="wall">
   <div class="wtop">
     <button class="btn ghost icon" data-act="closeWall" aria-label="${t('Close wall view')}">${ICON.close}</button>

@@ -20,19 +20,19 @@ const SEED = (lang) => `
   const at = (d, h) => { const x = new Date(now - d * day); x.setHours(h, 10, 0, 0); return x.getTime(); };
   me().name = ${JSON.stringify(lang === 'ar' ? 'نور' : 'Noor')}; S.set.name = me().name; me().height = 170; S.set.height = 170;
   const mine = [];
-  for (const [g, a] of [[2, 25], [3, 25], [3, 25], [4, 25], [4, 25], [4, 25], [5, 25], [5, 25], [5, 25], [6, 25], [3, 30], [4, 30], [5, 30], [3, 20], [4, 20]]) {
+  for (const [g, a] of [[2, 30], [3, 30], [3, 30], [4, 30], [4, 30], [4, 30], [5, 30], [5, 30], [5, 30], [6, 30], [3, 30], [4, 30], [5, 30], [3, 20], [4, 20]]) {
     const p = autoSetOne(g, a, R, taken, {}); if (!p) continue;
     p.auto = false; p.setter = me().name; p.tags = []; p.createdAt = now - (80 - mine.length * 4) * day; p.set = ZK.SET.id;
     S.mine.set(p.id, p); mine.push(p);
   }
   const log = (p, e) => { const l = S.logs.get(p.id), entries = l ? l.entries.slice() : []; entries.push(Object.assign({ id: uid(), cid: 'me', tries: 1, sent: false, flash: false, felt: null, stars: 0, note: '', mirrored: false, angle: p.angle }, e)); S.logs.set(p.id, { pid: p.id, entries, updatedAt: now }); };
-  const pool = mine.filter(p => p.angle === 25).concat(STARTERS.filter(p => p.angle === 20 && p.grade <= 3));
+  const pool = mine.filter(p => p.angle === 30).concat(STARTERS.filter(p => p.angle === 20 && p.grade <= 3));
   const turn = ['limit', 'grip', 'tech', 'fourx4', 'hang', 'pyramid', 'limit', 'tech'];
   let k = 0;
   for (let d = 73; d >= 1; d -= (k % 3 === 2 ? 3 : 2)) {
     const type = turn[k % turn.length], start = at(d, 18); k++;
-    if (type === 'hang') { S.sessions.push({ id: uid(), cid: 'me', type: 'hang', style: 'repeat', angle: 25, startedAt: start, endedAt: start + 24 * 6e4, feel: 0, hang: null }); continue; }
-    const s = { id: uid(), cid: 'me', type, style: type === 'grip' ? 'crimp' : type === 'tech' ? ['toe', 'smear', 'flag', 'edge'][k % 4] : null, angle: 25, startedAt: start, endedAt: start + 52 * 6e4, queue: [], rounds: 1 };
+    if (type === 'hang') { S.sessions.push({ id: uid(), cid: 'me', type: 'hang', style: 'repeat', angle: 30, startedAt: start, endedAt: start + 24 * 6e4, feel: 0, hang: null }); continue; }
+    const s = { id: uid(), cid: 'me', type, style: type === 'grip' ? 'crimp' : type === 'tech' ? ['toe', 'smear', 'flag', 'edge'][k % 4] : null, angle: 30, startedAt: start, endedAt: start + 52 * 6e4, queue: [], rounds: 1 };
     if (type === 'tech') s.feel = 2 + (k % 2);
     S.sessions.push(s);
     const lvl = 3 + Math.min(2, Math.floor((72 - d) / 26));
@@ -42,9 +42,9 @@ const SEED = (lang) => `
       log(p, { date: ymd(new Date(start)), tries: hard ? 3 + (j % 3) : 1 + (j % 2), sent, flash: sent && !hard && j % 2 === 0, felt: sent && j % 2 ? p.grade : null, stars: sent ? 1 + (j % 3) : 0, sid: s.id });
     }
   }
-  const tp0 = hangTestPair(25), pair = hangPairs('crimp', 25)[0] || { a: tp0.a, b: tp0.b, g: 2 };
+  const tp0 = hangTestPair(30), pair = hangPairs('crimp', 30)[0] || { a: tp0.a, b: tp0.b, g: 2 };
   for (const s of S.sessions) if (s.type === 'hang') s.hang = { a: pair.a, b: pair.b, g: Math.round(pair.g * 10) / 10, k: 'crimp', feet: 'off', on: 7, off: 3, reps: 6, sets: 4, done: 4, held: 0 };
-  [[70, 14], [49, 17], [28, 21], [7, 24]].forEach(([d, held]) => S.sessions.push({ id: uid(), cid: 'me', type: 'hang', style: 'test', angle: 25, startedAt: at(d, 19), endedAt: at(d, 19) + 6e5, hang: { a: tp0.a, b: tp0.b, g: 2, k: 'crimp', feet: 'off', on: 0, off: 0, reps: 1, sets: 1, done: 1, held } }));
+  [[70, 14], [49, 17], [28, 21], [7, 24]].forEach(([d, held]) => S.sessions.push({ id: uid(), cid: 'me', type: 'hang', style: 'test', angle: 30, startedAt: at(d, 19), endedAt: at(d, 19) + 6e5, hang: { a: tp0.a, b: tp0.b, g: 2, k: 'crimp', feet: 'off', on: 0, off: 0, reps: 1, sets: 1, done: 1, held } }));
   S.sessions.sort((a, b) => a.startedAt - b.startedAt);
   S.hangs.me = { repeat: { k: 'crimp', lvl: 4 }, max: { k: 'crimp', lvl: 2 }, test: tp0 };
   // a training day today, so the Today card has a session
@@ -57,7 +57,7 @@ const SEED = (lang) => `
 // ---- the screens: each sets the app up, returns nothing ----
 const SCREENS = [
   ['01-climb', `V.tab = 'climb'; V.route = 'list'; render(true);`],
-  ['02-problem', `const p = [...S.mine.values()].filter(p => p.angle === 25 && p.grade === 4)[0]; A.open({ dataset: { id: p.id } });`],
+  ['02-problem', `const p = [...S.mine.values()].filter(p => p.angle === 30 && p.grade === 4)[0]; A.open({ dataset: { id: p.id } });`],
   ['03-today', `V.tab = 'train'; render(true);`],
   ['04-wall', `V.tab = 'train'; render(true); sheetStart('limit', 5, false, { plan: null }); startSession();`],
   ['05-hangs', `endSession(); closeSheet(); sheetHang('repeat'); A.hangStart(); V.hang.phase = 'hang'; V.hang.until = Date.now() + 5200; V.hang.rep = 3; V.hang.set = 2; render(); clearInterval(hangTimer);`],
@@ -68,7 +68,7 @@ const SCREENS = [
 
 async function shootLang(page, url, lang) {
   await page.goto(url);
-  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.1', restoreSeen: true, angle: 25, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
+  await page.eval(`localStorage.clear(); localStorage.setItem('zk2.settings', JSON.stringify({ onboarded: true, seenNews: '2.1', restoreSeen: true, angle: 30, lang: '${lang}', palette: 'maroon', mode: 'dark', ledAuto: true }));`);
   await page.goto(url);
   await page.eval(SEED(lang));
   for (const [kind, size] of Object.entries(SIZES)) {
@@ -86,7 +86,7 @@ async function shootLang(page, url, lang) {
   // Google Play feature graphic: the brand, a line, and the board with a problem on it
   await page.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 500, deviceScaleFactor: 1, mobile: false });
   await page.goto(url);
-  await page.eval(`await document.fonts.ready; const p = [...S.mine.values()].filter(p => p.angle === 25 && p.grade === 5)[0]; A.open({ dataset: { id: p.id } }); await new Promise(r => setTimeout(r, 300));
+  await page.eval(`await document.fonts.ready; const p = [...S.mine.values()].filter(p => p.angle === 30 && p.grade === 5)[0]; A.open({ dataset: { id: p.id } }); await new Promise(r => setTimeout(r, 300));
     const svg = $('#board').cloneNode(true); svg.removeAttribute('id'); svg.setAttribute('viewBox', '-60 -40 2920 4030'); svg.style.cssText = 'height:460px;width:auto;';
     const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;z-index:99;background:#1A0D10;display:flex;align-items:center;gap:40px;padding:0 56px;direction:ltr';
     o.innerHTML = '<div style="flex:1;display:grid;gap:14px;color:#F4ECDE"><svg style="width:96px;height:96px"><use href="#zk-logo"/></svg><div class="wm" style="font-size:58px;line-height:1"><b style="color:#F4ECDE">Zekreet</b><i style="color:#E8D5B0">Board</i></div>'

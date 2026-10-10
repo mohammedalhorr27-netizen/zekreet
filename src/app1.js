@@ -21,7 +21,8 @@ const uid = () => 'u' + Date.now().toString(36) + Math.random().toString(36).sli
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const fmtDate = s => { try { return new Date(s + 'T12:00:00').toLocaleDateString(numLoc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep'); } catch (e) { return s; } };
 const clone = o => JSON.parse(JSON.stringify(o));
-const ANGLES = [0, 5, 10, 15, 20, 25, 30, 35, 40];
+const ANGLES = [0, 10, 20, 30, 40];   // the board's five settings (app 2.2; up to 2.1 the app also offered 5° steps)
+const nearAngle = x => ANGLES.reduce((b, a) => Math.abs(a - x) < Math.abs(b - x) ? a : b); // ties go to the flatter angle
 const GRADES = Array.from({ length: 18 }, (_, i) => i);
 
 const I = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
@@ -85,6 +86,7 @@ const S = { set: Object.assign({}, DEFAULTS), mine: new Map(), logs: new Map(), 
   climbers: [], lists: [], projects: {}, sessions: [], active: null, beta: {}, videos: {}, plans: {}, care: {}, hangs: {} };
 function loadState() { // runs in init(), after the phone app has restored saved data
   S.set = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+  if (!ANGLES.includes(S.set.angle)) S.set.angle = nearAngle(+S.set.angle || 20);
   S.mine = new Map(Object.entries(LS.get('problems', {}) || {}));
   S.logs = new Map(Object.entries(LS.get('logs', {}) || {}));
   S.pending = new Set(LS.get('pending', []) || []);
