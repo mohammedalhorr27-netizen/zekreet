@@ -117,6 +117,7 @@ async function download(filename, text) { // true once the file was saved or han
 }
 function doImport(text) {
   text = (text || '').trim(); if (!text) { toast(t('Paste a code or choose a file first')); return; }
+  if (/^zkg1:/i.test(text) && groupsOn()) { closeSheet(); sheetJoin(text); return; } // a board group's code (cloud.js)
   try {
     if (/^zk1:/.test(text)) {
       const o = JSON.parse(b64d(text.slice(4).trim()));
@@ -132,10 +133,10 @@ function doImport(text) {
     for (const p of o.problems || []) { if (!p || !p.id || !ZK.parse(p.frames).length) continue; const loc = S.mine.get(p.id); if (!loc || (p.updatedAt || 0) > (loc.updatedAt || 0)) { S.mine.set(p.id, p); S.pending.add('p:' + p.id); np++; } }
     for (const l of o.logs || []) {
       if (!l || !l.pid) continue; const loc = S.logs.get(l.pid), by = new Map((loc ? loc.entries : []).map(e => [e.id, e])); let add = 0;
-      for (const e of l.entries || []) if (e && e.id && !by.has(e.id)) { by.set(e.id, e); add++; }
+      for (const e of l.entries || []) if (e && e.id && !by.has(e.id)) { const nc = impCid(e.cid); by.set(e.id, nc && nc !== e.cid ? Object.assign({}, e, { cid: nc }) : e); add++; }
       if (add) { S.logs.set(l.pid, { pid: l.pid, entries: [...by.values()], updatedAt: Date.now() }); S.pending.add('l:' + l.pid); nl += add; }
     }
-    const climber = c => ({ id: c.id, name: String(c.name).slice(0, 40), height: Math.max(100, Math.min(215, +c.height || 170)), createdAt: c.createdAt || Date.now(), level: c.level });
+    const climber = c => ({ id: impCid(c.id), name: String(c.name).slice(0, 40), height: Math.max(100, Math.min(215, +c.height || 170)), createdAt: c.createdAt || Date.now(), level: c.level });
     const theirs = (o.climbers || []).filter(c => c && c.id && c.name);
     if (fresh && theirs.length) {
       S.climbers = theirs.map(climber);
@@ -143,15 +144,15 @@ function doImport(text) {
       if (!S.climbers.some(c => c.id === S.set.climber)) S.set.climber = S.climbers[0].id;
       const c = me(); S.set.height = c.height; S.set.name = c.name === 'Me' ? '' : c.name;
       applyTheme(); applyLang(); renderChrome();
-    } else for (const c of theirs) if (!S.climbers.some(x => x.id === c.id)) S.climbers.push(climber(c));
+    } else for (const c of theirs) if (!S.climbers.some(x => x.id === impCid(c.id))) S.climbers.push(climber(c));
     S.set.restoreSeen = true; saveSettings();
     for (const l of o.lists || []) { if (!l || !l.id || !Array.isArray(l.pids)) continue; const loc = S.lists.find(x => x.id === l.id); if (loc) loc.pids = [...new Set([...loc.pids, ...l.pids])]; else S.lists.push({ id: l.id, name: String(l.name || t('List')).slice(0, 40), pids: l.pids.slice(), createdAt: l.createdAt || Date.now() }); }
-    for (const [cid, a] of Object.entries(o.projects || {})) if (Array.isArray(a)) S.projects[cid] = [...new Set([...(S.projects[cid] || []), ...a])];
-    for (const s of o.sessions || []) if (s && s.id && !S.sessions.some(x => x.id === s.id)) S.sessions.push(s);
-    for (const [cid, notes] of Object.entries(o.beta || {})) if (notes && typeof notes === 'object') { S.beta[cid] = Object.assign({}, S.beta[cid]); for (const [pid, t] of Object.entries(notes)) if (typeof t === 'string' && !S.beta[cid][pid]) S.beta[cid][pid] = t.slice(0, 2000); }
+    for (const [k, a] of Object.entries(o.projects || {})) { const cid = impCid(k); if (Array.isArray(a)) S.projects[cid] = [...new Set([...(S.projects[cid] || []), ...a])]; }
+    for (const s of o.sessions || []) if (s && s.id && !S.sessions.some(x => x.id === s.id)) S.sessions.push(s.cid && impCid(s.cid) !== s.cid ? Object.assign({}, s, { cid: impCid(s.cid) }) : s);
+    for (const [k, notes] of Object.entries(o.beta || {})) { const cid = impCid(k); if (notes && typeof notes === 'object') { S.beta[cid] = Object.assign({}, S.beta[cid]); for (const [pid, t] of Object.entries(notes)) if (typeof t === 'string' && !S.beta[cid][pid]) S.beta[cid][pid] = t.slice(0, 2000); } }
     for (const [pid, list] of Object.entries(o.videos || {})) if (Array.isArray(list)) { const cur = (S.videos[pid] || []).slice(); for (const v of list) if (v && /^https?:\/\//i.test(v.url || '') && !cur.some(x => x.url === v.url)) cur.push({ url: String(v.url).slice(0, 500), label: String(v.label || '').slice(0, 60), addedAt: v.addedAt || Date.now(), by: String(v.by || '').slice(0, 40) }); if (cur.length) S.videos[pid] = cur; }
-    for (const [cid, pl] of Object.entries(o.plans || {})) { // training plans: keep yours, add ticks from the backup
-      if (!pl || !pl.id || !Array.isArray(pl.sessions)) continue;
+    for (const [k, pl] of Object.entries(o.plans || {})) { // training plans: keep yours, add ticks from the backup
+      const cid = impCid(k); if (!pl || !pl.id || !Array.isArray(pl.sessions)) continue;
       const cur = S.plans[cid];
       if (!cur) S.plans[cid] = pl; else if (cur.id === pl.id) pl.sessions.forEach((x, i) => { if (x && x.done && cur.sessions[i] && !cur.sessions[i].done) cur.sessions[i].done = x.done; });
     }
@@ -161,7 +162,7 @@ function doImport(text) {
       if (!cur || r.at > cur.at) S.care[id] = Object.assign({}, r, { fixed: Math.max(r.fixed || 0, (cur && cur.fixed) || 0) || undefined });
       else if ((r.fixed || 0) > (cur.fixed || 0)) cur.fixed = r.fixed;
     }
-    for (const [cid, h] of Object.entries(o.hangs || {})) if (h && typeof h === 'object' && !S.hangs[cid]) S.hangs[cid] = h; // hang ladders: keep yours
+    for (const [k, h] of Object.entries(o.hangs || {})) if (h && typeof h === 'object' && !S.hangs[impCid(k)]) S.hangs[impCid(k)] = h; // hang ladders: keep yours
     S.sessions.sort((a, b) => a.startedAt - b.startedAt); saveExtras();
     saveLocal(); flushPending(); closeSheet(); render();
     toast(o.kind === 'problems' ? tp('Imported {n} problem|Imported {n} problems', np) : t('Imported {p} and {l}', { p: tp('{n} problem|{n} problems', np), l: tp('{n} logbook entry|{n} logbook entries', nl) }));
@@ -332,7 +333,7 @@ const A = {
   closeSheet() { closeSheet(); },
   zin() { Board.zoomAt(1 / 1.6); }, zout() { Board.zoomAt(1.6); }, zfit() { Board.fit(); },
 };
-Object.assign(A, PLAN_ACTIONS, TECH_ACTIONS, BACKUP_ACTIONS, START_ACTIONS, CARE_ACTIONS, STRENGTH_ACTIONS, TODAY_ACTIONS, SHARE_ACTIONS, REMIND_ACTIONS, INSTALL_ACTIONS); // plans, grip school and ladders (plan.js), technique drills (tech.js), backups (backup.js)
+Object.assign(A, PLAN_ACTIONS, TECH_ACTIONS, BACKUP_ACTIONS, START_ACTIONS, CARE_ACTIONS, STRENGTH_ACTIONS, TODAY_ACTIONS, SHARE_ACTIONS, REMIND_ACTIONS, INSTALL_ACTIONS, GROUP_ACTIONS); // plans, grip school and ladders (plan.js), technique drills (tech.js), backups (backup.js)
 
 function applyTheme() {
   const r = document.documentElement;
@@ -417,11 +418,12 @@ function init() {
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running
-    window.ZK_NATIVE.onResume(() => tickTimer());
+    window.ZK_NATIVE.onResume(() => { tickTimer(); groupWake(); }); // a board group catches up after the app was away
     window.ZK_NATIVE.onPause(() => { if (BK.timer) autoBackup(); }); // leaving the app: write the backup that's waiting now
     autoBackupSoon(3000); // catches changes made just before the app was last closed
   }
   initCloud();
+  groupInit(); // app 2.2: sync with the board group this phone is in (cloud.js)
 }
 // Back (Android button, or Escape on a keyboard) closes whatever is on top. Returns false at the top level.
 function goBack() {

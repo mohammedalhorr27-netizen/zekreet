@@ -20,9 +20,9 @@ function scanStop() {
   clearInterval(SCAN.timer); SCAN.timer = 0;
   if (SCAN.stream) { for (const tr of SCAN.stream.getTracks()) tr.stop(); SCAN.stream = null; }
 }
-async function sheetScan() {
+async function sheetScan(group) { // group: scanning a board group's code from Join a board group (cloud.js)
   if (!canScan()) { toast(t('The camera isn’t available here. Paste the code in Import instead.')); return; }
-  openSheet(`<h2>${t('Scan a problem')}</h2><p class="small muted">${t('Point the camera at the QR code on the other phone. It imports as soon as it’s read.')}</p>
+  openSheet(`<h2>${group ? t('Scan the code') : t('Scan a problem')}</h2><p class="small muted">${group ? t('Point the camera at the group’s QR code on the other phone.') : t('Point the camera at the QR code on the other phone. It imports as soon as it’s read.')}</p>
   <div class="scanbox"><video id="scanVideo" playsinline muted autoplay></video><i class="scanframe" aria-hidden="true"></i></div>
   <p class="small" id="scanMsg" aria-live="polite">${t('Starting the camera…')}</p>
   <div class="foot"><button class="btn" data-act="closeSheet">${t('Cancel')}</button><button class="btn" data-act="import">${ICON.copy}${t('Paste a code instead')}</button></div>`, { scan: true, onClose: scanStop });
@@ -46,6 +46,7 @@ async function sheetScan() {
     const code = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
     if (!code || !code.data) return;
     if (/^zk1:/.test(code.data.trim())) { const txt = code.data.trim(); scanStop(); if (NATIVE) window.ZK_NATIVE.tap(); closeSheet(); doImport(txt); }
+    else if (/^zkg1:/i.test(code.data.trim()) && groupsOn()) { const txt = code.data.trim(); scanStop(); if (NATIVE) window.ZK_NATIVE.tap(); closeSheet(); sheetJoin(txt); }
     else if (!warned) { warned = true; msg(t('That QR code isn’t a Zekreet problem.')); }
   }, 220);
 }

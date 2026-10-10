@@ -177,7 +177,7 @@ function viewMore() {
   <ul class="climbers">${S.climbers.map(c => `<li><span class="avatar${c.id === me().id ? ' on' : ''}">${esc(initials(cn(c)))}</span><span class="t"><b>${esc(cn(c))}</b><span class="muted small">${joinList([t('{h} cm', { h: c.height }), c.id === me().id ? t('climbing now') : ''])}</span></span>${c.id === me().id ? '' : `<button class="btn" data-act="useClimber" data-id="${c.id}">${t('Switch')}</button>`}</li>`).join('')}</ul>
   <button class="btn" style="margin-top:10px" data-act="addClimber">${ICON.plus}${t('Add a climber')}</button>
   <h3 class="h2">${esc(cn(me()))}</h3>
-  <label class="field"><span>${t('Name, also used as the setter name on problems you save')}</span><input type="text" data-set="name" value="${esc(me().id === 'me' && me().name === 'Me' ? '' : me().name)}" placeholder="${t('Your name')}" maxlength="40"></label>
+  <label class="field"><span>${t('Name, also used as the setter name on problems you save')}</span><input type="text" data-set="name" value="${esc(isMeDefault(me()) ? '' : me().name)}" placeholder="${t('Your name')}" maxlength="40"></label>
   <label class="field"><span>${t('Height in cm, for reach in grade estimates and the auto-setter')}</span><input type="number" data-set="height" value="${s.height}" min="100" max="215" step="1" inputmode="numeric"></label>
   ${S.climbers.length > 1 && me().id !== S.climbers[0].id ? `<button class="btn danger" data-act="removeClimber">${ICON.clear}${t('Remove {name}', { name: esc(cn(me())) })}</button>` : ''}
   <h3 class="h2">${t('Sessions')}</h3>
@@ -187,6 +187,7 @@ function viewMore() {
   <p class="small">${syncText}</p>
   ${backupSettings()}
   <div class="row wrap" style="margin-top:10px"><button class="btn" data-act="dlBackup">${ICON.down}${t('Download backup')}</button><button class="btn" data-act="bkRestore">${ICON.undo}${t('Restore a backup')}</button><button class="btn" data-act="import">${ICON.copy}${t('Import')}</button></div>
+  ${groupSettings()}
   <h3 class="h2">${t('Share with a friend')}</h3>
   <p class="small muted">${t('Send the problems you set and your lists to a friend with their own board app, as one file. Your logbook stays on this phone. They open it with Import, which adds what they don’t have yet.')}</p>
   <button class="btn" style="margin-top:10px" data-act="shareMine">${ICON.share}${t('Share my problems')}</button>

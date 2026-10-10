@@ -57,9 +57,12 @@ function render(resetScroll) {
 function renderSync() {
   const el = $('#sync'); if (!el) return;
   el.dataset.s = S.cloud;
-  const txt = { local: NATIVE ? t('On this phone') : t('This device'), connecting: t('Connecting'), cloud: S.pending.size ? t('Saving') : t('Synced'), readonly: t('Read-only') }[S.cloud];
+  const waiting = [...S.pending].some(k => !(S.db && S.db.refused && S.db.refused.has(k)));
+  const txt = { local: NATIVE ? t('On this phone') : t('This device'), connecting: t('Connecting'), cloud: waiting ? t('Saving') : t('Synced'), readonly: t('Read-only'), offline: t('Offline'), error: t('Sync error') }[S.cloud];
   el.querySelector('span').textContent = txt;
-  el.title = S.cloud === 'cloud' ? t('Problems and your logbook are saved to your Claude account') : S.cloud === 'readonly' ? t('You can view shared problems but not change them') : t('Saved in this browser only');
+  el.title = inGroup() ? (S.cloud === 'offline' ? t('Offline: changes wait on this phone') : S.cloud === 'error' ? t('The sync service turned this phone away. Copy a report from Help and send it.') : t('Synced with your board group')) // a board group (cloud.js)
+    : S.cloud === 'cloud' ? t('Problems and your logbook are saved to your Claude account') : S.cloud === 'readonly' ? t('You can view shared problems but not change them') : t('Saved in this browser only');
+  groupLine();
 }
 function boardState() {
   let rings = [], cls = null, paint = 'family', tag = '', sel = null, heat = null;

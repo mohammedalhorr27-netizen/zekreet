@@ -9,6 +9,7 @@ function diagReport() {
     `Screen ${innerWidth}x${innerHeight} @${devicePixelRatio}, language ${LANG}, board ${S.set.angle}°, palette ${S.set.palette}/${S.set.mode}`,
     `Climbers ${S.climbers.length}, problems ${S.mine.size}, logbook ${entries}, sessions ${S.sessions.length}, plans ${Object.keys(S.plans).length}, lists ${S.lists.length}`,
     `Lights ${typeof Lights !== 'undefined' ? Lights.st + (Lights.info ? ' fw ' + Lights.info.fw + ' ' + Lights.info.count + ' LEDs' : '') : '-'}, auto ${S.set.ledAuto}`,
+    groupReport(),
     `Backup: auto ${S.set.autoBackup !== false}, last ${m.at ? new Date(m.at).toISOString() : 'never'} ${m.where || ''}, error ${m.err ? new Date(m.err).toISOString() : 'none'}, shared ${m.shared ? new Date(m.shared).toISOString() : 'never'}`,
     `Errors (${ERRLOG.list.length}):`,
     ...ERRLOG.list.slice().reverse().map(e => `${e.at} [${e.where}] ${e.msg}${e.stack ? ' :: ' + e.stack : ''}`),
@@ -41,7 +42,7 @@ function sheetTour(step) {
     <p class="small" style="margin-top:12px">${t('Used Zekreet before?')} <button class="linkbtn" data-act="bkRestore">${t('Restore a backup')}</button></p>`;
   } else if (step === 2) {
     body = `<p class="eyebrow">${t('Step {i} of {n}', { i: 2, n: TOUR_STEPS })}</p><h2>${t('About you')}</h2><p class="small muted">${t('Your height sets the reach in grade estimates and the auto-setter. Your name goes on problems you set.')}</p>
-    <label class="field"><span>${t('Name')}</span><input type="text" id="tourName" value="${esc(c.id === 'me' && c.name === 'Me' ? '' : c.name)}" placeholder="${t('Your name')}" maxlength="40"></label>
+    <label class="field"><span>${t('Name')}</span><input type="text" id="tourName" value="${esc(isMeDefault(c) ? '' : c.name)}" placeholder="${t('Your name')}" maxlength="40"></label>
     <label class="field"><span>${t('Height in cm')}</span><input type="number" id="tourHeight" value="${s.height}" min="100" max="215" step="1" inputmode="numeric"></label>
     <p class="small muted">${t('More people climbing on this phone? Add them later with the round button at the top.')}</p>`;
   } else if (step === 3) {

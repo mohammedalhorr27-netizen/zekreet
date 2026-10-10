@@ -57,6 +57,8 @@ After changing anything in `src/`, run `npm run sync` again.
   Use Settings, then Download backup, now and then. From version 1.9 the app also keeps its own backup files in
   Documents/Zekreet on the phone; after reinstalling, Settings, then Restore a backup, then Choose a backup file.
 - The screen stays on while a board is showing, and setting holds gives a small vibration.
+- From version 2.2 phones on the same board can share problems and logbooks in a board group (Settings, Sync between
+  phones). It needs a free Google Firebase project; SYNC.md walks you through it. Without it the app works as before.
 
 ## Putting it on your own phone
 - Android: turn on USB debugging, plug the phone in and press Run in Android Studio. Or ask Claude Code

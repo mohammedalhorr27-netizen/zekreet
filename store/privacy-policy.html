@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zekreet Board Privacy Policy</title>
-<meta name="description" content="Privacy policy for the Zekreet Board app. The app keeps your data on your phone.">
+<meta name="description" content="Privacy policy for the Zekreet Board app. The app keeps your data on your phone unless you turn on sync between phones.">
 <!--
   Before you put this page online, replace:
     [YOUR NAME]      your name, or the name you publish under (appears twice: English and Arabic)
     [CONTACT EMAIL]  the email address people can write to (appears four times)
+    [DATA LOCATION]  where your Firebase database is, for example "Doha, Qatar" (the location you picked in SYNC.md,
+                     Step 3; appears twice). Section 4 describes sync between phones: keep it even if a store build
+                     has no sync, since it only applies "if your version has it".
   Then upload this one file anywhere that gives it a public web address, and use that address as
   [PRIVACY POLICY URL] in Google Play Console and App Store Connect.
 -->
@@ -71,7 +74,7 @@
 <main>
   <header>
     <h1>Zekreet Board Privacy Policy</h1>
-    <p class="meta">Effective date: 2 October 2026</p>
+    <p class="meta">Effective date: 10 October 2026</p>
     <ul class="langs">
       <li><a href="#en">English</a></li>
       <li><a href="#ar" lang="ar">العربية</a></li>
@@ -81,7 +84,7 @@
   <section class="policy" id="en" lang="en">
     <h2>The short version</h2>
     <div class="summary">
-      <p>Zekreet Board keeps everything on your phone. There are no accounts, no sign-in, no server, no ads, no analytics and no tracking. We do not receive any of your data. Something leaves your phone only when you choose to share it.</p>
+      <p>Zekreet Board keeps everything on your phone. There are no accounts, no ads, no analytics and no tracking. Your data leaves your phone only when you choose: when you share something, or when you put the phone in a board group to sync it with other phones (an optional feature, see section 4).</p>
     </div>
 
     <h2>1. Who we are</h2>
@@ -96,56 +99,67 @@
       <li>hold care reports and your settings (language, theme, reminders and so on).</li>
     </ul>
     <p>The app also writes automatic backup files. On Android they go to the phone's <code>Documents/Zekreet</code> folder. On iPhone they go to the app's own Documents folder (in the Files app under On My iPhone, Zekreet). These files stay on your phone. You can turn automatic backups off in the app's settings.</p>
-    <p>We have no server, so none of this is sent to us or to anyone else by the app.</p>
+    <p>Unless you join a board group (section 4), none of this is sent to us or to anyone else by the app.</p>
 
     <h2>3. What leaves your phone</h2>
     <p>Only what you choose to share. When you share a backup, a problem code, a QR code or a file of problems, your phone's share sheet opens and you pick where it goes (for example Google Drive, email or a chat). After that, the copy is handled by the app or person you sent it to, under their own terms.</p>
-    <p>The app makes no network requests of its own. On Android it has the standard internet permission that the app's built-in web view needs, but it sends no data. The fonts are built into the app, so nothing is downloaded when you use it. The app contains no third-party code that collects data.</p>
+    <p>Apart from sync between phones (section 4), the app makes no network requests of its own. On Android it has the standard internet permission that the app's built-in web view needs. The fonts are built into the app, so nothing is downloaded when you use it. The only outside service is Google Firebase, used only for board groups. The app contains no advertising, analytics or tracking code.</p>
 
-    <h2>4. Your phone's own backup</h2>
+    <h2>4. Sync between phones (board groups, optional)</h2>
+    <p>Some versions of the app can keep several phones in step (Settings, Sync between phones). It stays off until you start or join a board group, and you can leave at any time.</p>
+    <ul>
+      <li><b>What is sent:</b> while a phone is in a board group, the app sends the group's data to Google Firebase (Cloud Firestore): the problems you set, lists, the climbers' names, heights and levels, their logbooks (tries, sends, grade votes, stars and notes), training sessions and plans, finger-strength results, hold care reports, beta notes and video links. Your settings, the automatic backup files and the app's error log are not sent.</li>
+      <li><b>Sign-in:</b> each phone signs in to Firebase anonymously. Firebase gives it a random ID; no name, email address or phone number is needed. Like any internet service, Firebase also sees the phone's IP address and basic app details when it connects.</li>
+      <li><b>Where:</b> in a Firebase project run by [YOUR NAME], on Google's servers in [DATA LOCATION]. Google processes the data for us under the Firebase terms and does not use it for anything else. The data is encrypted on its way (HTTPS) and stored encrypted by Google.</li>
+      <li><b>Who can see it:</b> every phone in the same board group, and so anyone who has the group's code. The code is the key to the group, so share it only with people you climb with. We, as the owners of the Firebase project, can also see it in the Firebase console; we only look at it to help you or to delete it.</li>
+      <li><b>How long:</b> a group's data is kept until it is deleted. Leaving a group stops sync on that phone, but the group's copy stays, because the other phones still use it. To have a group's data deleted, email us its code (Settings, Show the code) and we delete it within 30 days.</li>
+    </ul>
+
+    <h2>5. Your phone's own backup</h2>
     <p>Like any app, the app's data may be included in your phone's own system backup: Google's backup on Android, or iCloud or computer backups on iPhone. This is controlled by your phone settings and your Google or Apple account, not by us. We cannot see these backups.</p>
 
-    <h2>5. Bluetooth (board lights)</h2>
+    <h2>6. Bluetooth (board lights)</h2>
     <p>The app uses Bluetooth Low Energy only to talk to the board's LED controller nearby, so the board can light the problem on your screen. Nothing else is sent over Bluetooth, and Bluetooth is not used to find out where you are.</p>
 
-    <h2>6. Location on Android 11 and older</h2>
+    <h2>7. Location on Android 11 and older</h2>
     <p>On Android 11 and older, Android requires apps to have the location permission before they can scan for Bluetooth devices. That is the only reason the app asks for it on those phones. The app never reads, uses or stores your location. On Android 12 and newer, the app asks only for "Nearby devices", and it tells Android that Bluetooth scanning is never used for location.</p>
 
-    <h2>7. Camera (QR codes)</h2>
+    <h2>8. Camera (QR codes)</h2>
     <p>The camera is used only to read a problem's QR code while the scan screen is open. The image is processed on your phone and is never saved or sent anywhere.</p>
 
-    <h2>8. Notifications</h2>
+    <h2>9. Notifications</h2>
     <p>Training-day reminders are local notifications, scheduled on your phone. No server is involved, and you can turn them off in the app or in your phone settings.</p>
 
-    <h2>9. Children</h2>
-    <p>The app is for climbers of any age, but it is not made specifically for children. It does not collect personal information from anyone, children included: names and heights you type stay on the phone.</p>
+    <h2>10. Children</h2>
+    <p>The app is for climbers of any age, but it is not made specifically for children. It does not collect personal information from anyone, children included: names and heights you type stay on the phone, unless you put the phone in a board group (section 4).</p>
 
-    <h2>10. Deleting your data</h2>
+    <h2>11. Deleting your data</h2>
     <ul>
       <li>Uninstalling the app removes the app's data from your phone.</li>
       <li>On Android, the automatic backup files in <code>Documents/Zekreet</code> are kept after you uninstall, so you can restore later. To remove them, delete the folder with your phone's Files app. (On a few Android phones the system only lets the app keep backups in its own folder; then uninstalling removes them too.)</li>
       <li>On iPhone, the backup files are inside the app's own folder, so deleting the app removes them too.</li>
       <li>Copies you shared yourself (in Drive, email, chats or on a friend's phone) are under your control. Delete them there.</li>
+      <li>Board groups: leaving a group keeps the group's copy for the other phones. To delete it from Firebase, email us the group's code (section 4).</li>
     </ul>
-    <p>Because we never receive your data, there is nothing for us to delete on our side.</p>
+    <p>Unless you use a board group, we never receive your data, so there is nothing for us to delete on our side.</p>
 
-    <h2>11. Security</h2>
-    <p>Your data is protected by your phone's own security, such as its screen lock. Backup files are ordinary files, so treat them like any personal file: anyone who can open the file can read it. Be careful where you store or send them.</p>
+    <h2>12. Security</h2>
+    <p>Your data is protected by your phone's own security, such as its screen lock. Backup files are ordinary files, so treat them like any personal file: anyone who can open the file can read it. Be careful where you store or send them. The same goes for a board group's code: anyone who has it can read and change that group's data.</p>
 
-    <h2>12. Changes to this policy</h2>
+    <h2>13. Changes to this policy</h2>
     <p>If the app changes the way it handles data, we will update this page and the effective date at the top before the new version is released.</p>
 
-    <h2>13. Contact</h2>
+    <h2>14. Contact</h2>
     <p>Questions about this policy or the app: <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a></p>
   </section>
 
   <section class="policy" id="ar" lang="ar" dir="rtl">
     <h2>سياسة الخصوصية لتطبيق زكريت بورد</h2>
-    <p class="meta">تاريخ السريان: 2 أكتوبر 2026</p>
+    <p class="meta">تاريخ السريان: 10 أكتوبر 2026</p>
 
     <h2>باختصار</h2>
     <div class="summary">
-      <p>يحفظ تطبيق زكريت بورد كل شيء على هاتفك. لا توجد حسابات ولا تسجيل دخول ولا خادم ولا إعلانات ولا تحليلات ولا تتبّع. نحن لا نتلقى أيًّا من بياناتك. ولا يخرج شيء من هاتفك إلا عندما تختار أنت مشاركته.</p>
+      <p>يحفظ تطبيق زكريت بورد كل شيء على هاتفك. لا توجد حسابات ولا إعلانات ولا تحليلات ولا تتبّع. ولا تخرج بياناتك من هاتفك إلا باختيارك: عندما تشارك شيئًا، أو عندما تضع الهاتف في مجموعة لوحة لمزامنته مع هواتف أخرى (ميزة اختيارية، انظر البند 4).</p>
     </div>
 
     <h2>1. من نحن</h2>
@@ -160,46 +174,57 @@
       <li>تقارير العناية بالمسكات وإعداداتك (اللغة والألوان والتذكيرات وغيرها).</li>
     </ul>
     <p>ويكتب التطبيق أيضًا ملفات نسخ احتياطي تلقائية. على أندرويد تُحفظ في مجلد <code dir="ltr">Documents/Zekreet</code> في الهاتف، وعلى آيفون تُحفظ في مجلد Documents الخاص بالتطبيق (تجدها في تطبيق الملفات تحت «على الـ iPhone» ثم Zekreet). وتبقى هذه الملفات على هاتفك. ويمكنك إيقاف النسخ الاحتياطي التلقائي من إعدادات التطبيق.</p>
-    <p>ليس لدينا خادم، لذلك لا يرسل التطبيق أيًّا من هذه البيانات إلينا ولا إلى أي جهة أخرى.</p>
+    <p>ما لم تنضم إلى مجموعة لوحة (البند 4)، لا يرسل التطبيق أيًّا من هذه البيانات إلينا ولا إلى أي جهة أخرى.</p>
 
     <h2>3. ما يخرج من هاتفك</h2>
     <p>ما تختار أنت مشاركته فقط. عندما تشارك نسخة احتياطية أو رمز مسار أو رمز QR أو ملف مسارات، تُفتح قائمة المشاركة في هاتفك وتختار أنت الوجهة (مثل Google Drive أو البريد الإلكتروني أو محادثة). بعد ذلك تخضع النسخة للتطبيق أو الشخص الذي أرسلتها إليه وشروطه.</p>
-    <p>لا يُجري التطبيق أي اتصال بالإنترنت من تلقاء نفسه. على أندرويد يحمل إذن الإنترنت المعتاد الذي يحتاجه عارض الويب المدمج في التطبيق، لكنه لا يرسل أي بيانات. والخطوط مدمجة في التطبيق، فلا يُنزَّل شيء أثناء استخدامه. ولا يحتوي التطبيق على أي برمجيات من جهات خارجية تجمع البيانات.</p>
+    <p>باستثناء المزامنة بين الهواتف (البند 4)، لا يُجري التطبيق أي اتصال بالإنترنت من تلقاء نفسه. على أندرويد يحمل إذن الإنترنت المعتاد الذي يحتاجه عارض الويب المدمج في التطبيق. والخطوط مدمجة في التطبيق، فلا يُنزَّل شيء أثناء استخدامه. والخدمة الخارجية الوحيدة هي Google Firebase، وتُستخدم لمجموعات اللوحة فقط. ولا يحتوي التطبيق على أي برمجيات إعلانات أو تحليلات أو تتبّع.</p>
 
-    <h2>4. النسخ الاحتياطي الخاص بهاتفك</h2>
+    <h2>4. المزامنة بين الهواتف (مجموعات اللوحة، ميزة اختيارية)</h2>
+    <p>تستطيع بعض إصدارات التطبيق إبقاء عدة هواتف متطابقة (الإعدادات، المزامنة بين الهواتف). تبقى هذه الميزة متوقفة إلى أن تبدأ مجموعة لوحة أو تنضم إلى واحدة، ويمكنك المغادرة في أي وقت.</p>
+    <ul>
+      <li><b>ما يُرسَل:</b> ما دام الهاتف في مجموعة لوحة، يرسل التطبيق بيانات المجموعة إلى Google Firebase (خدمة Cloud Firestore): المسارات التي تصممها، والقوائم، وأسماء المتسلقين وأطوالهم ومستوياتهم، وسجلاتهم (المحاولات والإنجازات وتقديرات الصعوبة والنجوم والملاحظات)، وجلسات التدريب وخططه، ونتائج قوة الأصابع، وتقارير العناية بالمسكات، وملاحظات الحلول وروابط الفيديو. ولا تُرسَل إعداداتك ولا ملفات النسخ الاحتياطي التلقائية ولا سجل أخطاء التطبيق.</li>
+      <li><b>تسجيل الدخول:</b> يسجّل كل هاتف الدخول إلى Firebase دون هوية. يعطيه Firebase معرّفًا عشوائيًا، ولا حاجة إلى اسم أو بريد إلكتروني أو رقم هاتف. وكأي خدمة على الإنترنت، يرى Firebase أيضًا عنوان IP للهاتف وبيانات أساسية عن التطبيق عند الاتصال.</li>
+      <li><b>أين:</b> في مشروع Firebase يديره [YOUR NAME]، على خوادم Google في [DATA LOCATION]. تعالج Google البيانات نيابةً عنا وفق شروط Firebase ولا تستخدمها لأي غرض آخر. وتُشفَّر البيانات أثناء نقلها (HTTPS)، وتحفظها Google مشفّرة.</li>
+      <li><b>من يستطيع رؤيتها:</b> كل هاتف في مجموعة اللوحة نفسها، وبالتالي كل من لديه رمز المجموعة. الرمز هو مفتاح المجموعة، فلا تشاركه إلا مع من تتسلّق معهم. ونستطيع نحن أيضًا، بصفتنا أصحاب مشروع Firebase، رؤيتها في لوحة تحكم Firebase، ولا نطّلع عليها إلا لمساعدتك أو لحذفها.</li>
+      <li><b>المدة:</b> تبقى بيانات المجموعة إلى أن تُحذف. مغادرة المجموعة توقف المزامنة على ذلك الهاتف، لكن نسخة المجموعة تبقى لأن الهواتف الأخرى ما زالت تستخدمها. ولحذف بيانات مجموعة، راسلنا برمزها (الإعدادات، عرض الرمز) وسنحذفها خلال 30 يومًا.</li>
+    </ul>
+
+    <h2>5. النسخ الاحتياطي الخاص بهاتفك</h2>
     <p>كما في أي تطبيق، قد تُضمَّن بيانات التطبيق في النسخ الاحتياطي الخاص بنظام هاتفك: نسخ Google الاحتياطي على أندرويد، أو iCloud أو النسخ على الكمبيوتر في آيفون. ويتحكم في ذلك إعدادات هاتفك وحسابك في Google أو Apple، لا نحن. ولا يمكننا الاطلاع على هذه النسخ.</p>
 
-    <h2>5. البلوتوث (أضواء اللوحة)</h2>
+    <h2>6. البلوتوث (أضواء اللوحة)</h2>
     <p>يستخدم التطبيق البلوتوث منخفض الطاقة فقط للتواصل مع وحدة التحكم في أضواء اللوحة القريبة منك، حتى تضيء اللوحة المسار المعروض على شاشتك. لا يُرسل أي شيء آخر عبر البلوتوث، ولا يُستخدم البلوتوث لمعرفة مكانك.</p>
 
-    <h2>6. الموقع على أندرويد 11 والإصدارات الأقدم</h2>
+    <h2>7. الموقع على أندرويد 11 والإصدارات الأقدم</h2>
     <p>على أندرويد 11 والإصدارات الأقدم، يشترط نظام أندرويد أن يحصل التطبيق على إذن الموقع قبل البحث عن أجهزة البلوتوث. وهذا هو السبب الوحيد لطلب هذا الإذن على تلك الهواتف. لا يقرأ التطبيق موقعك ولا يستخدمه ولا يحفظه أبدًا. وعلى أندرويد 12 والإصدارات الأحدث، يطلب التطبيق إذن "الأجهزة المجاورة" فقط، ويُعلِم النظام بأن البحث عن أجهزة البلوتوث لا يُستخدم أبدًا لتحديد الموقع.</p>
 
-    <h2>7. الكاميرا (رموز QR)</h2>
+    <h2>8. الكاميرا (رموز QR)</h2>
     <p>تُستخدم الكاميرا فقط لقراءة رمز QR لمسار ما أثناء فتح شاشة المسح. تُعالَج الصورة على هاتفك، ولا تُحفظ ولا تُرسل إلى أي مكان أبدًا.</p>
 
-    <h2>8. الإشعارات</h2>
+    <h2>9. الإشعارات</h2>
     <p>تذكيرات أيام التدريب إشعارات محلية تُجدوَل على هاتفك. لا يوجد خادم في ذلك، ويمكنك إيقافها من التطبيق أو من إعدادات هاتفك.</p>
 
-    <h2>9. الأطفال</h2>
-    <p>التطبيق للمتسلقين من جميع الأعمار، لكنه غير موجَّه للأطفال تحديدًا. ولا يجمع معلومات شخصية من أي أحد، بمن في ذلك الأطفال: الأسماء والأطوال التي تكتبها تبقى على الهاتف.</p>
+    <h2>10. الأطفال</h2>
+    <p>التطبيق للمتسلقين من جميع الأعمار، لكنه غير موجَّه للأطفال تحديدًا. ولا يجمع معلومات شخصية من أي أحد، بمن في ذلك الأطفال: الأسماء والأطوال التي تكتبها تبقى على الهاتف، ما لم تضع الهاتف في مجموعة لوحة (البند 4).</p>
 
-    <h2>10. حذف بياناتك</h2>
+    <h2>11. حذف بياناتك</h2>
     <ul>
       <li>إلغاء تثبيت التطبيق يحذف بياناته من هاتفك.</li>
       <li>على أندرويد، تبقى ملفات النسخ الاحتياطي التلقائية في مجلد <code dir="ltr">Documents/Zekreet</code> بعد إلغاء التثبيت، حتى تتمكن من الاستعادة لاحقًا. ولحذفها، احذف المجلد باستخدام تطبيق الملفات في هاتفك. (في عدد قليل من هواتف أندرويد لا يسمح النظام للتطبيق إلا بحفظ النسخ في مجلده الخاص، وعندها يحذفها إلغاء التثبيت أيضًا.)</li>
       <li>على آيفون، تكون ملفات النسخ الاحتياطي داخل مجلد التطبيق نفسه، فحذف التطبيق يحذفها أيضًا.</li>
       <li>النسخ التي شاركتها بنفسك (في Drive أو البريد أو المحادثات أو على هاتف صديق) تحت تصرفك، فاحذفها من هناك.</li>
+      <li>مجموعات اللوحة: مغادرة المجموعة تُبقي نسختها للهواتف الأخرى. ولحذفها من Firebase، راسلنا برمز المجموعة (البند 4).</li>
     </ul>
-    <p>ولأننا لا نتلقى بياناتك أصلًا، فلا يوجد لدينا ما نحذفه.</p>
+    <p>وما لم تستخدم مجموعة لوحة، فنحن لا نتلقى بياناتك أصلًا، ولا يوجد لدينا ما نحذفه.</p>
 
-    <h2>11. الأمان</h2>
-    <p>تحمي بياناتك وسائلُ الأمان في هاتفك، مثل قفل الشاشة. أما ملفات النسخ الاحتياطي فهي ملفات عادية، فتعامل معها كأي ملف شخصي: كل من يستطيع فتح الملف يستطيع قراءته. فانتبه إلى المكان الذي تحفظها فيه أو ترسلها إليه.</p>
+    <h2>12. الأمان</h2>
+    <p>تحمي بياناتك وسائلُ الأمان في هاتفك، مثل قفل الشاشة. أما ملفات النسخ الاحتياطي فهي ملفات عادية، فتعامل معها كأي ملف شخصي: كل من يستطيع فتح الملف يستطيع قراءته. فانتبه إلى المكان الذي تحفظها فيه أو ترسلها إليه. والأمر نفسه لرمز مجموعة اللوحة: كل من لديه الرمز يستطيع قراءة بيانات تلك المجموعة وتغييرها.</p>
 
-    <h2>12. التغييرات على هذه السياسة</h2>
+    <h2>13. التغييرات على هذه السياسة</h2>
     <p>إذا تغيّرت طريقة تعامل التطبيق مع البيانات، فسنحدّث هذه الصفحة وتاريخ السريان في أعلاها قبل إصدار النسخة الجديدة.</p>
 
-    <h2>13. التواصل</h2>
+    <h2>14. التواصل</h2>
     <p>للأسئلة عن هذه السياسة أو عن التطبيق: <a href="mailto:[CONTACT EMAIL]" dir="ltr">[CONTACT EMAIL]</a></p>
   </section>
 
