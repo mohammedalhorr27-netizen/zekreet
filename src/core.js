@@ -132,7 +132,9 @@ const ZK = (function (DATA) {
   const STYLE = { mixed: {}, crimps: { crimp: 3, edge: 2.6 }, pinches: { pinch: 3.5, sloper: 2.5 }, pockets: { pocket: 4.5 }, moves: { jug: 2.2, minijug: 1.6 } };
   const PLACES = ['Zekreet', 'Ras Abrouq', 'Fuwairit', 'Al Zubarah', 'Umm Bab', 'Dukhan', 'Khor Al Adaid', 'Simaisma', 'Al Jassasiya',
     'Al Thakhira', 'Ras Laffan', 'Al Ruwais', 'Bir Zekreet', 'Film City', 'Sealine', 'Al Khor', 'Al Wakra', 'Mesaieed', 'Umm Salal',
-    'Al Shahaniya', 'Barzan', 'Purple Island', 'Al Reem', 'Inland Sea', 'Al Ghariya', 'Lusail', 'Al Arish', 'Umm Tais', 'Al Mafjar', 'Zubara Fort'];
+    'Al Shahaniya', 'Barzan', 'Purple Island', 'Al Reem', 'Inland Sea', 'Al Ghariya', 'Lusail', 'Al Arish', 'Umm Tais', 'Al Mafjar', 'Zubara Fort',
+    // app 2.2: more places, so 500 built-in problems get names
+    'Al Kharsaah', 'Umm Qarn', 'Rawdat Rashed', 'Al Karaana', 'Abu Samra', 'Sawda Natheel', 'Al Utouriya', 'Al Ghuwairiya', 'Madinat Al Shamal', 'Al Kharrara', 'Salwa', 'Al Wukair', 'Ras Abu Aboud', 'Al Thumama', 'Abu Hamour', 'Musheireb', 'Souq Waqif', 'Katara', 'Al Bidda', 'Al Sadd', 'Al Rayyan', 'Al Wajbah', 'Al Khuraib', 'Ras Rakan', 'Halul', 'Al Aaliya', 'Umm Al Houl', 'Al Daayen', 'Jebel Dukhan', 'Al Jemail', 'Al Mashaf', 'Al Hilal', 'Fereej Bin Mahmoud', 'Al Mansoura', 'Umm Lekhba', 'Al Gharafa', 'Al Markhiya', 'Duhail', 'Al Luqta', 'Al Furousiya', 'Al Wabra', 'Rawdat Al Faras', 'Umm Al Maa', 'Al Huwaila', 'Al Dafna', 'Al Waab', 'Muaither', 'Al Sailiya', 'Al Kheesa', 'Umm Ebairiya'];
   function generate(opt) {
     const { grade: G, angle: deg, height: Hc = 1750, style = 'mixed', seed = (Math.random() * 1e9) | 0, tries = 240 } = opt;
     const R = rng(seed);

@@ -21,7 +21,9 @@ in `build_data.py` (the app then hides problems from the older set).
    40° for an easy (≤ V1), a medium (V1–V3) and (up to 20°) a hard hold, using each hold's grade curve, and fewer
    underclings sit above the start zone.
 3. `python3 build_data.py` writes `src/data.js`.
-4. `node starters.cjs` writes `src/starters.js` (six problems at each of 0°, 10°, 20°, 30° and 40°);
+4. `node problems.cjs` writes `src/starters.js`: 500 built-in problems, 100 at each of 0°, 10°, 20°, 30° and 40° (app 2.2;
+   see the comment at the top of problems.cjs for how each one is chosen). `starters.cjs` made the 30 of app 2.1, which
+   problems.cjs keeps unchanged (`starters-2.1.json`).
    `node check.cjs` auto-sets problems at those five angles for V0–V8 and reports how often it hits the grade and whether every hold gets used.
 5. `npm run i18n`: hold names, family names and grip notes are in `src/lang/_extra.json` and need
    translating in every language file.

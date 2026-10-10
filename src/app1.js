@@ -113,12 +113,13 @@ const cidOf = e => e.cid || 'me'; // entries logged before climbers existed belo
 // a climber's name; the first climber starts out as "Me", shown in the current language
 const cn = c => c.id === 'me' && c.name === 'Me' ? t('Me') : c.name;
 // problem names: built-in ones (place names) are translated, names people typed are left alone
-const pname = p => p.builtin ? t(p.name) : p.name;
+// built-in names are places, translated; a repeat carries a number ("Dukhan 3"), which stays as digits in every language
+const pname = p => { if (!p.builtin) return p.name; const m = /^(.*\S) (\d+)$/.exec(p.name); return m ? t(m[1]) + ' ' + m[2] : t(p.name); };
 const initials = n => (String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
 
 // ================= problems =================
 const STARTERS = ZK_STARTERS.map(s => ({
-  id: s.id, name: s.name, grade: s.grade, angle: s.angle, frames: s.frames, feet: s.feet, notes: '', tags: [s.style],
+  id: s.id, name: s.name, grade: s.grade, angle: s.angle, frames: s.frames, feet: s.feet, notes: '', tags: [s.style], benchmark: !!s.bench,
   setter: 'Zekreet auto-setter', auto: true, builtin: true, createdAt: 0, updatedAt: 0,
 }));
 const STARTER_BY_ID = new Map(STARTERS.map(p => [p.id, p]));
