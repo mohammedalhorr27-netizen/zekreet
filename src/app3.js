@@ -51,7 +51,7 @@ function render(resetScroll) {
   document.body.classList.toggle('walling', !!(V.wall || V.hang)); // toasts sit above the wall buttons
   if (V.wall || V.hang) document.documentElement.style.setProperty('--wallpanel-h', panel.offsetHeight + 'px');
   renderSync();
-  if (NATIVE) window.ZK_NATIVE.keepAwake(app.dataset.layout !== 'panel' || !!S.active || !!V.routine); // screen stays on while a board or a session is showing
+  if (NATIVE) window.ZK_NATIVE.keepAwake(app.dataset.layout !== 'panel' || !!S.active || !!V.routine || otaBusy()); // screen stays on while a board, a session or a firmware update is showing
   tickTimer();
 }
 function renderSync() {

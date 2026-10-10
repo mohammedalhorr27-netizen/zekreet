@@ -511,6 +511,9 @@ p.load { background: none; padding: 0; }
 .bklist .btn { min-height: 38px; padding: 6px 12px; }
 .filebtn { position: relative; margin-top: 4px; }
 .filebtn input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+/* firmware update progress (ota.js): fills left to right in every language, like the numbers */
+.otabar { height: 10px; border-radius: 5px; background: var(--sel); border: 1px solid var(--line); overflow: hidden; margin: 12px 0 6px; }
+.otabar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
 :root[data-script="arabic"] .cues li::before, :root[data-script="deva"] .cues li::before { font-family: 'Barlow Condensed', sans-serif; }
 /* ---------- app 2.0 ---------- */
 :root { --alert: #C4302B; }

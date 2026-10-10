@@ -5,6 +5,7 @@
 //   node scripts/check.mjs backup    only the checks whose name contains "backup"
 //   node scripts/check.mjs --draft   while building: missing translations are listed but don't fail
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,15 @@ function nodeChecks() {
     const diff = Object.entries(got).filter(([k, v]) => !want.includes(k + ' ' + v)).map(([k]) => k);
     report('board lights speak the firmware’s protocol', diff.length ? 'changed: ' + diff.join(', ') : null);
   } catch (e) { report('board lights speak the firmware’s protocol', e.message); }
+  try { // firmware updates (ota.js): the MD5 the controller checks the image with must be the real MD5
+    const src = fs.readFileSync(path.join(root, 'src', 'ota.js'), 'utf8').split('// ---- the update screen')[0];
+    const O = new Function(src + '\nreturn { otaMd5 };')();
+    const bad = [0, 1, 55, 56, 63, 64, 65, 1000, 4096, 100003, 522768].filter(n => {
+      const b = crypto.randomBytes(n);
+      return Buffer.from(O.otaMd5(new Uint8Array(b))).toString('hex') !== crypto.createHash('md5').update(b).digest('hex');
+    });
+    report('firmware update MD5 matches node’s', bad.length ? 'wrong for sizes ' + bad.join(', ') : null);
+  } catch (e) { report('firmware update MD5 matches node’s', e.message); }
 }
 
 // ---- checks that run in the page (each is the body of an async function; throw or return a string to fail) ----
@@ -151,6 +161,115 @@ const PAGE = {
     A.ledckStep({ dataset: { d: -1 } }); if (V.ledck.n !== ZK.LED_COUNT - 1) return 'LED wrap';
     A.ledckString({ dataset: { v: 9 } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 450) return 'string 10 size ' + tl.list.length;
     A.ledckEnd(); V.tab = 'climb'; render(true);`,
+  // ota.js against a pretend controller in the page: it answers like firmware/src/ota.h (READY, an ACK every 4 pieces,
+  // RESEND for a gap, OK or an error at the end), restarts with the new version, and can misbehave on purpose
+  'board lights: firmware update over Bluetooth': `
+    const bad = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (f, ms = 5000) => { for (let w = 0; w < ms && !f(); w += 20) await sleep(20); return f(); };
+    // an ESP32-S3 app image like PlatformIO makes: header, one segment with the name tag in it, checksum, SHA-256
+    const mkImg = async (ver, chip = 9, n = 30000) => {
+      const b = new Uint8Array(((24 + 8 + n) | 15) + 1 + 32), end = b.length - 32;
+      b[0] = 0xE9; b[1] = 1; b[2] = 2; b[3] = 0x3f; b[12] = chip; b[23] = 1; b[24] = 0x20; b[27] = 0x3c; b[28] = n & 255; b[29] = n >> 8 & 255; b[30] = n >> 16;
+      for (let i = 0; i < n; i++) b[32 + i] = (i * 7 + 3) & 255;
+      if (ver) { const tag = 'ZKLEDFW:' + ver; for (let i = 0; i < tag.length; i++) b[132 + i] = tag.charCodeAt(i); b[132 + tag.length] = 0; }
+      let s = 0xEF; for (let i = 32; i < 32 + n; i++) s ^= b[i]; b[end - 1] = s;
+      b.set(new Uint8Array(await crypto.subtle.digest('SHA-256', b.slice(0, end))), end);
+      return b;
+    };
+    const le32 = v => [v & 255, v >> 8 & 255, v >> 16 & 255, v >>> 24];
+    const fake = { ver: '1.1.0', next: '1.2.0', img: [], aborts: 0, mode: '', drop: -1, during: 0, after: 0 };
+    const notify = b => setTimeout(() => fake.note && fake.note(Uint8Array.from(b)), 1);
+    const info = () => { const p = fake.ver.split('.').map(Number); return ledFrame(fake.old ? [0x69, 1, 0, 207, 1, 102, 30, 70] : [0x69, p[0], p[1], 207, 1, 102, 30, 70, p[2], 1]); };
+    fake.ctl = b => {
+      if (b[0] === 1) {
+        fake.size = b[1] | b[2] << 8 | b[3] << 16 | b[4] << 24; fake.chunk = Math.min(b[5] | b[6] << 8, 100); fake.idx = 0; fake.img = [];
+        if (fake.mode === 'stale') { notify([0x8F, 11]); notify([0x82, 0, 4, 0, 0]); }   // the last try's ABORT reply and a late ACK
+        notify([0x81, fake.chunk, 0, 8]);
+      }
+      else if (b[0] === 3) {
+        const got = Uint8Array.from(fake.img), md5 = otaMd5(got);
+        if (fake.mode === 'md5' || got.length !== fake.size || !md5.every((x, i) => x === b[1 + i])) notify([0x8F, 5]);
+        else { notify([0x83]); setTimeout(() => { fake.ver = fake.next; fake.gone(); }, 30); }   // restarts into the new firmware
+      } else if (b[0] === 4) { fake.aborts++; notify([0x8F, 11]); }
+    };
+    fake.data = b => {
+      const seq = b[0] | b[1] << 8;
+      if (seq === fake.drop) { fake.drop = -1; return; }   // lost on the way
+      if (seq !== fake.idx) { if (seq > fake.idx && !fake.asked) { fake.asked = true; notify([0x84, ...le32(fake.idx * fake.chunk)]); } return; }
+      fake.asked = false; for (let i = 2; i < b.length; i++) fake.img.push(b[i]); fake.idx++;
+      const off = fake.img.length;
+      if (fake.mode === 'badack' && fake.idx === 3) return notify([0x82, ...le32(off + 7)]);   // an offset that can't be right
+      if (fake.mode === 'gone' && fake.idx === 20) { setTimeout(() => fake.gone(), 1); return; }
+      if (fake.mode === 'cancel' && fake.idx === 20) setTimeout(() => A.otaCancel(), 1);
+      if (fake.idx % 4 === 0 || off === fake.size) notify([0x82, ...le32(off)]);
+    };
+    const saved = Object.assign({}, LB), savedWait = Object.assign({}, OTA_WAIT);
+    Object.assign(LB, {
+      available: () => true, nat: () => null, web: { d: {} },
+      pick: async () => ({ id: 'fake', name: 'Zekreet LEDs' }),
+      connect: async (id, onGone) => { fake.gone = onGone; },
+      notify: async fn => { fake.lightNote = fn; },
+      write: async b => {
+        const n = b.length; if (n >= 6 && b[n - 2] === 0x49 && b[n - 6] === 1) setTimeout(() => fake.lightNote(Uint8Array.from(info())), 1);
+        if (b[4] === 0x53) { if (otaBusy()) fake.during++; else fake.after++; }
+      },
+      otaOpen: async fn => { fake.note = fn; }, otaFast: async () => {}, otaMax: () => 238,
+      otaCtl: async b => fake.ctl(b), otaData: async b => fake.data(b),
+    });
+    Object.assign(OTA_WAIT, { down: 2000, boot: 20, retry: 20, tries: 3, info: 1000 });
+    try {
+      S.set.ledDev = null; await lightsConnect({ quiet: true });
+      if (!(await until(() => Lights.info))) return 'no info reply';
+      if (Lights.info.fw !== '1.1.0' || !Lights.info.ota) bad.push('info reply read as ' + JSON.stringify(Lights.info));
+      sheetLights(); if (!$('[data-act="otaOpen"]')) bad.push('no Update the controller button'); if (!$('#sheet').textContent.includes('1.1.0')) bad.push('version not shown');
+      A.open({ dataset: { id: allProblems()[0].id } });   // a problem on screen, so the board lights have something to show
+      A.otaOpen(); if (!$('#otaFile')) bad.push('no file picker');
+      // files that are refused, and a full USB image whose app part is used
+      const good = await mkImg('1.2.0'), junk = new Uint8Array(40000).map((x, i) => i * 13 & 255), broken = good.slice(); broken[5000] ^= 1;
+      const shaBad = good.slice(); shaBad[shaBad.length - 1] ^= 1;
+      for (const [b, want] of [[junk, 'magic'], [good.slice(0, 20000), 'damaged'], [await mkImg('1.2.0', 0), 'chip'], [await mkImg(null), 'notours'], [broken, 'damaged'], [shaBad, 'damaged']]) {
+        const r = await otaCheck(b); if (r.err !== want) bad.push('file that is ' + want + ' read as ' + (r.err || 'good'));
+      }
+      const full = new Uint8Array(0x10000 + good.length).fill(255); full[0] = 0xE9; full[0x8000] = 0xAA; full[0x8001] = 0x50; full.set(good, 0x10000);
+      const rf = await otaCheck(full); if (rf.err || rf.app.length !== good.length || rf.version !== '1.2.0') bad.push('full image: app part not found');
+      await otaPickFile(new File([junk], 'photo.bin')); if (!$('#sheet .warn')) bad.push('no message for a wrong file');
+      const run = async (mode, extra) => {
+        fake.mode = mode || ''; Object.assign(fake, extra || {}); fake.during = fake.after = 0;
+        if (!lightsOn()) await lightsConnect({ quiet: true });
+        await otaPickFile(new File([good], 'zekreet-leds-1.2.0.bin'));
+        if (OTA.st !== 'confirm' || !$('[data-act="otaGo"]') || !$('#sheet').textContent.includes('1.2.0')) return 'no confirmation step for 1.2.0';
+        A.otaGo(); if (OTA.st !== 'send' || !$('#otaBar')) return 'no progress screen';
+        render(); lightsUpdate(true);   // the screen changing must not drive the lights now
+        await until(() => !otaBusy(), 8000);
+        if (fake.during) return 'the lights were driven during the update';
+        return null;
+      };
+      const sheetHas = k => $('#sheet').textContent.includes(t(k));
+      let e = await run();
+      if (e || OTA.st !== 'done') bad.push('update: ' + (e || OTA.st + ' ' + OTA.err));
+      else {
+        if (fake.img.length !== good.length || !fake.img.every((x, i) => x === good[i])) bad.push('the controller got a different image');
+        if (OTA.after !== '1.2.0' || !$('#sheet').textContent.includes(t('Done. The controller now runs firmware {v}.', { v: '1.2.0' }))) bad.push('new version not shown after the restart: ' + OTA.after);
+      }
+      e = await run('', { drop: 7 }); if (e || OTA.st !== 'done') bad.push('lost piece: ' + (e || OTA.st + ' ' + OTA.err));
+      e = await run('stale'); if (e || OTA.st !== 'done') bad.push('answers left over from the last try: ' + (e || OTA.st + ' ' + OTA.err));
+      let ab = fake.aborts; e = await run('badack');
+      if (e || OTA.st !== 'fail' || OTA.err !== 'badack') bad.push('bad ACK: ' + (e || OTA.st + ' ' + OTA.err));
+      if (fake.aborts !== ab + 1) bad.push('no ABORT after a bad ACK');
+      if (!sheetHas('Nothing changed: the controller keeps its old firmware.')) bad.push('no "nothing changed" message');
+      if (!fake.after) bad.push('the lights did not come back after a failed update');
+      e = await run('md5'); if (e || OTA.st !== 'fail' || OTA.err !== 'md5' || !sheetHas('The firmware got damaged on the way.')) bad.push('MD5 error: ' + (e || OTA.st + ' ' + OTA.err));
+      e = await run('gone'); if (e || OTA.st !== 'fail' || OTA.err !== 'gone' || !sheetHas('The Bluetooth connection dropped.')) bad.push('link lost: ' + (e || OTA.st + ' ' + OTA.err));
+      ab = fake.aborts; e = await run('cancel');
+      if (e || OTA.st !== 'fail' || OTA.err !== 'cancel' || fake.aborts !== ab + 1 || !sheetHas('You cancelled the update.')) bad.push('cancel: ' + (e || OTA.st + ' ' + OTA.err));
+      // a controller still on 1.0 has no update service: the sheet says to use USB once
+      fake.old = true; lightsReply(Uint8Array.from(info())); sheetLights();
+      if ($('[data-act="otaOpen"]') || !$('#sheet').textContent.includes(t('Firmware {v} can’t be updated from the app. Put firmware 1.1 or newer on the controller over USB once; after that, updates come through the app.', { v: '1.0' }))) bad.push('firmware 1.0 not explained');
+    } finally {
+      Object.assign(LB, saved); Object.assign(OTA_WAIT, savedWait);
+      Lights.st = 'off'; Lights.info = null; S.set.ledDev = null; OTA.st = 'idle'; OTA.pick = null; closeSheet(); V.route = 'list'; render(true);
+    }
+    return bad.length ? bad.join('\\n') : null;`,
   'backup and restore into a fresh install': `
     const text = backupText(), o = JSON.parse(text), count = bkCount(o);
     S.mine = new Map(); S.logs = new Map(); S.sessions = []; S.plans = {}; S.climbers = [{ id: 'me', name: 'Me', height: 175 }]; S.set.restoreSeen = false;

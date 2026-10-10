@@ -41,12 +41,20 @@ const i18nJs = `const I18N = ${JSON.stringify(I18N)};\n` + src('i18n.js');
 const vendor = f => transformSync(fs.readFileSync(path.join(root, 'node_modules', f), 'utf8'), { minify: true, legalComments: 'none' }).code;
 const vendorJs = '/* qrcode-generator (c) Kazuhiko Arase, MIT licence. jsQR (c) Cosmo Wolfe, Apache License 2.0. See assets/THIRD-PARTY.txt */\n'
   + vendor('qrcode-generator/dist/qrcode.js') + '\n' + vendor('jsqr/dist/jsQR.js');
-const appJs = [i18nJs, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'holdpics.js', 'app5.js'].map(src)].join('\n');
+const appJs = [i18nJs, ...['data.js', 'starters.js', 'core.js', 'app1.js', 'app2.js', 'app3.js', 'app4.js', 'train.js', 'progress.js', 'lists.js', 'smart.js', 'plan.js', 'tech.js', 'strength.js', 'care.js', 'share.js', 'remind.js', 'install.js', 'backup.js', 'start.js', 'lights.js', 'ota.js', 'holdpics.js', 'app5.js'].map(src)].join('\n');
 
 // hold pictures: the phone app reads src/holds/*.webp from www/holds; the web build is one file, so it carries them inline
 const picDir = path.join(root, 'src', 'holds');
 const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^H\d{3}\.webp$/.test(f)).sort() : [];
 const picsJs = 'const ZK_PICS = ' + JSON.stringify(Object.fromEntries(picFiles.map(f => [f.slice(0, 4), fs.readFileSync(path.join(picDir, f)).toString('base64')]))) + ';';
+
+// Controller firmware that comes with the phone app (ota.js): the newest src/firmware/zekreet-leds-<x.y.z>.bin, if the
+// owner put one there, is copied to www/firmware/. The web page has none (it can still pick a file).
+const fwDir = path.join(root, 'src', 'firmware');
+const fwFiles = (fs.existsSync(fwDir) ? fs.readdirSync(fwDir) : []).map(f => /^zekreet-leds-(\d+)\.(\d+)\.(\d+)\.bin$/.exec(f)).filter(Boolean)
+  .sort((a, b) => (+b[1] - +a[1]) || (+b[2] - +a[2]) || (+b[3] - +a[3]));
+const fwBundled = fwFiles.length ? { file: 'firmware/' + fwFiles[0][0], version: fwFiles[0].slice(1, 4).join('.') } : null;
+const fwJs = native => `const FW_BUNDLED = ${JSON.stringify(native ? fwBundled : null)};`;
 
 function page({ native }) {
   const fonts = native
@@ -102,6 +110,7 @@ ${vendorJs}
 </script>
 ${native ? '' : `<script>\n${picsJs}\n</script>`}
 <script>
+${fwJs(native)}
 ${appJs}
 </script>
 </body>
@@ -115,6 +124,11 @@ for (const f of fs.readdirSync(path.join(root, 'src', 'fonts'))) fs.copyFileSync
 fs.rmSync(path.join(root, 'www', 'holds'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'www', 'holds'), { recursive: true });
 for (const f of picFiles) fs.copyFileSync(path.join(picDir, f), path.join(root, 'www', 'holds', f));
+fs.rmSync(path.join(root, 'www', 'firmware'), { recursive: true, force: true });
+if (fwBundled) {
+  fs.mkdirSync(path.join(root, 'www', 'firmware'), { recursive: true });
+  fs.copyFileSync(path.join(fwDir, fwFiles[0][0]), path.join(root, 'www', fwBundled.file));
+}
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 await build({
   entryPoints: [path.join(root, 'src', 'native.js')],
@@ -123,4 +137,4 @@ await build({
 });
 fs.writeFileSync(path.join(root, 'www', 'index.html'), page({ native: true }));
 fs.writeFileSync(path.join(root, 'dist', 'zekreet-board-web.html'), page({ native: false }));
-console.log('Built www/index.html (phone app) and dist/zekreet-board-web.html (web)');
+console.log('Built www/index.html (phone app) and dist/zekreet-board-web.html (web)' + (fwBundled ? `, with controller firmware ${fwBundled.version}` : ''));

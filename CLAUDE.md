@@ -137,8 +137,21 @@ round initials button next to it switches climber.
     other screens keep the last problem lit), turns it into LED numbers and colours (the role colours from the CSS,
     colour-blind set included) and sends it only when it changes. Protocol v1 encoder (same as `firmware/src/protocol.h`),
     the Bluetooth link (the phone bridge, or Web Bluetooth in Chrome), the bulb button in the top bar, the Board lights
-    sheet (auto on or off, brightness, idle time, test, off, disconnect) and quiet reconnects at start and on resume.
-    `lightsUpdate()` runs after every render.
+    sheet (auto on or off, brightness, idle time, test, off, disconnect, the controller's firmware version and
+    "Update the controller") and quiet reconnects at start and on resume. `lightsUpdate()` runs after every render; it
+    and `lightsSend()` do nothing while a firmware update runs (`otaBusy()`). The info reply `i` from firmware 1.1 has
+    two more bytes (patch number, features bit 0 = takes updates): `Lights.info = { fw: '1.1.0', count, ota }`.
+  - `ota.js`: firmware updates for the LED controller over Bluetooth (controller firmware 1.1+; the messages are in
+    `firmware/src/ota.h` and `firmware/README.md`). The top half has no DOM and is run by the tests: `otaMd5()`,
+    `otaImage()`/`otaCheck()` (refuse anything that isn't an ESP32-S3 app image with the `ZKLEDFW:<version>` tag:
+    magic 0xE9, chip id 9, segments, checksum, SHA-256 via Web Crypto, at most 0x330000 bytes; a merged `-full.bin`
+    gives its app part from 0x10000) and `otaSend(link, app)` (BEGIN, windowed pieces with ACK/RESEND and go-back after
+    6 s, END with the MD5, OK). Below "the update screen": `sheetOta()` (choose: the firmware bundled with the phone
+    app, `FW_BUNDLED`, or a picked .bin; confirm; progress with time left; done or failed in plain words),
+    `otaStart()` (pauses the lights, keeps the screen on, ABORT on any failure), `otaRestart()` (waits for the
+    controller to drop the link, reconnects with `lightsConnect({ again: true })` and reads the new version);
+    `OTA_WAIT` holds the restart timings (check.mjs shortens them). `LB.otaOpen/otaCtl/otaData/otaMax/otaFast` in
+    lights.js carry it over the phone bridge or Web Bluetooth (which needs `optionalServices: [OTA_SVC]`).
   - `smart.js` (Phase 2): grade votes (`gradeOf(p)` = the setter's grade pulled toward climbers' latest
     felt grades; use it wherever a grade is shown or compared), the per-climber grade model (felt grade
     minus model estimate, shrunk toward 0, by hold style; adjusts estimates after 3 rated problems),
@@ -152,13 +165,23 @@ round initials button next to it switches climber.
     calls `ZK_NATIVE.*` when `NATIVE` is true, so the web build keeps working without Capacitor.
     To test phone-only screens (backups) in a desktop browser, serve `www/index.html` with `native.js` swapped for a
     small fake `ZK_NATIVE` that keeps files in localStorage.
-- `build.mjs` builds `www/index.html` + `www/native.js` (phone) and `dist/zekreet-board-web.html` (web).
+- `build.mjs` builds `www/index.html` + `www/native.js` (phone) and `dist/zekreet-board-web.html` (web). If
+  `src/firmware/zekreet-leds-<x.y.z>.bin` exists (the owner copies it there after building the firmware), the newest is
+  copied to `www/firmware/` and the phone page gets `FW_BUNDLED = { file, version }`; the web page has `null` and only
+  the file picker.
 - `tools/holds/`: the hold-set pipeline (hold file → holds → placement → `src/data.js` and `src/starters.js`).
   `leds.py` puts each LED 15 mm below its hold (60 mm below empty and offset holes) and writes the LED drill map.
   LED numbers follow the wiring order: main column c row r = 37c + r − 1; offset column c row j = 37c + 19 + 18 − j.
 - `firmware/`: the ESP32-S3 LED controller (PlatformIO; NimBLE + FastLED). See `firmware/README.md` for flashing
-  from Chrome with no tools. `firmware/test/run_test.sh` checks the controller's parser against `src/lights.js`.
-  Change the protocol in both places or not at all.
+  from Chrome with no tools, building with PlatformIO and updating from the app. Firmware 1.1 (`FW_MAJOR/MINOR/PATCH`
+  and the `FW_ID` tag in `src/main.cpp`) adds the update service: `src/ota.h` is the state machine (no Arduino code),
+  main.cpp queues the Bluetooth writes and writes flash in `loop()` with the `Update` library, shows a dim blue
+  progress bar, and confirms a new image only after 5 s of running (`verifyRollbackLater()`; the bootloader goes back
+  to the old one otherwise). `make_bins.py` (extra_scripts) writes `zekreet-leds-<version>.bin` (for the app) and
+  `-full.bin` (for USB) after every build. A controller on 1.0 has no update service: 1.1 goes on over USB once.
+  `firmware/test/run_test.sh` checks the controller's parser against `src/lights.js`, the update state machine
+  (`test_ota.cpp`), and the app's sender in `src/ota.js` against it (`ota_e2e.cjs`). Change a protocol in both places
+  or not at all.
 - `www/` is build output. Never edit it by hand.
 - `android/`, `ios/` are the native projects (Capacitor 8; iOS uses Swift Package Manager, no CocoaPods).
 - `assets/` holds the source icon and splash images. `npm run icons` regenerates every size.
@@ -170,8 +193,8 @@ round initials button next to it switches climber.
 - `npm run android` / `npm run ios`: build, sync and open Android Studio / Xcode.
 - `npm run check` (app 2.0): builds, checks translations and the board-lights encoder against the firmware's test
   vectors, then drives the web build in a headless Edge or Chrome (scripts/cdp.mjs, nothing to install) through every
-  screen in every language, sessions, drills, hangs, the tour, sharing, backups, reminders, hold care and the board
-  tools. Run it before every APK or store upload; `--draft` lists missing translations without failing while building;
+  screen in every language, sessions, drills, hangs, the tour, sharing, backups, reminders, hold care, the board
+  tools and a firmware update against a pretend controller (lost piece, bad ACK, MD5 error, dropped link, cancel). Run it before every APK or store upload; `--draft` lists missing translations without failing while building;
   a word after it runs only the checks whose name contains it. Add a check for every new feature.
 - `npm run shots` (app 2.0): store screenshots (Play 1080 × 1920, iPhone 6.9-inch 1320 × 2868) and the Play feature
   graphic and icon, English and Arabic, from the phone build with a demo climber, into `store/`.
@@ -213,7 +236,8 @@ channelName) replaces ids 7000–7099 with `isExactNotification: false` so the p
 uses getUserMedia in the web view; Capacitor asks for the permission). The small notification icon is
 `res/drawable/ic_stat_zekreet.xml` (the logo's mushroom rock in white). `ble` (app 1.6, via
 @capacitor-community/bluetooth-le 8): init, pick(service) shows the phone's device list, connect(id, onGone),
-notify, write (in MTU-sized pieces, each confirmed), disconnect. Android asks only for Nearby devices (the manifest marks
+notify, write (in MTU-sized pieces, each confirmed), disconnect, and fast(on) (Android: a high-priority connection
+while a firmware update sends). Android asks only for Nearby devices (the manifest marks
 Bluetooth scanning neverForLocation); iOS needs `NSBluetoothAlwaysUsageDescription` in Info.plist when the iOS
 project is set up.
 
@@ -255,6 +279,9 @@ project is set up.
    file brings everything back, climbers and settings included.
 9. Install on the owner's own phone. Android: USB debugging or a debug APK. iPhone: Xcode with their
    Apple ID (with a free account the install expires after 7 days).
+10. Controller firmware updates (firmware/README.md): build 1.1 with PlatformIO, put `zekreet-leds-1.1.0-full.bin` on
+   over USB once, check Board lights says Firmware 1.1.0. Then raise `FW_PATCH`, build, and update from the phone with
+   the USB cable at hand: the board shows a blue bar, restarts, and the sheet shows the new version.
 
 ## Store release (app 2.0, the owner said yes to Play Store and App Store)
 STORE.md is the owner's step-by-step guide; `store/` has the listings (en, ar), privacy policy, Data safety and App
@@ -274,14 +301,16 @@ finger-load guard (app 1.8), automatic backups plus technique drills (app 1.9), 
 card, hold care, QR sharing, reminders, install mode and LED check, tour, error log, checks, store release with the iOS
 project) are built. App 2.1: the Set 01 ASA v8 holds (tools/holds/v8.py brings in the owner's rebuilt solids), a new
 layout tuned for 0°, 10°, 20°, 30° and 40° (place.py's angle check), 30 starters at those angles, and the Arabic fonts
-Cairo and IBM Plex Sans Arabic. The LED hardware plan is the owner's doc "Zekreet board LED lights: the full integration plan".
+Cairo and IBM Plex Sans Arabic. Controller firmware 1.1 and `ota.js` add firmware updates over Bluetooth from the Board
+lights sheet. The LED hardware plan is the owner's doc "Zekreet board LED lights: the full integration plan".
 
 ## Not in this version (ask before building)
 - Sync between devices. The claude.ai version syncs through Claude's storage, which doesn't exist
   inside the phone app. Options: backups through the share sheet, "Share my problems" files and the automatic backup
   files (work now), iCloud/Google backup, or a small backend such as Supabase (needs an account and decisions).
-- Firmware updates over Bluetooth (planned in the LED doc). The light protocol is unchanged in 2.0, so the firmware
-  binary from 1.6 still fits; `npm run check` confirms the app still sends the bytes the firmware tests expect.
+- The light protocol is unchanged since 1.6, so controllers on firmware 1.0 still work; `npm run check` confirms the
+  app still sends the bytes the firmware tests expect. Firmware 1.1 adds updates over Bluetooth; it was compiled for
+  the ESP32-S3 but not yet tried on the owner's controller.
 - Arabic and other languages for the iOS permission prompts (InfoPlist.strings); they're English for now.
 
 ## Rules for changes
