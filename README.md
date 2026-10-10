@@ -25,6 +25,10 @@ solids with deeper jug buckets, an M10 washer seat and an anti-spin screw on eve
 tuned so 0°, 10°, 20°, 30° and 40° each have easy, medium and hard holds all over the board, with 30 new starter
 problems (six per angle). Problems set on the v6 layout are hidden and kept in backups. Arabic now uses Cairo for
 headlines and IBM Plex Sans Arabic for reading.
+Version 2.2 has 500 built-in problems (100 at each of 0°, 10°, 20°, 30° and 40°, V0 to V8, with a benchmark for every
+grade), a picture of every hold on its hold card and in a gallery on the Board tab, board angles in 10° steps (the
+board's settings), sync between phones through board groups (needs a free Firebase project: SYNC.md), and firmware
+updates for the board-light controller over Bluetooth (controller firmware 1.1: firmware/README.md).
 
 ## What you need
 - Node.js (the free "LTS" version from nodejs.org).

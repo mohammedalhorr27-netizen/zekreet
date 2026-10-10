@@ -27,3 +27,9 @@ in `build_data.py` (the app then hides problems from the older set).
    `node check.cjs` auto-sets problems at those five angles for V0–V8 and reports how often it hits the grade and whether every hold gets used.
 5. `npm run i18n`: hold names, family names and grip notes are in `src/lang/_extra.json` and need
    translating in every language file.
+
+## Hold pictures (app 2.2)
+`src/holds/H###.webp` are rendered from the final print files by the owner's hold generator (holdgen `app_pics.py`):
+two views side by side, face-on centred on the T-nut (the app turns it by the hold's rotation, so it matches the board
+drawing) and three-quarters from above the grip, in the family's face colour over its base colour. Re-run it after a
+hold changes; build.mjs copies them to `www/holds/` and puts them inline in the web page.
