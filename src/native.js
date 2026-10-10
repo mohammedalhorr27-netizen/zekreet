@@ -10,7 +10,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { App } from '@capacitor/app';
-import { BleClient } from '@capacitor-community/bluetooth-le';
+import { BleClient, ConnectionPriority } from '@capacitor-community/bluetooth-le';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 const native = Capacitor.isNativePlatform();
@@ -150,5 +150,10 @@ window.ZK_NATIVE = {
       }
     },
     async disconnect() { const id = this.id; this.id = null; if (id) await BleClient.disconnect(id).catch(() => {}); },
+    // a firmware update (ota.js) asks Android for a faster connection while it sends; iOS picks its own
+    async fast(on) {
+      if (!this.id || Capacitor.getPlatform() !== 'android') return;
+      await BleClient.requestConnectionPriority(this.id, on ? ConnectionPriority.CONNECTION_PRIORITY_HIGH : ConnectionPriority.CONNECTION_PRIORITY_BALANCED).catch(() => {});
+    },
   },
 };

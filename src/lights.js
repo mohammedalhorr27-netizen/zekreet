@@ -6,6 +6,7 @@
 //   frame = 0x01, length, checksum (~sum of payload bytes), 0x02, payload, 0x03
 //   'S' flags {LED lo, hi, r, g, b}...   show (flags: 1 = first part, 2 = last part)     'C' all off
 //   'B' level  brightness 0-255     'O' minutes  idle off, 0 = never     'T' pattern  test     'I'  info, reply 'i' ...
+// Firmware updates over Bluetooth (controller firmware 1.1) are in ota.js; LB below carries them too.
 const LED_SVC = '6b5a0001-2e1f-4c7a-9d3b-5a454b524545';
 const LED_RX = '6b5a0002-2e1f-4c7a-9d3b-5a454b524545';
 const LED_TX = '6b5a0003-2e1f-4c7a-9d3b-5a454b524545';
@@ -38,13 +39,14 @@ const LB = {
   strings: () => ({ scanning: t('Looking for the board lights…'), cancel: t('Cancel'), availableDevices: t('Board lights nearby'), noDeviceFound: t('No board lights found') }),
   async pick() {
     if (this.nat()) return this.nat().pick(LED_SVC, this.strings());
-    const d = await navigator.bluetooth.requestDevice({ filters: [{ services: [LED_SVC] }] });
+    const d = await navigator.bluetooth.requestDevice({ filters: [{ services: [LED_SVC] }], optionalServices: [OTA_SVC] }); // the update service (ota.js)
     this.web = { d }; return { id: d.id, name: d.name || '' };
   },
   async connect(id, onGone) {
     if (this.nat()) return this.nat().connect(id, onGone);
     const w = this.web; if (!w) throw new Error('pick first');
     w.d.addEventListener('gattserverdisconnected', () => { if (this.web === w) onGone(); }, { once: true });
+    w.ota = null;   // the update service's characteristics belong to one connection
     const svc = await (await w.d.gatt.connect()).getPrimaryService(LED_SVC);
     w.rx = await svc.getCharacteristic(LED_RX); w.tx = await svc.getCharacteristic(LED_TX);
   },
@@ -62,6 +64,25 @@ const LB = {
     const w = this.web; this.web = null;
     if (w && w.d.gatt.connected) w.d.gatt.disconnect();
   },
+  // firmware updates (ota.js): notifications from the update service's control characteristic go to fn
+  async otaOpen(fn) {
+    this.otaNote = fn;
+    const relay = b => { if (this.otaNote) this.otaNote(b); };
+    if (this.nat()) return this.nat().notify(OTA_SVC, OTA_CTL, relay);
+    const w = this.web;
+    if (w.ota) return;
+    const svc = await w.d.gatt.getPrimaryService(OTA_SVC);
+    w.ota = { ctl: await svc.getCharacteristic(OTA_CTL), data: await svc.getCharacteristic(OTA_DATA) };
+    w.ota.ctl.addEventListener('characteristicvaluechanged', e => { const v = e.target.value; relay(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)); });
+    await w.ota.ctl.startNotifications();
+  },
+  // every control message fits in 20 bytes and every piece in one packet, so the bridge never splits them
+  otaCtl(bytes) { return this.nat() ? this.nat().write(OTA_SVC, OTA_CTL, bytes) : this.web.ota.ctl.writeValueWithResponse(bytes); },
+  otaData(bytes) { return this.nat() ? this.nat().write(OTA_SVC, OTA_DATA, bytes) : this.web.ota.data.writeValueWithResponse(bytes); },
+  // the biggest piece the app offers: one packet on the phone (MTU - 3, less 2 for the piece number); Web Bluetooth
+  // doesn't tell the MTU, so the controller cuts it down to what the connection carries (READY)
+  otaMax() { return this.nat() ? this.nat().chunk - 2 : 240; },
+  async otaFast(on) { if (this.nat() && this.nat().fast) await this.nat().fast(on).catch(() => {}); },
 };
 
 // ---- state ----
@@ -89,7 +110,7 @@ function lightsTarget() {
 }
 // called after every render and when a rest starts or ends
 function lightsUpdate(force) {
-  if (!lightsOn() || !S.set.ledAuto) return;
+  if (!lightsOn() || !S.set.ledAuto || otaBusy()) return;   // during a firmware update the board shows its progress
   const tg = lightsTarget(); if (!tg) return;
   const k = (tg.dim ? 'd' : '') + (S.set.cb ? 'c' : '') + tg.list.map(o => o.led + ':' + (o.rgb ? o.rgb.join('.') : o.role)).join(',');
   if (!force && k === Lights.key) return;
@@ -101,14 +122,20 @@ function lightsClear() { if (!lightsOn()) return; Lights.key = ''; lightsSend(le
 
 // one write at a time; if the screen changes while a write is going, only the newest state is sent next
 async function lightsSend(bytes) {
+  if (otaBusy()) return;
   if (Lights.busy) { Lights.next = bytes; return; }
   Lights.busy = true;
   try { await LB.write(bytes); } catch (e) { /* a lost link is reported by the disconnect handler */ }
   Lights.busy = false;
   if (Lights.next) { const b = Lights.next; Lights.next = null; lightsSend(b); }
 }
-function lightsReply(bytes) { // 'i' fwMajor fwMinor countLo countHi brightness idle capAmpsTenths, inside a frame
-  if (bytes.length >= 12 && bytes[0] === 1 && bytes[4] === 0x69) Lights.info = { fw: bytes[5] + '.' + bytes[6], count: bytes[7] | bytes[8] << 8 };
+// 'i' fwMajor fwMinor countLo countHi brightness idle capAmpsTenths [fwPatch features], inside a frame. Firmware 1.1
+// added the last two: the patch number and features bit 0 = it takes updates over Bluetooth (ota.js)
+function lightsReply(bytes) {
+  if (bytes.length >= 12 && bytes[0] === 1 && bytes[4] === 0x69) {
+    const more = bytes[1] >= 10 && bytes.length >= 14;
+    Lights.info = { fw: bytes[5] + '.' + bytes[6] + (more ? '.' + bytes[12] : ''), count: bytes[7] | bytes[8] << 8, ota: more && !!(bytes[13] & 1) };
+  }
   if (sheetOpen() && SH && SH.lights) sheetLights();
 }
 const ledSettingsBytes = () => Uint8Array.from([...ledFrame([0x42, Math.round(S.set.ledBright * 2.55)]), ...ledFrame([0x4F, S.set.ledIdle])]);
@@ -118,7 +145,8 @@ async function lightsConnect(opt = {}) {
   Lights.st = 'connecting'; Lights.leaving = false; renderLights();
   try {
     let dev = S.set.ledDev;
-    if (opt.pick || !dev || !LB.nat()) { dev = await LB.pick(); S.set.ledDev = dev; saveSettings(); }
+    // the phone app reconnects by id; Chrome needs its picker, except straight after a firmware update (opt.again)
+    if (opt.pick || !dev || (!LB.nat() && !(opt.again && LB.web))) { dev = await LB.pick(); S.set.ledDev = dev; saveSettings(); }
     await LB.connect(dev.id, lightsGone);
     await LB.notify(lightsReply);
     Lights.st = 'on'; Lights.key = null; Lights.retry = 0;
@@ -135,6 +163,7 @@ async function lightsConnect(opt = {}) {
 // the link dropped: say so, then try again a few times in the background (the phone app only)
 function lightsGone() {
   const was = Lights.st; Lights.st = 'off'; Lights.busy = false; Lights.next = null; renderLights();
+  if (otaLinkGone()) return;   // a firmware update was running, or the controller is restarting into the new one
   if (Lights.leaving || was !== 'on') return;
   toast(t('Board lights disconnected'));
   if (LB.nat() && S.set.ledDev && Lights.retry < 3) { const wait = [2000, 5000, 10000][Lights.retry++]; setTimeout(() => { if (Lights.st === 'off') lightsConnect({ quiet: true }); }, wait); }
@@ -153,6 +182,7 @@ function renderLights() {
   const label = { off: t('Board lights: off'), connecting: t('Board lights: connecting'), on: t('Board lights: on') }[Lights.st];
   b.setAttribute('aria-label', label); b.title = label;
   if (sheetOpen() && SH && SH.lights) sheetLights();
+  else if (sheetOpen() && SH && SH.ota && !otaBusy()) sheetOta();   // ota.js: Connect from a failed update enables Try again
 }
 function sheetLights() {
   const s = S.set, dev = s.ledDev, on = lightsOn();
@@ -168,6 +198,8 @@ function sheetLights() {
     <button class="btn" data-act="ledTest" ${on ? '' : 'disabled'}>${t('Test lights')}</button>
     <button class="btn" data-act="ledOff" ${on ? '' : 'disabled'}>${t('Lights off')}</button>
   </div>
+  ${on && Lights.info ? (Lights.info.ota ? `<button class="btn block" style="margin-top:12px" data-act="otaOpen">${ICON.down}${t('Update the controller')}</button>`
+    : `<p class="small muted" style="margin-top:12px">${t('Firmware {v} can’t be updated from the app. Put firmware 1.1 or newer on the controller over USB once; after that, updates come through the app.', { v: Lights.info.fw })}</p>`) : ''}
   <div class="foot">${on ? `<button class="btn" data-act="ledDisconnect">${t('Disconnect')}</button>` : `<button class="btn" data-act="ledPick">${t('Choose a controller')}</button>`}<button class="btn primary" data-act="${on ? 'closeSheet' : 'ledConnect'}" ${Lights.st === 'connecting' ? 'disabled' : ''}>${on ? t('Done') : t('Connect')}</button></div>`, { lights: true });
 }
 function initLights() {
@@ -178,6 +210,7 @@ function initLights() {
     const el = e.target;
     if (el.id === 'ledAuto') { S.set.ledAuto = el.checked; saveSettings(); if (el.checked) lightsUpdate(true); }
     if (el.id === 'ledIdle') { S.set.ledIdle = +el.value; saveSettings(); if (lightsOn()) lightsSend(ledSettingsBytes()); }
+    if (el.id === 'otaFile') otaPickFile(el.files && el.files[0]);   // ota.js
   });
   document.addEventListener('input', e => {
     if (e.target.id !== 'ledBright') return;
@@ -189,11 +222,11 @@ function initLights() {
     setTimeout(() => lightsConnect({ quiet: true }), 600);
     window.ZK_NATIVE.onResume(() => { if (Lights.st === 'off' && S.set.ledDev) lightsConnect({ quiet: true }); });
   }
-  Object.assign(A, LIGHT_ACTIONS);
+  Object.assign(A, LIGHT_ACTIONS, OTA_ACTIONS);
 }
 // tap the bulb: connect when off, otherwise open the Board lights sheet
 const LIGHT_ACTIONS = {
-  lights() { if (Lights.st === 'off') lightsConnect(); else sheetLights(); },
+  lights() { if (otaBusy()) sheetOta(); else if (Lights.st === 'off') lightsConnect(); else sheetLights(); },
   lightsSheet() { sheetLights(); },
   ledConnect() { lightsConnect(); },
   ledPick() { lightsConnect({ pick: true }); },
