@@ -30,6 +30,8 @@ grade), a picture of every hold on its hold card and in a gallery on the Board t
 board's settings), sync between phones through board groups (needs a free Firebase project: SYNC.md), and firmware
 updates for the board-light controller over Bluetooth (controller firmware 1.1: firmware/README.md).
 
+No Mac? **TESTFLIGHT.md** builds the iPhone app on Codemagic's Macs and puts it on TestFlight, all from an iPhone.
+
 ## What you need
 - Node.js (the free "LTS" version from nodejs.org).
 - For Android: Android Studio (free, runs on Windows, Mac or Linux).
