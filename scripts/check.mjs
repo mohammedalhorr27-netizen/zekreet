@@ -444,6 +444,42 @@ const PAGE = {
       Lights.st = 'off'; Lights.info = null; Lights.tried = 0; if (sheetOpen()) closeSheet(); V.route = 'list'; render(true);
     }
     return bad.length ? bad.join('\\n') : null;`,
+  // bugs found in the 2.5 bug hunt, so they stay fixed
+  'fixed: double tap on Save, log toast, deleted problems, setter name': `
+    const bad = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    if (sheetOpen()) closeSheet();
+    const p = ZK_STARTERS.find(x => x.angle === S.set.angle), count = () => (S.logs.get(p.id) || { entries: [] }).entries.filter(e => !e.del).length;
+    // a quick double tap on Save: the second tap lands on the sheet sliding away and must do nothing
+    V.tab = 'climb'; V.pid = p.id; V.route = 'problem'; render(true);
+    const seen = []; const tOrig = window.toast; window.toast = m => { seen.push(m); tOrig(m); };
+    let n0 = count(); A.log(); A.lRes({ dataset: { v: 'flash' } });
+    const save = $('#sheet [data-act="saveLog"]'); save.click(); save.click();
+    if (count() !== n0 + 1) bad.push('double tap on Save logged ' + (count() - n0) + ' entries');
+    if (!$('#sheet').inert) bad.push('a closed sheet can still be tapped');
+    if (S.logs.has(undefined) || S.logs.has('undefined')) bad.push('an entry was saved with no problem');
+    if ((S.logs.get(p.id).entries.slice(-1)[0] || {}).tries == null) bad.push('logged an entry without tries');
+    // the toast says what was logged
+    if ($('#toast').textContent !== t('Flash logged')) bad.push('toast after a flash: ' + $('#toast').textContent + ' (all: ' + seen.join(' | ') + ')');
+    A.log(); A.lRes({ dataset: { v: 'tried' } }); A.saveLog();
+    if ($('#toast').textContent !== t('Session logged')) bad.push('toast after still trying: ' + $('#toast').textContent);
+    // a session whose sent problems were all deleted shows no grade, not V-Infinity
+    const q = { id: uid(), name: 'Gone soon', grade: 3, angle: S.set.angle, frames: p.frames, feet: 'follow', setter: '', createdAt: Date.now() }; putProblem(q);
+    const sess = { id: uid(), cid: me().id, type: 'free', angle: S.set.angle, startedAt: Date.now() - 3600e3, endedAt: Date.now() - 60e3, queue: [q.id], rounds: 1 };
+    S.sessions.push(sess); addEntry(q.id, { sent: true, tries: 1, angle: S.set.angle, sid: sess.id });
+    const dq = clone(S.mine.get(q.id)); dq.deleted = true; putProblem(dq);
+    if (/Infinity/.test(sessionRow(sess))) bad.push('session row shows V-Infinity');
+    // wall view skips a deleted problem instead of closing
+    openWall([q.id, p.id], 0, 'x', 'list'); render(true);
+    if (!V.wall || V.wall.queue[V.wall.idx] !== p.id) bad.push('wall view did not skip the deleted problem');
+    if (V.wall) closeWall();
+    openWall([q.id], 0, 'x', 'list'); render(true); if (V.wall) bad.push('wall view stayed open with nothing to show');
+    S.sessions = S.sessions.filter(x => x.id !== sess.id);
+    // a problem saved before the climber has a name reads "by you" in each language, never the English word
+    const old = { ...p, id: uid(), setter: 'You', auto: false }; putProblem(old);
+    S.set.lang = 'ar'; applyLang(); V.pid = old.id; V.route = 'problem'; render(true);
+    if ($('#panel').textContent.includes('You')) bad.push('English "You" shown in Arabic');
+    S.set.lang = 'en'; applyLang(); V.route = 'list'; render(true);
+    return bad.length ? bad.join('\\n') : null;`,
   'sync between phones: the Settings section': `
     V.tab = 'more'; render(true);
     if (!CLOUD_CFG && !$('#panel').textContent.includes(t('Sync between phones isn’t set up in this version of the app. Backups and Share my problems still move things from one phone to another.'))) return 'no note that sync isn’t set up';

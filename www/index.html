@@ -651,6 +651,7 @@ input[type="url"] { width: 100%; border: 1px solid var(--line); background: var(
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 18px 18px 0 0; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain;
   padding: 8px 18px calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateY(105%); transition: transform .22s ease; box-shadow: 0 -6px 24px rgba(0,0,0,.2); }
 .sheet.on { transform: none; }
+.sheet:not(.on) { pointer-events: none; }   /* closing: nothing in it can be tapped (also set inert in closeSheet) */
 .sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 4px auto 12px; }
 .sheet h2 { font-family: var(--display); font-style: italic; font-size: 30px; font-weight: 700; text-transform: uppercase; line-height: .95; margin-bottom: 6px; }
 .sheet .foot { display: flex; gap: 8px; margin-top: 16px; }
@@ -2028,6 +2029,8 @@ function filtered() {
   if (f.list && f.sort === 'list') { const ids = listIds(f.list); return a.sort((x, y) => ids.indexOf(x.id) - ids.indexOf(y.id)); }
   return a.sort(sorts[f.sort] || sorts.grade);
 }
+// who set it; problems saved before app 2.5 without a name kept the English word 'You'
+const setterName = p => p.setter && p.setter !== 'You' ? p.setter : t('you');
 const listIds = k => k === 'projects' ? (S.projects[me().id] || []) : ((S.lists.find(x => x.id === k) || { pids: [] }).pids);
 // does a problem use every one of these holes? (optionally counting its mirror image too)
 function usesHolds(p, ids, mirror) {
@@ -2038,7 +2041,7 @@ function usesHolds(p, ids, mirror) {
 function rowHTML(p) {
   const st = statusOf(p.id), stars = starsOf(p.id), proj = isProject(p.id);
   const vt = voteText(p), g = gradeOf(p);
-  const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(p.setter || t('you')) });
+  const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(setterName(p)) });
   const by = joinList([byTxt, vt]);
   return `<li><button data-act="open" data-id="${p.id}"><span class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></span>`
     + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
@@ -2122,7 +2125,7 @@ function viewProblem() {
   const list = filtered(); let idx = list.findIndex(x => x.id === p.id);
   const nav = idx >= 0 && list.length > 1;
   const proj = isProject(p.id);
-  const by = p.auto ? t('auto-set by the Zekreet setter') : t('set by {name}', { name: bdi(p.setter || t('you')) });
+  const by = p.auto ? t('auto-set by the Zekreet setter') : t('set by {name}', { name: bdi(setterName(p)) });
   const estTxt = personal ? t('Estimated for {name}: {h} cm, adjusted by {adj} from the grades you rated', { name: bdi(cn(me())), h: S.set.height, adj: (off >= 0 ? '+' : '−') + fmtNum(Math.abs(off)) }) : t('Model estimate for a {h} cm climber', { h: S.set.height });
   const estEnd = p.auto ? (vt ? t('Climbers’ votes put it at V{g}.', { g }) : t('This grade is the estimate until climbers vote on it.'))
     : t('The setter called it V{g}; the model says {est} at {a}°.', { g: p.grade, est: here.grade == null ? '–' : 'V' + here.grade, a: p.angle });
@@ -2556,7 +2559,7 @@ function sessionTotals(s) { // added up from the logbook, so deleting an entry f
   const rows = myEntries(s.cid).filter(r => r.e.sid === s.id);
   const sends = rows.filter(r => r.e.sent || r.e.flash);
   return { tries: rows.reduce((a, r) => a + (r.e.tries || 0), 0), sends: sends.length, flashes: rows.filter(r => r.e.flash).length,
-    hardest: sends.length ? Math.max(...sends.filter(r => r.p).map(r => gradeOf(r.p))) : null, problems: new Set(rows.map(r => r.pid)).size };
+    hardest: sends.some(r => r.p) ? Math.max(...sends.filter(r => r.p).map(r => gradeOf(r.p))) : null, problems: new Set(rows.map(r => r.pid)).size };   // sends on deleted problems have no grade
 }
 function sessionRow(s) {
   if (s.type === 'hang') return hangRow(s);
@@ -2677,7 +2680,12 @@ function wallSent() {
 }
 function viewWall() {
   const w = V.wall, pid = w.queue[w.idx], p = getProblem(pid);
-  if (!p) { V.wall = null; return viewClimb(); }
+  if (!p) { // deleted since (here or on another phone): go on to the next problem that's still there, else leave
+    const n = w.queue.length; let k = 1; while (k < n && !getProblem(w.queue[(w.idx + k) % n])) k++;
+    if (k >= n) { V.wall = null; return viewClimb(); }
+    w.idx = (w.idx + k) % n; if (w.source === 'session' && S.active) S.active.pos = w.idx;
+    return viewWall();
+  }
   const a = S.active, inSess = w.source === 'session' && a;
   const where = inSess && a.type === 'fourx4' ? t('round {r}/{n}, {i}/{m}', { r: a.round, n: a.rounds, i: w.idx + 1, m: w.queue.length }) : t('{i} of {n}', { i: w.idx + 1, n: w.queue.length });
   const st = statusOf(pid);
@@ -5683,11 +5691,11 @@ let SH = {}; // state of the open sheet
 function openSheet(html, state) {
   SH = state || {};
   const sh = $('#sheet');
-  sh.innerHTML = '<div class="grab"></div>' + html;
+  sh.innerHTML = '<div class="grab"></div>' + html; sh.inert = false;
   $('#scrim').classList.add('on'); sh.classList.add('on'); sh.scrollTop = 0;
   const f = sh.querySelector('input:not([type=checkbox]),select,textarea,button'); if (f && !('ontouchstart' in window)) setTimeout(() => f.focus({ preventScroll: true }), 60);
 }
-function closeSheet() { const f = SH.onClose; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); SH = {}; if (f) f(); } // onClose: a sheet that holds something open (the camera)
+function closeSheet() { const f = SH.onClose; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').inert = true; SH = {}; if (f) f(); } // onClose: a sheet that holds something open (the camera). inert: a sheet sliding away can't be tapped (a quick double tap on Save logged twice, the second time with nothing in it)
 const sheetOpen = () => $('#sheet').classList.contains('on');
 let toastT = 0;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
@@ -5958,7 +5966,7 @@ const A = {
   doSave() {
     const name = $('#sName').value.trim(); if (!name) { toast(t('Give it a name')); return; }
     const editing = V.edit.id ? getProblem(V.edit.id) : null, m = V.edit.meta || {};
-    const p = editing && canEditProblem(editing) ? clone(editing) : { id: uid(), createdAt: Date.now(), setter: S.set.name || 'You', setterId: S.uid || null, tags: [] };
+    const p = editing && canEditProblem(editing) ? clone(editing) : { id: uid(), createdAt: Date.now(), setter: S.set.name || '', setterId: S.uid || null, tags: [] };
     Object.assign(p, { name: name.slice(0, 60), grade: +$('#sGrade').value, angle: +$('#sAngle').value, feet: SH.feet || 'follow', notes: $('#sNotes').value.slice(0, 2000), benchmark: $('#sBench').checked, frames: SH.frames, auto: !!(m.auto && m.autoFrames === SH.frames), deleted: false });
     putProblem(p); closeSheet();
     V.edit = { id: null, roles: new Map(), undo: [], meta: null };
@@ -5980,10 +5988,10 @@ const A = {
   lTries(el) { SH.tries = Math.max(1, Math.min(99, SH.tries + (+el.dataset.d))); if (SH.tries > 1 && SH.res === 'flash') A.lRes({ dataset: { v: 'sent' } }); $('#lTries').textContent = SH.tries; },
   lStar(el) { const n = +el.dataset.n; SH.stars = SH.stars === n ? 0 : n; $$('[data-act="lStar"]').forEach(b => b.classList.toggle('on', +b.dataset.n <= SH.stars)); },
   saveLog() {
-    const pid = SH.pid, felt = $('#lFelt').value;
+    const pid = SH.pid, felt = $('#lFelt').value; if (!pid) return;
     addEntry(pid, { date: $('#lDate').value || today(), angle: +$('#lAngle').value, tries: SH.tries, sent: SH.res !== 'tried', flash: SH.res === 'flash', felt: felt === '' ? null : +felt, stars: SH.stars, note: $('#lNote').value.slice(0, 1000), mirrored: V.mirror });
-    closeSheet(); render();
-    toast(SH.res === 'tried' ? t('Session logged') : SH.res === 'flash' ? t('Flash logged') : t('Send logged'));
+    const res = SH.res; closeSheet(); render();   // closeSheet empties SH, so read it first
+    toast(res === 'tried' ? t('Session logged') : res === 'flash' ? t('Flash logged') : t('Send logged'));
   },
   btFam(el) { const k = el.dataset.k, s = V.bt.fams; if (s.has(k) && s.size === 8) { s.clear(); s.add(k); } else if (s.has(k)) { s.delete(k); if (!s.size) Object.keys(ZK.FAM).forEach(x => s.add(x)); } else s.add(k); render(); },
   btGrade(el) { const g = +el.dataset.g, s = V.bt.grades; if (s.has(g) && s.size === 5) { s.clear(); s.add(g); } else if (s.has(g)) { s.delete(g); if (!s.size) [0, 1, 2, 3, 4].forEach(x => s.add(x)); } else s.add(g); render(); },
@@ -6052,6 +6060,7 @@ function init() {
   };
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    if (el.closest('#sheet') && !$('#sheet').classList.contains('on')) return;   // a closed sheet sliding away does nothing
     const f = A[el.dataset.act]; if (f) { e.preventDefault(); f(el); }
   });
   $('#scrim').addEventListener('click', closeSheet);
@@ -6094,10 +6103,12 @@ function init() {
   const stone = [...S.mine.values()].filter(p => !p.deleted && !p.set).length, v6 = [...S.mine.values()].filter(p => !p.deleted && p.set === 'S01').length, sayStone = stone > 0 && !S.set.oldSetNoted;
   if (sayStone) { S.set.oldSetNoted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 02 Stone holds. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 02 Stone holds. They’re hidden now and kept in your backups.', stone)), 900); }
   // app 2.1: the v8 holds have a new layout, so problems set on the v6 layout point at the wrong holds
-  if (v6 > 0 && !S.set.oldV6Noted) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
+  const sayV6 = v6 > 0 && !S.set.oldV6Noted;
+  if (sayV6) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
   // app 2.4: Set 01 v10 is a new layout again, so problems set on the v8/v9 layout are hidden too
   const v9 = [...S.mine.values()].filter(p => !p.deleted && (p.set === 'S01v8' || p.set === 'S01v9')).length;
-  if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900); }
+  const before = (sayStone ? 1 : 0) + (sayV6 ? 1 : 0);   // one notice after another, not on top of each other
+  if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900 + 3300 * before); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

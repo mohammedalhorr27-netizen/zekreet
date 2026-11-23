@@ -196,7 +196,7 @@ function sessionTotals(s) { // added up from the logbook, so deleting an entry f
   const rows = myEntries(s.cid).filter(r => r.e.sid === s.id);
   const sends = rows.filter(r => r.e.sent || r.e.flash);
   return { tries: rows.reduce((a, r) => a + (r.e.tries || 0), 0), sends: sends.length, flashes: rows.filter(r => r.e.flash).length,
-    hardest: sends.length ? Math.max(...sends.filter(r => r.p).map(r => gradeOf(r.p))) : null, problems: new Set(rows.map(r => r.pid)).size };
+    hardest: sends.some(r => r.p) ? Math.max(...sends.filter(r => r.p).map(r => gradeOf(r.p))) : null, problems: new Set(rows.map(r => r.pid)).size };   // sends on deleted problems have no grade
 }
 function sessionRow(s) {
   if (s.type === 'hang') return hangRow(s);
@@ -317,7 +317,12 @@ function wallSent() {
 }
 function viewWall() {
   const w = V.wall, pid = w.queue[w.idx], p = getProblem(pid);
-  if (!p) { V.wall = null; return viewClimb(); }
+  if (!p) { // deleted since (here or on another phone): go on to the next problem that's still there, else leave
+    const n = w.queue.length; let k = 1; while (k < n && !getProblem(w.queue[(w.idx + k) % n])) k++;
+    if (k >= n) { V.wall = null; return viewClimb(); }
+    w.idx = (w.idx + k) % n; if (w.source === 'session' && S.active) S.active.pos = w.idx;
+    return viewWall();
+  }
   const a = S.active, inSess = w.source === 'session' && a;
   const where = inSess && a.type === 'fourx4' ? t('round {r}/{n}, {i}/{m}', { r: a.round, n: a.rounds, i: w.idx + 1, m: w.queue.length }) : t('{i} of {n}', { i: w.idx + 1, n: w.queue.length });
   const st = statusOf(pid);

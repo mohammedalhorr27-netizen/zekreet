@@ -411,6 +411,7 @@ input[type="url"] { width: 100%; border: 1px solid var(--line); background: var(
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 18px 18px 0 0; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain;
   padding: 8px 18px calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateY(105%); transition: transform .22s ease; box-shadow: 0 -6px 24px rgba(0,0,0,.2); }
 .sheet.on { transform: none; }
+.sheet:not(.on) { pointer-events: none; }   /* closing: nothing in it can be tapped (also set inert in closeSheet) */
 .sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 4px auto 12px; }
 .sheet h2 { font-family: var(--display); font-style: italic; font-size: 30px; font-weight: 700; text-transform: uppercase; line-height: .95; margin-bottom: 6px; }
 .sheet .foot { display: flex; gap: 8px; margin-top: 16px; }

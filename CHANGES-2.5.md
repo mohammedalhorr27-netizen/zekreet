@@ -30,6 +30,17 @@ The board lights can now be the **Zekreet Laser**, a projector that draws the pr
 Build the projector from the Claude doc "Zekreet Laser: build guide". The LZRvision guides have three wiring
 mistakes and a 30 mW (Class 3B) laser. Put `zekreet-laser-2.0.0-full.bin` on the ESP32 over USB once.
 
+## Bugs fixed
+- **A quick double tap on Save** in the log sheet saved a second, empty entry (shown as "undefined tries" in the
+  history). A sheet that is closing can no longer be tapped.
+- **After logging,** the message always said "Send logged", even for a flash or "Still working".
+- **Wall view** closed when it reached a problem that had been deleted (here or on another phone, in a list or a
+  session). It now skips to the next problem that's still there.
+- **A session** whose sent problems were all deleted showed its hardest send as "V-Infinity".
+- **A problem saved before you'd given your name** said "by You" in English in every language.
+- **Two old-layout notices** at start could show at the same moment, so one was never seen.
+
 ## Checks
-`npm run check`: 20 checks pass (new: "board lights: laser", against a pretend laser controller), sync skipped.
+`npm run check`: 32 checks pass, the 10 sync checks included (new: the laser, connecting on its own, and the fixes above).
+A random tap test (about 16,000 taps over all 11 languages, 150 different buttons) found no errors after the fixes.
 `laser/test/run_test.sh`: 2,744 checks pass. The firmware compiles for the ESP32 but hasn't run on hardware yet.

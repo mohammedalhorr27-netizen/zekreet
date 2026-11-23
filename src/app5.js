@@ -3,11 +3,11 @@ let SH = {}; // state of the open sheet
 function openSheet(html, state) {
   SH = state || {};
   const sh = $('#sheet');
-  sh.innerHTML = '<div class="grab"></div>' + html;
+  sh.innerHTML = '<div class="grab"></div>' + html; sh.inert = false;
   $('#scrim').classList.add('on'); sh.classList.add('on'); sh.scrollTop = 0;
   const f = sh.querySelector('input:not([type=checkbox]),select,textarea,button'); if (f && !('ontouchstart' in window)) setTimeout(() => f.focus({ preventScroll: true }), 60);
 }
-function closeSheet() { const f = SH.onClose; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); SH = {}; if (f) f(); } // onClose: a sheet that holds something open (the camera)
+function closeSheet() { const f = SH.onClose; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').inert = true; SH = {}; if (f) f(); } // onClose: a sheet that holds something open (the camera). inert: a sheet sliding away can't be tapped (a quick double tap on Save logged twice, the second time with nothing in it)
 const sheetOpen = () => $('#sheet').classList.contains('on');
 let toastT = 0;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
@@ -278,7 +278,7 @@ const A = {
   doSave() {
     const name = $('#sName').value.trim(); if (!name) { toast(t('Give it a name')); return; }
     const editing = V.edit.id ? getProblem(V.edit.id) : null, m = V.edit.meta || {};
-    const p = editing && canEditProblem(editing) ? clone(editing) : { id: uid(), createdAt: Date.now(), setter: S.set.name || 'You', setterId: S.uid || null, tags: [] };
+    const p = editing && canEditProblem(editing) ? clone(editing) : { id: uid(), createdAt: Date.now(), setter: S.set.name || '', setterId: S.uid || null, tags: [] };
     Object.assign(p, { name: name.slice(0, 60), grade: +$('#sGrade').value, angle: +$('#sAngle').value, feet: SH.feet || 'follow', notes: $('#sNotes').value.slice(0, 2000), benchmark: $('#sBench').checked, frames: SH.frames, auto: !!(m.auto && m.autoFrames === SH.frames), deleted: false });
     putProblem(p); closeSheet();
     V.edit = { id: null, roles: new Map(), undo: [], meta: null };
@@ -300,10 +300,10 @@ const A = {
   lTries(el) { SH.tries = Math.max(1, Math.min(99, SH.tries + (+el.dataset.d))); if (SH.tries > 1 && SH.res === 'flash') A.lRes({ dataset: { v: 'sent' } }); $('#lTries').textContent = SH.tries; },
   lStar(el) { const n = +el.dataset.n; SH.stars = SH.stars === n ? 0 : n; $$('[data-act="lStar"]').forEach(b => b.classList.toggle('on', +b.dataset.n <= SH.stars)); },
   saveLog() {
-    const pid = SH.pid, felt = $('#lFelt').value;
+    const pid = SH.pid, felt = $('#lFelt').value; if (!pid) return;
     addEntry(pid, { date: $('#lDate').value || today(), angle: +$('#lAngle').value, tries: SH.tries, sent: SH.res !== 'tried', flash: SH.res === 'flash', felt: felt === '' ? null : +felt, stars: SH.stars, note: $('#lNote').value.slice(0, 1000), mirrored: V.mirror });
-    closeSheet(); render();
-    toast(SH.res === 'tried' ? t('Session logged') : SH.res === 'flash' ? t('Flash logged') : t('Send logged'));
+    const res = SH.res; closeSheet(); render();   // closeSheet empties SH, so read it first
+    toast(res === 'tried' ? t('Session logged') : res === 'flash' ? t('Flash logged') : t('Send logged'));
   },
   btFam(el) { const k = el.dataset.k, s = V.bt.fams; if (s.has(k) && s.size === 8) { s.clear(); s.add(k); } else if (s.has(k)) { s.delete(k); if (!s.size) Object.keys(ZK.FAM).forEach(x => s.add(x)); } else s.add(k); render(); },
   btGrade(el) { const g = +el.dataset.g, s = V.bt.grades; if (s.has(g) && s.size === 5) { s.clear(); s.add(g); } else if (s.has(g)) { s.delete(g); if (!s.size) [0, 1, 2, 3, 4].forEach(x => s.add(x)); } else s.add(g); render(); },
@@ -372,6 +372,7 @@ function init() {
   };
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    if (el.closest('#sheet') && !$('#sheet').classList.contains('on')) return;   // a closed sheet sliding away does nothing
     const f = A[el.dataset.act]; if (f) { e.preventDefault(); f(el); }
   });
   $('#scrim').addEventListener('click', closeSheet);
@@ -414,10 +415,12 @@ function init() {
   const stone = [...S.mine.values()].filter(p => !p.deleted && !p.set).length, v6 = [...S.mine.values()].filter(p => !p.deleted && p.set === 'S01').length, sayStone = stone > 0 && !S.set.oldSetNoted;
   if (sayStone) { S.set.oldSetNoted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 02 Stone holds. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 02 Stone holds. They’re hidden now and kept in your backups.', stone)), 900); }
   // app 2.1: the v8 holds have a new layout, so problems set on the v6 layout point at the wrong holds
-  if (v6 > 0 && !S.set.oldV6Noted) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
+  const sayV6 = v6 > 0 && !S.set.oldV6Noted;
+  if (sayV6) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
   // app 2.4: Set 01 v10 is a new layout again, so problems set on the v8/v9 layout are hidden too
   const v9 = [...S.mine.values()].filter(p => !p.deleted && (p.set === 'S01v8' || p.set === 'S01v9')).length;
-  if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900); }
+  const before = (sayStone ? 1 : 0) + (sayV6 ? 1 : 0);   // one notice after another, not on top of each other
+  if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900 + 3300 * before); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

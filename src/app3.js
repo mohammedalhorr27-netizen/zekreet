@@ -132,6 +132,8 @@ function filtered() {
   if (f.list && f.sort === 'list') { const ids = listIds(f.list); return a.sort((x, y) => ids.indexOf(x.id) - ids.indexOf(y.id)); }
   return a.sort(sorts[f.sort] || sorts.grade);
 }
+// who set it; problems saved before app 2.5 without a name kept the English word 'You'
+const setterName = p => p.setter && p.setter !== 'You' ? p.setter : t('you');
 const listIds = k => k === 'projects' ? (S.projects[me().id] || []) : ((S.lists.find(x => x.id === k) || { pids: [] }).pids);
 // does a problem use every one of these holes? (optionally counting its mirror image too)
 function usesHolds(p, ids, mirror) {
@@ -142,7 +144,7 @@ function usesHolds(p, ids, mirror) {
 function rowHTML(p) {
   const st = statusOf(p.id), stars = starsOf(p.id), proj = isProject(p.id);
   const vt = voteText(p), g = gradeOf(p);
-  const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(p.setter || t('you')) });
+  const byTxt = p.auto ? (vt ? t('auto-set') : t('auto-set, estimated grade')) : t('by {name}', { name: bdi(setterName(p)) });
   const by = joinList([byTxt, vt]);
   return `<li><button data-act="open" data-id="${p.id}"><span class="g gnum">V${g}<small>${ZK.fontLabel(g)}</small></span>`
     + `<span class="t"><b>${proj ? `<i class="proj" aria-label="${t('Project')}">${ICON.starOn}</i>` : ''}${esc(pname(p))}</b><span>${deg(p.angle)}${SEP()}${by}${p.benchmark ? `<span class="tag">${t('Benchmark')}</span>` : ''}</span></span>`
@@ -226,7 +228,7 @@ function viewProblem() {
   const list = filtered(); let idx = list.findIndex(x => x.id === p.id);
   const nav = idx >= 0 && list.length > 1;
   const proj = isProject(p.id);
-  const by = p.auto ? t('auto-set by the Zekreet setter') : t('set by {name}', { name: bdi(p.setter || t('you')) });
+  const by = p.auto ? t('auto-set by the Zekreet setter') : t('set by {name}', { name: bdi(setterName(p)) });
   const estTxt = personal ? t('Estimated for {name}: {h} cm, adjusted by {adj} from the grades you rated', { name: bdi(cn(me())), h: S.set.height, adj: (off >= 0 ? '+' : '−') + fmtNum(Math.abs(off)) }) : t('Model estimate for a {h} cm climber', { h: S.set.height });
   const estEnd = p.auto ? (vt ? t('Climbers’ votes put it at V{g}.', { g }) : t('This grade is the estimate until climbers vote on it.'))
     : t('The setter called it V{g}; the model says {est} at {a}°.', { g: p.grade, est: here.grade == null ? '–' : 'V' + here.grade, a: p.angle });
