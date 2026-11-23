@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Zekreet board: who may read and change the board groups (sync between phones, app 2.2). SYNC.md says how to publish
+// these in the Firebase console; `npm run check` tests them with the Firebase emulator when Java and firebase-tools are
+// on the computer.
+//
+// How it works: every phone signs in anonymously (no account, no email). A board group lives at boards/{groupId}, and
+// its id is 24 random letters and digits (about 120 bits), shown in the app as the group code and its QR code. The code
+// is the key: any phone that knows it can read and change that group, and nobody can list the groups to find one.
+// The trade-off: whoever gets the code (from a screenshot, a forwarded message) can see and change everything in that
+// group, and there is no way to throw one phone out except starting a new group and moving the others to it.
+// Nothing can be deleted: the app marks problems, logbook entries and other items as deleted instead, and a phone can't
+// put back an older copy of a problem or item over a newer one.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isGroup(g) { return g.matches('^[0-9a-hjkmnp-tv-z]{24}$'); }
+    function data() { return request.resource.data; }
+    function stamped() { return data().ts == request.time; } // ts is the server's time, so phones can ask for what changed
+
+    match /boards/{g} {
+      // the group: made once by the phone that starts it, then only read by its id (no listing)
+      allow get: if signedIn() && isGroup(g);
+      allow create: if signedIn() && isGroup(g)
+        && data().keys().hasOnly(['app', 'v', 'createdAt'])
+        && data().app == 'zekreet-board' && data().v == 1 && data().createdAt == request.time;
+
+      // problems, as the app keeps them
+      match /problems/{pid} {
+        allow read: if signedIn() && isGroup(g);
+        allow create, update: if signedIn() && isGroup(g) && stamped()
+          && data().id == pid && data().size() <= 40
+          && data().frames is string && data().frames.size() <= 4000
+          && data().get('name', '') is string && data().get('name', '').size() <= 200
+          && data().get('notes', '') is string && data().get('notes', '').size() <= 5000
+          && (resource == null || data().get('updatedAt', 0) >= resource.data.get('updatedAt', 0));
+      }
+
+      // logbooks: one document per problem with every climber's entries, as a map of entry id -> entry (JSON text).
+      // The app writes it as a merge, so entries added on two phones at the same time are both kept.
+      match /logs/{pid} {
+        allow read: if signedIn() && isGroup(g);
+        allow create, update: if signedIn() && isGroup(g) && stamped()
+          && data().keys().hasOnly(['pid', 'e', 'updatedAt', 'ts'])
+          && data().pid == pid && data().e is map && data().e.size() <= 20000 && data().updatedAt is number;
+      }
+
+      // everything else: one item (a climber, list, session, plan…) as JSON text with the time it changed, or a
+      // deletion mark; the newest one stays
+      match /{coll}/{id} {
+        allow read: if signedIn() && isGroup(g)
+          && coll in ['climbers', 'lists', 'projects', 'beta', 'sessions', 'plans', 'hangs', 'care', 'videos'];
+        allow create, update: if signedIn() && isGroup(g) && stamped()
+          && coll in ['climbers', 'lists', 'projects', 'beta', 'sessions', 'plans', 'hangs', 'care', 'videos']
+          && data().keys().hasOnly(['id', 'v', 'del', 'at', 'ts'])
+          && data().id == id && data().at is number
+          && ((data().v is string && data().v.size() <= 300000) || data().get('del', false) == true)
+          && (resource == null || data().at >= resource.data.at);
+      }
+    }
+  }
+}

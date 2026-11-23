@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+tools/holds/gen/three.core.js
+tools/holds/gen/gen.mjs
+__pycache__/
+firmware/.pio/

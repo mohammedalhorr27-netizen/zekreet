@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App 2.0: the small icon for training-day reminders (white on transparent, as Android requires): the mushroom rock
+     of the Zekreet logo (src/logo.svg), cap, stem and ground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M84.5 32.7L80.8 30.5L73.5 29.5L62.0 29.2L52.7 30.5L39.5 30.0L35.8 31.5L23.7 31.8L18.5 33.3L17.2 36.2L19.0 39.7L22.7 41.5L29.7 42.0L35.3 43.3L45.7 43.0L51.0 43.8L52.5 43.8L58.0 43.0L68.0 43.3L71.3 41.5L78.2 42.0L82.7 40.7L81.8 39.2L81.8 38.7L84.2 35.8Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M70.0 42.3L68.0 43.5L59.3 43.0L52.5 44.0L51.0 44.0L44.2 43.0L37.8 43.5L35.3 43.5L34.2 43.2L34.7 43.5L35.7 45.7L35.7 47.0L34.5 49.7L37.5 54.3L37.5 56.0L36.8 58.2L40.7 63.3L43.5 68.5L45.0 72.0L45.0 73.3L44.0 75.3L60.0 75.3L59.0 73.0L59.0 71.7L61.0 67.7L64.5 62.3L63.7 59.5L63.7 58.2L66.7 53.7L66.7 53.0L65.7 50.7L65.7 49.2L68.2 46.0L69.2 42.8Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35.3 81.5L69.0 81.5L69.2 81.3L60.7 76.3L60.0 75.7L59.8 75.0L59.7 75.2L45.3 75.2L45.2 75.3L44.3 75.3L44.2 74.8L43.3 76.5L38.0 79.5L37.2 80.3L36.8 80.3Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15.3 83.0L22.8 81.0L30.5 80.0L37.0 80.0L35.3 81.2L35.5 81.7L69.0 81.7L69.0 81.0L67.2 80.0L75.8 80.0L82.3 80.8L85.7 81.7L82.0 85.0L74.0 87.0L26.0 87.0L18.0 85.0Z"/>
+</vector>

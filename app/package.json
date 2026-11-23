@@ -1,0 +1,41 @@
+{
+  "name": "zekreet-board",
+  "version": "2.5.0",
+  "description": "Zekreet board: a Kilter-style training board app for the Set 01 ASA v8 holds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "i18n": "node scripts/i18n.mjs",
+    "sync": "node build.mjs && npx cap sync",
+    "ios": "node build.mjs && npx cap sync ios && npx cap open ios",
+    "android": "node build.mjs && npx cap sync android && npx cap open android",
+    "icons": "npx @capacitor/assets generate --ios --android --iconBackgroundColor \"#8A1538\" --iconBackgroundColorDark \"#8A1538\" --splashBackgroundColor \"#F4ECDE\" --splashBackgroundColorDark \"#1A0D10\"",
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "^8.3.0",
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/clipboard": "^8.0.1",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/filesystem": "^8.1.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.5.2",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.2",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.3",
+    "firebase": "^12.19.0",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.2",
+    "esbuild": "^0.28.2"
+  }
+}
