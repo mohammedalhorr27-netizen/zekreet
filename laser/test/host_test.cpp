@@ -261,6 +261,9 @@ static void testFrames() {
     CHECK(n > 100 && n < MAX_FRAME, "cal frame %d", n);
     CHECK(frameMoves(fb.pts, n, 4), "cal frame rests");
     dumpFrame("/tmp/zk_cal_40.csv", fb);
+    Pt same[CAL_N]; memcpy(same, d, sizeof same); same[1] = same[0];   // two crosses dragged together
+    n = fb.buildCal(same, 1, false, t, Pt{ 2048, 2048 });
+    CHECK(n > 100 && frameMoves(fb.pts, n, 4), "cal view with two crosses together would be blanked");
   }
 }
 

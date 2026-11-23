@@ -110,7 +110,11 @@ class FrameBuilder {
     // Outline through the 8 edge points, laser on, straight lines in DAC space.
     static const int ring8[9] = { 0, 1, 2, 5, 8, 7, 6, 3, 0 };
     jump(at, dac[0], t);
-    for (int k = 1; k < 9; k++) line(dac[ring8[k - 1]], dac[ring8[k]], true, 40);
+    for (int k = 1; k < 9; k++) {
+      Pt a = dac[ring8[k - 1]], b = dac[ring8[k]];
+      // two crosses on top of each other: move across dark, or the safety check would blank the whole view
+      if (hypotf(b.x - a.x, b.y - a.y) < 60) jump(a, b, t, false); else line(a, b, true, 40);
+    }
     at = dac[0];
     for (int i = 0; i < CAL_N; i++) {
       float arm = (i == sel) ? 90.0f : 45.0f;
