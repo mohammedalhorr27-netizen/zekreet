@@ -1,0 +1,56 @@
+{
+ "tris": 20676,
+ "verts": 10336,
+ "volume": 112771.1972306089,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.487504681417803e-06,
+ "bbox_min": [
+  -23.067909240722656,
+  -47.2628173828125,
+  0.0
+ ],
+ "bbox_max": [
+  23.069236755371094,
+  40.90998077392578,
+  40.00416946411133
+ ],
+ "watertight": true,
+ "raw_tris": 236228,
+ "band": 0.563,
+ "secs": 5.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.03,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 3.552713678800501e-15,
+   "y": -0.1769889946052956,
+   "zs": 20.0,
+   "h": 40.125786163522015,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -7.984975716639495,
+   "y": -37.67264941357518,
+   "h": 37.35849056603774
+  }
+ ],
+ "kind": "pinch",
+ "theme": "block",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H162_InvertedPyramid_V4.stl",
+ "ok": true
+}

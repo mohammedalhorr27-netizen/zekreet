@@ -1,0 +1,56 @@
+{
+ "tris": 40204,
+ "verts": 20100,
+ "volume": 284035.0219270377,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.36921828140691e-05,
+ "bbox_min": [
+  -99.90508270263672,
+  -34.27790069580078,
+  0.0
+ ],
+ "bbox_max": [
+  99.90521240234375,
+  42.73485565185547,
+  54.431434631347656
+ ],
+ "watertight": true,
+ "raw_tris": 645998,
+ "band": 0.55,
+ "secs": 100.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.01,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -16.331131764049537,
+   "zs": 16.943396226415093,
+   "h": 30.443396226415093,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": 39.99999944828258,
+   "y": -17.615643664421757,
+   "h": 40.81761006289308
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 8,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H007_CrescentJug_V0.stl",
+ "ok": true
+}

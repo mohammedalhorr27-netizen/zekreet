@@ -1,0 +1,56 @@
+{
+ "tris": 35826,
+ "verts": 17911,
+ "volume": 475708.5179764433,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0907226484680712e-05,
+ "bbox_min": [
+  -44.88090515136719,
+  -74.94060516357422,
+  0.0
+ ],
+ "bbox_max": [
+  44.88751220703125,
+  74.8802261352539,
+  54.997188568115234
+ ],
+ "watertight": true,
+ "raw_tris": 648196,
+ "band": 0.713,
+ "secs": 95.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.79,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 5.0323833988841216e-09,
+   "y": -2.389454323292739e-08,
+   "zs": 20.0,
+   "h": 52.32075471698113,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 5.0323833988841216e-09,
+   "y": -39.987813391170754,
+   "h": 44.15723270440251
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H049_WavePinch_V1.stl",
+ "ok": true
+}

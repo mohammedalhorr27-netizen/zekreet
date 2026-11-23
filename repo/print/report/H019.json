@@ -1,0 +1,56 @@
+{
+ "tris": 45152,
+ "verts": 22574,
+ "volume": 523553.31570341345,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.781499573228608e-05,
+ "bbox_min": [
+  -69.57568359375,
+  -54.761260986328125,
+  0.0
+ ],
+ "bbox_max": [
+  69.60941314697266,
+  54.72909927368164,
+  65.00146484375
+ ],
+ "watertight": true,
+ "raw_tris": 741912,
+ "band": 0.598,
+ "secs": 105.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.26,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 61.38679245283019,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -16.26605468137202,
+   "y": -36.547853761037686,
+   "h": 48.16981132075472
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H019_SplitFingerJug_V0.stl",
+ "ok": true
+}

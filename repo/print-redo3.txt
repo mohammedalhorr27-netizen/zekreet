@@ -1,0 +1,10 @@
+H110 Micro Incut Crimp        edge    block  tris= 18550 vol=  49.1cm3 genus=3/3 OK 5.1s
+H120 Rounded Micro Crimp      edge    flow   tris= 29514 vol=  45.5cm3 genus=3/3 OK 15.1s
+H127 Crystal Cluster Crimp    edge    facets tris= 26978 vol=  76.5cm3 genus=3/3 OK 10.0s
+H136 Flowing Edge             edge    flow   tris= 35860 vol=  57.7cm3 genus=3/3 OK 16.3s
+H145 Razor Incut              edge    block  tris= 14718 vol=  29.5cm3 genus=2/2 OK 2.8s
+H154 Sharp Crimp              edge    stone  tris= 28536 vol=  50.9cm3 genus=3/3 OK 13.6s
+H159 Sliver Edge              edge    flow   tris= 22210 vol=  19.8cm3 genus=3/3 OK 3.2s
+H166 Smooth Marble            sloper  dual   tris= 47608 vol=  85.4cm3 genus=3/3 OK 9.2s
+H172 Spline Micro             edge    stone  tris= 25142 vol=  26.2cm3 genus=3/3 OK 9.2s
+H177 Micro Screw-On A         edge    stone  tris= 17162 vol=  20.7cm3 genus=2/2 OK 5.2s

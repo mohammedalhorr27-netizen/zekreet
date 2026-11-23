@@ -1,0 +1,56 @@
+{
+ "tris": 38586,
+ "verts": 19291,
+ "volume": 200663.21778507033,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.5173546137384958e-05,
+ "bbox_min": [
+  -74.97113037109375,
+  -34.99324035644531,
+  0.0
+ ],
+ "bbox_max": [
+  74.9716796875,
+  34.99074935913086,
+  34.1968994140625
+ ],
+ "watertight": true,
+ "raw_tris": 421772,
+ "band": 0.722,
+ "secs": 52.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.93,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.387317507185799e-09,
+   "y": -1.1150802947668126e-08,
+   "zs": 16.10691823899371,
+   "h": 29.60691823899371,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.98492088960817,
+   "y": -1.1664534218595293,
+   "h": 30.943396226415093
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H078_WideSlopingEdge_V2.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 17840,
+ "verts": 8918,
+ "volume": 149378.1467031855,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.096114614786241e-05,
+ "bbox_min": [
+  -43.33333969116211,
+  -43.33320999145508,
+  0.0
+ ],
+ "bbox_max": [
+  54.62612533569336,
+  83.32351684570312,
+  42.5560417175293
+ ],
+ "watertight": true,
+ "raw_tris": 369018,
+ "band": 0.308,
+ "secs": 18.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.89,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.0058250453856914,
+   "y": 1.0058250453856914,
+   "zs": 20.0,
+   "h": 35.80188679245283,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 39.01081794143056,
+   "y": -11.662505919962602,
+   "h": 16.9811320754717
+  }
+ ],
+ "kind": "sloper",
+ "theme": "facets",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H089_OffsetCrystalSloper_V2.stl",
+ "ok": true
+}

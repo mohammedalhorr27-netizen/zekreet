@@ -1,0 +1,54 @@
+{
+ "tris": 18790,
+ "verts": 9393,
+ "volume": 14648.406173383477,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.4407912207612425e-05,
+ "bbox_min": [
+  -36.25841522216797,
+  -18.22890853881836,
+  0.0
+ ],
+ "bbox_max": [
+  34.5235481262207,
+  12.9229154586792,
+  17.969467163085938
+ ],
+ "watertight": true,
+ "raw_tris": 70456,
+ "band": 0.607,
+ "secs": 2.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.94,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -19.446773632303913,
+   "y": 0.0,
+   "h": 12.314465408805031
+  },
+  {
+   "t": "screw",
+   "x": 19.446773632303916,
+   "y": 0.0,
+   "h": 11.622641509433961
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H155_AsymmetricalMicro_V4.stl",
+ "ok": true
+}

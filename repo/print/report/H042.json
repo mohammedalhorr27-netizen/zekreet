@@ -1,0 +1,56 @@
+{
+ "tris": 29336,
+ "verts": 14666,
+ "volume": 425441.8883250225,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.7107453062375915e-05,
+ "bbox_min": [
+  -53.29092788696289,
+  -64.89450073242188,
+  0.0
+ ],
+ "bbox_max": [
+  53.3176383972168,
+  64.8556900024414,
+  55.002838134765625
+ ],
+ "watertight": true,
+ "raw_tris": 606730,
+ "band": 0.615,
+ "secs": 32.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.47,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -3.6412473036762094e-09,
+   "zs": 20.0,
+   "h": 52.33647798742138,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -8.909776522517909,
+   "y": -39.01011431173907,
+   "h": 42.672955974842765
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H042_HexagonPinch_V1.stl",
+ "ok": true
+}

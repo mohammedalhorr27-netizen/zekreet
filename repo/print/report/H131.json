@@ -1,0 +1,56 @@
+{
+ "tris": 47744,
+ "verts": 23870,
+ "volume": 118677.20552717448,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.0330591944802984e-05,
+ "bbox_min": [
+  -49.71981430053711,
+  -49.7198600769043,
+  0.0
+ ],
+ "bbox_max": [
+  49.7181510925293,
+  49.72129821777344,
+  29.564594268798828
+ ],
+ "watertight": true,
+ "raw_tris": 317960,
+ "band": 0.631,
+ "secs": 9.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.39,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 14.49056603773585,
+   "h": 27.99056603773585,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -36.46225914699278,
+   "y": -16.57375415772399,
+   "h": 10.18867924528302
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H131_SmoothPebble_V3.stl",
+ "ok": true
+}

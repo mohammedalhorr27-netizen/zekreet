@@ -1,0 +1,56 @@
+{
+ "tris": 31932,
+ "verts": 15964,
+ "volume": 150721.57715793955,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 8.77091753818405e-05,
+ "bbox_min": [
+  -59.897884368896484,
+  -34.99076461791992,
+  0.0
+ ],
+ "bbox_max": [
+  59.9149055480957,
+  34.91789245605469,
+  30.213979721069336
+ ],
+ "watertight": true,
+ "raw_tris": 345340,
+ "band": 0.82,
+ "secs": 38.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.6,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.709854005748639e-09,
+   "y": -1.115078873681341e-08,
+   "zs": 13.232704402515726,
+   "h": 26.732704402515726,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.98492089127575,
+   "y": -1.1664001078663162,
+   "h": 28.226415094339625
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H082_ErodedEdge_V2.stl",
+ "ok": true
+}

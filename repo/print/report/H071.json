@@ -1,0 +1,56 @@
+{
+ "tris": 19176,
+ "verts": 9586,
+ "volume": 359821.5202397607,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.8666108909333677e-05,
+ "bbox_min": [
+  -48.45981979370117,
+  -64.96641540527344,
+  0.0
+ ],
+ "bbox_max": [
+  48.484519958496094,
+  64.90082550048828,
+  59.99495315551758
+ ],
+ "watertight": true,
+ "raw_tris": 560264,
+ "band": 0.557,
+ "secs": 23.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.96,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -4.202883019388537e-08,
+   "zs": 20.0,
+   "h": 56.644654088050316,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 25.90867392964593,
+   "y": -30.341199971469266,
+   "h": 37.43396226415094
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H071_FacetedPinch_V1.stl",
+ "ok": true
+}

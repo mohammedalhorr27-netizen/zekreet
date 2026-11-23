@@ -1,0 +1,56 @@
+{
+ "tris": 70698,
+ "verts": 35347,
+ "volume": 833217.4799750517,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 8.569112065432215e-05,
+ "bbox_min": [
+  -69.85435485839844,
+  -69.92327117919922,
+  0.0
+ ],
+ "bbox_max": [
+  69.8680191040039,
+  69.86470031738281,
+  64.99552917480469
+ ],
+ "watertight": true,
+ "raw_tris": 997234,
+ "band": 0.65,
+ "secs": 54.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.53,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.828163006706745e-09,
+   "y": -2.230157747362682e-08,
+   "zs": 20.0,
+   "h": 61.38679245283019,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.65897651974899,
+   "y": -4.665761966722428,
+   "h": 61.18867924528302
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H009_FlatTopJug_V0.stl",
+ "ok": true
+}

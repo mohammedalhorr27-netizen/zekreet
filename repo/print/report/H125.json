@@ -1,0 +1,56 @@
+{
+ "tris": 25220,
+ "verts": 12608,
+ "volume": 136788.69052555665,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8472518385988504e-05,
+ "bbox_min": [
+  -34.85774230957031,
+  -44.959693908691406,
+  0.0
+ ],
+ "bbox_max": [
+  34.8665657043457,
+  44.862144470214844,
+  34.994266510009766
+ ],
+ "watertight": true,
+ "raw_tris": 280418,
+ "band": 0.818,
+ "secs": 7.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.26,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 3.914081503353373e-09,
+   "y": -1.4336720255414548e-08,
+   "zs": 18.905660377358487,
+   "h": 32.40566037735849,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -24.49253568354076,
+   "y": -31.488125221033975,
+   "h": 22.32075471698113
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 4,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H125_PinchEdge_V3.stl",
+ "ok": true
+}

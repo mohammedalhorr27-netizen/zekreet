@@ -1,0 +1,56 @@
+{
+ "tris": 26436,
+ "verts": 13216,
+ "volume": 152361.24472922322,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.6245714381953662e-05,
+ "bbox_min": [
+  -54.977542877197266,
+  -34.99102020263672,
+  0.0
+ ],
+ "bbox_max": [
+  54.97306442260742,
+  34.9834098815918,
+  36.83713150024414
+ ],
+ "watertight": true,
+ "raw_tris": 327992,
+ "band": 0.717,
+ "secs": 9.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.32,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.150692399842228e-09,
+   "y": -1.115078873681341e-08,
+   "zs": 19.270440251572325,
+   "h": 32.770440251572325,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 34.82020195481314,
+   "y": -19.828453062948824,
+   "h": 21.30817610062893
+  }
+ ],
+ "kind": "sloper",
+ "theme": "block",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H153_35DegreeBlock_V4.stl",
+ "ok": true
+}

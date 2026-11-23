@@ -1,0 +1,23 @@
+# Zekreet Board (زكريت بورد): everything except the app code
+
+The app has its own repository (`zekreet-board-app`). This one holds the rest of the project.
+
+Start with `HANDOFF.md`: what exists, what was decided and what is still open.
+
+| Folder | What's in it |
+| --- | --- |
+| `HANDOFF.md` | Project state, decisions, links to every deck and doc (updated 23 Nov 2026, app 2.5 with the laser) |
+| `app-2.5/` | `Zekreet-Board-2.5.apk` (debug build) and `zekreet-app-2.5-laser.zip` (changes and patches on top of 2.4) |
+| `laser/docs/` | LZRvision build guide and quick start (PDFs), the corrected wiring diagram (`wiring.png`, `diagram.html`) |
+| `laser/firmware/` | Zekreet Laser firmware 2.0.0: `-full.bin` for the first USB flash, the other for updates from the app. Source is in the app repo under `laser/` |
+| `firmware-builds/` | LED controller firmware 1.1.0 (the LED system the laser replaces) |
+| `print-set01-v10/` | Current hold set: Set 01 v10 3MF files by colour and grade, `board.csv`, `shapes.csv`, README with print settings |
+| `repo/` | The hold generator (`holdgen/`), Set 01 v8 STL/3MF and catalogue (`print/`), design handoff (`project/`), older app builds (`app-update/`) |
+| `spray-wall/` | Arabic owner's guide and carpenter drawings (PDF) for the 2.80 × 3.95 m wall, plus the generator that draws them |
+| `artifacts/` | Copies of the decks (investor and hackathon, Arabic and English), the Docs as Markdown, and the web pages |
+| `history/` | Conversation log, the first design brief, and `design-handoff-repo.bundle` (the old git history of `repo/`; restore with `git clone design-handoff-repo.bundle`) |
+| `your-uploads/` | Files Mohammed uploaded: the 2.0 app zip, the 2.4 changes zip, the hackathon PPTX and the voice note |
+
+Not in here: the release signing keystore (stays on the owner's PC) and the frame Rev 3/Rev 4 CAD notes, which live in the claude.ai Project docs (`zekreet/cad/`, `zekreet/docs/frame-rev*.md`).
+
+Nothing in this repository has been tested on the real board, laser or phones unless HANDOFF.md says so.

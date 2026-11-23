@@ -1,0 +1,56 @@
+{
+ "tris": 23484,
+ "verts": 11740,
+ "volume": 107385.49907091788,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.219911969575374e-05,
+ "bbox_min": [
+  -54.856346130371094,
+  -27.48430061340332,
+  0.0
+ ],
+ "bbox_max": [
+  54.87818908691406,
+  27.379314422607422,
+  29.97856903076172
+ ],
+ "watertight": true,
+ "raw_tris": 272336,
+ "band": 0.85,
+ "secs": 10.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.17,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.1506852944148704e-09,
+   "y": -8.7613329924352e-09,
+   "zs": 12.377358490566039,
+   "h": 25.87735849056604,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -38.480438639793675,
+   "y": -10.997293297993856,
+   "h": 24.59119496855346
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H076_IncutCrimp_V2.stl",
+ "ok": true
+}

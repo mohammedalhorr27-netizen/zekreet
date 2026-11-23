@@ -1,0 +1,56 @@
+{
+ "tris": 14862,
+ "verts": 7429,
+ "volume": 569101.6689488266,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 9.113462610748891e-06,
+ "bbox_min": [
+  -72.7602310180664,
+  -59.9426383972168,
+  0.0
+ ],
+ "bbox_max": [
+  72.81791687011719,
+  59.884490966796875,
+  69.989501953125
+ ],
+ "watertight": true,
+ "raw_tris": 799450,
+ "band": 0.507,
+ "secs": 49.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.74,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -7.105427357601002e-15,
+   "zs": 20.0,
+   "h": 66.19182389937107,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -40.01037365484106,
+   "h": 40.0251572327044
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H010_CrystallineJug_V0.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 28712,
+ "verts": 14354,
+ "volume": 1569804.2949227064,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8881878174614378e-05,
+ "bbox_min": [
+  -97.64543151855469,
+  -74.93622589111328,
+  0.0
+ ],
+ "bbox_max": [
+  97.60887908935547,
+  74.8615951538086,
+  99.99727630615234
+ ],
+ "watertight": true,
+ "raw_tris": 1361122,
+ "band": 0.378,
+ "secs": 49.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.44,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 91.11006289308176,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -40.01037365484106,
+   "h": 69.9874213836478
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 3,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H180_TheMonolithMacro_V4.stl",
+ "ok": true
+}

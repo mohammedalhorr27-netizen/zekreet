@@ -1,0 +1,56 @@
+{
+ "tris": 21144,
+ "verts": 10570,
+ "volume": 164556.1971363658,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8954759875794444e-05,
+ "bbox_min": [
+  -23.244186401367188,
+  -64.08959197998047,
+  0.0
+ ],
+ "bbox_max": [
+  23.244741439819336,
+  64.0887451171875,
+  40.00522994995117
+ ],
+ "watertight": true,
+ "raw_tris": 312998,
+ "band": 0.542,
+ "secs": 11.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.06,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 40.125786163522015,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -8.846295043545428,
+   "y": -38.999287217527495,
+   "h": 38.465408805031444
+  }
+ ],
+ "kind": "pinch",
+ "theme": "block",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H117_OffsetTechPinch_V3.stl",
+ "ok": true
+}

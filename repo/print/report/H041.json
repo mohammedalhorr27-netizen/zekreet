@@ -1,0 +1,56 @@
+{
+ "tris": 39958,
+ "verts": 19977,
+ "volume": 309654.7127262787,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.2951693049602442e-05,
+ "bbox_min": [
+  -39.776641845703125,
+  -60.292755126953125,
+  0.0
+ ],
+ "bbox_max": [
+  39.838035583496094,
+  69.48291778564453,
+  54.995967864990234
+ ],
+ "watertight": true,
+ "raw_tris": 505408,
+ "band": 0.673,
+ "secs": 67.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.0,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.288489911030112,
+   "zs": 20.0,
+   "h": 50.11006289308176,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -19.94661138780956,
+   "y": -34.34336940864711,
+   "h": 41.18867924528302
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H041_SwooshPinch_V1.stl",
+ "ok": true
+}

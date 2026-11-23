@@ -1,0 +1,56 @@
+{
+ "tris": 51252,
+ "verts": 25624,
+ "volume": 491398.87135613454,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.4677828807616606e-05,
+ "bbox_min": [
+  -69.68453216552734,
+  -69.75982666015625,
+  0.0
+ ],
+ "bbox_max": [
+  69.68303680419922,
+  69.69293212890625,
+  44.999794006347656
+ ],
+ "watertight": true,
+ "raw_tris": 706132,
+ "band": 0.615,
+ "secs": 106.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.56,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": -2.842170943040401e-14,
+   "zs": 20.0,
+   "h": 42.83647798742138,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 32.56081516892449,
+   "y": -23.257725120660375,
+   "h": 38.83018867924528
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H064_SwirlJug_V1.stl",
+ "ok": true
+}

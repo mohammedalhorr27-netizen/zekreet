@@ -1,0 +1,56 @@
+{
+ "tris": 47216,
+ "verts": 23606,
+ "volume": 493089.11438875826,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.5888225196480693e-05,
+ "bbox_min": [
+  -49.706241607666016,
+  -69.54593658447266,
+  0.0
+ ],
+ "bbox_max": [
+  49.754512786865234,
+  69.52777099609375,
+  65.65796661376953
+ ],
+ "watertight": true,
+ "raw_tris": 665436,
+ "band": 0.583,
+ "secs": 106.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.36,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 62.25471698113208,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -6.645064320188673,
+   "y": -39.448265993715665,
+   "h": 51.20754716981132
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H047_BulbousPinch_V1.stl",
+ "ok": true
+}

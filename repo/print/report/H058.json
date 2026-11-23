@@ -1,0 +1,56 @@
+{
+ "tris": 39350,
+ "verts": 19673,
+ "volume": 709099.5100537227,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.2869593032333574e-05,
+ "bbox_min": [
+  -54.87024688720703,
+  -79.93071746826172,
+  0.0
+ ],
+ "bbox_max": [
+  54.878501892089844,
+  79.86796569824219,
+  59.99720001220703
+ ],
+ "watertight": true,
+ "raw_tris": 825916,
+ "band": 0.665,
+ "secs": 139.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.97,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.1506852944148704e-09,
+   "y": -2.548750899222796e-08,
+   "zs": 20.0,
+   "h": 57.04716981132076,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 36.66032663082447,
+   "y": -15.996062991643903,
+   "h": 54.339622641509436
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H058_TaperedPinch_V1.stl",
+ "ok": true
+}

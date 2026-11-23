@@ -1,0 +1,56 @@
+{
+ "tris": 39090,
+ "verts": 19543,
+ "volume": 485266.6604881531,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.633998072849613e-05,
+ "bbox_min": [
+  -84.28661346435547,
+  -46.00392150878906,
+  0.0
+ ],
+ "bbox_max": [
+  84.33079528808594,
+  45.96907043457031,
+  70.0019760131836
+ ],
+ "watertight": true,
+ "raw_tris": 760396,
+ "band": 0.536,
+ "secs": 76.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.95,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 2.814286659954817,
+   "y": -9.214799272278114,
+   "zs": 20.0,
+   "h": 57.34905660377358,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -30.957153259503073,
+   "y": -30.71599757426037,
+   "h": 56.314465408805034
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H011_WaveJug_V0.stl",
+ "ok": true
+}

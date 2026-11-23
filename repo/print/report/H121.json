@@ -1,0 +1,56 @@
+{
+ "tris": 29124,
+ "verts": 14560,
+ "volume": 94660.22672383623,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.3518139314508207e-05,
+ "bbox_min": [
+  -34.189048767089844,
+  -71.68888854980469,
+  0.0
+ ],
+ "bbox_max": [
+  34.186676025390625,
+  55.741729736328125,
+  33.05989456176758
+ ],
+ "watertight": true,
+ "raw_tris": 277180,
+ "band": 0.569,
+ "secs": 16.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.46,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -7.105427357601002e-15,
+   "y": 0.5163252228895914,
+   "zs": 14.49056603773585,
+   "h": 27.99056603773585,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -7.105427357601002e-15,
+   "y": -39.844691387934745,
+   "h": 19.62264150943396
+  }
+ ],
+ "kind": "sloper",
+ "theme": "flow",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H121_DropletSloper_V3.stl",
+ "ok": true
+}

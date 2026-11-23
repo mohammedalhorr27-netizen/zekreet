@@ -1,0 +1,56 @@
+{
+ "tris": 24774,
+ "verts": 12385,
+ "volume": 186607.30479888569,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.1540239217839033e-05,
+ "bbox_min": [
+  -59.84182357788086,
+  -34.967506408691406,
+  0.0
+ ],
+ "bbox_max": [
+  59.86235046386719,
+  34.864627838134766,
+  34.986759185791016
+ ],
+ "watertight": true,
+ "raw_tris": 366706,
+ "band": 0.827,
+ "secs": 13.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.24,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.709854005748639e-09,
+   "y": -1.115078873681341e-08,
+   "zs": 16.452830188679247,
+   "h": 29.952830188679247,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.98492089127575,
+   "y": -1.1664001078663162,
+   "h": 33.113207547169814
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H096_AngledBlockEdge_V2.stl",
+ "ok": true
+}

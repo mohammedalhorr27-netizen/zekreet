@@ -1,0 +1,56 @@
+{
+ "tris": 29382,
+ "verts": 14689,
+ "volume": 364607.3206351069,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.483163115052431e-05,
+ "bbox_min": [
+  -79.8438491821289,
+  -34.949363708496094,
+  0.0
+ ],
+ "bbox_max": [
+  79.86988067626953,
+  34.87346267700195,
+  59.955772399902344
+ ],
+ "watertight": true,
+ "raw_tris": 676496,
+ "band": 0.744,
+ "secs": 24.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.47,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.946472007664852e-09,
+   "y": -9.331719515613205,
+   "zs": 20.0,
+   "h": 48.59433962264151,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.984920889049036,
+   "y": -10.498184453671008,
+   "h": 53.937106918238996
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H020_NeonTubeJug_V0.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 41390,
+ "verts": 20693,
+ "volume": 264073.15176530194,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.763081065145851e-05,
+ "bbox_min": [
+  -54.696678161621094,
+  -54.73759078979492,
+  0.0
+ ],
+ "bbox_max": [
+  54.69886016845703,
+  54.68735885620117,
+  39.73020553588867
+ ],
+ "watertight": true,
+ "raw_tris": 482140,
+ "band": 0.705,
+ "secs": 55.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.07,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.105427357601002e-15,
+   "y": -7.105427357601002e-15,
+   "zs": 20.0,
+   "h": 37.198113207547166,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -36.5156329581821,
+   "y": -16.43203483118195,
+   "h": 34.867924528301884
+  }
+ ],
+ "kind": "pocket",
+ "theme": "stone",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H093_DownwardPocket_V2.stl",
+ "ok": true
+}

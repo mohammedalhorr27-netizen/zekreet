@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#161514;color:#ece6d9}a{color:#ff6a2e}a:hover{color:#ece6d9}</style>
+</helmet>
+<div style="max-width:1500px;margin:0 auto;padding:28px 20px 60px;font-family:Archivo,'Helvetica Neue',sans-serif;color:#ece6d9;background:#161514">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #2c2a27;padding-bottom:16px">
+    <div>
+      <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:46px;line-height:.9;text-transform:uppercase">ASA hold sets v2<span style="color:#ff5a1f">.</span></h1>
+      <div style="margin-top:8px;font:11px/1.5 'JetBrains Mono',monospace;color:#8d877c;max-width:760px;text-wrap:pretty">Balanced so each grade has 36 holds and each hold grades to its own set at 20°: 5 sets × 36 = 180. Micro-crimps are out, because the sets stop at V4. The two feet and the blocker are now graded hand holds. Same ASA rules: bolt-on only at ≥25 mm center thickness, otherwise screw-on, 3–7° incut and 2.5–3.5 mm lip radius.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;font:600 11px 'JetBrains Mono',monospace;color:#bdb6a8">
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-size:34px;color:#ece6d9">{{ nBolt }}</div>
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-size:34px;color:#ff5a1f">{{ nScrew }}</div>
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-size:34px;color:#ece6d9">{{ nMove }}</div>
+      <div style="font-family:'Big Shoulders Display',sans-serif;font-size:34px;color:#e0a13a">{{ nFlag }}</div>
+      <div>BOLT-ON</div><div>SCREW-ON</div><div>OFF-GRADE</div><div>ACTION</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px;font:10.5px/1.5 'JetBrains Mono',monospace;color:#bdb6a8">
+    <div style="background:#211f1d;padding:10px 12px"><b style="color:#ece6d9">BOLT-ON</b><br>Ø17.5 counterbore · Ø10.5 through<br>Floor 14–20 mm, 1.0×45° chamfer<br>≥6 mm ASA around the bore</div>
+    <div style="background:#211f1d;padding:10px 12px"><b style="color:#ff5a1f">SCREW-ON</b><br>2 holes (3 if &gt;80 mm wide), Ø5.0 through<br>90° countersink to Ø10<br>8 mm wall · ≥10 mm clear of the grip lip</div>
+    <div style="background:#211f1d;padding:10px 12px"><b style="color:#ece6d9">EVERY HOLD</b><br>≥3 mm flat base plate, +2 mm flange<br>≥2 mm internal fillets<br>Printed base-down so layers lie parallel to the wall</div>
+    <div style="background:#211f1d;padding:10px 12px"><b style="color:#ece6d9">EDGE CLASSES</b><br>Jug 40+ · Mini 30–35 · Training 20<br>Adv. crimp 15 · Micro 6–10<br>Incut 3/4/5/6/7° · R 3.5/3.5/3.0/3.0/2.5</div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;align-items:center">
+    <sc-for list="{{ setBtns }}" as="b" hint-placeholder-count="6">
+      <button onClick="{{ b.on }}" style="font:600 12px 'JetBrains Mono',monospace;padding:8px 12px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};cursor:pointer">{{ b.label }}</button>
+    </sc-for>
+    <div style="width:12px"></div>
+    <sc-for list="{{ mountBtns }}" as="b" hint-placeholder-count="3">
+      <button onClick="{{ b.on }}" style="font:600 12px 'JetBrains Mono',monospace;padding:8px 12px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};cursor:pointer">{{ b.label }}</button>
+    </sc-for>
+    <div style="width:12px"></div>
+    <button onClick="{{ toggleFlag }}" style="font:600 12px 'JetBrains Mono',monospace;padding:8px 12px;border:1px solid {{ flagBtn.bd }};background:{{ flagBtn.bg }};color:{{ flagBtn.fg }};cursor:pointer">Needs action only</button>
+    <div style="margin-left:auto;font:11px 'JetBrains Mono',monospace;color:#8d877c">{{ shownLabel }}</div>
+  </div>
+
+  <div style="overflow-x:auto;margin-top:12px">
+    <table style="width:100%;min-width:1180px;border-collapse:collapse;font:11px/1.45 'JetBrains Mono',monospace">
+      <thead>
+        <tr style="text-align:left;color:#8d877c;font-weight:600">
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">Hold</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">Class · W×H×t</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">1 · Mount (ASA parameters)</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">Grip depth</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">2 · Incut / lip R</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733;text-align:center">3 · 0°</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733;text-align:center">20°</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733;text-align:center">40°</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">Set fit</th>
+          <th style="padding:8px 8px;border-bottom:1px solid #3a3733">Action / notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+          <tr style="border-bottom:1px solid #2c2a27;vertical-align:top">
+            <td style="padding:9px 8px;white-space:nowrap"><div style="display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;background:{{ r.hex }};border:1px solid #0006;flex:none"></span><b style="color:#ece6d9">{{ r.id }}</b><span style="background:#ff5a1f;color:#161514;font-weight:700;padding:1px 4px">{{ r.set }}</span></div><div style="font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;margin-top:3px;white-space:normal">{{ r.name }}</div></td>
+            <td style="padding:9px 8px;color:#bdb6a8">{{ r.cls }}<br>{{ r.dims }}</td>
+            <td style="padding:9px 8px;color:#cfc8ba;min-width:220px"><b style="color:{{ r.mountColor }}">{{ r.mount }}</b><br>{{ r.m1 }}<br>{{ r.m2 }}<br>{{ r.m3 }}</td>
+            <td style="padding:9px 8px;white-space:nowrap">{{ r.depthLine }}</td>
+            <td style="padding:9px 8px;white-space:nowrap">{{ r.incutLine }}<br><span style="color:#8d877c">{{ r.lipLine }}</span></td>
+            <td style="padding:9px 8px;text-align:center;font-weight:600">{{ r.g0 }}</td>
+            <td style="padding:9px 8px;text-align:center;font-weight:600;color:#ece6d9;background:#211f1d">{{ r.g20 }}</td>
+            <td style="padding:9px 8px;text-align:center;font-weight:600">{{ r.g40 }}</td>
+            <td style="padding:9px 8px;white-space:nowrap;color:{{ r.fitColor }}">{{ r.fit }}</td>
+            <td style="padding:9px 8px;color:#e0a13a;min-width:220px;text-wrap:pretty">{{ r.flagText }}<div style="color:#8d877c">{{ r.noteText }}</div></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:18px;font:10.5px/1.6 'JetBrains Mono',monospace;color:#8d877c;max-width:900px;text-wrap:pretty">Grade model: 20° is the reference angle. Edges score by depth (40→V0, 32→V1, 20→2.5, 15→3.5). Holds narrower than 100 mm score +0.3, and narrower than 70 mm +0.6. Each degree of incut over 3° takes off 0.1. Slopers score 35/30/25/20/15 mm → V0–V4, pinches 55/50/45/40/32 mm span, and pockets are 3-finger 30/25/20 mm or 2-finger 22/18 mm. 0° is one grade easier, or 1.5 easier for slopers. 40° is 1 to 2.5 grades harder depending on class (+3 for slopers), with each degree of incut over 3° taking off 0.1. Thickness numbers are the catalogue extrude heights. Before printing, check them against the CAD center-section measurement.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;gradeMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;V grade&quot;,&quot;Score&quot;],&quot;default&quot;:&quot;V grade&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { data: [], set: 'All', mount: 'All', flag: false };
+  componentDidMount() {
+    fetch('gallery/asa-sets-v2.json').then(r => r.json()).then(data => this.setState({ data }));
+  }
+  btn(active) { return active ? { bg: '#ff5a1f', fg: '#161514', bd: '#ff5a1f' } : { bg: 'transparent', fg: '#ece6d9', bd: '#3a3733' }; }
+  renderVals() {
+    const { data, set, mount, flag } = this.state;
+    const numeric = (this.props.gradeMode ?? 'V grade') === 'Score';
+    const showNotes = this.props.showNotes ?? true;
+    const f = data.filter(h => (set === 'All' || h.set === set) && (mount === 'All' || h.mount === mount) && (!flag || h.flags.length));
+    const rows = f.map(h => {
+      const m = h.m, bolt = h.mount === 'Bolt-on';
+      const g = h.gc ? (numeric ? h.gc.map(x => x.toFixed(1)) : h.gcV) : ['—', '—', '—'];
+      return {
+        id: h.id, name: h.name, set: h.set, hex: h.hex, cls: h.cls,
+        dims: `${h.W}×${h.H}×${h.t} mm` + (h.tOld !== h.t ? ` (was t${h.tOld})` : ''),
+        mount: h.mount, mountColor: bolt ? '#ece6d9' : '#ff5a1f',
+        m1: bolt ? `CB Ø${m.cbD} × ${m.cbDepth} deep · Ø${m.through} thru` : `${m.holes}× Ø${m.hole} thru · csk ${m.csk}, ${m.cskDepth} deep`,
+        m2: bolt ? `Floor ${m.floor} mm · chamfer ${m.chamfer}` : `${m.edge} mm ASA wall · ${m.gripClear} mm clear of lip`,
+        m3: (bolt ? `${m.bolt} · wall ${m.wall.toFixed(0)} mm` : m.screw) + (m.antiSpin ? ' · +anti-spin, 4 mm flange' : ''),
+        depthLine: h.depth == null ? '—' : (h.oldDepth != null && h.oldDepth !== h.depth ? `${h.oldDepth} → ${h.depth} mm` : `${h.depth} mm`),
+        incutLine: h.incut == null ? '—' : `${h.incut}°` + (h.oldIncut !== h.incut && h.cls !== 'Sloper' ? ` (was ${h.oldIncut}°)` : ''),
+        lipLine: h.lipR == null ? (h.cls === 'Sloper' ? 'R: sloper, exempt' : '') : `R ${h.lipR.toFixed(1)} mm`,
+        g0: g[0], g20: g[1], g40: g[2],
+        fit: h.fit, fitColor: h.fit === 'Fits' ? '#6fae5f' : h.fit === 'Elite' ? '#ff3d7f' : h.fit === '—' ? '#8d877c' : '#e0a13a',
+        flagText: h.flags.join(' · '), noteText: showNotes ? h.notes.join(' · ') : ''
+      };
+    });
+    const mk = (list, key) => list.map(v => ({ label: v, ...this.btn(this.state[key] === v), on: () => this.setState({ [key]: v }) }));
+    return {
+      rows,
+      nBolt: data.filter(h => h.mount === 'Bolt-on').length,
+      nScrew: data.filter(h => h.mount === 'Screw-on').length,
+      nMove: data.filter(h => h.fit !== 'Fits').length,
+      nFlag: data.filter(h => h.flags.length).length,
+      setBtns: mk(['All', 'V0', 'V1', 'V2', 'V3', 'V4'], 'set'),
+      mountBtns: mk(['All', 'Bolt-on', 'Screw-on'], 'mount'),
+      flagBtn: this.btn(flag), toggleFlag: () => this.setState({ flag: !flag }),
+      shownLabel: `${rows.length} of ${data.length} holds`
+    };
+  }
+}
+</script>
+</body>
+</html>

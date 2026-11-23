@@ -1,0 +1,56 @@
+H003 Asymmetrical Jug         edge    block  tris= 26818 vol= 158.1cm3 genus=1/1 OK 18.2s
+H007 Crescent Jug             edge    flow   tris= 39340 vol= 285.2cm3 genus=1/1 OK 73.4s
+H011 Wave Jug                 edge    flow   tris= 37994 vol= 486.7cm3 genus=1/1 OK 64.7s
+H015 Pop-Art Star             edge    dual   tris= 76414 vol= 545.7cm3 genus=1/1 OK 30.3s
+H019 Split-Finger Jug         edge    flow   tris= 44064 vol= 524.8cm3 genus=1/1 OK 85.8s
+H023 Symmetrical Bucket       edge    stone  tris= 73328 vol=1201.8cm3 genus=1/1 OK 151.5s
+H027 Double-Tiered Jug        edge    block  tris= 36078 vol=1297.0cm3 genus=1/1 OK 48.8s
+H031 Shield Jug               edge    dual   tris= 65588 vol= 862.0cm3 genus=1/1 OK 43.2s
+H035 Tapered Swoop            edge    flow   tris= 32544 vol= 324.8cm3 genus=1/1 OK 45.2s
+H039 Sloping Mini-Jug         edge    flow   tris= 33760 vol= 161.8cm3 genus=1/1 OK 24.5s
+H043 V-Pinch                  edge    dual   tris= 36634 vol= 139.9cm3 genus=1/1 OK 13.6s
+H047 Bulbous Pinch            edge    stone  tris= 46146 vol= 494.4cm3 genus=1/1 OK 88.3s
+H051 Deep Two-Finger          edge    stone  tris= 40522 vol= 311.3cm3 genus=1/1 OK 63.6s
+H055 Block Edge               edge    block  tris= 15104 vol= 270.9cm3 genus=1/1 OK 18.4s
+H059 Overhanging Pocket       edge    dual   tris= 56776 vol= 419.3cm3 genus=1/1 OK 25.5s
+H063 Asymmetric Pocket        edge    stone  tris= 49518 vol= 477.3cm3 genus=1/1 OK 92.3s
+H067 Slick-Top Jug            edge    dual   tris= 45066 vol= 355.7cm3 genus=1/1 OK 19.9s
+H071 Faceted Pinch            edge    facets tris= 17860 vol= 360.8cm3 genus=1/1 OK 24.8s
+H075 Training Edge            edge    block  tris= 21848 vol= 143.3cm3 genus=1/1 OK 11.7s
+H079 Rounded Crimp            sloper  flow   tris= 33916 vol= 104.9cm3 genus=1/1 OK 28.2s
+H083 Shallow Two-Finger       pocket  stone  tris= 39530 vol= 167.4cm3 genus=1/1 OK 39.1s
+H087 Incut Pinch Block        edge    block  tris= 26364 vol= 405.5cm3 genus=1/1 OK 20.3s
+H091 Raised Bar Pinch         edge    block  tris= 24316 vol= 322.8cm3 genus=1/1 OK 16.6s
+H095 Pinch-to-Crimp           edge    block  tris= 26262 vol= 157.5cm3 genus=1/1 OK 10.6s
+H099 Continuous Convex        edge    flow   tris= 35368 vol= 138.5cm3 genus=1/1 OK 39.2s
+H103 Blocked Crimp            edge    dual   tris= 42190 vol= 128.3cm3 genus=1/1 OK 11.9s
+H107 Split Crystal            edge    facets tris= 10872 vol= 194.7cm3 genus=1/1 OK 18.6s
+H111 Micro Flat Crimp         edge    block  tris= 18776 vol=  49.2cm3 genus=3/3 OK 4.7s
+H115 Severe Sloper Dome       sloper  stone  tris= 71548 vol= 548.4cm3 genus=1/1 OK 102.8s
+H119 Sloping Two-Finger       pocket  stone  tris= 38842 vol= 159.1cm3 genus=1/1 OK 38.1s
+H123 V-Shaped Crimp           edge    block  tris= 27882 vol=  32.7cm3 genus=2/2 OK 5.2s
+H127 Crystal Cluster Crimp    edge    facets tris= 25946 vol=  76.3cm3 genus=3/3 OK 12.6s
+H131 Smooth Pebble            sloper  dual   tris= 46874 vol= 119.1cm3 genus=1/1 OK 9.9s
+H135 Blocked Pocket           pocket  stone  tris= 40974 vol= 210.6cm3 genus=1/1 OK 45.0s
+H139 Sharp Arete Pinch        pinch   facets tris= 20194 vol= 110.5cm3 genus=1/1 OK 9.3s
+H143 Three-Step Edge          edge    stone  tris= 34538 vol= 118.3cm3 genus=3/3 OK 36.0s
+H147 Razor Sloper             edge    block  tris= 17918 vol=  39.3cm3 genus=3/3 OK 4.6s
+H151 Mono Pocket Edge         pocket  block  tris= 28176 vol= 125.0cm3 genus=1/1 OK 7.8s
+H155 Asymmetrical Micro       edge    facets tris= 17318 vol=  15.0cm3 genus=1/1 OK 2.5s
+Traceback (most recent call last):
+  File "/home/claude/repo/holdgen/build.py", line 115, in main
+    H, M, info = build(h, a.res)
+                 ~~~~~^^^^^^^^^^
+  File "/home/claude/repo/holdgen/build.py", line 26, in build
+    H.place_hardware()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/claude/repo/holdgen/holds.py", line 500, in place_hardware
+    s = self.s = dict(s, so=3 if s['W'] >= 90 else 2, sl=35)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: H159: no valid fixing position
+H159 FAILED H159: no valid fixing position
+H163 3-Finger Geometric       edge    block  tris= 16282 vol=  35.0cm3 genus=2/2 OK 3.3s
+H167 Micro-Pinch              pinch   facets tris= 18832 vol=  50.5cm3 genus=1/1 OK 4.2s
+H171 Slipping Edge            edge    dual   tris= 37606 vol=  45.5cm3 genus=3/3 OK 4.1s
+H175 Screw-On Rail            edge    block  tris= 14844 vol= 141.1cm3 genus=3/3 OK 12.7s
+H179 Screw-On Jib             edge    block  tris= 19972 vol=  31.0cm3 genus=1/1 OK 2.8s

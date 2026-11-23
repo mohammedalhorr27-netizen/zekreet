@@ -1,0 +1,56 @@
+{
+ "tris": 40476,
+ "verts": 20236,
+ "volume": 166635.4687548727,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.3829650621755411e-05,
+ "bbox_min": [
+  -49.656803131103516,
+  -46.7167854309082,
+  0.0
+ ],
+ "bbox_max": [
+  49.67911911010742,
+  46.67570495605469,
+  34.945716857910156
+ ],
+ "watertight": true,
+ "raw_tris": 378220,
+ "band": 0.747,
+ "secs": 40.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.02,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -6.231731563304223,
+   "zs": 17.18867924528302,
+   "h": 30.68867924528302,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.77700997853758,
+   "y": -7.789664454130275,
+   "h": 27.962264150943398
+  }
+ ],
+ "kind": "pocket",
+ "theme": "stone",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H083_ShallowTwoFinger_V2.stl",
+ "ok": true
+}

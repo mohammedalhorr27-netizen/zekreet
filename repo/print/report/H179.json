@@ -1,0 +1,54 @@
+{
+ "tris": 20598,
+ "verts": 10297,
+ "volume": 30500.446521337417,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.4117116665954685e-05,
+ "bbox_min": [
+  -32.47410202026367,
+  -24.793148040771484,
+  0.0
+ ],
+ "bbox_max": [
+  32.47114181518555,
+  19.72129249572754,
+  17.9874210357666
+ ],
+ "watertight": true,
+ "raw_tris": 103686,
+ "band": 0.806,
+ "secs": 2.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.03,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -22.776550085197215,
+   "y": -3.3058368394693325,
+   "h": 15.91194968553459
+  },
+  {
+   "t": "screw",
+   "x": 22.776550085197215,
+   "y": 3.305836839469336,
+   "h": 17.433962264150942
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H179_ScrewOnJib_V4.stl",
+ "ok": true
+}

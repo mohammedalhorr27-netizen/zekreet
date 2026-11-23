@@ -1,0 +1,56 @@
+{
+ "tris": 40864,
+ "verts": 20430,
+ "volume": 268213.6476025555,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.7219191724759724e-05,
+ "bbox_min": [
+  -59.57141876220703,
+  -49.78043746948242,
+  0.0
+ ],
+ "bbox_max": [
+  59.62586212158203,
+  49.726200103759766,
+  45.4599494934082
+ ],
+ "watertight": true,
+ "raw_tris": 494788,
+ "band": 0.67,
+ "secs": 73.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.04,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 42.4874213836478,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -11.933148532976077,
+   "y": -38.175434456281295,
+   "h": 28.044025157232703
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H052_ThreeFingerPocket_V1.stl",
+ "ok": true
+}

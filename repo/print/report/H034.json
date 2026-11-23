@@ -1,0 +1,56 @@
+{
+ "tris": 18790,
+ "verts": 9393,
+ "volume": 524957.6166010401,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 6.795939778445284e-05,
+ "bbox_min": [
+  -68.28133392333984,
+  -58.80947494506836,
+  0.0
+ ],
+ "bbox_max": [
+  68.32904815673828,
+  50.9659309387207,
+  69.98466491699219
+ ],
+ "watertight": true,
+ "raw_tris": 750216,
+ "band": 0.554,
+ "secs": 27.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.94,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -0.22222222222222143,
+   "zs": 20.0,
+   "h": 67.12264150943396,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -25.085113448439813,
+   "y": -31.388888888888886,
+   "h": 51.660377358490564
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H034_AngularJug_V0.stl",
+ "ok": true
+}

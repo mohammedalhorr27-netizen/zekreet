@@ -1,0 +1,327 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Zekreetboard Holds v7 — Print STL generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15161a;color:#e8e6e1;font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:260px 1fr;height:100vh;overflow:hidden}
+#side{border-right:1px solid #2c2e35;display:flex;flex-direction:column;min-height:0}
+#side h1{font-size:14px;margin:0;padding:14px 14px 4px}#side p{margin:0;padding:0 14px 10px;color:#9a9890;font-size:12px}
+#gf{display:flex;gap:6px;padding:0 14px 10px}#gf button{flex:1}
+#list{overflow:auto;flex:1;padding:0 6px 10px}
+.it{padding:5px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.it:hover{background:#23252c}.it.on{background:#e8742a;color:#15161a}
+.it small{opacity:.65}
+button,select{background:#262830;color:#e8e6e1;border:1px solid #3a3d47;border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer}button:hover{border-color:#e8742a}
+button.p{background:#e8742a;color:#15161a;border-color:#e8742a;font-weight:600}
+#main{display:grid;grid-template-rows:1fr auto;min-width:0;min-height:0}
+#cv{position:relative;min-height:0}#cv canvas{display:block}
+#hud{position:absolute;left:14px;top:12px;font-size:12px;line-height:1.6;pointer-events:none;text-shadow:0 1px 2px #000}
+#hud b{font-size:16px}.ok{color:#7fd17a}.bad{color:#ff6a55}
+#bar{border-top:1px solid #2c2e35;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#msg{color:#9a9890;font-size:12px;flex:1 1 100%}
+</style></head><body>
+<div id="side"><h1>Hold generator v7</h1><p>Solid model → closed mesh. Click a hold to preview.</p>
+<div id="gf"></div><div id="list"></div></div>
+<div id="main"><div id="cv"><div id="hud"></div></div>
+<div id="bar"><label>Mesh detail <select id="res"><option value="1.25">Draft 1.25 mm</option><option value="1" selected>Print 1.0 mm</option><option value="0.8">Fine 0.8 mm</option></select></label>
+<label><input type="checkbox" id="wf"> wireframe</label><button id="dl1" class="p">Download this STL</button><span id="zb" style="display:flex;gap:6px;flex-wrap:wrap"></span><div id="msg"></div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+function rngFrom(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const sstep = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+const mod = (a,b) => ((a % b) + b) % b;
+const up = (th,p=1) => Math.pow(Math.max(0, Math.sin(th)), p);
+const blade = (th,k,phi,p) => Math.pow(Math.abs(Math.cos(k*(th-phi)/2)), p);
+const groove = (d, w) => Math.exp(-((d/w)*(d/w)));
+const harmonics = (u, amp) => [2,3,4,5].map(k => ({ k, a:(amp/k)*(u()*2-1), f:u()*Math.PI*2 }));
+function polyShape(shape, W, H, u){
+  const hw = W/2, hh = H/2, A = n => Array.from({length:n}, (_,i) => i/n*Math.PI*2);
+  const se = (n,e) => A(n).map(a => { const c = Math.cos(a), s = Math.sin(a); return [hw*Math.sign(c)*Math.pow(Math.abs(c),2/e), hh*Math.sign(s)*Math.pow(Math.abs(s),2/e)]; });
+  let p;
+  switch (shape){
+    case 'rect': case 'sq': p = se(64,6); break;
+    case 'hex': p = A(6).map(a => [hw*Math.cos(a), hh*Math.sin(a)*1.155]); break;
+    case 'dia': p = [[0,-hh],[hw,0],[0,hh],[-hw,0]]; break;
+    case 'chev': p = [[-hw,hh],[-hw*0.4,hh],[0,hh*0.4],[hw*0.4,hh],[hw,hh],[0,-hh]]; break;
+    case 'chevu': p = [[-hw,-hh],[0,hh],[hw,-hh],[hw*0.4,-hh],[0,-hh*0.4],[-hw*0.4,-hh]]; break;
+    case 'cres': case 'cresf': { const sg = 0.8, t = 1.1, k = 2/(sg+t), q = [];
+      for (let i=0;i<=24;i++){ const x = -1+i/12; q.push([x*hw, ((sg*x*x - sg/2) - t/2)*k*hh]); }
+      for (let i=24;i>=0;i--){ const x = -1+i/12; q.push([x*hw, ((sg*x*x - sg/2) + t/2)*k*hh]); }
+      p = shape==='cresf' ? q.map(([x,z]) => [x,-z]) : q; break; }
+    case 'tear': p = A(64).map(a => [hw*Math.cos(a)*(0.35+0.65*(Math.sin(a)+1)/2), hh*Math.sin(a)]); break;
+    case 'drop': p = A(64).map(a => [hw*Math.cos(a)*(0.12+0.88*Math.pow((Math.sin(a)+1)/2,0.6)), hh*Math.sin(a)]); break;
+    case 'star': p = A(80).map(a => { const r = 0.74 + 0.26*Math.cos(5*(a-Math.PI/2)); return [hw*r*Math.cos(a), hh*r*Math.sin(a)]; }); break;
+    case 'kid': case 'j': p = A(64).map(a => { const d = Math.atan2(Math.sin(a+Math.PI/2), Math.cos(a+Math.PI/2)); return [hw*Math.cos(a), hh*Math.sin(a) + 0.4*hh*Math.exp(-((d/0.7)**2))]; });
+      if (shape==='j') p = p.map(([x,z]) => [x*(1+0.25*z/hh), z]); break;
+    case 'blob': { const hs = harmonics(u, 0.3); p = A(64).map(a => { let r = 1; for (const q of hs) r += q.a*Math.cos(q.k*a+q.f); return [hw*r*Math.cos(a), hh*r*Math.sin(a)]; }); break; }
+    case 's': p = A(64).map(a => { const x = hw*Math.cos(a); return [x, hh*0.8*Math.sin(a) + 0.2*hh*Math.sin(Math.PI*x/hw)]; }); break;
+    case 't': p = [[-hw,hh],[hw,hh],[hw,hh*0.25],[hw*0.35,hh*0.25],[hw*0.35,-hh],[-hw*0.35,-hh],[-hw*0.35,hh*0.25],[-hw,hh*0.25]]; break;
+    case 'l': p = [[-hw,hh],[-hw*0.1,hh],[-hw*0.1,-hh*0.1],[hw,-hh*0.1],[hw,-hh],[-hw,-hh]]; break;
+    case 'shield': p = [[-hw,hh],[hw,hh],[hw,-hh*0.1],[0,-hh],[-hw,-hh*0.1]]; break;
+    case 'trap': p = [[-hw,hh],[hw,hh],[hw*0.65,-hh],[-hw*0.65,-hh]]; break;
+    case 'para': p = [[-hw*0.6,hh],[hw,hh],[hw*0.6,-hh],[-hw,-hh]]; break;
+    case 'slash': p = [[-hw*0.3,hh],[hw,hh*0.3],[hw*0.3,-hh],[-hw,-hh*0.3]]; break;
+    case 'half': p = Array.from({length:33}, (_,i) => { const a = i/32*Math.PI; return [hw*Math.cos(a), -hh + 2*hh*Math.sin(a)]; }); break;
+    case 'tri': p = [[-hw,-hh],[hw,-hh],[-hw,hh]]; break;
+    case 'teq': p = [[0,hh],[hw,-hh],[-hw,-hh]]; break;
+    default: p = A(64).map(a => [hw*Math.cos(a), hh*Math.sin(a)]);
+  }
+  let A2 = 0, cx = 0, cz = 0;
+  for (let i=0;i<p.length;i++){ const [x1,z1] = p[i], [x2,z2] = p[(i+1)%p.length], c = x1*z2-x2*z1; A2 += c; cx += (x1+x2)*c; cz += (z1+z2)*c; }
+  cx /= 3*A2; cz /= 3*A2;
+  return p.map(([x,z]) => [x-cx, z-cz]);
+}
+
+
+const HOLDS = [{"n":1,"id":"H001","name":"Standard Jug","g":0,"th":"CS","shape":"ell","W":140,"H":90,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":2,"id":"H002","name":"Block Jug","g":0,"th":"DR","shape":"rect","W":130,"H":100,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":3,"id":"H003","name":"Asymmetrical Jug","g":0,"th":"DN","shape":"chev","W":150,"H":80,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":4,"id":"H004","name":"Roof Jug","g":0,"th":"CS","shape":"ell","W":180,"H":120,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":80,"so":0,"sl":0,"anti":false,"fing":2},{"n":5,"id":"H005","name":"Organic Jug","g":0,"th":"ZL","shape":"blob","W":160,"H":140,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":75,"so":0,"sl":0,"anti":false,"fing":2},{"n":6,"id":"H006","name":"Pinch-Jug","g":0,"th":"DN","shape":"rect","W":90,"H":160,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":75,"so":0,"sl":0,"anti":true,"fing":2},{"n":7,"id":"H007","name":"Crescent Jug","g":0,"th":"CS","shape":"cres","W":200,"H":80,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":8,"id":"H008","name":"Inverted Crescent","g":0,"th":"CS","shape":"cresf","W":200,"H":80,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":9,"id":"H009","name":"Flat-Top Jug","g":0,"th":"DT","shape":"sq","W":140,"H":140,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":10,"id":"H010","name":"Crystalline Jug","g":0,"th":"DR","shape":"hex","W":150,"H":120,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":11,"id":"H011","name":"Wave Jug","g":0,"th":"CS","shape":"s","W":170,"H":100,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":12,"id":"H012","name":"Deep Pocket","g":0,"th":"ZL","shape":"ell","W":130,"H":130,"cls":"Jug","mt":"edge","d":41,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":13,"id":"H013","name":"Ergonomic Jug","g":0,"th":"DN","shape":"ell","W":150,"H":110,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":14,"id":"H014","name":"Downclimb Jug","g":0,"th":"CS","shape":"ell","W":160,"H":160,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":80,"so":0,"sl":0,"anti":false,"fing":2},{"n":15,"id":"H015","name":"Pop-Art Star","g":0,"th":"DT","shape":"star","W":180,"H":180,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":16,"id":"H016","name":"Sloping Jug","g":0,"th":"ZL","shape":"tear","W":140,"H":110,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":17,"id":"H017","name":"Undercling Jug","g":0,"th":"DN","shape":"rect","W":150,"H":90,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":18,"id":"H018","name":"Boulder Jug","g":0,"th":"DR","shape":"blob","W":170,"H":150,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":80,"so":0,"sl":0,"anti":false,"fing":2},{"n":19,"id":"H019","name":"Split-Finger Jug","g":0,"th":"CS","shape":"ell","W":140,"H":110,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":20,"id":"H020","name":"Neon Tube Jug","g":0,"th":"DT","shape":"rect","W":160,"H":70,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":true,"fing":2},{"n":21,"id":"H021","name":"Diagonal Swoosh","g":0,"th":"CS","shape":"slash","W":170,"H":90,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":22,"id":"H022","name":"Massive Pinch","g":0,"th":"DN","shape":"rect","W":130,"H":170,"cls":"Jug","mt":"edge","d":41,"inc":3,"r":3.5,"t":85,"so":0,"sl":0,"anti":false,"fing":2},{"n":23,"id":"H023","name":"Symmetrical Bucket","g":0,"th":"ZL","shape":"ell","W":190,"H":130,"cls":"Jug","mt":"edge","d":41,"inc":3,"r":3.5,"t":85,"so":0,"sl":0,"anti":false,"fing":2},{"n":24,"id":"H024","name":"Flake Jug","g":0,"th":"DR","shape":"rect","W":200,"H":70,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":75,"so":0,"sl":0,"anti":true,"fing":2},{"n":25,"id":"H025","name":"Cut Dome Jug","g":0,"th":"DT","shape":"ell","W":150,"H":150,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":26,"id":"H026","name":"Hook Jug","g":0,"th":"CS","shape":"j","W":110,"H":130,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":27,"id":"H027","name":"Double-Tiered Jug","g":0,"th":"DN","shape":"sq","W":150,"H":150,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":80,"so":0,"sl":0,"anti":false,"fing":2},{"n":28,"id":"H028","name":"Coastal Wave","g":0,"th":"ZL","shape":"ell","W":160,"H":110,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":29,"id":"H029","name":"Cornerstone Jug","g":0,"th":"DR","shape":"tri","W":180,"H":180,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":75,"so":0,"sl":0,"anti":false,"fing":2},{"n":30,"id":"H030","name":"Fat Pinch Jug","g":0,"th":"CS","shape":"ell","W":120,"H":150,"cls":"Jug","mt":"edge","d":41,"inc":3,"r":3.5,"t":80,"so":0,"sl":0,"anti":false,"fing":2},{"n":31,"id":"H031","name":"Shield Jug","g":0,"th":"DT","shape":"shield","W":160,"H":160,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":32,"id":"H032","name":"Hex-Rail Jug","g":0,"th":"DN","shape":"hex","W":200,"H":80,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":33,"id":"H033","name":"Porous Jug","g":0,"th":"ZL","shape":"blob","W":150,"H":120,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":34,"id":"H034","name":"Angular Jug","g":0,"th":"DR","shape":"trap","W":140,"H":110,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":35,"id":"H035","name":"Tapered Swoop","g":0,"th":"CS","shape":"tear","W":180,"H":90,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":36,"id":"H036","name":"Platform Jug","g":0,"th":"DT","shape":"rect","W":150,"H":100,"cls":"Jug","mt":"edge","d":40,"inc":3,"r":3.5,"t":70,"so":0,"sl":0,"anti":false,"fing":2},{"n":37,"id":"H037","name":"Standard Mini-Jug","g":1,"th":"ZL","shape":"ell","W":110,"H":80,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":38,"id":"H038","name":"Wide Pinch Block","g":1,"th":"DN","shape":"rect","W":100,"H":150,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":39,"id":"H039","name":"Sloping Mini-Jug","g":1,"th":"CS","shape":"tear","W":120,"H":90,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":40,"id":"H040","name":"Eroded Pinch","g":1,"th":"ZL","shape":"ell","W":90,"H":140,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":41,"id":"H041","name":"Swoosh Pinch","g":1,"th":"CS","shape":"kid","W":80,"H":160,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":42,"id":"H042","name":"Hexagon Pinch","g":1,"th":"DN","shape":"hex","W":110,"H":130,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":43,"id":"H043","name":"V-Pinch","g":1,"th":"DT","shape":"chev","W":130,"H":110,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":44,"id":"H044","name":"Incut Edge","g":1,"th":"DR","shape":"rect","W":130,"H":70,"cls":"Mini-jug","mt":"edge","d":31,"inc":4,"r":3.5,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":45,"id":"H045","name":"Crystal Pinch","g":1,"th":"DR","shape":"dia","W":110,"H":110,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":46,"id":"H046","name":"Offset Mini-Jug","g":1,"th":"CS","shape":"kid","W":120,"H":80,"cls":"Mini-jug","mt":"edge","d":30,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":47,"id":"H047","name":"Bulbous Pinch","g":1,"th":"ZL","shape":"ell","W":100,"H":140,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":65,"so":0,"sl":0,"anti":false,"fing":2},{"n":48,"id":"H048","name":"Skyline Rail","g":1,"th":"DN","shape":"rect","W":190,"H":60,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":49,"id":"H049","name":"Wave Pinch","g":1,"th":"CS","shape":"rect","W":90,"H":150,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":50,"id":"H050","name":"Sand-Dune Sloper","g":1,"th":"ZL","shape":"ell","W":120,"H":160,"cls":"Sloper","mt":"sloper","d":30,"inc":0,"r":null,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":51,"id":"H051","name":"Deep Two-Finger","g":1,"th":"ZL","shape":"ell","W":110,"H":110,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":52,"id":"H052","name":"Three-Finger Pocket","g":1,"th":"ZL","shape":"ell","W":120,"H":100,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":53,"id":"H053","name":"Drip Pinch","g":1,"th":"DT","shape":"drop","W":100,"H":160,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":54,"id":"H054","name":"Wide Wedge","g":1,"th":"DN","shape":"trap","W":140,"H":90,"cls":"Mini-jug","mt":"edge","d":32,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":55,"id":"H055","name":"Block Edge","g":1,"th":"DN","shape":"rect","W":130,"H":80,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":56,"id":"H056","name":"Crimp-to-Jug","g":1,"th":"DR","shape":"ell","W":110,"H":90,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":57,"id":"H057","name":"Flared Pinch","g":1,"th":"CS","shape":"trap","W":90,"H":140,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":58,"id":"H058","name":"Tapered Pinch","g":1,"th":"CS","shape":"rect","W":110,"H":160,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":59,"id":"H059","name":"Overhanging Pocket","g":1,"th":"DT","shape":"ell","W":130,"H":110,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":60,"id":"H060","name":"Crescent Edge","g":1,"th":"CS","shape":"cres","W":150,"H":70,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":61,"id":"H061","name":"Corner Pinch","g":1,"th":"DN","shape":"tri","W":110,"H":110,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":62,"id":"H062","name":"Ribbed Pinch","g":1,"th":"DN","shape":"rect","W":100,"H":150,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":63,"id":"H063","name":"Asymmetric Pocket","g":1,"th":"ZL","shape":"blob","W":130,"H":120,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":64,"id":"H064","name":"Swirl Jug","g":1,"th":"CS","shape":"ell","W":140,"H":140,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":65,"id":"H065","name":"Flat Iron Sloper","g":1,"th":"DR","shape":"teq","W":130,"H":130,"cls":"Sloper","mt":"sloper","d":30,"inc":0,"r":null,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":66,"id":"H066","name":"Asymmetrical Block","g":1,"th":"DR","shape":"para","W":140,"H":80,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":67,"id":"H067","name":"Slick-Top Jug","g":1,"th":"DT","shape":"rect","W":130,"H":90,"cls":"Mini-jug","mt":"edge","d":32,"inc":4,"r":3.5,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":68,"id":"H068","name":"Coral Pinch","g":1,"th":"ZL","shape":"ell","W":90,"H":150,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":69,"id":"H069","name":"Slotted Edge","g":1,"th":"DN","shape":"rect","W":150,"H":70,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":70,"id":"H070","name":"Fluid Sloper","g":1,"th":"CS","shape":"tear","W":160,"H":100,"cls":"Sloper","mt":"sloper","d":30,"inc":0,"r":null,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":71,"id":"H071","name":"Faceted Pinch","g":1,"th":"DR","shape":"hex","W":100,"H":130,"cls":"Mini-jug","mt":"edge","d":35,"inc":4,"r":3.5,"t":60,"so":0,"sl":0,"anti":false,"fing":2},{"n":72,"id":"H072","name":"Cut-out Mini Jug","g":1,"th":"DT","shape":"ell","W":120,"H":90,"cls":"Mini-jug","mt":"edge","d":33,"inc":4,"r":3.5,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":73,"id":"H073","name":"Crystalline Edge","g":2,"th":"DR","shape":"rect","W":120,"H":70,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":74,"id":"H074","name":"Geometric Sloper","g":2,"th":"DN","shape":"hex","W":140,"H":140,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":75,"id":"H075","name":"Training Edge","g":2,"th":"MS","shape":"rect","W":130,"H":60,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":76,"id":"H076","name":"Incut Crimp","g":2,"th":"DN","shape":"rect","W":110,"H":55,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":77,"id":"H077","name":"Intersection Pinch","g":2,"th":"DR","shape":"dia","W":100,"H":140,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":78,"id":"H078","name":"Wide Sloping Edge","g":2,"th":"ZL","shape":"rect","W":150,"H":70,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":37,"so":0,"sl":0,"anti":false,"fing":2},{"n":79,"id":"H079","name":"Rounded Crimp","g":2,"th":"CS","shape":"ell","W":120,"H":60,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":37,"so":0,"sl":0,"anti":false,"fing":2},{"n":80,"id":"H080","name":"Asymmetrical Crimp","g":2,"th":"DR","shape":"dia","W":110,"H":60,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":81,"id":"H081","name":"Low Profile Pinch","g":2,"th":"DT","shape":"rect","W":90,"H":130,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":82,"id":"H082","name":"Eroded Edge","g":2,"th":"ZL","shape":"rect","W":120,"H":70,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":83,"id":"H083","name":"Shallow Two-Finger","g":2,"th":"ZL","shape":"ell","W":100,"H":94,"cls":"Pocket · 3-finger","mt":"pocket","d":20,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":3},{"n":84,"id":"H084","name":"Shallow Mono","g":2,"th":"ZL","shape":"ell","W":80,"H":94,"cls":"Pocket · 3-finger","mt":"pocket","d":20,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":3},{"n":85,"id":"H085","name":"Swoop Edge","g":2,"th":"CS","shape":"cres","W":140,"H":60,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":86,"id":"H086","name":"Sloping Pinch Block","g":2,"th":"DN","shape":"rect","W":90,"H":130,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":87,"id":"H087","name":"Incut Pinch Block","g":2,"th":"DN","shape":"rect","W":90,"H":130,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":88,"id":"H088","name":"Pyramid Sloper","g":2,"th":"DR","shape":"sq","W":150,"H":150,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":89,"id":"H089","name":"Offset Crystal Sloper","g":2,"th":"DR","shape":"tri","W":130,"H":130,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":90,"id":"H090","name":"Strict Neon Crimp","g":2,"th":"DN","shape":"rect","W":110,"H":50,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":91,"id":"H091","name":"Raised Bar Pinch","g":2,"th":"MS","shape":"rect","W":70,"H":150,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":92,"id":"H092","name":"Triple Edge","g":2,"th":"DR","shape":"rect","W":130,"H":110,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":93,"id":"H093","name":"Downward Pocket","g":2,"th":"ZL","shape":"ell","W":110,"H":110,"cls":"Pocket · 3-finger","mt":"pocket","d":20,"inc":3,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":3},{"n":94,"id":"H094","name":"Textured Wedge","g":2,"th":"DT","shape":"trap","W":130,"H":90,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":95,"id":"H095","name":"Pinch-to-Crimp","g":2,"th":"DN","shape":"t","W":100,"H":110,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":96,"id":"H096","name":"Angled Block Edge","g":2,"th":"DN","shape":"rect","W":120,"H":70,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":97,"id":"H097","name":"Smooth Dome Sloper","g":2,"th":"DT","shape":"ell","W":160,"H":160,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":98,"id":"H098","name":"Pocket-Crimp","g":2,"th":"ZL","shape":"rect","W":110,"H":80,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":99,"id":"H099","name":"Continuous Convex","g":2,"th":"CS","shape":"ell","W":130,"H":70,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":100,"id":"H100","name":"Continuous Concave","g":2,"th":"CS","shape":"ell","W":130,"H":70,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":101,"id":"H101","name":"The \"Tooth\" Pinch","g":2,"th":"DR","shape":"dia","W":80,"H":120,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":55,"so":0,"sl":0,"anti":false,"fing":2},{"n":102,"id":"H102","name":"Strict Flat Crimp","g":2,"th":"MS","shape":"rect","W":100,"H":45,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":23,"so":3,"sl":40,"anti":false,"fing":2},{"n":103,"id":"H103","name":"Blocked Crimp","g":2,"th":"DT","shape":"rect","W":120,"H":60,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":104,"id":"H104","name":"Diamond Edge","g":2,"th":"DN","shape":"dia","W":140,"H":60,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":105,"id":"H105","name":"Pitted Sloper","g":2,"th":"ZL","shape":"blob","W":140,"H":120,"cls":"Sloper","mt":"sloper","d":25,"inc":0,"r":null,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":106,"id":"H106","name":"Wave Pinch B","g":2,"th":"CS","shape":"rect","W":80,"H":150,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":50,"so":0,"sl":0,"anti":false,"fing":2},{"n":107,"id":"H107","name":"Split Crystal","g":2,"th":"DR","shape":"rect","W":120,"H":80,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":108,"id":"H108","name":"Slanted Rail","g":2,"th":"DN","shape":"para","W":160,"H":50,"cls":"Training edge","mt":"edge","d":20,"inc":7,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":109,"id":"H109","name":"Sweeping Sloper","g":3,"th":"DT","shape":"kid","W":170,"H":110,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":110,"id":"H110","name":"Micro Incut Crimp","g":3,"th":"MS","shape":"rect","W":90,"H":40,"cls":"Training edge","mt":"edge","d":20,"inc":4,"r":3,"t":23,"so":3,"sl":40,"anti":false,"fing":2},{"n":111,"id":"H111","name":"Micro Flat Crimp","g":3,"th":"MS","shape":"rect","W":90,"H":40,"cls":"Training edge","mt":"edge","d":20,"inc":4,"r":3,"t":23,"so":3,"sl":40,"anti":false,"fing":2},{"n":112,"id":"H112","name":"Slash Edge","g":3,"th":"CS","shape":"slash","W":150,"H":50,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":113,"id":"H113","name":"Shallow Pinch","g":3,"th":"DN","shape":"ell","W":50,"H":130,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":114,"id":"H114","name":"Slick Mono Pocket","g":3,"th":"DT","shape":"ell","W":80,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":22,"inc":3,"r":3,"t":32,"so":0,"sl":0,"anti":false,"fing":2},{"n":115,"id":"H115","name":"Severe Sloper Dome","g":3,"th":"ZL","shape":"ell","W":170,"H":170,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":116,"id":"H116","name":"Razor Edge","g":3,"th":"ZL","shape":"rect","W":110,"H":50,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":117,"id":"H117","name":"Offset Tech Pinch","g":3,"th":"DN","shape":"para","W":50,"H":130,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":118,"id":"H118","name":"Micro Pinch","g":3,"th":"DN","shape":"rect","W":50,"H":110,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":119,"id":"H119","name":"Sloping Two-Finger","g":3,"th":"ZL","shape":"ell","W":100,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":22,"inc":3,"r":3,"t":32,"so":0,"sl":0,"anti":false,"fing":2},{"n":120,"id":"H120","name":"Rounded Micro Crimp","g":3,"th":"CS","shape":"ell","W":90,"H":45,"cls":"Training edge","mt":"edge","d":20,"inc":4,"r":3,"t":23,"so":3,"sl":40,"anti":false,"fing":2},{"n":121,"id":"H121","name":"Droplet Sloper","g":3,"th":"CS","shape":"drop","W":90,"H":130,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":122,"id":"H122","name":"Crimp Block","g":3,"th":"DT","shape":"rect","W":100,"H":50,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":123,"id":"H123","name":"V-Shaped Crimp","g":3,"th":"DN","shape":"chev","W":110,"H":60,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":22,"so":3,"sl":40,"anti":false,"fing":2},{"n":124,"id":"H124","name":"Inverted V-Crimp","g":3,"th":"DN","shape":"chevu","W":110,"H":60,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":22,"so":3,"sl":40,"anti":false,"fing":2},{"n":125,"id":"H125","name":"Pinch Edge","g":3,"th":"MS","shape":"rect","W":70,"H":90,"cls":"Training edge","mt":"edge","d":20,"inc":4,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":126,"id":"H126","name":"Sloping Rail","g":3,"th":"ZL","shape":"rect","W":160,"H":60,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":32,"so":0,"sl":0,"anti":false,"fing":2},{"n":127,"id":"H127","name":"Crystal Cluster Crimp","g":3,"th":"DR","shape":"blob","W":100,"H":70,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":128,"id":"H128","name":"Thumb-Catch Crimp","g":3,"th":"DN","shape":"l","W":100,"H":70,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":22,"so":3,"sl":40,"anti":false,"fing":2},{"n":129,"id":"H129","name":"Crescent Sloper","g":3,"th":"DT","shape":"cres","W":160,"H":90,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":130,"id":"H130","name":"Strict Two-Finger","g":3,"th":"MS","shape":"rect","W":70,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":22,"inc":3,"r":3,"t":32,"so":0,"sl":0,"anti":false,"fing":2},{"n":131,"id":"H131","name":"Smooth Pebble","g":3,"th":"DT","shape":"ell","W":100,"H":100,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":32,"so":0,"sl":0,"anti":false,"fing":2},{"n":132,"id":"H132","name":"Fossil Edge","g":3,"th":"ZL","shape":"ell","W":110,"H":60,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":22,"so":3,"sl":40,"anti":false,"fing":2},{"n":133,"id":"H133","name":"Arrowhead Pinch","g":3,"th":"DN","shape":"drop","W":50,"H":130,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":134,"id":"H134","name":"Diagonal Razor","g":3,"th":"DN","shape":"rect","W":130,"H":45,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":135,"id":"H135","name":"Blocked Pocket","g":3,"th":"ZL","shape":"ell","W":110,"H":100,"cls":"Pocket · 2-finger","mt":"pocket","d":22,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":136,"id":"H136","name":"Flowing Edge","g":3,"th":"CS","shape":"s","W":120,"H":55,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":22,"so":3,"sl":40,"anti":false,"fing":2},{"n":137,"id":"H137","name":"Undercut Micro","g":3,"th":"DN","shape":"rect","W":90,"H":40,"cls":"Training edge","mt":"edge","d":20,"inc":4,"r":3,"t":23,"so":3,"sl":40,"anti":false,"fing":2},{"n":138,"id":"H138","name":"Flared Sloper Block","g":3,"th":"ZL","shape":"rect","W":110,"H":70,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":139,"id":"H139","name":"Sharp Arete Pinch","g":3,"th":"DR","shape":"dia","W":50,"H":140,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":140,"id":"H140","name":"Asymmetric Sloper","g":3,"th":"CS","shape":"kid","W":150,"H":90,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":141,"id":"H141","name":"Half-Dome Sloper","g":3,"th":"DT","shape":"half","W":140,"H":70,"cls":"Sloper","mt":"sloper","d":20,"inc":0,"r":null,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":142,"id":"H142","name":"Tilted Crimp","g":3,"th":"DN","shape":"rect","W":100,"H":50,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":20,"so":3,"sl":40,"anti":false,"fing":2},{"n":143,"id":"H143","name":"Three-Step Edge","g":3,"th":"ZL","shape":"rect","W":120,"H":60,"cls":"Advanced crimp","mt":"edge","d":15,"inc":7,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":144,"id":"H144","name":"Narrow Pinch","g":3,"th":"MS","shape":"rect","W":50,"H":120,"cls":"Pinch","mt":"pinch","d":40,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":145,"id":"H145","name":"Razor Incut","g":4,"th":"MS","shape":"rect","W":80,"H":35,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":146,"id":"H146","name":"Razor Flat","g":4,"th":"MS","shape":"rect","W":80,"H":35,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":147,"id":"H147","name":"Razor Sloper","g":4,"th":"MS","shape":"rect","W":90,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":148,"id":"H148","name":"Micro Pinch","g":4,"th":"DT","shape":"rect","W":50,"H":90,"cls":"Pinch","mt":"pinch","d":32,"inc":3,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":149,"id":"H149","name":"90-Degree Corner","g":4,"th":"DN","shape":"tri","W":70,"H":70,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":25,"so":0,"sl":0,"anti":false,"fing":2},{"n":150,"id":"H150","name":"Sloping Pinch","g":4,"th":"DN","shape":"rect","W":50,"H":110,"cls":"Pinch","mt":"pinch","d":32,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":151,"id":"H151","name":"Mono Pocket Edge","g":4,"th":"MS","shape":"rect","W":70,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":18,"inc":3,"r":3,"t":28,"so":0,"sl":0,"anti":false,"fing":2},{"n":152,"id":"H152","name":"Sloping Pocket","g":4,"th":"DT","shape":"ell","W":90,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":18,"inc":3,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":153,"id":"H153","name":"35-Degree Block","g":4,"th":"DN","shape":"rect","W":110,"H":70,"cls":"Sloper","mt":"sloper","d":15,"inc":0,"r":null,"t":40,"so":0,"sl":0,"anti":false,"fing":2},{"n":154,"id":"H154","name":"Sharp Crimp","g":4,"th":"ZL","shape":"rect","W":100,"H":45,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":155,"id":"H155","name":"Asymmetrical Micro","g":4,"th":"DR","shape":"dia","W":80,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":156,"id":"H156","name":"Convex Micro Crimp","g":4,"th":"CS","shape":"ell","W":90,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":157,"id":"H157","name":"Concave Micro Crimp","g":4,"th":"CS","shape":"ell","W":90,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":158,"id":"H158","name":"Blocked Mono","g":4,"th":"DT","shape":"ell","W":70,"H":94,"cls":"Pocket · 2-finger","mt":"pocket","d":18,"inc":3,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":159,"id":"H159","name":"Sliver Edge","g":4,"th":"CS","shape":"cres","W":110,"H":35,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":160,"id":"H160","name":"Thumb-Press Crimp","g":4,"th":"DT","shape":"rect","W":90,"H":60,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":161,"id":"H161","name":"Shallow Dish","g":4,"th":"DT","shape":"ell","W":130,"H":130,"cls":"Sloper","mt":"sloper","d":15,"inc":0,"r":null,"t":27,"so":0,"sl":0,"anti":false,"fing":2},{"n":162,"id":"H162","name":"Inverted Pyramid","g":4,"th":"DN","shape":"trap","W":50,"H":90,"cls":"Pinch","mt":"pinch","d":32,"inc":3,"r":3,"t":40,"so":0,"sl":0,"anti":true,"fing":2},{"n":163,"id":"H163","name":"3-Finger Geometric","g":4,"th":"MS","shape":"rect","W":80,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":164,"id":"H164","name":"Angled Razor","g":4,"th":"DN","shape":"rect","W":90,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":165,"id":"H165","name":"Double-Sloper Block","g":4,"th":"DN","shape":"sq","W":110,"H":110,"cls":"Sloper","mt":"sloper","d":15,"inc":0,"r":null,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":166,"id":"H166","name":"Smooth Marble","g":4,"th":"DT","shape":"ell","W":90,"H":90,"cls":"Sloper","mt":"sloper","d":15,"inc":0,"r":null,"t":27,"so":0,"sl":0,"anti":false,"fing":2},{"n":167,"id":"H167","name":"Micro-Pinch","g":4,"th":"DR","shape":"dia","W":50,"H":100,"cls":"Pinch","mt":"pinch","d":32,"inc":3,"r":3,"t":30,"so":0,"sl":0,"anti":false,"fing":2},{"n":168,"id":"H168","name":"Stepped Razor","g":4,"th":"DN","shape":"rect","W":100,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":169,"id":"H169","name":"Rounded Undercut","g":4,"th":"CS","shape":"rect","W":90,"H":45,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":170,"id":"H170","name":"Pocket-Pinch","g":4,"th":"ZL","shape":"ell","W":50,"H":110,"cls":"Pinch","mt":"pinch","d":32,"inc":3,"r":3,"t":35,"so":0,"sl":0,"anti":false,"fing":2},{"n":171,"id":"H171","name":"Slipping Edge","g":4,"th":"DT","shape":"rect","W":90,"H":45,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":172,"id":"H172","name":"Spline Micro","g":4,"th":"ZL","shape":"s","W":100,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":173,"id":"H173","name":"The \"Credit Card\"","g":4,"th":"MS","shape":"rect","W":110,"H":30,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":174,"id":"H174","name":"Offset 45-Corner","g":4,"th":"DN","shape":"tri","W":80,"H":80,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":175,"id":"H175","name":"Screw-On Rail","g":4,"th":"JF","shape":"rect","W":300,"H":40,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":18,"so":3,"sl":35,"anti":false,"fing":2},{"n":176,"id":"H176","name":"Dual-Tex Blocker","g":4,"th":"JF","shape":"half","W":160,"H":80,"cls":"Sloper","mt":"sloper","d":15,"inc":0,"r":null,"t":45,"so":0,"sl":0,"anti":false,"fing":2},{"n":177,"id":"H177","name":"Micro Screw-On A","g":4,"th":"ZL","shape":"rect","W":70,"H":30,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":178,"id":"H178","name":"Micro Screw-On B","g":4,"th":"ZL","shape":"rect","W":70,"H":30,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":179,"id":"H179","name":"Screw-On Jib","g":4,"th":"DN","shape":"ell","W":66,"H":50,"cls":"Advanced crimp","mt":"edge","d":15,"inc":5,"r":3,"t":18,"so":2,"sl":35,"anti":false,"fing":2},{"n":180,"id":"H180","name":"The Monolith Macro","g":4,"th":"ZX","shape":"hex","W":200,"H":150,"cls":"Advanced crimp","mt":"edge","d":15,"inc":3,"r":3,"t":100,"so":0,"sl":0,"anti":false,"fing":2}];
+const GR = ['V0','V1','V2','V3','V4'];
+const RB = 5.25, RC = 9.5, SRB = 2.75, SRC = 5.5, BOLTS = [35,40,45,50,55,60,65,70,80,90,100];
+
+// ---------- 2-D helpers ----------
+function smoothPoly(p, sp, R){
+  let q = [];
+  for (let i=0;i<p.length;i++){ const a=p[i], b=p[(i+1)%p.length], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/sp));
+    for (let k=0;k<n;k++) q.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); }
+  const it = Math.round(R*R/(0.5*sp*sp));
+  for (let t=0;t<it;t++){ const N=q.length; q = q.map((v,i)=>{ const a=q[(i+N-1)%N], b=q[(i+1)%N]; return [0.25*a[0]+0.5*v[0]+0.25*b[0], 0.25*a[1]+0.5*v[1]+0.25*b[1]]; }); }
+  return q;
+}
+function sdfPoly(q, x, y){
+  let d = 1e9, inside = false;
+  for (let i=0,N=q.length,j=N-1;i<N;j=i++){
+    const ax=q[j][0], ay=q[j][1], bx=q[i][0], by=q[i][1], ex=bx-ax, ey=by-ay;
+    const t = clamp(((x-ax)*ex+(y-ay)*ey)/(ex*ex+ey*ey||1),0,1), dx=x-ax-ex*t, dy=y-ay-ey*t, dd=dx*dx+dy*dy;
+    if (dd<d) d=dd;
+    if ((ay>y)!==(by>y) && x < ax + (y-ay)/(by-ay)*ex) inside = !inside;
+  }
+  d = Math.sqrt(d); return inside ? d : -d;
+}
+function boxBlur(a, nx, ny, r, passes=3){
+  if (r<1) return a; let s = Float32Array.from(a), t = new Float32Array(a.length);
+  for (let p=0;p<passes;p++){
+    for (let j=0;j<ny;j++){ const o=j*nx; let acc=0; for (let k=-r;k<=r;k++) acc+=s[o+clamp(k,0,nx-1)];
+      for (let i=0;i<nx;i++){ t[o+i]=acc/(2*r+1); acc+=s[o+Math.min(nx-1,i+r+1)]-s[o+Math.max(0,i-r)]; } }
+    for (let i=0;i<nx;i++){ let acc=0; for (let k=-r;k<=r;k++) acc+=t[clamp(k,0,ny-1)*nx+i];
+      for (let j=0;j<ny;j++){ s[j*nx+i]=acc/(2*r+1); acc+=t[Math.min(ny-1,j+r+1)*nx+i]-t[Math.max(0,j-r)*nx+i]; } }
+  }
+  return s;
+}
+
+// ---------- solid model: implicit field, inside > 0 ----------
+function model(hd, c){
+  const u = rngFrom(hd.n*7919+311), Hb = hd.t, mt = hd.mt, scr = hd.so > 0;
+  const poly = smoothPoly(polyShape(hd.shape, hd.W, hd.H, u), 2, mt==='pinch' ? 6 : 5);
+  const xs = poly.map(p=>p[0]), ys = poly.map(p=>p[1]), m = 4*c+4;
+  const x0 = Math.min(...xs)-m, y0 = Math.min(...ys)-m, nx = Math.ceil((Math.max(...xs)+m-x0)/c)+1, ny = Math.ceil((Math.max(...ys)+m-y0)/c)+1;
+  const z0 = -0.5*c, nz = Math.ceil((Hb+3*c-z0)/c)+1, NC = nx*ny;
+  const U = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) U[i+nx*j] = sdfPoly(poly, x0+i*c, y0+j*c);
+  let Us = boxBlur(U.map(v=>Math.max(v,0)), nx, ny, Math.round(7/c));
+  let umax = 0, usmax = 0; for (let i=0;i<NC;i++){ umax=Math.max(umax,U[i]); usmax=Math.max(usmax,Us[i]); }
+  const gx = (a,i,j) => (a[Math.min(nx-1,i+1)+nx*j]-a[Math.max(0,i-1)+nx*j])/((Math.min(nx-1,i+1)-Math.max(0,i-1))*c);
+  const gy = (a,i,j) => (a[i+nx*Math.min(ny-1,j+1)]-a[i+nx*Math.max(0,j-1)])/((Math.min(ny-1,j+1)-Math.max(0,j-1))*c);
+  // grip weight: where the outline faces the grip direction
+  const D = hd.d, e0 = mt==='pinch' ? 10 : 8, GW = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const a=gx(U,i,j), b=gy(U,i,j), l=Math.hypot(a,b)||1, nxo=-a/l, nyo=-b/l;
+    GW[i+nx*j] = mt==='pinch' ? sstep(0.45,0.85,Math.abs(nxo)) : sstep(0.3,0.8,nyo); }
+  const GWs = boxBlur(GW, nx, ny, Math.round(4/c));
+  const HS = GWs.map(w => e0 + (Math.min(D,Hb-4)-e0)*w);
+  const und = Array.from({length:3}, () => ({ k:2*Math.PI/(45+60*u()), a:Math.atan2(u()-.5,u()-.5), p:u()*6.28, m:0.5+u() }));
+  const lipR = hd.r, Z = new Float32Array(NC), RR = new Float32Array(NC), TI = new Float32Array(NC), tI = Math.tan(hd.inc*Math.PI/180);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const k=i+nx*j, x=x0+i*c, y=y0+j*c, w=GWs[k];
+    const s = clamp(Us[k]/(0.78*usmax),0,1), dome = 1-Math.pow(1-s,2.2);
+    let z = HS[k] + (Hb-HS[k])*dome;
+    if (mt!=='pocket') for (const q of und) z += 1.1*q.m*Math.sin(q.k*(x*Math.cos(q.a)+y*Math.sin(q.a))+q.p)*s*(1-s)*4;
+    Z[k] = clamp(z, 3, Hb); RR[k] = clamp(3.2 + (lipR-3.2)*w, 2, 8); TI[k] = (mt==='sloper'||mt==='pinch' ? 0 : tI)*w; }
+  const Zs = boxBlur(Z, nx, ny, Math.max(1,Math.round(2/c)), 2); Z.set(Zs);
+  const G = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const a=gx(Z,i,j), b=gy(Z,i,j); G[i+nx*j] = Math.sqrt(1+a*a+b*b); }
+  const bil = (A,x,y) => { const fx=clamp((x-x0)/c,0,nx-1.001), fy=clamp((y-y0)/c,0,ny-1.001), i=fx|0, j=fy|0, tx=fx-i, ty=fy-j, k=i+nx*j;
+    return (A[k]*(1-tx)+A[k+1]*tx)*(1-ty)+(A[k+nx]*(1-tx)+A[k+nx+1]*tx)*ty; };
+  // ----- holes / cavities (outside-positive distance fields) -----
+  const holes = [];
+  const zs = scr ? Math.max(3, Hb-2.5) : Math.min(Hb-11, 20);
+  const rb = scr ? SRB : RB, rc = scr ? SRC : RC;
+  holes.push({ t:'main', R:rc+2 });
+  const ext = (dx,dy) => { let r=0; for (let s=0;s<=200;s+=0.5){ if (sdfPoly(poly,dx*s,dy*s)<0) break; r=s; } return r; };
+  const scrs = [];
+  if (scr){ const n = hd.so-1, ex = [ext(1,0), ext(-1,0)];
+    const side = n>=2 ? [1,-1] : [ex[0]>=ex[1] ? 1 : -1];
+    for (const sg of side){ const r = Math.min(ex[sg>0?0:1]-10.5, 0.6*ex[sg>0?0:1]); if (r >= rc+11) scrs.push([sg*r, 0]); } }
+  else if (hd.anti){ const r = ext(0,-1)-10.5; if (r >= rc+11) scrs.push([0,-r]); }
+  scrs.forEach(([sx,sy]) => holes.push({ t:'scr', x:sx, y:sy, zc:bil(Z,sx,sy)-4, R:SRC+2 }));
+  let pocket = null;
+  if (mt==='pocket'){ const rx = hd.fing*7.5+2, ry = 9, yp = rc+11+ry, zc = bil(Z,0,yp), dep = Math.min(D, zc-8);
+    pocket = { t:'pocket', yp, rx, ry, dep, zc, R:Math.max(rx,ry,dep)+2 }; holes.push(pocket); }
+  const hd_ = (x,y,h,z) => { let d = 1e9;
+    for (const o of holes){
+      if (o.t==='main'){ const r=Math.hypot(x,y); if (r>o.R) continue; d = Math.min(d, Math.max(r-rb, h-zs), Math.max(r-(rc+Math.max(0,h-(z-1.2))), zs-h)); }
+      else if (o.t==='scr'){ const r=Math.hypot(x-o.x,y-o.y); if (r>o.R) continue; d = Math.min(d, r-SRB, Math.max(r-(SRC+Math.max(0,h-(z-1))), o.zc-h)); }
+      else { const q=Math.sqrt((x/o.rx)**2+((y-o.yp)/o.ry)**2+((h-o.zc)/o.dep)**2); d = Math.min(d, (q-1)*Math.min(o.rx,o.ry,o.dep)*0.9); }
+    }
+    return d; };
+  const fv = (Uc,Zc,Gc,HSc,RRc,TIc,h) => { const A = Uc - TIc*Math.max(0,HSc-h), B = (Zc-h)/Gc; let f;
+    if (A<RRc && B<RRc) f = RRc-Math.hypot(RRc-A,RRc-B); else f = Math.min(A,B); return Math.min(f,h); };
+  const F = new Float32Array(nx*ny*nz);
+  for (let k=0;k<nz;k++){ const h = z0+k*c, o = nx*ny*k;
+    for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const q=i+nx*j;
+      let f = fv(U[q],Z[q],G[q],HS[q],RR[q],TI[q],h);
+      if (f > -2*c){ const d = hd_(x0+i*c,y0+j*c,h,Z[q]); if (d<f) f=d; }
+      F[o+q] = f; } }
+  const pt = (x,y,h) => { const z=bil(Z,x,y); let f = fv(bil(U,x,y),z,bil(G,x,y),bil(HS,x,y),bil(RR,x,y),bil(TI,x,y),h); const d=hd_(x,y,h,z); return d<f ? d : f; };
+  return { F, nx, ny, nz, c, x0, y0, z0, pt, info:{ umax, zs, bolt: scr ? null : BOLTS.find(b=>b>=zs+18+6), scrs, pocket:!!pocket } };
+}
+
+// ---------- surface nets + projection ----------
+function mesh(M){
+  const { F, nx, ny, nz, c, x0, y0, z0, pt } = M, cx = nx-1, cy = ny-1, cz = nz-1;
+  const cid = new Int32Array(cx*cy*cz).fill(-1), V = [];
+  const E = [0,1,0,2,0,4,1,3,1,5,2,3,2,6,3,7,4,5,4,6,5,7,6,7], f8 = new Float32Array(8), O = [0,1,nx,nx+1,nx*ny,nx*ny+1,nx*ny+nx,nx*ny+nx+1];
+  for (let k=0;k<cz;k++) for (let j=0;j<cy;j++) for (let i=0;i<cx;i++){
+    const n0 = i+nx*(j+ny*k); let mask = 0;
+    for (let q=0;q<8;q++){ f8[q]=F[n0+O[q]]; if (f8[q]>0) mask|=1<<q; }
+    if (mask===0 || mask===255) continue;
+    let sx=0, sy=0, sz=0, cnt=0;
+    for (let e=0;e<12;e++){ const a=E[2*e], b=E[2*e+1]; if (((mask>>a)&1)===((mask>>b)&1)) continue;
+      const t = f8[a]/(f8[a]-f8[b]); sx += (a&1)+((b&1)-(a&1))*t; sy += ((a>>1)&1)+(((b>>1)&1)-((a>>1)&1))*t; sz += ((a>>2)&1)+(((b>>2)&1)-((a>>2)&1))*t; cnt++; }
+    cid[i+cx*(j+cy*k)] = V.length/3; V.push(x0+(i+sx/cnt)*c, y0+(j+sy/cnt)*c, z0+(k+sz/cnt)*c);
+  }
+  const T = [], C = (i,j,k) => cid[i+cx*(j+cy*k)];
+  const quad = (a,b,c2,d,flip) => { if (flip){ const t=b; b=d; d=t; }
+    const dx=(p,q)=>{const i=p*3,l=q*3; return (V[i]-V[l])**2+(V[i+1]-V[l+1])**2+(V[i+2]-V[l+2])**2;};
+    if (dx(a,c2) <= dx(b,d)) T.push(a,b,c2, a,c2,d); else T.push(a,b,d, b,c2,d); };
+  for (let k=1;k<cz;k++) for (let j=1;j<cy;j++) for (let i=1;i<cx;i++){
+    const n = i+nx*(j+ny*k), a = F[n]>0;
+    if (i<cx && (F[n+1]>0)!==a) quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k),!a);
+    if (j<cy && (F[n+nx]>0)!==a) quad(C(i-1,j,k-1),C(i-1,j,k),C(i,j,k),C(i,j,k-1),!a);
+    if (k<cz && (F[n+nx*ny]>0)!==a) quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k),!a);
+  }
+  // project vertices onto the exact surface; base plane is snapped flat
+  const e = 0.05*c;
+  for (let v=0; v<V.length; v+=3){
+    let x=V[v], y=V[v+1], h=V[v+2];
+    if (h < 0.6*c){ h = 0; }
+    for (let it=0; it<3; it++){
+      const f = pt(x,y,h); if (Math.abs(f) < 1e-4) break;
+      const gx=(pt(x+e,y,h)-pt(x-e,y,h))/(2*e), gy=(pt(x,y+e,h)-pt(x,y-e,h))/(2*e), gz=(pt(x,y,h+e)-pt(x,y,h-e))/(2*e), g2=gx*gx+gy*gy+gz*gz||1;
+      let sx=-f*gx/g2, sy=-f*gy/g2, sz=-f*gz/g2; const l=Math.hypot(sx,sy,sz); if (l>0.6*c){ const k=0.6*c/l; sx*=k; sy*=k; sz*=k; }
+      const nx2=x+sx, ny2=y+sy, nh=h+sz;
+      if (Math.abs(pt(nx2,ny2,nh)) < Math.abs(f)){ x=nx2; y=ny2; h=nh; if (h<0.6*c && h<0) h=0; } else break;
+    }
+    if (h < 0.35*c) h = 0;
+    V[v]=x; V[v+1]=y; V[v+2]=h;
+  }
+  // drop degenerate triangles, check closed manifold + volume
+  const tri = []; 
+  for (let i=0;i<T.length;i+=3){ const a=T[i],b=T[i+1],d=T[i+2]; if (a===b||b===d||a===d) continue;
+    const ax=V[a*3],ay=V[a*3+1],az=V[a*3+2],ux=V[b*3]-ax,uy=V[b*3+1]-ay,uz=V[b*3+2]-az,wx=V[d*3]-ax,wy=V[d*3+1]-ay,wz=V[d*3+2]-az;
+    if (Math.hypot(uy*wz-uz*wy,uz*wx-ux*wz,ux*wy-uy*wx) < 1e-7) continue; tri.push(a,b,d); }
+  const ec = new Map(); const NV = V.length/3; let bad = 0;
+  for (let i=0;i<tri.length;i+=3) for (let q=0;q<3;q++){ const a=tri[i+q], b=tri[i+(q+1)%3], key=a*NV+b; ec.set(key,(ec.get(key)||0)+1); }
+  for (const [key,n] of ec){ const a=Math.floor(key/NV), b=key-a*NV; if (n!==1 || ec.get(b*NV+a)!==1) bad++; }
+  let vol=0, mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+  for (let i=0;i<tri.length;i+=3){ const a=tri[i]*3,b=tri[i+1]*3,d=tri[i+2]*3;
+    vol += (V[a]*(V[b+1]*V[d+2]-V[b+2]*V[d+1]) - V[a+1]*(V[b]*V[d+2]-V[b+2]*V[d]) + V[a+2]*(V[b]*V[d+1]-V[b+1]*V[d]))/6; }
+  for (let i=0;i<V.length;i+=3) for (let q=0;q<3;q++){ mn[q]=Math.min(mn[q],V[i+q]); mx[q]=Math.max(mx[q],V[i+q]); }
+  return { V:Float32Array.from(V), tri:Uint32Array.from(tri), bad, vol, dims:mx.map((v,i)=>v-mn[i]), minZ:mn[2] };
+}
+function stl(r, name){
+  const n = r.tri.length/3, buf = new ArrayBuffer(84+n*50), dv = new DataView(buf);
+  new TextEncoder().encodeInto(('Zekreetboard '+name).slice(0,79), new Uint8Array(buf,0,80)); dv.setUint32(80,n,true);
+  const V=r.V; let o=84;
+  for (let i=0;i<n;i++){ const a=r.tri[i*3]*3,b=r.tri[i*3+1]*3,d=r.tri[i*3+2]*3;
+    const ux=V[b]-V[a],uy=V[b+1]-V[a+1],uz=V[b+2]-V[a+2],wx=V[d]-V[a],wy=V[d+1]-V[a+1],wz=V[d+2]-V[a+2];
+    let nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx; const l=Math.hypot(nx,ny,nz)||1; nx/=l; ny/=l; nz/=l;
+    dv.setFloat32(o,nx,true); dv.setFloat32(o+4,ny,true); dv.setFloat32(o+8,nz,true); o+=12;
+    for (const p of [a,b,d]){ dv.setFloat32(o,V[p],true); dv.setFloat32(o+4,V[p+1],true); dv.setFloat32(o+8,V[p+2],true); o+=12; }
+    dv.setUint16(o,0,true); o+=2; }
+  return new Uint8Array(buf);
+}
+const stlName = h => h.id+'_'+h.name.replace(/[^A-Za-z0-9]+/g,'')+'_'+GR[h.g]+'.stl';
+const res = () => +document.getElementById('res').value;
+function make(h){ const M = model(h, res()), r = mesh(M); r.info = M.info; return r; }
+
+// ---------- zip (store) ----------
+const CT = (()=>{ const t=new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc = b => { let c=~0; for (let i=0;i<b.length;i++) c = CT[(c^b[i])&255]^(c>>>8); return ~c>>>0; };
+function zip(files){
+  const parts=[], cen=[]; let off=0; const enc=new TextEncoder(), d=new Date(), dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate()), tm=(d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1);
+  for (const f of files){ const nm=enc.encode(f.name), data=f.data, cr=crc(data), lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(10,tm,true); lh.setUint16(12,dt,true); lh.setUint32(14,cr,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nm.length,true);
+    parts.push(lh,nm,data);
+    const ch=new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(12,tm,true); ch.setUint16(14,dt,true); ch.setUint32(16,cr,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nm.length,true); ch.setUint32(42,off,true);
+    cen.push(ch,nm); off += 30+nm.length+data.length; }
+  let cs=0; cen.forEach(p=>cs+=p.byteLength||p.length);
+  const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e],{type:'application/zip'});
+}
+const save = (blob, name) => { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000); };
+const $ = id => document.getElementById(id), msg = s => $('msg').textContent = s, tick = () => new Promise(r=>setTimeout(r,0));
+const csvRow = h => [h.id,h.name,GR[h.g],h.cls,Math.round(h.W)+'x'+Math.round(h.H),h.t,h.d,h.inc,h.r,h.so?('screw-on x'+h.so):('M10 bolt '+(h.bolt||'')+'mm'),h.anti?'anti-spin screw':''].map(v=>'"'+v+'"').join(',');
+const README = g => `ZEKREETBOARD · Set 01 · ${GR[g]} · v7 print files
+
+UNITS: millimetres. Z-up, flat base on the print bed. DO NOT RESCALE.
+Orientation: base (wall side) down, grip lip toward +Y. No supports needed (max overhang ~3 deg incut).
+Material: ASA (or PETG). 0.2 mm layers, 0.4 mm nozzle, 4-5 walls, 5+ top/bottom layers.
+Infill: gyroid or cubic 25-40 % (60+ % for jugs over 70 mm tall and all pinches).
+Bolt hole 10.5 mm clearance (M10), counterbore 19 mm for the head; screw-on holds use 5.5 mm pilot holes.
+Every STL is a closed (watertight) solid, checked automatically at export. See holds.csv for the per-hold bolt length.`;
+
+// ---------- UI + preview ----------
+let cur = HOLDS[0], last = null, mdl = null;
+const cv = $('cv'); let R = null; try { R = new THREE.WebGLRenderer({ antialias:true }); R.setPixelRatio(devicePixelRatio); cv.appendChild(R.domElement); } catch(e){ cv.insertAdjacentHTML('beforeend','<div style="padding:60px 20px;color:#9a9890">3D preview unavailable (no WebGL). Export still works.</div>'); }
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15161a);
+const cam = new THREE.PerspectiveCamera(35,1,1,3000), ctl = R ? new OrbitControls(cam, R.domElement) : { update(){}, target:new THREE.Vector3() };
+scene.add(new THREE.HemisphereLight(0xffffff,0x303040,1.1)); const dl = new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(200,-300,500); scene.add(dl);
+const mat = new THREE.MeshStandardMaterial({ color:0xd8a070, roughness:.55, metalness:0 });
+const size = () => { if (!R) return; const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }; addEventListener('resize',size); size();
+(function loop(){ requestAnimationFrame(loop); if (!R) return; ctl.update(); R.render(scene,cam); })();
+function show(h){
+  cur = h; document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on', e.dataset.n==h.n));
+  msg('Building '+h.id+'…'); setTimeout(()=>{
+    const t0 = performance.now(); last = make(h);
+    if (mdl){ scene.remove(mdl); mdl.geometry.dispose(); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(last.V,3)); g.setIndex(new THREE.BufferAttribute(last.tri,1)); g.computeVertexNormals();
+    mdl = new THREE.Mesh(g, mat); mat.wireframe = $('wf').checked; scene.add(mdl);
+    g.computeBoundingBox(); const b=g.boundingBox, ctr=b.getCenter(new THREE.Vector3()), s=b.getSize(new THREE.Vector3()), dist=Math.max(s.x,s.y,s.z)*3.2;
+    ctl.target.copy(ctr); cam.up.set(0,0,1); cam.position.set(ctr.x+dist*.35, ctr.y-dist*.75, ctr.z+dist*.6); cam.lookAt(ctr);
+    const ok = last.bad===0 && last.vol>0, tris = last.tri.length/3;
+    $('hud').innerHTML = `<b>${h.id} · ${h.name}</b><br>${GR[h.g]} · ${h.cls}<br>${last.dims.map(v=>v.toFixed(1)).join(' × ')} mm (W × H × height)<br>${(tris/1000).toFixed(0)}k triangles · ${(tris*50/1e6).toFixed(1)} MB · volume ${(last.vol/1000).toFixed(0)} cm³<br>` +
+      `<span class="${ok?'ok':'bad'}">${ok?'✓ closed watertight solid':'✗ '+last.bad+' open/non-manifold edges'}</span> · ${last.minZ===0?'✓ flat base':'base z='+last.minZ.toFixed(2)}<br>` + (h.so ? `screw-on, ${h.sl} mm screws` : `M10 × ${last.info.bolt} mm bolt`);
+    msg('Built in '+Math.round(performance.now()-t0)+' ms. Drag to orbit, scroll to zoom.');
+  },30);
+}
+$('wf').onchange = () => mat.wireframe = $('wf').checked;
+HOLDS.forEach(h => { const d=document.createElement('div'); d.className='it'; d.dataset.n=h.n; d.innerHTML=`<span>${h.id} ${h.name}</span><small>${GR[h.g]}</small>`; d.onclick=()=>show(h); $('list').appendChild(d); });
+$('dl1').onclick = () => { if (last) save(new Blob([stl(last, cur.id)]), stlName(cur)); };
+async function grade(g){
+  const hs = HOLDS.filter(h=>h.g===g), files = [], rep = []; let badN = 0;
+  for (const h of hs){ msg(`${GR[g]}: building ${h.id} (${files.length+1}/${hs.length})…`); await tick(); const r = make(h);
+    if (r.bad || r.vol<=0){ badN++; rep.push(h.id+' NOT CLOSED ('+r.bad+')'); }
+    h.bolt = r.info.bolt; files.push({ name:stlName(h), data:stl(r,h.id) }); }
+  files.push({ name:'holds.csv', data:new TextEncoder().encode('id,name,grade,class,footprint,height_mm,grip_depth_mm,incut_deg,lip_radius_mm,fixing,notes\n'+hs.map(csvRow).join('\n')) });
+  files.push({ name:'README.txt', data:new TextEncoder().encode(README(g)) });
+  msg(`${GR[g]}: zipping…`); await tick(); save(zip(files), `zekreetboard_set01_v7_${GR[g]}.zip`);
+  msg(`${GR[g]}: ${hs.length} STLs downloaded` + (badN ? ' — WARNING: '+rep.join(', ') : ' — all closed solids ✓'));
+}
+GR.forEach((n,g) => { const b=document.createElement('button'); b.textContent='ZIP '+n+' (36)'; b.onclick=()=>grade(g); $('zb').appendChild(b); });
+window.__t = { HOLDS, make, stl, show };
+show(HOLDS[0]);
+</script></body></html>

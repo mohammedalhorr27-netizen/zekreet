@@ -1,0 +1,56 @@
+{
+ "tris": 37632,
+ "verts": 18814,
+ "volume": 138765.74834749917,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.048455382789354e-05,
+ "bbox_min": [
+  -62.2287712097168,
+  -66.38872528076172,
+  0.0
+ ],
+ "bbox_max": [
+  62.24967956542969,
+  40.085601806640625,
+  49.978004455566406
+ ],
+ "watertight": true,
+ "raw_tris": 438686,
+ "band": 0.428,
+ "secs": 18.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.88,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 4.1502925388639795,
+   "y": -29.110456129041374,
+   "zs": 15.849056603773583,
+   "h": 29.349056603773583,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -26.976901502615924,
+   "y": -4.241771355500283,
+   "h": 39.73584905660377
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H043_VPinch_V1.stl",
+ "ok": true
+}

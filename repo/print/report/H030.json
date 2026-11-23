@@ -1,0 +1,56 @@
+{
+ "tris": 49396,
+ "verts": 24696,
+ "volume": 798961.0926569389,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.1006490513705288e-05,
+ "bbox_min": [
+  -59.68796157836914,
+  -74.60230255126953,
+  0.0
+ ],
+ "bbox_max": [
+  59.73472213745117,
+  74.58198547363281,
+  79.99928283691406
+ ],
+ "watertight": true,
+ "raw_tris": 911146,
+ "band": 0.542,
+ "secs": 89.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.47,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 75.4622641509434,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 39.8932227853202,
+   "y": -2.4897028664422294,
+   "h": 76.0754716981132
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H030_FatPinchJug_V0.stl",
+ "ok": true
+}

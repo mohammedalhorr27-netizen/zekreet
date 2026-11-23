@@ -1,0 +1,56 @@
+{
+ "tris": 42728,
+ "verts": 21362,
+ "volume": 399301.4734131273,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.33654647199638e-05,
+ "bbox_min": [
+  -44.726898193359375,
+  -69.56620788574219,
+  0.0
+ ],
+ "bbox_max": [
+  44.78443145751953,
+  69.53651428222656,
+  60.70024490356445
+ ],
+ "watertight": true,
+ "raw_tris": 590142,
+ "band": 0.613,
+ "secs": 96.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.14,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -1.4210854715202004e-14,
+   "zs": 20.0,
+   "h": 57.4496855345912,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -14.951394720424503,
+   "y": -37.12520932950717,
+   "h": 47.49685534591195
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H040_ErodedPinch_V1.stl",
+ "ok": true
+}

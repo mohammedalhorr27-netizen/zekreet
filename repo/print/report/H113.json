@@ -1,0 +1,56 @@
+{
+ "tris": 27136,
+ "verts": 13566,
+ "volume": 143557.17328371882,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.7484244290945336e-05,
+ "bbox_min": [
+  -23.978559494018555,
+  -62.801570892333984,
+  0.0
+ ],
+ "bbox_max": [
+  23.98076057434082,
+  62.79947280883789,
+  35.004661560058594
+ ],
+ "watertight": true,
+ "raw_tris": 280644,
+ "band": 0.58,
+ "secs": 7.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.36,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 7.105427357601002e-15,
+   "zs": 20.0,
+   "h": 35.075471698113205,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -40.40017393610606,
+   "h": 33.35849056603774
+  }
+ ],
+ "kind": "pinch",
+ "theme": "block",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H113_ShallowPinch_V3.stl",
+ "ok": true
+}

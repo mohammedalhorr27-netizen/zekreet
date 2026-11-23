@@ -1,0 +1,181 @@
+position_no,led_no,grid,x_mm,y_mm,led_y_mm,hold_id,hold_name,grade,class,mount,fixing,led_string
+1,1,A1,120,160,70,H061,"Corner Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+2,2,A2,120,360,270,H105,"Pitted Sloper",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+3,3,A3,120,560,470,H056,"Crimp-to-Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+4,4,A4,120,760,670,H122,"Crimp Block",V3,Advanced crimp,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+5,5,A5,120,960,870,H018,"Boulder Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+6,6,A6,120,1160,1070,H160,"Thumb-Press Crimp",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S1
+7,7,A7,120,1360,1270,H042,"Hexagon Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+8,8,A8,120,1560,1470,H108,"Slanted Rail",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+9,9,A9,120,1760,1670,H143,"Three-Step Edge",V3,Advanced crimp,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+10,10,A10,120,1960,1870,H104,"Diamond Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+11,11,A11,120,2160,2070,H136,"Flowing Edge",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S1
+12,12,A12,120,2360,2270,H068,"Coral Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+13,13,A13,120,2560,2470,H124,"Inverted V-Crimp",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S1
+14,14,A14,120,2760,2670,H016,"Sloping Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x30 wood screw",S1
+15,15,A15,120,2960,2870,H036,"Platform Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+16,16,B15,320,2960,2870,H021,"Diagonal Swoosh",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+17,17,B14,320,2760,2670,H137,"Undercut Micro",V3,Training edge,Screw-on,"3x 5x40 countersunk wood screw",S1
+18,18,B13,320,2560,2470,H170,"Pocket-Pinch",V4,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+19,19,B12,320,2360,2270,H092,"Triple Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+20,20,B11,320,2160,2070,H029,"Cornerstone Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+21,21,B10,320,1960,1870,H150,"Sloping Pinch",V4,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+22,22,B9,320,1760,1670,H064,"Swirl Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+23,23,B8,320,1560,1470,H115,"Severe Sloper Dome",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+24,24,B7,320,1360,1270,H028,"Coastal Wave",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+25,25,B6,320,1160,1070,H121,"Droplet Sloper",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+26,26,B5,320,960,870,H090,"Strict Neon Crimp",V2,Training edge,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+27,27,B4,320,760,670,H161,"Shallow Dish",V4,Sloper,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+28,28,B3,320,560,470,H099,"Continuous Convex",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+29,29,B2,320,360,270,H055,"Block Edge",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+30,30,B1,320,160,70,H081,"Low Profile Pinch",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+31,31,C1,520,160,70,H072,"Cut-out Mini Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+32,32,C2,520,360,270,H079,"Rounded Crimp",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+33,33,C3,520,560,470,H123,"V-Shaped Crimp",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S1
+34,34,C4,520,760,670,H005,"Organic Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+35,35,C5,520,960,870,H114,"Slick Mono Pocket",V3,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+36,36,C6,520,1160,1070,H038,"Wide Pinch Block",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+37,37,C7,520,1360,1270,H117,"Offset Tech Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+38,38,C8,520,1560,1470,H154,"Sharp Crimp",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S1
+39,39,C9,520,1760,1670,H001,"Standard Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+40,40,C10,520,1960,1870,H128,"Thumb-Catch Crimp",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S1
+41,41,C11,520,2160,2070,H176,"Dual-Tex Blocker",V4,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+42,42,C12,520,2360,2270,H132,"Fossil Edge",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S1
+43,43,C13,520,2560,2470,H088,"Pyramid Sloper",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+44,44,C14,520,2760,2670,H030,"Fat Pinch Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+45,45,C15,520,2960,2870,H035,"Tapered Swoop",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+46,46,D15,720,2960,2870,H004,"Roof Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+47,47,D14,720,2760,2670,H134,"Diagonal Razor",V3,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S1
+48,48,D13,720,2560,2470,H151,"Mono Pocket Edge",V4,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+49,49,D12,720,2360,2270,H022,"Massive Pinch",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S1
+50,50,D11,720,2160,2070,H071,"Faceted Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S1
+51,51,D10,720,1960,1870,H158,"Blocked Mono",V4,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+52,52,D9,720,1760,1670,H120,"Rounded Micro Crimp",V3,Training edge,Screw-on,"3x 5x40 countersunk wood screw",S2
+53,53,D8,720,1560,1470,H097,"Smooth Dome Sloper",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+54,54,D7,720,1360,1270,H175,"Screw-On Rail",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S2
+55,55,D6,720,1160,1070,H014,"Downclimb Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+56,56,D5,720,960,870,H157,"Concave Micro Crimp",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S2
+57,57,D4,720,760,670,H110,"Micro Incut Crimp",V3,Training edge,Screw-on,"3x 5x40 countersunk wood screw",S2
+58,58,D3,720,560,470,H148,"Micro Pinch",V4,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+59,59,D2,720,360,270,H067,"Slick-Top Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+60,60,D1,720,160,70,H098,"Pocket-Crimp",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+61,61,E1,920,160,70,H037,"Standard Mini-Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x30 wood screw",S2
+62,62,E2,920,360,270,H078,"Wide Sloping Edge",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+63,63,E3,920,560,470,H015,"Pop-Art Star",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+64,64,E4,920,760,670,H066,"Asymmetrical Block",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+65,65,E5,920,960,870,H131,"Smooth Pebble",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+66,66,E6,920,1160,1070,H082,"Eroded Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+67,67,E7,920,1360,1270,H118,"Micro Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+68,68,E8,920,1560,1470,H053,"Drip Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+69,69,E9,920,1760,1670,H180,"The Monolith Macro",V4,Advanced crimp,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+70,70,E10,920,1960,1870,H012,"Deep Pocket",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+71,71,E11,920,2160,2070,H173,"The ""Credit Card""",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S2
+72,72,E12,920,2360,2270,H077,"Intersection Pinch",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+73,73,E13,920,2560,2470,H052,"Three-Finger Pocket",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+74,74,E14,920,2760,2670,H076,"Incut Crimp",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+75,75,E15,920,2960,2870,H026,"Hook Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x30 wood screw",S2
+76,76,F15,1120,2960,2870,H003,"Asymmetrical Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+77,77,F14,1120,2760,2670,H126,"Sloping Rail",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+78,78,F13,1120,2560,2470,H172,"Spline Micro",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S2
+79,79,F12,1120,2360,2270,H009,"Flat-Top Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+80,80,F11,1120,2160,2070,H140,"Asymmetric Sloper",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+81,81,F10,1120,1960,1870,H043,"V-Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+82,82,F9,1120,1760,1670,H089,"Offset Crystal Sloper",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+83,83,F8,1120,1560,1470,H025,"Cut Dome Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+84,84,F7,1120,1360,1270,H156,"Convex Micro Crimp",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S2
+85,85,F6,1120,1160,1070,H051,"Deep Two-Finger",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x30 wood screw",S2
+86,86,F5,1120,960,870,H145,"Razor Incut",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S2
+87,87,F4,1120,760,670,H091,"Raised Bar Pinch",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+88,88,F3,1120,560,470,H127,"Crystal Cluster Crimp",V3,Advanced crimp,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+89,89,F2,1120,360,270,H044,"Incut Edge",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+90,90,F1,1120,160,70,H100,"Continuous Concave",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S2
+91,91,G1,1320,160,70,H070,"Fluid Sloper",V1,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+92,92,G2,1320,360,270,H084,"Shallow Mono",V2,Pocket · 3-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+93,93,G3,1320,560,470,H166,"Smooth Marble",V4,Sloper,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+94,94,G4,1320,760,670,H057,"Flared Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+95,95,G5,1320,960,870,H007,"Crescent Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+96,96,G6,1320,1160,1070,H113,"Shallow Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+97,97,G7,1320,1360,1270,H103,"Blocked Crimp",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+98,98,G8,1320,1560,1470,H135,"Blocked Pocket",V3,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+99,99,G9,1320,1760,1670,H177,"Micro Screw-On A",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S2
+100,100,G10,1320,1960,1870,H019,"Split-Finger Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S2
+101,101,G11,1320,2160,2070,H178,"Micro Screw-On B",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S3
+102,102,G12,1320,2360,2270,H039,"Sloping Mini-Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+103,103,G13,1320,2560,2470,H125,"Pinch Edge",V3,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+104,104,G14,1320,2760,2670,H041,"Swoosh Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x30 wood screw",S3
+105,105,G15,1320,2960,2870,H034,"Angular Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+106,106,H15,1520,2960,2870,H017,"Undercling Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+107,107,H14,1520,2760,2670,H155,"Asymmetrical Micro",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S3
+108,108,H13,1520,2560,2470,H020,"Neon Tube Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+109,109,H12,1520,2360,2270,H129,"Crescent Sloper",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+110,110,H11,1520,2160,2070,H080,"Asymmetrical Crimp",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+111,111,H10,1520,1960,1870,H139,"Sharp Arete Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+112,112,H9,1520,1760,1670,H095,"Pinch-to-Crimp",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+113,113,H8,1520,1560,1470,H024,"Flake Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+114,114,H7,1520,1360,1270,H045,"Crystal Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+115,115,H6,1520,1160,1070,H146,"Razor Flat",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S3
+116,116,H5,1520,960,870,H086,"Sloping Pinch Block",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+117,117,H4,1520,760,670,H168,"Stepped Razor",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S3
+118,118,H3,1520,560,470,H085,"Swoop Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+119,119,H2,1520,360,270,H063,"Asymmetric Pocket",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+120,120,H1,1520,160,70,H106,"Wave Pinch B",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+121,121,I1,1720,160,70,H050,"Sand-Dune Sloper",V1,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+122,122,I2,1720,360,270,H083,"Shallow Two-Finger",V2,Pocket · 3-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+123,123,I3,1720,560,470,H065,"Flat Iron Sloper",V1,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+124,124,I4,1720,760,670,H023,"Symmetrical Bucket",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+125,125,I5,1720,960,870,H058,"Tapered Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+126,126,I6,1720,1160,1070,H144,"Narrow Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+127,127,I7,1720,1360,1270,H102,"Strict Flat Crimp",V2,Training edge,Screw-on,"3x 5x40 countersunk wood screw",S3
+128,128,I8,1720,1560,1470,H165,"Double-Sloper Block",V4,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+129,129,I9,1720,1760,1670,H119,"Sloping Two-Finger",V3,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+130,130,I10,1720,1960,1870,H062,"Ribbed Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+131,131,I11,1720,2160,2070,H011,"Wave Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+132,132,I12,1720,2360,2270,H149,"90-Degree Corner",V4,Advanced crimp,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+133,133,I13,1720,2560,2470,H111,"Micro Flat Crimp",V3,Training edge,Screw-on,"3x 5x40 countersunk wood screw",S3
+134,134,I14,1720,2760,2670,H054,"Wide Wedge",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+135,135,I15,1720,2960,2870,H013,"Ergonomic Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+136,136,J15,1920,2960,2870,H027,"Double-Tiered Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+137,137,J14,1920,2760,2670,H169,"Rounded Undercut",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S3
+138,138,J13,1920,2560,2470,H033,"Porous Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+139,139,J12,1920,2360,2270,H162,"Inverted Pyramid",V4,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+140,140,J11,1920,2160,2070,H138,"Flared Sloper Block",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+141,141,J10,1920,1960,1870,H075,"Training Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+142,142,J9,1920,1760,1670,H159,"Sliver Edge",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S3
+143,143,J8,1920,1560,1470,H049,"Wave Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+144,144,J7,1920,1360,1270,H112,"Slash Edge",V3,Advanced crimp,Bolt-on,"M10x40 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+145,145,J6,1920,1160,1070,H008,"Inverted Crescent",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S3
+146,146,J5,1920,960,870,H179,"Screw-On Jib",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S3
+147,147,J4,1920,760,670,H133,"Arrowhead Pinch",V3,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+148,148,J3,1920,560,470,H171,"Slipping Edge",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S3
+149,149,J2,1920,360,270,H048,"Skyline Rail",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+150,150,J1,1920,160,70,H096,"Angled Block Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S3
+151,151,K1,2120,160,70,H059,"Overhanging Pocket",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+152,152,K2,2120,360,270,H074,"Geometric Sloper",V2,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+153,153,K3,2120,560,470,H031,"Shield Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+154,154,K4,2120,760,670,H152,"Sloping Pocket",V4,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+155,155,K5,2120,960,870,H069,"Slotted Edge",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+156,156,K6,2120,1160,1070,H107,"Split Crystal",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+157,157,K7,2120,1360,1270,H167,"Micro-Pinch",V4,Pinch,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+158,158,K8,2120,1560,1470,H141,"Half-Dome Sloper",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+159,159,K9,2120,1760,1670,H010,"Crystalline Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+160,160,K10,2120,1960,1870,H130,"Strict Two-Finger",V3,Pocket · 2-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+161,161,K11,2120,2160,2070,H060,"Crescent Edge",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+162,162,K12,2120,2360,2270,H116,"Razor Edge",V3,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S4
+163,163,K13,2120,2560,2470,H040,"Eroded Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+164,164,K14,2120,2760,2670,H093,"Downward Pocket",V2,Pocket · 3-finger,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+165,165,K15,2120,2960,2870,H002,"Block Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+166,166,L15,2320,2960,2870,H032,"Hex-Rail Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+167,167,L14,2320,2760,2670,H174,"Offset 45-Corner",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S4
+168,168,L13,2320,2560,2470,H073,"Crystalline Edge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+169,169,L12,2320,2360,2270,H153,"35-Degree Block",V4,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+170,170,L11,2320,2160,2070,H094,"Textured Wedge",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+171,171,L10,2320,1960,1870,H163,"3-Finger Geometric",V4,Advanced crimp,Screw-on,"2x 5x35 countersunk wood screw",S4
+172,172,L9,2320,1760,1670,H046,"Offset Mini-Jug",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+173,173,L8,2320,1560,1470,H147,"Razor Sloper",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S4
+174,174,L7,2320,1360,1270,H006,"Pinch-Jug",V0,Jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+175,175,L6,2320,1160,1070,H164,"Angled Razor",V4,Advanced crimp,Screw-on,"3x 5x35 countersunk wood screw",S4
+176,176,L5,2320,960,870,H109,"Sweeping Sloper",V3,Sloper,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+177,177,L4,2320,760,670,H101,"The ""Tooth"" Pinch",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4
+178,178,L3,2320,560,470,H142,"Tilted Crimp",V3,Advanced crimp,Screw-on,"3x 5x40 countersunk wood screw",S4
+179,179,L2,2320,360,270,H047,"Bulbous Pinch",V1,Mini-jug,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x25 wood screw",S4
+180,180,L1,2320,160,70,H087,"Incut Pinch Block",V2,Training edge,Bolt-on,"M10x45 SHCS (ISO 4762, 8.8) + 1x 5x20 wood screw",S4

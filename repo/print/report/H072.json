@@ -1,0 +1,56 @@
+{
+ "tris": 50978,
+ "verts": 25487,
+ "volume": 239920.03401759724,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.553543421158857e-05,
+ "bbox_min": [
+  -59.58256912231445,
+  -44.79952621459961,
+  0.0
+ ],
+ "bbox_max": [
+  59.62760543823242,
+  44.759185791015625,
+  44.99592590332031
+ ],
+ "watertight": true,
+ "raw_tris": 465144,
+ "band": 0.677,
+ "secs": 17.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.55,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 2.1316282072803006e-14,
+   "y": -7.105427357601002e-15,
+   "zs": 20.0,
+   "h": 42.4874213836478,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.77700997853758,
+   "y": -4.481464044867813,
+   "h": 43.14465408805031
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H072_CutoutMiniJug_V1.stl",
+ "ok": true
+}

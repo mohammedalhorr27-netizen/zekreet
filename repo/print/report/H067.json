@@ -1,0 +1,56 @@
+{
+ "tris": 46186,
+ "verts": 23091,
+ "volume": 354456.8939714821,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8634254990908407e-05,
+ "bbox_min": [
+  -64.87666320800781,
+  -44.96546173095703,
+  0.0
+ ],
+ "bbox_max": [
+  64.89305114746094,
+  44.893367767333984,
+  49.9893684387207
+ ],
+ "watertight": true,
+ "raw_tris": 581640,
+ "band": 0.722,
+ "secs": 25.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.31,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.269022717082407e-09,
+   "y": -1.4336734466269263e-08,
+   "zs": 20.0,
+   "h": 47.00943396226415,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 38.988118040360405,
+   "y": -8.998080710713523,
+   "h": 46.18867924528302
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H067_SlickTopJug_V1.stl",
+ "ok": true
+}

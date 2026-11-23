@@ -1,0 +1,56 @@
+{
+ "tris": 7224,
+ "verts": 3610,
+ "volume": 507584.26141228486,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 0.0014232303093254354,
+ "bbox_min": [
+  -99.91924285888672,
+  -34.91122055053711,
+  0.0
+ ],
+ "bbox_max": [
+  99.7935562133789,
+  35.015193939208984,
+  74.98735046386719
+ ],
+ "watertight": true,
+ "raw_tris": 808250,
+ "band": 0.575,
+ "secs": 34.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.36,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.1183061587871634e-08,
+   "y": -9.332062883458082,
+   "zs": 20.0,
+   "h": 58.638364779874216,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.98492088681243,
+   "y": -10.498570742496494,
+   "h": 57.138364779874216
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H024_FlakeJug_V0.stl",
+ "ok": true
+}

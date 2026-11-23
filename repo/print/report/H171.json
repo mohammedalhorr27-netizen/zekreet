@@ -1,0 +1,60 @@
+{
+ "tris": 37848,
+ "verts": 18920,
+ "volume": 45411.33410586463,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 8.119943626890659e-05,
+ "bbox_min": [
+  -44.91132736206055,
+  -22.49323272705078,
+  0.0
+ ],
+ "bbox_max": [
+  44.92904281616211,
+  17.509748458862305,
+  17.983943939208984
+ ],
+ "watertight": true,
+ "raw_tris": 146208,
+ "band": 0.854,
+ "secs": 4.7,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 1.89,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -34.47688092949305,
+   "y": -11.996344017350335,
+   "h": 12.452830188679245
+  },
+  {
+   "t": "screw",
+   "x": 34.47688093955784,
+   "y": 6.747943498558989,
+   "h": 17.71069182389937
+  },
+  {
+   "t": "screw",
+   "x": -2.997989641448079,
+   "y": 8.247486499831734,
+   "h": 17.71069182389937
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H171_SlippingEdge_V4.stl",
+ "ok": true
+}

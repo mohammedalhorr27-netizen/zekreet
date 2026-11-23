@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZEKREETBOARD — Showcase</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  three-d-stage:not(:defined){visibility:hidden}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#161514;color:#ece6d9;font-family:Archivo,"Helvetica Neue",Helvetica,sans-serif}
+  a{color:#ff6a2e}a:hover{color:#ece6d9}
+  .app{display:flex;flex-wrap:wrap;height:100vh}
+  .panel{width:min(380px,100%);height:100vh;display:flex;flex-direction:column;background:#161514;overflow:auto}
+  .stagewrap{flex:1 1 320px;min-width:0;height:100vh;position:relative}
+  three-d-stage{display:block;width:100%;height:100%}
+  header{padding:22px 22px 16px;border-bottom:2px solid #2c2a27}
+  .mark{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:46px;line-height:.86;letter-spacing:.01em;text-transform:uppercase;margin:0}
+  .mark span{color:#ff5a1f}
+  .tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #3a3733;padding:3px 7px;color:#cfc8ba}
+  .tag.hot{background:#ff5a1f;border-color:#ff5a1f;color:#161514;font-weight:600}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .filters{padding:12px 22px 4px;display:flex;flex-direction:column;gap:8px}
+  .lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;color:#8d877c;text-transform:uppercase}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid #3a3733;background:transparent;padding:5px 9px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.04em;cursor:pointer;color:#ece6d9;text-transform:uppercase}
+  .chip:hover{border-color:#ece6d9}
+  .chip[aria-pressed="true"]{background:#ece6d9;color:#161514;border-color:#ece6d9}
+  .sw{width:10px;height:10px;flex:none;border:1px solid #0006}
+  .card{margin:12px 22px;padding:14px 16px;background:#211f1d;font-size:12px;border-left:0}
+  .card h2{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+  .card .blurb{margin-top:6px;color:#bdb6a8;line-height:1.4;text-wrap:pretty}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:11px}
+  .kv span:nth-child(odd){color:#8d877c;text-transform:uppercase;letter-spacing:.05em}
+  .grade{display:inline-block;font:700 11px/1 "JetBrains Mono",monospace;padding:3px 5px;background:#ff5a1f;color:#161514}
+  .btn{margin-top:14px;width:100%;padding:9px;border:1px solid #ece6d9;background:transparent;color:#ece6d9;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .btn:hover{background:#ece6d9;color:#161514}
+  .list{flex:1 0 260px;min-height:260px;overflow:auto;border-top:2px solid #2c2a27}
+  .row{display:grid;grid-template-columns:10px 58px 1fr auto auto;gap:10px;align-items:center;padding:8px 22px;font-size:12px;cursor:pointer;border-bottom:1px solid #24221f}
+  .row:hover{background:#211f1d}
+  .row.sel{background:#2c2a27}
+  .row .fam{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+  .muted{color:#8d877c}
+  .src{margin-top:12px;font-size:11px;color:#bdb6a8}.src summary{cursor:pointer;font:600 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d877c}
+  .src ul{margin:8px 0 0;padding-left:16px;display:grid;gap:6px;line-height:1.4}
+  .tests{margin-top:14px;display:grid;gap:10px}
+  .t{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:11px/1.3 "JetBrains Mono",monospace}
+  .t b{font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .t .sub{color:#8d877c;font-size:10px}
+  .bar{grid-column:1/-1;height:6px;background:#2c2a27;position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0}
+  .bar::after{content:'';position:absolute;left:66.7%;top:-3px;bottom:-3px;width:1px;background:#ece6d9}
+  .fix{margin-top:12px;padding-top:10px;border-top:1px solid #34312d;color:#bdb6a8;line-height:1.45;display:grid;gap:6px;text-wrap:pretty}
+  .fix b{color:#ece6d9}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:#6b655b;pointer-events:none;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header>
+      <h1 class="mark">Zekreet<br>board<span>.</span></h1>
+      <div class="tagline">
+        <span class="tag hot">Showcase / 2 per family</span>
+        <span class="tag"><span id="count">16</span> holds</span>
+        <span class="tag">V0–V4</span>
+        <span class="tag">M10 bolt-on</span>
+        <span class="tag">ASA · FDM</span>
+        <span class="tag">Rated @ 20°</span>
+      </div>
+    </header>
+    <div class="filters">
+      <div class="lbl">View</div><div class="chips"><div class="chips" id="vchips"></div><div class="chips" id="achips"></div></div>
+      <div class="lbl">Grade</div><div class="chips" id="gchips"></div>
+      <div class="lbl">Family</div><div class="chips" id="fchips"></div>
+      <div class="lbl">Print · ASA infill / walls</div><div class="chips"><div class="chips" id="ichips"></div><div class="chips" id="wchips"></div></div>
+    </div>
+    <div class="card" id="detail"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="stagewrap">
+    <three-d-stage name="zekreetboard_showcase" background="#24211e"></three-d-stage>
+    <div class="loading" id="loading">Cutting 16 holds…</div>
+  </div>
+</div>
+<script src="three-d-stage.js"></script>
+<script type="module">
+const stage = document.querySelector('three-d-stage');
+const { THREE } = await stage.ready;
+
+// ---- Mounting standard (mm) ----
+const RB = 5.25, RC = 9.5, PLY = 18;
+const BOLTS = [35,40,45,50,55,60,65,70,80,90,100];
+const SCREWS = [20,25,30,35,40];
+const A_CS = 5.0, A_SS = 2.75;
+const REF_ANGLE = 20;
+const GRADES = ['V0','V1','V2','V3','V4'];
+// ---- Climber model: who uses each grade (see Fit view for sources). Numbers are estimates, not measurements of your users.
+const CLIMBER = [
+  { hang:60,  pull:'0–2',  feet:18, yrs:'First weeks',   grips:'Open-hand jugs and big rails only', foot:'Big positive footholds, toes straight on, ladder moves' },
+  { hang:72,  pull:'1–4',  feet:15, yrs:'1–4 months',    grips:'+ 25–30 mm edges, open hand', foot:'Inside edge on smaller chips, starting to trust feet' },
+  { hang:85,  pull:'3–7',  feet:12, yrs:'3–9 months',    grips:'+ ~23 mm edges in half crimp, deep four-finger pockets', foot:'Outside edge, first backsteps and drop-knees' },
+  { hang:97,  pull:'5–10', feet:10, yrs:'6–18 months',   grips:'+ ~19 mm edges, slopers, tall pinches', foot:'Quiet, precise feet, flagging, first heel hooks' },
+  { hang:110, pull:'8–14', feet:8,  yrs:'1–2+ years',    grips:'+ ~16 mm crimps, three-finger pockets, slopers on overhang', foot:'Heel and toe hooks, cutting feet and re-placing' },
+];
+const TARGET = 0.78, TAX = 0.85;
+const handLoad = deg => 0.25 + 0.45*Math.sin(deg*Math.PI/180);
+function gripF(type, d, incut=0, fingers=4){
+  if (type==='edge') return Math.min(1.6, Math.pow(d/20, 0.6))*(1+0.02*incut);
+  if (type==='pocket') return (fingers/4)*Math.min(1.3, Math.pow(d/20, 0.6))*1.1;
+  if (type==='pinch') return 0.9*Math.min(1.3, Math.sqrt(d/28));
+  if (type==='sloper') return 0.45 + 0.035*d;
+  return 1; }
+const effort = (F, g, deg=REF_ANGLE) => handLoad(deg)/(CLIMBER[g].hang/200*F);
+function depthFor(type, g, incut=0, fingers=4){ let lo=5, hi=80; for (let i=0;i<40;i++){ const m=(lo+hi)/2; if (effort(gripF(type,m,incut,fingers), g) > TARGET) lo=m; else hi=m; } return hi; }
+const GTYPE = { MSH:'edge', FRT:'edge', STR:'edge', SRA:'pinch', BRC:'sloper', RSE:'pocket', CAP:'foot', KRB:'foot' };
+
+const FAM = {
+  MSH:{ name:'Mushroom',    fn:'Jug',    hex:'#ece5d6', rough:.9,  metal:0,   blurb:'Zekreet mushroom rocks: ochre pedestal, a rust-stained erosion notch, then a chalk cap. Three filaments, two swaps. V0 lip is 46 mm deep, a true bucket.' },
+  FRT:{ name:'Film City',   fn:'Rail',   hex:'#1f6d71', rough:.8,  metal:0,   blurb:'Ghost-town battlements: dark-teal plinth, teal ashlar wall with arrow slits under each merlon, a sand cornice, cream crenellations. Every merlon is a hand position.' },
+  STR:{ name:'Strata',      fn:'Edge',   hex:'#7e1732', rough:.85, metal:0,   blurb:'Limestone ledges as a four-colour topo map. Every terrace is a filament swap at its exact layer height, so colour and contour line up.' },
+  SRA:{ name:'Plate',       fn:'Pinch',  hex:'#96461f', rough:.7,  metal:.15, blurb:'Weathering-steel slab: dark mill-scale base, rust body, fresh orange patina on the crown, two rivet heads. Squeeze the two flat faces.' },
+  BRC:{ name:'Barchan',     fn:'Sloper', hex:'#d8a355', rough:.88, metal:0,   blurb:'Crescent dune in three sands: shadowed base, ochre windward back with ripples, sun-bleached crest. Slap the slip face.' },
+  RSE:{ name:'Desert Rose', fn:'Pocket', hex:'#c47d61', rough:.9,  metal:0,   blurb:'Gypsum rosette with three petal tiers. The pocket cuts down into the darker filament, so it reads from the ground. Four-finger at V2, three-finger at V4.' },
+  CAP:{ name:'Cap',         fn:'Foot',   hex:'#ff5a1f', rough:.6,  metal:0,   blurb:'Spray-can cap: black knurled skirt, signal-orange body, a white rim to aim your toe at.' },
+  KRB:{ name:'Kerb',        fn:'Foot',   hex:'#2c2b29', rough:.95, metal:0,   blurb:'Asphalt chip with a road-marking stripe and a yellow kerb crown. Crisp facets, positive top edge.' },
+};
+const MATS = {};
+for (const [k,f] of Object.entries(FAM)){ const m = new THREE.MeshStandardMaterial({ color:f.hex, roughness:f.rough, metalness:f.metal }); m.name = 'zk_' + f.name.toLowerCase().replace(/\s+/g,'_'); MATS[k] = m; }
+// Colour bands = filament swaps at layer heights. Rendered per-pixel from object-space height (crisp, like a real swap); vertex colours ride along for export.
+function bandMat(h){ const f = FAM[h.fam], B = h.P.bands.slice(0,16), ys = new Array(16).fill(1e9), cs = Array.from({length:16}, () => new THREE.Color(0,0,0));
+  B.forEach(([y,c],i) => { ys[i] = i===0 ? -1e9 : y/1000; cs[i] = new THREE.Color(c); });
+  const m = new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:f.rough, metalness:f.metal }); m.name = 'zk_' + f.name.toLowerCase().replace(/\s+/g,'_') + '_banded';
+  m.onBeforeCompile = sh => { sh.uniforms.bY = { value:ys }; sh.uniforms.bC = { value:cs };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLY = position.y;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLY;\nuniform float bY[16];\nuniform vec3 bC[16];')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{ vec3 bc = bC[0]; for (int i=1;i<16;i++){ if (vLY >= bY[i]) bc = bC[i]; } diffuseColor.rgb *= bc; }'); };
+  m.customProgramCacheKey = () => 'zk_band16';
+  return m; }
+const mat = (name, color, roughness, metalness=0) => Object.assign(new THREE.MeshStandardMaterial({ color, roughness, metalness }), { name });
+const M_PLY = mat('birch_ply', '#d9bc90', .78), M_EDGE = mat('ply_edge', '#b8966a', .85), M_TNUT = mat('tnut_hole', '#2a2622', .6), M_BOLT = mat('bolt_m10_black', '#3d3f43', .45, .35);
+
+const PLAN = [
+  { MSH:14, FRT:10, CAP:12 },
+  { MSH:8, FRT:8, STR:12, CAP:8 },
+  { MSH:6, STR:18, RSE:6, KRB:6 },
+  { STR:10, SRA:7, RSE:6, BRC:7, KRB:6 },
+  { STR:12, SRA:7, RSE:6, BRC:5, KRB:6 },
+];
+
+function rngFrom(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const sstep = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+const mod = (a,b) => ((a % b) + b) % b;
+const up = (th,p=1) => Math.pow(Math.max(0, Math.sin(th)), p);
+const blade = (th,k,phi,p) => Math.pow(Math.abs(Math.cos(k*(th-phi)/2)), p);
+const groove = (d, w) => Math.exp(-((d/w)*(d/w)));
+const harmonics = (u, amp) => [2,3,4,5].map(k => ({ k, a:(amp/k)*(u()*2-1), f:u()*Math.PI*2 }));
+
+function rayPoly(poly, th){
+  const dx = Math.cos(th), dz = Math.sin(th); let best = 1e9;
+  for (let i=0;i<poly.length;i++){
+    const [ax,az] = poly[i], [bx,bz] = poly[(i+1)%poly.length], ex = bx-ax, ez = bz-az;
+    const den = dx*ez - dz*ex; if (Math.abs(den) < 1e-9) continue;
+    const r = (ax*ez - az*ex)/den, uu = (ax*dz - az*dx)/den;
+    if (r > 0 && uu >= -1e-6 && uu <= 1+1e-6) best = Math.min(best, r);
+  }
+  return best;
+}
+function footE(P, th){
+  const c = Math.cos(th), s = Math.sin(th);
+  const f = r => Math.pow(Math.abs(r*c/P.ax), P.n) + Math.pow(Math.abs((r*s-P.cz)/P.az), P.n) - 1;
+  let lo = 0, hi = 300;
+  for (let i=0;i<30;i++){ const m=(lo+hi)/2; if (f(m)>0) hi=m; else lo=m; }
+  let k = 1; for (const h of P.harm||[]) k += h.a*Math.cos(h.k*th+h.f);
+  if (P.bite){ const d = mod(th - P.bite.at + Math.PI, Math.PI*2) - Math.PI; k *= 1 - P.bite.b*Math.exp(-((d/P.bite.w)*(d/P.bite.w))); }
+  return lo*k;
+}
+
+// ---- Families: every hold = one clean, radiused grip at the top edge (+z = up the wall),
+// feathered 5–7 mm edges elsewhere, theme carried by outline + low relief off the grip.
+const org = (u, amp, k0, k1, n=4) => { const w = Array.from({length:n}, () => { const f = u()*6.28; return { k:k0+(k1-k0)*u(), c:Math.cos(f), s:Math.sin(f), p:u()*6.28, a:amp*(0.5+0.5*u()) }; });
+  return (x,z) => { let v = 0; for (const o of w) v += o.a*Math.sin(o.k*(x*o.c+z*o.s)+o.p); return v; }; };
+const terr = (h, p, sh) => { const q = h/p, n = Math.floor(q); return p*(n + sstep(1-sh, 1, q-n)); };
+const rip = q => { q = mod(q,1); return q < 0.75 ? sstep(0,0.75,q) : 1 - sstep(0.75,1,q); };
+const bandsEvery = (p, a, b, n=16) => Array.from({length:n}, (_,i) => [i===0 ? -1 : i*p - p*0.5, i%2 ? b : a]);
+
+// ---- Families v2: sculpted forms. Grip stays smooth; texture, terraces and colour bands live off the grip.
+// Structural rules: 10 mm solid seat plate, non-grip edges >= 7-8 mm, every hold large enough for an anti-spin screw.
+function params(fam, g, u){
+  const rr = (a,b) => a + (b-a)*u();
+  const P = { fam, rho:3, t0:0.85, incut:0, smooth:2, W:th=>up(th,1.5) };
+  if (fam==='MSH'){
+    Object.assign(P,{ ax:[68,60,54][g]+rr(-2,3), n:rr(2.3,2.7), cz:rr(3,7), harm:harmonics(u,0.05) });
+    P.az = P.ax*rr(0.66,0.74); P.harm.push({ k:u()<.5?3:5, a:0.05, f:u()*6.28 });
+    const ic = [16,9,6][g]+rr(-0.5,0.5), D = g===0 ? 46+rr(0,2) : depthFor('edge', g, ic)+rr(-0.4,0.4), H = D + rr(7,10), sd = [9,7,5][g], sz = P.cz + P.az*0.5, srx = P.ax*0.55, srz = P.az*0.24, tp = rr(3.6,4.4), N0 = org(u,0.9,0.1,0.22), neck = Math.round(H*0.42*5)/5;
+    const pits = Array.from({length:5+Math.floor(u()*3)}, () => [rr(-0.6,0.6)*P.ax, P.cz + rr(-0.65,0.05)*P.az, rr(2.8,5.2), rr(1.4,2.6)]);
+    P.incut = ic; P.rho = 4; P.t0 = 0.9;
+    P.W = th => up(th,1.1);
+    P.E = th => 8 + (D-8)*P.W(th);
+    P.top = (x,z,t,th) => { const e = P.E(th), m = 1 - P.W(th)*sstep(0.45,0.75,t);
+      let h = e + (H-e)*Math.pow(Math.max(0,1-t*t),0.55) + N0(x,z)*m;
+      h -= sd*(1 - sstep(0.35,1,Math.hypot(x/srx,(z-sz)/srz)));
+      h += (terr(h,tp,0.3) - h)*0.85*m*sstep(0.1,0.3,t);
+      h -= 2.4*m*Math.exp(-(((h-neck)/1.4)**2));
+      for (const [px,pz,pr,pd] of pits) h -= pd*m*Math.exp(-((x-px)**2+(z-pz)**2)/(pr*pr));
+      return h; };
+    P.bands = [[-1,'#b8854f'],[neck-1.6,'#6e3f22'],[neck+0.4,'#efe8da']];
+    P.grip = D; P.note = Math.round(D)+' mm incut lip · '+Math.round(P.incut)+' mm undercut · erosion notch at '+neck+' mm';
+  }
+  if (fam==='FRT'){
+    Object.assign(P,{ ax:[66,58][g]+rr(-2,3), az:rr(32,36), n:rr(3.2,3.8), cz:rr(2,5), harm:harmonics(u,0.02) });
+    const ic = [12,9][g]+rr(-0.5,0.5), c = rr(6,7.5), D = (g===0 ? 36 : depthFor('edge', 1, ic)) + c + rr(0,0.6), pitch = rr(22,26), ph = u()*6.28, crs = rr(7,8), blk = rr(16,20), x0 = (Math.PI/2 - ph)*pitch/(2*Math.PI);
+    const Etop = x => D - c*(0.5+0.5*sstep(-0.3,0.3,Math.sin(2*Math.PI*x/pitch+ph)));
+    P.incut = ic; P.rho = 3.5; P.t0 = 0.85;
+    P.W = th => up(th,2.2);
+    P.E = (th,R) => 8 + (Etop(R*Math.cos(th))-8)*P.W(th);
+    P.top = (x,z) => { const zmin = P.cz-P.az; let h = 9 + (Etop(x)-9)*sstep(zmin, P.cz+0.15*P.az, z);
+      const zz = z - zmin, row = Math.floor(zz/crs), dh = mod(zz+crs/2, crs)-crs/2, dv = mod(x + (row%2)*blk/2 + blk/2, blk)-blk/2;
+      const wf = (1 - sstep(P.cz+0.02*P.az, P.cz+0.18*P.az, z))*sstep(zmin+2, zmin+5, z);
+      h -= 1.3*Math.max(groove(dh,1.1), groove(dv,1.1))*wf;
+      const sx = mod(x - x0 + pitch/2, pitch) - pitch/2;
+      h -= 2.6*groove(sx,1.4)*sstep(zmin+7, zmin+10, z)*(1-sstep(P.cz-0.25*P.az, P.cz-0.05*P.az, z));
+      return h; };
+    P.bands = [[-1,'#123f43'],[5,'#1f6d71'],[D-c-4.2,'#d8a355'],[D-c-2.6,'#e8dcc4']];
+    P.grip = D - c; P.note = Math.round(D-c)+'–'+Math.round(D)+' mm crenellated rail · arrow slits · sand cornice';
+  }
+  if (fam==='STR'){
+    Object.assign(P,{ ax:[0,58,54,50,47][g]+rr(-3,5), az:[0,35,34,29,27][g]+rr(-1,2), n:rr(2.8,3.4), cz:[0,1,1,2,2][g], harm:harmonics(u,0.06) });
+    const D = depthFor('edge', g, [0,6,5,4,3][g])+rr(-0.4,0.4), dbl = g<=2, sh = [0,11,9][g]||0, zs = -(RC+8), tp = rr(3.2,3.6), N0 = org(u,1.4,0.08,0.18);
+    P.incut = [0,6,5,4,3][g]+rr(-0.5,0.5); P.rho = 3; P.t0 = 0.82;
+    P.W = th => up(th,2.4);
+    P.E = th => 7 + (D-7)*P.W(th);
+    P.top = (x,z) => { const zmin = P.cz-P.az, zmax = P.cz+P.az; let h;
+      if (dbl){ const D2 = D*0.9+3, lo = 8 + (D2-8)*sstep(zmin, zs, z), hi = (D2-sh) + (D-D2+sh)*sstep(zs, zmax-5, z), dr = sstep(zs-1.5, zs+1.5, z); h = lo*(1-dr) + hi*dr; }
+      else h = 9 + (D-9)*sstep(zmin, zmin+1.1*P.az, z);
+      h *= 1 - 0.18*Math.pow(x/P.ax,4);
+      const m = 1 - sstep(zmax-12, zmax-6, z);
+      h += N0(x,z)*m;
+      return h + (terr(h,tp,0.35) - h)*m; };
+    const pal = ['#5c0f24','#9b2b3f','#d07a6a','#e9c79b','#f5ead6'];
+    P.bands = Array.from({length:14}, (_,i) => [i===0 ? -1 : i*tp - tp*0.3, pal[i<pal.length ? i : pal.length-1 - (i % (pal.length-1))] ]);
+    P.grip = D; P.note = Math.round(D)+' mm '+(g>=3?'crimp':'edge')+(dbl?' + '+sh+' mm intermediate':'')+' · colour-matched terraces';
+  }
+  if (fam==='SRA'){
+    const hw = rr(18,21), hl = [0,0,52,48,45][g]+rr(0,8), lean = rr(-7,7), ang = rr(-0.2,0.2), s1 = rr(-5,5);
+    P.poly = [[-hw,-hl],[hw,-hl+s1],[hw+lean,hl],[-hw+lean,hl-s1]].map(([x,z]) => [x*Math.cos(ang)-z*Math.sin(ang), x*Math.sin(ang)+z*Math.cos(ang)]);
+    const D = depthFor('pinch', g)+rr(-0.4,0.4), gz = rr(-0.08,0.08), gx = rr(-0.05,0.05), sp = rr(3.6,4.4);
+    const rv = [-0.7,0.7].map(f => { const z0 = f*hl, x0 = lean*(f+1)/2*0.5; return [x0*Math.cos(ang)-z0*Math.sin(ang), x0*Math.sin(ang)+z0*Math.cos(ang)]; });
+    Object.assign(P,{ smooth:10, rho:3, t0:0.78, incut:[0,0,5,3.5,2][g] });
+    P.W = th => Math.pow(Math.abs(Math.cos(th-ang)),3);
+    P.E = th => 7 + (D-7)*Math.max(P.W(th), 0.55*up(th,4));
+    P.top = (x,z,t) => { const xa = x*Math.cos(ang)+z*Math.sin(ang); let h = D + 2 + gz*z + gx*x - 0.55*groove(mod(xa,sp)-sp/2, 0.8)*(1-sstep(0.7,0.85,t));
+      for (const [px,pz] of rv){ const d = Math.hypot(x-px, z-pz); h += 1.6*(1-sstep(3.2,4.4,d)); }
+      return h; };
+    P.bands = [[-1,'#4e2412'],[6,'#96461f'],[D+0.8,'#e07a3a']];
+    P.grip = D; P.note = Math.round(D)+' mm pinch faces · '+Math.round(2*hw)+' mm wide · patina crown, rivets';
+  }
+  if (fam==='BRC'){
+    Object.assign(P,{ ax:rr(60,68), az:rr(42,48), n:2, cz:rr(-6,-2), harm:harmonics(u,0.04), bite:{ b:rr(0.32,0.42), at:-Math.PI/2 + rr(-0.3,0.3), w:rr(0.45,0.6) } });
+    const H = [0,0,40,38,35][g]+rr(-1,2), e = Math.round(depthFor('sloper', g)*2)/2, slip = [0,0,13,18,24][g]+rr(-1,2), pitch = rr(5.5,7), bend = rr(0.01,0.02);
+    P.incut = [0,0,3,1.5,0][g]; P.rho = 7; P.t0 = 0.85;
+    P.W = th => up(th,1.2);
+    P.E = th => 7 + (e-7)*P.W(th);
+    P.top = (x,z) => { const xn = x/P.ax, zmax = P.cz+P.az, zmin = P.cz-P.az, zc = zmax - slip - 6 - 0.3*P.az*xn*xn, cr = 7 + (H-7)*(1-0.55*xn*xn);
+      if (z < zc) return 7 + (cr-7)*Math.pow(sstep(0,1,(z-zmin)/(zc-zmin)),0.45) + 2.1*(rip((z + bend*x*x)/pitch)-0.5)*sstep(4,9,zc-z);
+      return e + (cr-e)*(1 - sstep(0, slip, z-zc)); };
+    P.bands = [[-1,'#a8702f'],[11,'#d8a355'],[H-6,'#f2dcae']];
+    P.grip = e; P.note = Math.round(Math.atan((H-e)/slip)*180/Math.PI)+'° slip face · '+e+' mm lip · bleached crest';
+  }
+  if (fam==='RSE'){
+    Object.assign(P,{ ax:[0,50,49,46,45][g]+rr(-1,3), n:2, cz:rr(6,9), smooth:1 });
+    P.az = P.ax*rr(0.98,1.06);
+    const k = 5 + Math.floor(u()*3), phi = u()*6.28;
+    P.harm = [{ k, a:0.1, f:-k*phi }, ...harmonics(u,0.02)];
+    const fingers = [0,4,4,4,3][g], rz = 9, rx = fingers*7.5+2, zp = RC + 11 + rz, depth = Math.round(depthFor('pocket', g, 0, fingers)), H = rr(38,42);
+    P.incut = 3; P.rho = 3; P.t0 = 0.88;
+    P.W = th => up(th,1.5);
+    P.E = th => 8 + 5*P.W(th);
+    P.top = (x,z,t,th) => { const e = P.E(th); let h = e + (H-e)*Math.pow(Math.max(0,1-t*t),0.7);
+      h += 4.5*(blade(th,k,phi,6)-0.35)*sstep(0.15,0.5,t)*(1-sstep(0.86,1,t));
+      h += 3.5*(blade(th,k,phi+Math.PI/k,6)-0.35)*sstep(0.3,0.5,t)*(1-sstep(0.6,0.75,t));
+      h += 3*(blade(th,k+1,phi,5)-0.35)*sstep(0.04,0.18,t)*(1-sstep(0.35,0.5,t));
+      h -= depth*(1 - sstep(0.5,1,Math.hypot(x/rx,(z-zp)/rz))); return h; };
+    P.bands = [[-1,'#8f4a38'],[H*0.38,'#c47d61'],[H*0.7,'#ecd2b4']];
+    P.fingers = fingers; P.grip = depth; P.note = ['','mono','two-finger','three-finger','four-finger'][fingers]+' pocket · '+depth+' mm deep · '+k+'-petal, three-tier rosette';
+  }
+  if (fam==='CAP'){
+    Object.assign(P,{ ax:rr(35,37), n:2, cz:0, smooth:0, harm:[{ k:28, a:0.018, f:0 }] });
+    P.az = P.ax*rr(0.96,1);
+    const H = rr(24,26), e = g===0 ? rr(21,22) : rr(17,18), rd = rr(7,8.5), zc = RC + rd + 3, ang = rr(-0.5,0.5), rim = rr(0.72,0.78);
+    P.incut = 2.5-g; P.rho = 2.5; P.t0 = 0.95;
+    P.W = th => up(th,1);
+    P.E = () => e;
+    P.top = (x,z,t) => { const xr = x*Math.cos(ang)-z*Math.sin(ang), zr = x*Math.sin(ang)+z*Math.cos(ang);
+      let h = e + (H-e)*(1-Math.pow(t,6));
+      h -= 2.4*(1 - sstep(rim-0.05, rim+0.03, t));
+      h -= 3*(1-sstep(0.5,1,Math.hypot(xr, zr-zc)/rd));
+      if (zr > zc) h -= 1.5*(1-sstep(1.5,3,Math.abs(xr)))*sstep(zc, zc+3, zr)*(1-sstep(rim-0.1,rim-0.02,t));
+      return h; };
+    P.bands = [[-1,'#1b1a19'],[e*0.5,'#ff5a1f'],[H-1.4,'#f4f1ea']];
+    P.grip = e; P.note = Math.round(e)+' mm foot rim · knurled skirt · white aim ring';
+  }
+  if (fam==='KRB'){
+    const nv = 6 + Math.floor(u()*3), rx = rr(35,39), rz = rx*rr(0.8,0.92), a0 = u()*6.28;
+    P.poly = Array.from({length:nv}, (_,i) => { const a = a0 + i/nv*6.283 + rr(-0.18,0.18), r = rr(0.93,1.07); return [Math.cos(a)*rx*r, Math.sin(a)*rz*r]; });
+    const planes = P.poly.map((a,i) => { const b = P.poly[(i+1)%nv], ex = b[0]-a[0], ez = b[1]-a[1], L = Math.hypot(ex,ez), nx = ez/L, nz = -ex/L, d = a[0]*nx + a[1]*nz; return d < 0 ? [-nx,-nz,-d] : [nx,nz,d]; });
+    const H = rr(24,26), e = [0,0,13,10.8,8.8][g];
+    Object.assign(P,{ smooth:6, flat:true, rho:2.5, t0:0.85, incut:[0,0,2.5,2,1.5][g] });
+    P.W = th => up(th,1.5);
+    P.E = th => 8 + (e-8)*P.W(th);
+    P.top = (x,z) => H - (H-11)*Math.max(...planes.map(([nx,nz,d]) => (x*nx+z*nz)/d));
+    P.bands = [[-1,'#2c2b29'],[H-9.5,'#f4f1ea'],[H-7.8,'#2c2b29'],[H-5,'#f0bf2a']];
+    P.grip = e; P.note = nv+'-facet chip · '+e+' mm top edge · road stripe + kerb crown';
+  }
+  return P;
+}
+
+function buildGeometry(P){
+  const N = 144, TR = 44, SK = 12, NB = 30;
+  const pos = [], idx = [];
+  const TH = Array.from({length:N}, (_,j) => j/N*Math.PI*2);
+  const ring = fn => TH.map((th,j) => fn(th, Math.cos(th), Math.sin(th), j));
+  const strip = rings => { const b = pos.length/3, i0 = idx.length; rings.forEach(r => r.forEach(v => pos.push(v[0],v[1],v[2])));
+    for (let k=0;k<rings.length-1;k++) for (let j=0;j<N;j++){ const a=b+k*N+j, bb=b+k*N+(j+1)%N, c=b+(k+1)*N+(j+1)%N, d=b+(k+1)*N+j; idx.push(a,bb,c, a,c,d); }
+    return [i0, idx.length]; };
+  let R = TH.map(th => P.poly ? rayPoly(P.poly, th) : footE(P, th));
+  for (let p=0;p<P.smooth;p++) R = R.map((v,j) => 0.25*R[(j+N-1)%N] + 0.5*v + 0.25*R[(j+1)%N]);
+  const W = TH.map(th => P.W(th));
+  const E = TH.map((th,j) => P.E(th, R[j]));
+  let S = null;
+  { let best = -1, bj = -1;
+    for (let j=0;j<N;j++) if (Math.sin(TH[j]) < 0.3 && W[j] < 0.05 && R[j] > best){ best = R[j]; bj = j; }
+    const rs = best - 9;
+    if (bj >= 0 && rs >= RC + 11) S = [rs*Math.cos(TH[bj]), rs*Math.sin(TH[bj])]; }
+  const warp = (x,z,a) => { if (!S) return [x,z]; const cap = 3.5, dx = x-S[0], dz = z-S[1], d = Math.hypot(dx,dz); if (d >= a+cap) return [x,z]; if (d < 1e-6) return [S[0]+a, S[1]];
+    const d2 = d < a + cap*0.5 ? a : a + 2*(d - a - cap*0.5); return [S[0]+dx/d*d2, S[1]+dz/d*d2]; };
+  const top = [];
+  for (let k=0;k<=TR;k++){ const t = k/TR;
+    top.push(ring((th,c,s,j) => { let x = (RC + t*(R[j]-RC))*c, z = (RC + t*(R[j]-RC))*s; [x,z] = warp(x,z,A_CS); const r = Math.hypot(x,z);
+      let h = P.top(x,z,t,th,r); h += (E[j]-h)*sstep(P.t0,1,t);
+      const fl = 21*(1-sstep(RC, RC+22, r)), kk = 4, dd = h - fl;
+      h = Math.max(2.5, dd >= kk ? h : dd <= -kk ? fl : fl + (dd+kk)*(dd+kk)/(4*kk)); return [x,h,z]; })); }
+  const h0 = top[0].map(v => v[1]);
+  P.zs = 10;
+  P.bolt = BOLTS.find(b => b >= P.zs + PLY + 6);
+  P.recess = Math.min(...h0) - P.zs;
+  for (let m=1;m<=SK;m++){ const s = m/SK;
+    top.push(ring((th,c,sn,j) => { const rho = Math.min(P.rho, 0.45*E[j]+0.5);
+      const r = Math.max(RC+3, R[j] + rho*Math.sin(Math.PI*s) - P.incut*W[j]*s*s);
+      return [r*c, m===SK ? 0 : E[j]*Math.cos(Math.PI*s/2), r*sn]; })); }
+  P.sec = TH.map((th,j) => { let r = RC; for (const rg of top){ const v = rg[j]; if (v[1] >= P.zs) r = Math.max(r, Math.hypot(v[0], v[2])); } return r; });
+  P.gz = R[N/4]; P.gy = 0.6*E[N/4]; P.rMean = R.reduce((a,b) => a+b, 0)/N;
+  const base = top[top.length-1];
+  const bot = [];
+  for (let q=0;q<=NB;q++){ const f = q/NB;
+    bot.push(ring((th,c,s,j) => { const bx = base[j][0], bz = base[j][2]; let x = bx + (RB*c-bx)*f, z = bz + (RB*s-bz)*f; if (q>0 && q<NB) [x,z] = warp(x,z,A_SS); return [x,0,z]; })); }
+  const at = (r,y) => ring((th,c,s) => [r*c, y, r*s]);
+  const botR = strip(bot);
+  strip([at(RB,0), at(RB,P.zs)]);
+  strip([at(RB,P.zs), at(RC,P.zs)]);
+  strip([at(RC,P.zs), ring((th,c,s,j) => [RC*c, h0[j], RC*s])]);
+  const topR = strip(top);
+  P.screw = null;
+  if (S){
+    const loopOf = (range, a) => {
+      const on = v => Math.hypot(pos[v*3]-S[0], pos[v*3+2]-S[1]) <= a + 1e-4;
+      const kill = [], ec = new Map();
+      for (let i=range[0]; i<range[1]; i+=3){ const t = [idx[i],idx[i+1],idx[i+2]];
+        if (on(t[0]) && on(t[1]) && on(t[2])){ kill.push(i); continue; }
+        for (let e=0;e<3;e++){ const p = t[e], q = t[(e+1)%3]; if (on(p) && on(q)){ const key = p<q ? p+'_'+q : q+'_'+p; ec.set(key, (ec.get(key)||0)+1); } } }
+      const vs = new Set(); ec.forEach((c,k) => { if (c===1) k.split('_').forEach(v => vs.add(+v)); });
+      return { kill, loop:[...vs].map(v => ({ v, a:Math.atan2(pos[v*3+2]-S[1], pos[v*3]-S[0]), y:pos[v*3+1] })).sort((m,n) => m.a-n.a) };
+    };
+    const T = loopOf(topR, A_CS), B = loopOf(botR, A_SS), cs = A_CS - A_SS;
+    const hS = T.loop.length ? Math.min(...T.loop.map(o => o.y)) : 0;
+    if (T.loop.length >= 8 && B.loop.length >= 8 && hS - cs >= 2){
+      [...T.kill, ...B.kill].forEach(i => { idx[i] = idx[i+1] = idx[i+2] = -1; });
+      const C = T.loop.map(o => { const v = pos.length/3; pos.push(S[0]+A_SS*Math.cos(o.a), o.y - cs, S[1]+A_SS*Math.sin(o.a)); return { v, a:o.a }; });
+      const tris = [];
+      for (let i=0;i<T.loop.length;i++){ const i1 = (i+1)%T.loop.length; tris.push([T.loop[i].v, T.loop[i1].v, C[i1].v], [T.loop[i].v, C[i1].v, C[i].v]); }
+      { const L1 = C, L2 = B.loop, n1 = L1.length, n2 = L2.length; let i = 0, j = 0;
+        const nxt = (L,k,n) => k+1 < n ? L[k+1].a : L[0].a + Math.PI*2;
+        while (i < n1 || j < n2){
+          const a1 = i < n1 ? nxt(L1,i,n1) : Infinity, a2 = j < n2 ? nxt(L2,j,n2) : Infinity;
+          if (a1 <= a2){ tris.push([L1[i%n1].v, L1[(i+1)%n1].v, L2[j%n2].v]); i++; }
+          else { tris.push([L1[i%n1].v, L2[(j+1)%n2].v, L2[j%n2].v]); j++; } } }
+      for (const t of tris){
+        const p = t.map(v => [pos[v*3], pos[v*3+1], pos[v*3+2]]);
+        const ux = p[1][0]-p[0][0], uy = p[1][1]-p[0][1], uz = p[1][2]-p[0][2], vx = p[2][0]-p[0][0], vy = p[2][1]-p[0][1], vz = p[2][2]-p[0][2];
+        const nx = uy*vz - uz*vy, nz = ux*vy - uy*vx;
+        const cx = (p[0][0]+p[1][0]+p[2][0])/3 - S[0], cz = (p[0][2]+p[1][2]+p[2][2])/3 - S[1];
+        if (nx*cx + nz*cz > 0) idx.push(t[0], t[2], t[1]); else idx.push(t[0], t[1], t[2]);
+      }
+      P.screw = { x:S[0], z:S[1], h:hS, len: [...SCREWS].reverse().find(L => L <= hS + 15) || 20 };
+    }
+  }
+  const idx2 = idx.filter(i => i >= 0);
+  let geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setIndex(idx2);
+  let vol = 0;
+  for (let i=0;i<idx2.length;i+=3){ const a=idx2[i]*3,b=idx2[i+1]*3,c=idx2[i+2]*3, p=pos;
+    vol += (p[a]*(p[b+1]*p[c+2]-p[b+2]*p[c+1]) - p[a+1]*(p[b]*p[c+2]-p[b+2]*p[c]) + p[a+2]*(p[b]*p[c+1]-p[b+1]*p[c]))/6; }
+  let sa = 0;
+  for (let i=0;i<idx2.length;i+=3){ const a=idx2[i]*3,b=idx2[i+1]*3,c=idx2[i+2]*3, p=pos;
+    const ux=p[b]-p[a], uy=p[b+1]-p[a+1], uz=p[b+2]-p[a+2], vx=p[c]-p[a], vy=p[c+1]-p[a+1], vz=p[c+2]-p[a+2];
+    sa += Math.hypot(uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx)/2; }
+  P.sa = sa/100;
+  if (P.bands){ const col = new Float32Array(pos.length), cc = new THREE.Color();
+    for (let i=0;i<pos.length;i+=3){ let hx = P.bands[0][1]; for (const [y0,c] of P.bands) if (pos[i+1] >= y0) hx = c; cc.set(hx); col[i] = cc.r; col[i+1] = cc.g; col[i+2] = cc.b; }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3)); }
+  geo.scale(0.001,0.001,0.001);
+  if (P.flat) geo = geo.toNonIndexed();
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  P.dims = [(bb.max.x-bb.min.x)*1000, (bb.max.z-bb.min.z)*1000, bb.max.y*1000].map(Math.round);
+  P.vol = vol/1000;
+  P.torque = P.vol < 80 ? '30–35' : P.vol < 250 ? '35–40' : '40–45';
+  return geo;
+}
+
+// ---- Generate ----
+const HOLDS = [], famCount = {};
+let n = 0;
+const PICKS = [['MSH',0],['MSH',2],['FRT',0],['FRT',1],['STR',1],['STR',3],['SRA',2],['SRA',4],['BRC',2],['BRC',4],['RSE',2],['RSE',4],['CAP',0],['CAP',1],['KRB',2],['KRB',3]];
+PICKS.forEach(([fam, g]) => {
+    n++; famCount[fam] = (famCount[fam]||0) + 1;
+    const u = rngFrom(n*7919 + 5003);
+    const P = params(fam, g, u);
+    const id = 'ZK-S' + String(n).padStart(2,'0'), num = String(famCount[fam]).padStart(2,'0');
+    const geo = buildGeometry(P);
+    const name = id + '_' + FAM[fam].name.replace(/\s+/g,'') + '-' + num + '_' + GRADES[g];
+    geo.name = name + '_geo';
+    const spin = (fam==='SRA' ? 26 : fam==='CAP'||fam==='KRB' ? 40 : 12) * (u()*2-1) * Math.PI/180;
+    HOLDS.push({ id, g, fam, num, P, geo, name, spin });
+});
+// board slots: feet on the bottom rows, hands shuffled above
+{ const r = rngFrom(2026), feet = HOLDS.filter(h => FAM[h.fam].fn==='Foot'), hands = HOLDS.filter(h => FAM[h.fam].fn!=='Foot');
+  for (let i=hands.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [hands[i],hands[j]] = [hands[j],hands[i]]; }
+  [...feet, ...hands].forEach((h,i) => h.slot = i); }
+
+// ---- Simulated tests: FDM ASA, printed base-down (layers parallel to wall). First-order section checks, not FEA. ----
+const ASA = { rho:1.07, zNom:15, zDes:7.5, bear:20, mu:0.3, kt:1.5 };
+const T_ASA = 4, T_PU = 35, WASH = Math.PI/4*(18*18-10.5*10.5), HEAD = Math.PI/4*(16*16-10.5*10.5);
+const FP = T_ASA/(0.2*0.010), FP_EFF = 0.7*FP, F_PULL = 2400, F_SIDE = 600;
+let infill = 'spec', walls = 4;
+const CORE = 15, SPECS = [15,25,40,60,80,100];
+const circ = a => ({ A:Math.PI*a*a, S:0, I:Math.PI*a**4/4 });
+function secProps(rs){ let A=0,S=0,I=0; const N=rs.length;
+  for (let j=0;j<N;j++){ const t1=j/N*2*Math.PI, t2=(j+1)/N*2*Math.PI, r1=rs[j], r2=rs[(j+1)%N];
+    const x1=r1*Math.cos(t1), z1=r1*Math.sin(t1), x2=r2*Math.cos(t2), z2=r2*Math.sin(t2), cr=x1*z2-x2*z1;
+    A+=cr/2; S+=(z1+z2)*cr/6; I+=(z1*z1+z1*z2+z2*z2)*cr/12; }
+  return {A,S,I}; }
+function simulate(h, inf, wl=walls, deg=angle){
+  if (inf === undefined) inf = infill==='spec' ? h.spec : infill;
+  const P = h.P, t = wl*0.45, k = 1 - inf/100;
+  const O = secProps(P.sec), In = secProps(P.sec.map(r => Math.max(r-t, CORE))), c0 = circ(RC), c1 = circ(CORE);
+  const A = O.A-c0.A-k*(In.A-c1.A), S = O.S-k*In.S, I = O.I-c0.I-k*(In.I-c1.I);
+  const zc = S/A, Ic = I - A*zc*zc, cTop = Math.max(...P.sec.map((r,j) => r*Math.sin(j/P.sec.length*2*Math.PI))) - zc;
+  const a = (deg+15)*Math.PI/180, Fd = F_PULL*Math.cos(a), Fo = F_PULL*Math.sin(a);
+  const M = Fd*Math.max(0, P.gy-P.zs) + Fo*Math.max(0, P.gz-zc);
+  const sPull = ASA.kt*(Fo/A + M*cTop/Ic), pull = sPull/ASA.zDes;
+  const seatS = FP/WASH, seat = seatS/ASA.bear, seatPU = (T_PU/(0.2*0.010))/HEAD;
+  const Treq = F_SIDE*P.gz, Tf = ASA.mu*FP_EFF*0.6*P.rMean, Ts = P.screw ? Math.min(1200, 5*P.screw.h*ASA.bear)*Math.hypot(P.screw.x,P.screw.z) : 0;
+  const spin = Treq/(Tf+Ts);
+  const sf = Math.min(1, P.sa*t/10/P.vol), mass = ASA.rho*P.vol*(sf+(1-sf)*inf/100);
+  return { inf, sPull, pull, seatS, seat, seatPU, Treq, Tf, Ts, spin, mass, worst:Math.max(pull, seat, spin) };
+}
+const st = u => u <= 0.7 ? 'pass' : u <= 1 ? 'warn' : 'fail';
+const ST = { pass:{ c:'#6fae5f', l:'Pass' }, warn:{ c:'#e8a93a', l:'Marginal' }, fail:{ c:'#e5412b', l:'Fail' } };
+const M_HEAT = { pass:mat('test_pass','#6fae5f',.7), warn:mat('test_marginal','#e8a93a',.7), fail:mat('test_fail','#e5412b',.7) };
+
+function gradeFit(h){ const P = h.P, t = GTYPE[h.fam], G = 'V'+h.g;
+  if (t==='foot'){ const fg = CLIMBER.findIndex(p => P.grip >= p.feet), verdict = fg===h.g ? 'fit' : fg>=0 && fg<h.g ? 'easy' : 'hard';
+    const why = verdict==='fit' ? Math.round(P.grip)+' mm edge. Big enough for '+G+' footwork (≥'+CLIMBER[h.g].feet+' mm), but a V'+Math.max(0,h.g-1)+' climber would struggle to trust it.'
+      : verdict==='easy' ? 'A V'+fg+' climber can already stand on it. Rate it V'+fg+' or shrink the edge.' : 'Needs footwork beyond '+G+'. Enlarge the edge to ≥'+CLIMBER[h.g].feet+' mm.';
+    return { t, verdict, fg, why }; }
+  const Fg = gripF(t, P.grip, P.incut, P.fingers||4), eff = GRADES.map((_,g) => effort(Fg, g)), fg = eff.findIndex(e => e <= TAX);
+  const verdict = fg===h.g ? 'fit' : fg>=0 && fg<h.g ? 'easy' : 'hard', pc = x => Math.round(x*100)+'%';
+  const why = verdict==='fit' ? 'Uses about '+pc(eff[h.g])+' of a '+G+' climber\'s one-hand grip'+(h.g ? '; a V'+(h.g-1)+' climber would need '+pc(eff[h.g-1])+'.' : '.')
+    : verdict==='easy' ? 'A V'+fg+' climber can already hold it at '+pc(eff[fg])+'. Rate it V'+fg+' or make the grip smaller.'
+    : 'Needs '+pc(eff[h.g])+' of a '+G+' climber\'s grip. Enlarge the grip'+(fg>=0 ? ' or rate it V'+fg : '')+'.';
+  return { t, verdict, fg, eff, why }; }
+const VERD = { fit:{ c:'#6fae5f', l:'Fits its grade' }, easy:{ c:'#5b8fd6', l:'Too easy' }, hard:{ c:'#e5412b', l:'Too taxing' } };
+const M_FIT = { fit:mat('fit_ok','#6fae5f',.7), easy:mat('fit_too_easy','#5b8fd6',.7), hard:mat('fit_too_taxing','#e5412b',.7) };
+HOLDS.forEach(h => h.fit = gradeFit(h));
+const meshOf = h => { const m = new THREE.Mesh(h.geo, view==='fit' ? M_FIT[h.fit.verdict] : view==='test' && h.sim ? M_HEAT[st(h.sim.worst)] : h.P.bands ? (h.bmat ||= bandMat(h)) : MATS[h.fam]); m.name = h.name; return m; };
+const FORDER = Object.keys(FAM);
+const MOUNT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0), new THREE.Vector3(0,0,1), new THREE.Vector3(0,1,0)));
+const G_TNUT = new THREE.CylinderGeometry(0.0065, 0.0065, 0.001, 24).rotateX(Math.PI/2);
+const G_BOLT = new THREE.CylinderGeometry(0.0078, 0.0078, 0.0098, 32);
+const G_SCREW = new THREE.CylinderGeometry(0.0049, 0.0027, 0.0022, 24);
+
+function mount(parent, h, x, y){
+  const m = meshOf(h);
+  m.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1), h.spin).multiply(MOUNT));
+  m.position.set(x, y, 0.0005); parent.add(m);
+  const b = new THREE.Mesh(G_BOLT, M_BOLT); b.name = h.id + '_bolt_M10x' + h.P.bolt;
+  b.position.set(0, (h.P.zs + 4.95)/1000, 0); m.add(b);
+  if (h.P.screw){ const sc = new THREE.Mesh(G_SCREW, M_BOLT); sc.name = h.id + '_antispin_5x' + h.P.screw.len;
+    sc.position.set(h.P.screw.x/1000, (h.P.screw.h - 1.2)/1000, h.P.screw.z/1000); m.add(sc); }
+}
+function panel(w, hgt){
+  const p = new THREE.Mesh(new THREE.BoxGeometry(w, hgt, 0.018), [M_EDGE,M_EDGE,M_EDGE,M_EDGE,M_PLY,M_PLY]);
+  p.name = 'plywood_18mm'; p.position.set(0, hgt/2, -0.009); return p;
+}
+function boardGroup(list, deg){
+  const root = new THREE.Group(); root.name = 'Zekreetboard_Board_' + deg + 'deg';
+  const tilt = new THREE.Group(); tilt.name = 'wall'; tilt.rotation.x = deg*Math.PI/180; root.add(tilt);
+  const COLS = 4, SP = 0.2, ROWS = 4;
+  tilt.add(panel(COLS*SP + 0.2, ROWS*SP + 0.2));
+  const show = new Set(list.map(h => h.id));
+  HOLDS.forEach(h => { const col = h.slot % COLS, row = Math.floor(h.slot / COLS), x = (col - (COLS-1)/2)*SP, y = 0.2 + row*SP;
+    if (show.has(h.id)) mount(tilt, h, x, y);
+    else { const t = new THREE.Mesh(G_TNUT, M_TNUT); t.name = 'tnut_r' + (row+1) + '_c' + (col+1); t.position.set(x, y, 0.0005); tilt.add(t); } });
+  return root;
+}
+function flatGroup(list){
+  const root = new THREE.Group(); root.name = 'Zekreetboard_Showcase_Flat';
+  const items = [...list].sort((a,b) => FORDER.indexOf(a.fam)-FORDER.indexOf(b.fam) || a.g-b.g), cols = Math.min(4, items.length), rows = Math.ceil(items.length/cols), SP = 0.17;
+  items.forEach((h,i) => { const m = meshOf(h); m.position.set((i%cols - (cols-1)/2)*SP, 0, (Math.floor(i/cols) - (rows-1)/2)*SP); root.add(m); });
+  return root;
+}
+
+// ---- UI ----
+let gF = 'all', fF = 'all', view = 'flat', angle = 20, selected = null;
+const $ = id => document.getElementById(id);
+const visible = () => HOLDS.filter(h => (gF==='all' || GRADES[h.g]===gF) && (fF==='all' || h.fam===fF));
+const title = h => FAM[h.fam].name + ' ' + h.num;
+
+function chips(el, opts, cur, set, keepSel){
+  el.innerHTML = opts.map(o => '<button class="chip" aria-pressed="'+(String(cur)===String(o.id))+'" data-v="'+o.id+'">'+(o.hex?'<span class="sw" style="background:'+o.hex+'"></span>':'')+o.label+'</button>').join('');
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => { set(b.dataset.v); if (!keepSel) selected = null; renderAll(); selected ? showHold(selected) : showSet(); });
+}
+function renderList(){
+  const v = visible(); $('count').textContent = v.length;
+  $('list').innerHTML = v.map(h => '<div class="row'+(selected===h?' sel':'')+'" data-id="'+h.id+'"><span class="sw" style="background:'+FAM[h.fam].hex+'"></span><span class="mono muted">'+h.id+'</span><span><span class="fam">'+title(h)+'</span> <span class="mono muted" style="font-size:10px;text-transform:uppercase">'+FAM[h.fam].fn+'</span></span><span class="grade">'+GRADES[h.g]+'</span>'+(view==='fit' ? '<span class="mono" style="color:'+VERD[h.fit.verdict].c+'">'+(h.fit.verdict==='fit'?'fits':h.fit.verdict==='easy'?'easy':'hard')+'</span>' : view==='test' ? '<span class="mono" style="color:'+ST[st(h.sim.worst)].c+'">'+Math.round(h.sim.worst*100)+'%</span>' : '<span class="mono muted">'+h.P.dims.join('×')+'</span>')+'</div>').join('');
+  $('list').querySelectorAll('.row').forEach(r => r.onclick = () => { selected = HOLDS.find(h => h.id===r.dataset.id); renderAll(); showHold(selected); });
+}
+function renderDetail(){
+  if (!selected && view==='fit'){
+    const v = visible(), c = {fit:0,easy:0,hard:0}; v.forEach(h => c[h.fit.verdict]++);
+    $('detail').innerHTML = '<h2>Grade fit</h2><div class="blurb">Each hold is checked against a climber at its grade: finger strength, pulling strength and footwork. On a '+REF_ANGLE+'° board, a climber at that grade should be able to use it, but not easily. A climber one grade lower should find it too hard.</div><div class="kv">'
+      + '<span>Result</span><span>'+['fit','easy','hard'].map(k => '<span style="color:'+VERD[k].c+'">'+c[k]+' '+VERD[k].l.toLowerCase()+'</span>').join(' · ')+'</span>'
+      + '<span>Rule</span><span>Rated grade: ≤'+Math.round(TAX*100)+'% effort (target '+Math.round(TARGET*100)+'%). One grade below: >'+Math.round(TAX*100)+'%.</span>'
+      + '<span>Steeper</span><span>At 40° a hand carries '+Math.round((handLoad(40)/handLoad(20)-1)*100)+'% more load than at 20°. Keep V0–V2 at 0–20°.</span></div>'
+      + '<div class="tests">'+CLIMBER.map((p,g) => '<div class="t" style="grid-template-columns:auto 1fr"><span class="grade">V'+g+'</span><span><b>'+p.yrs+'</b> <span class="sub">· ≈'+p.hang+'% bodyweight on a 20 mm edge (2 arms, 7 s) · '+p.pull+' pull-ups</span></span><span></span><span class="sub" style="line-height:1.45">Hands: '+p.grips+'<br>Feet: '+p.foot+' (≥'+p.feet+' mm)</span></div>').join('')+'</div>'
+      + '<details class="src"><summary>Where these numbers come from</summary><ul>'
+      + '<li><b>Finger strength:</b> Lattice data puts the average male V4 at ≈128% bodyweight on a 20 mm edge (2 arms, 7 s). We use 110%, about 0.85×, to cover women, newer and untrained climbers. Lower grades are extrapolated at ≈13% per grade, which is an estimate. <a href="https://wmgclimbing.wordpress.com/2024/03/10/approximating-lattices-finger-strength-data-set/" target="_blank">Lattice data summary</a></li>'
+      + '<li><b>V1</b> is a problem a fit novice can do after a few tries. <a href="https://en.wikipedia.org/wiki/Bouldering" target="_blank">Wikipedia</a></li>'
+      + '<li><b>Pull-ups:</b> max pulling force tracks grade; rep counts matter less. The ranges above are estimates. They affect move span and wall angle, not hold size. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10540777/" target="_blank">PMC study</a></li>'
+      + '<li><b>Feet:</b> precise, quiet feet become essential on the smaller holds of V3–V4, and around V3 technique starts to matter more than strength. <a href="https://rockclimbingrealms.com/tips-on-rock-climbing/" target="_blank">Beginner-to-V4 guide</a> · <a href="https://rockclimbingrealms.com/the-science-of-footwork-an-edging-smearing-masterclass/" target="_blank">Footwork</a></li>'
+      + '<li><b>Injury:</b> in a crimp, the A2 pulley carries about 3× the fingertip force, and pulley tears are the most common finger injury. Pockets load only a few fingers. So this set has no monos and no two-finger pockets, and nothing smaller than ≈15 mm. <a href="https://mapleclinic.ie/bloghome/fingerpulleyinjury/" target="_blank">Pulley load</a> · <a href="https://en.wikipedia.org/wiki/Climbing_hold" target="_blank">Pockets</a></li>'
+      + '<li><b>Setting:</b> hooked handholds and prominent footholds make a problem easier. <a href="https://www.artline-holds.com/en/how-to-set-a-climbing-route/" target="_blank">Artline</a></li>'
+      + '<li><b>Model:</b> one hand carries 0.25 + 0.45·sin(angle) of bodyweight while the other reaches. Grip factors relative to a 20 mm edge: edges (depth/20)^0.6 plus 2% per mm of incut; pockets × fingers/4; pinch 0.9·√(face/28); sloper 0.45 + 0.035 × lip mm. These are estimates and need a real test with climbers.</li>'
+      + '</ul></details>';
+    return;
+  }
+  if (!selected && view==='test'){
+    const v = visible(), cnt = key => { const c = {pass:0,warn:0,fail:0}; v.forEach(h => c[st(h.sim[key])]++); return c; };
+    const fmt = c => ['pass','warn','fail'].map(s => '<span style="color:'+ST[s].c+'">'+c[s]+' '+ST[s].l.toLowerCase()+'</span>').join(' · ');
+    const kg = v.reduce((a,h) => a + h.sim.mass, 0)/1000, s0 = HOLDS[0].sim;
+    $('detail').innerHTML = '<h2>Test bench</h2><div class="blurb">Simulated load checks for FDM ASA, printed base-down (layers parallel to the wall). First-order section maths per hold, not FEA. It flags weak holds before you print; it does not replace lab testing.</div><div class="kv">'
+      + '<span>Overall</span><span>'+fmt(cnt('worst'))+'</span>'
+      + '<span>Pull-off</span><span>'+fmt(cnt('pull'))+'</span>'
+      + '<span>Spin</span><span>'+fmt(cnt('spin'))+'</span>'
+      + '<span>Seat</span><span>'+fmt(cnt('seat'))+' at '+T_ASA+' Nm</span>'
+      + '<span>Filament</span><span>≈'+kg.toFixed(1)+' kg ASA at '+(infill==='spec' ? 'per-hold spec' : infill+'%')+' / '+walls+' walls</span></div>'
+      + '<div class="fix">'
+      + '<div><b>Torque spec was for PU, not ASA.</b> 35 Nm puts ≈'+Math.round(s0.seatPU)+' MPa under the bolt head. That is several times what printed ASA can take, so the seat crushes and the hold loosens. Use a DIN 433 washer (Ø18, fits the Ø19 counterbore), '+T_ASA+' Nm max, and a solid (100%) Ø30 modifier around the bolt.</div>'
+      + '<div><b>Every hold has a print spec.</b> The spec is the lowest infill that passes all three tests on a 40° board, with 4 walls and a Ø30 solid core around the bolt. Most holds print at 25–60%; low crimps and feet at 80–100%. Pick 15, 40 or 100% to see what happens off-spec.</div>'
+      + '<div><b>Every hold has an anti-spin screw.</b> Feet grew to Ø68–78 mm to make room for it. All holds share one 10 mm solid seat and one M10×35 bolt.</div></div>'
+      + '<details class="src"><summary>Method &amp; assumptions</summary><ul>'
+      + '<li><b>Pull-off:</b> '+(F_PULL/1000)+' kN (0.8 kN climber × 3), pull line '+angle+'° board + 15° off the wall. Bending + tension across the layer at the bolt-head seat, walls and a Ø30 core around the bolt solid, the rest at infill %, ×'+ASA.kt+' notch/defect factor. Limit '+ASA.zDes+' MPa: '+ASA.zNom+' MPa Z-strength halved. Conservative, because it sends all grip load through that layer. <a href="https://cdn.shopify.com/s/files/1/0630/1676/3645/files/ERYONE-ASA-TDS.pdf" target="_blank">Eryone ASA TDS</a> · <a href="https://forum.prusa3d.com/forum/original-prusa-i3-mk3s-mk3-general-discussion-announcements-and-releases/bad-layer-adhesion-low-z-axis-strength-in-prusament-asa/" target="_blank">Prusa forum, Z-strength</a> · <a href="https://pyramide.eu/en/standards-information/specific-standards/" target="_blank">0.8 kN climber load</a></li>'
+      + '<li><b>Seat:</b> preload = T / (0.2 · d). Bearing on the washer annulus, with a 20 MPa long-term limit so it does not creep.</li>'
+      + '<li><b>Spin:</b> '+F_SIDE+' N side-pull at the grip lip. Resisted by friction (μ 0.3, preload after 30% creep loss) plus the 5 mm screw (1.2 kN, or less if ASA bearing is the limit).</li>'
+      + '<li><b>Pass</b> ≤70% of limit · <b>Marginal</b> 70–100% · <b>Fail</b> >100%. Not modelled: impact and drops, fatigue, UV and heat ageing, chalk wear, print defects.</li>'
+      + '<li>EN 12572-3 load values are not public. A lab still has to test every design. The standard also requires the maker to state a max tightening torque. <a href="https://standards.iteh.ai/catalog/standards/sist/1174e2f5-5392-4322-a394-9773242dea12/sist-en-12572-3-2017" target="_blank">EN 12572-3 summary</a></li>'
+      + '</ul></details>';
+    return;
+  }
+  if (!selected){
+    const v = visible(), bolts = {}, fns = {};
+    v.forEach(h => { bolts[h.P.bolt] = (bolts[h.P.bolt]||0)+1; const f = FAM[h.fam].fn; fns[f] = (fns[f]||0)+1; });
+    const head = fF!=='all' ? FAM[fF].name : gF!=='all' ? 'Grade ' + gF : 'Full set';
+    const blurb = fF!=='all' ? FAM[fF].blurb : 'Two holds from each of the eight families, re-cut for contrast. All colour comes from filament swaps at real layer heights (printed base-down), so every band is printable on a single-nozzle FDM printer with manual pauses. Grips stay smooth; texture and colour live off the grip.';
+    $('detail').innerHTML = '<h2>'+head+'</h2><div class="blurb">'+blurb+'</div><div class="kv">'
+      + '<span>Holds</span><span>'+v.length+' · '+Object.entries(fns).map(([k,c])=>c+' '+k.toLowerCase()).join(', ')+'</span>'
+      + '<span>Grading</span><span>V grades rate problems, not holds. Each hold carries the easiest grade it typically sets at on a '+REF_ANGLE+'° board (built for 0–40° overhang). Not for slab: positive jugs are a fall hazard there.</span>'
+      + '<span>Board</span><span>18–20 mm birch ply · M10 T-nuts in Ø13 holes · 200 mm grid</span>'
+      + '<span>Anti-spin</span><span>'+v.filter(h => h.P.screw).length+' of '+v.length+' holds take a 5 mm screw</span>'
+      + '<span>Bolts</span><span>'+Object.entries(bolts).map(([k,c])=>c+'× M10×'+k).join(', ')+'</span></div>'
+      + '<details class="src"><summary>Spec basis</summary><ul>'
+      + '<li>Grade ladder at 20°, derived from the climber model: V1 ≈27 mm, V2 ≈23 mm, V3 ≈19 mm, V4 ≈16 mm edges. See the Fit view for how it was derived.</li>'
+      + '<li>M10 bolts, 18–20 mm ply, anti-spin screw treated as essential. <a href="https://euroholds.com/en/content/12-user-guide" target="_blank">Euroholds</a></li>'
+      + '<li>Bolt passes through hold, panel and T-nut. <a href="https://www.bigredclimbing.com.au/useful-info/" target="_blank">Big Red</a> · Match flat vs tapered seat. <a href="https://www.ukclimbing.com/forums/walls+training/t-nut_size_and_hole_size-752351" target="_blank">UKC</a></li>'
+      + '<li>Torque 30–35 / 35–40 / 40–45 Nm by size on 18 mm ply. <a href="https://coreclimbing.co.uk/technical/" target="_blank">Core</a></li>'
+      + '<li>Production holds must still pass EN 12572-3 load and fracture tests. <a href="https://webstore.ansi.org/standards/din/dinen125722017-1657104" target="_blank">EN 12572-3</a></li>'
+      + '</ul></details>';
+    return;
+  }
+  const h = selected, P = h.P, S = h.sim;
+  const row = (n, sub, val, u) => '<div class="t"><b>'+n+'</b><span style="color:'+ST[st(u)].c+'">'+Math.round(u*100)+'% · '+ST[st(u)].l+'</span><span class="sub">'+sub+'</span><span class="sub">'+val+'</span><div class="bar"><i style="width:'+Math.min(100, u/1.5*100)+'%;background:'+ST[st(u)].c+'"></i></div></div>';
+  const minInf = [15,25,40,60,80,100].find(i => simulate(h, i).pull <= 1);
+  const fixes = [];
+  if (S.pull > 1) fixes.push(minInf ? '<b>Pull-off</b> passes at ≥'+minInf+'% infill with '+walls+' walls.' : '<b>Pull-off</b> fails even when solid. Thicken the base under the bolt head, or print it on its side so the layers run across the load.');
+  else if (S.pull > 0.7) fixes.push('<b>Pull-off</b> is marginal. '+(minInf && minInf > infill ? 'Go to '+minInf+'%+ infill.' : 'Add walls for margin.'));
+  if (S.spin > 1) fixes.push(P.screw ? '<b>Spin:</b> the anti-spin screw sits too close to the bolt. Move it outward.' : '<b>Spin:</b> bolt-only, and it turns under side-pull at '+T_ASA+' Nm. The base is too small for an anti-spin screw. Enlarge the footprint, or add a rubber back pad (not tested yet).');
+  const FT = h.fit, fitHTML = '<div class="tests"><div class="lbl">Grade fit · '+REF_ANGLE+'° board · '+FT.t+'</div>'
+    + (FT.eff ? FT.eff.map((e,g) => '<div class="t"><b>V'+g+(g===h.g?' · rated':'')+'</b><span style="color:'+(e<=TAX?'#6fae5f':'#8d877c')+'">'+Math.round(e*100)+'% effort</span><div class="bar"><i style="width:'+Math.min(100,e/1.5*100)+'%;background:'+(g===h.g?VERD[FT.verdict].c:'#5a554e')+'"></i></div></div>').join('')
+      : '<div class="t"><b>Foot edge</b><span>'+Math.round(P.grip)+' mm</span><span class="sub">'+CLIMBER.map((p,g) => 'V'+g+' ≥'+p.feet).join(' · ')+' mm</span></div>')
+    + '<div class="fix"><div><b style="color:'+VERD[FT.verdict].c+'">'+VERD[FT.verdict].l+'.</b> '+FT.why+'</div><div><b>Climber at '+GRADES[h.g]+':</b> '+CLIMBER[h.g].yrs.toLowerCase()+' · feet: '+CLIMBER[h.g].foot.toLowerCase()+'.</div></div></div>';
+  const testHTML = fitHTML + '<div class="tests"><div class="lbl">Simulated · ASA '+S.inf+'% / '+walls+' walls · '+angle+'° board</div>'
+    + row('Pull-off', (F_PULL/1000)+' kN · layer at head seat', S.sPull.toFixed(1)+' / '+ASA.zDes+' MPa', S.pull)
+    + row('Seat', T_ASA+' Nm · Ø18 washer', S.seatS.toFixed(0)+' / '+ASA.bear+' MPa', S.seat)
+    + row('Spin', F_SIDE+' N side-pull', (S.Treq/1000).toFixed(0)+' vs '+((S.Tf+S.Ts)/1000).toFixed(0)+' N·m', S.spin)
+    + '</div>' + (fixes.length ? '<div class="fix">'+fixes.map(f => '<div>'+f+'</div>').join('')+'</div>' : '');
+  $('detail').innerHTML = '<h2>'+title(h)+'</h2>'
+    + '<div class="blurb"><span class="grade">'+GRADES[h.g]+'</span> <span class="mono">'+h.id+' · '+FAM[h.fam].fn+'</span><br>'+P.note+'</div><div class="kv">'
+    + '<span>W × H × D</span><span>'+P.dims[0]+' × '+P.dims[1]+' × '+P.dims[2]+' mm</span>'
+    + '<span>Volume</span><span>'+P.vol.toFixed(0)+' cm³ · ≈'+Math.round(S.mass)+' g ASA</span>'
+    + '<span>Rated</span><span>'+GRADES[h.g]+' on a '+REF_ANGLE+'° board</span>'
+    + '<span>Bolt</span><span>M10×'+P.bolt+' flat-seat socket cap</span>'
+    + '<span>Torque</span><span>'+T_ASA+' Nm max · DIN 433 washer (PU spec '+P.torque+' Nm would crush ASA)</span>'
+    + '<span>Anti-spin</span><span>'+(P.screw ? '5×'+P.screw.len+' countersunk wood screw' : 'none: small hold, bolt only')+'</span>'
+    + '<span>Holes</span><span>Ø10.5 through · Ø19 c\'bore'+(P.screw?' · Ø5.5 + 90° csk':'')+'</span>'
+    + '<span>Print spec</span><span>'+h.spec+'% infill, '+walls+' walls, Ø30 solid core, base-down</span>'
+    + (P.bands ? '<span>Colour</span><span>'+(() => { const sw = P.bands.slice(1).map(b => b[0]).filter(y => y < P.dims[2]); return new Set(P.bands.slice(0, sw.length+1).map(b => b[1])).size + ' filaments, ' + sw.length + ' swap' + (sw.length>1?'s':'') + ' at ' + sw.map(y => y.toFixed(1)).join(', ') + ' mm'; })()+'</span>' : '')
+    + '<span>Head recess</span><span>'+Math.round(P.recess)+' mm · '+Math.round(P.zs)+' mm under head</span></div>' + testHTML
+    + '<button class="btn" id="back">← Back to set</button>';
+  $('back').onclick = () => { selected = null; renderAll(); showSet(); };
+}
+function renderAll(){
+  HOLDS.forEach(h => { h.spec = SPECS.find(i => simulate(h, i, walls, 40).worst <= 0.7) || 100; h.sim = simulate(h); });
+  chips($('vchips'), [{id:'fit',label:'Fit'},{id:'test',label:'Test'},{id:'board',label:'On board'},{id:'flat',label:'Flat'}], view, v => view = v, true);
+  $('achips').style.display = view!=='flat' && !selected ? 'flex' : 'none';
+  chips($('ichips'), [{id:'spec',label:'Spec'}, ...[15,40,100].map(i => ({id:i,label:i+'%'}))], infill, v => infill = v==='spec' ? v : +v, true);
+  chips($('wchips'), [2,4,6].map(w => ({id:w,label:w+' walls'})), walls, v => walls = +v, true);
+  chips($('achips'), [0,20,40].map(a => ({id:a,label:a+'°'})), angle, v => angle = +v, true);
+  chips($('gchips'), [{id:'all',label:'All'}, ...GRADES.map(g => ({id:g,label:g}))], gF, v => gF = v);
+  chips($('fchips'), [{id:'all',label:'All'}, ...FORDER.map(k => ({id:k,label:FAM[k].name,hex:FAM[k].hex}))], fF, v => fF = v);
+  renderList(); renderDetail();
+}
+function showSet(){ const v = visible(); if (!v.length) return;
+  stage.setAttribute('name', view==='board' ? 'zekreetboard_board_'+angle+'deg_'+gF+'_'+fF : 'zekreetboard_set01_'+gF+'_'+fF);
+  stage.setObject(view!=='flat' ? boardGroup(v, angle) : flatGroup(v)); }
+function showHold(h){
+  const g = new THREE.Group(); g.name = h.name;
+  if (view!=='flat'){ g.add(panel(0.32, 0.32)); mount(g, h, 0, 0.16); } else g.add(meshOf(h));
+  stage.setAttribute('name', h.name + (view!=='flat' ? '_mounted' : '')); stage.setObject(g); }
+
+renderAll(); showSet();
+$('loading').remove();
+</script>
+</body>
+</html>

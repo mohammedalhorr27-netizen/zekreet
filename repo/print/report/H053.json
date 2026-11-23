@@ -1,0 +1,56 @@
+{
+ "tris": 47372,
+ "verts": 23684,
+ "volume": 299501.3933885221,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.283397097472303e-05,
+ "bbox_min": [
+  -37.917545318603516,
+  -88.6934585571289,
+  0.0
+ ],
+ "bbox_max": [
+  37.92995834350586,
+  68.56029510498047,
+  54.996768951416016
+ ],
+ "watertight": true,
+ "raw_tris": 524858,
+ "band": 0.604,
+ "secs": 27.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.37,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.4479470462618451,
+   "zs": 20.0,
+   "h": 53.43396226415094,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -7.606240120076166,
+   "y": -38.880603306069816,
+   "h": 46.38364779874213
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H053_DripPinch_V1.stl",
+ "ok": true
+}

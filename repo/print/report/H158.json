@@ -1,0 +1,56 @@
+{
+ "tris": 46508,
+ "verts": 23252,
+ "volume": 97436.898684501,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0092706935284346e-05,
+ "bbox_min": [
+  -34.74283218383789,
+  -46.59519958496094,
+  0.0
+ ],
+ "bbox_max": [
+  34.77101135253906,
+  46.58534240722656,
+  29.565410614013672
+ ],
+ "watertight": true,
+ "raw_tris": 273488,
+ "band": 0.754,
+ "secs": 7.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.33,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -6.21497328367542,
+   "zs": 14.5125786163522,
+   "h": 28.0125786163522,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -2.3203255820813595,
+   "y": -37.28983970205252,
+   "h": 22.0251572327044
+  }
+ ],
+ "kind": "pocket",
+ "theme": "dual",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H158_BlockedMono_V4.stl",
+ "ok": true
+}

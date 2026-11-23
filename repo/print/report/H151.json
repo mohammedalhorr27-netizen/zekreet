@@ -1,0 +1,56 @@
+{
+ "tris": 29452,
+ "verts": 14724,
+ "volume": 124371.4757043186,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.4528462569063588e-05,
+ "bbox_min": [
+  -34.88697052001953,
+  -46.914249420166016,
+  0.0
+ ],
+ "bbox_max": [
+  34.89202117919922,
+  46.886234283447266,
+  27.976816177368164
+ ],
+ "watertight": true,
+ "raw_tris": 300252,
+ "band": 0.885,
+ "secs": 8.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.47,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 3.914081503353373e-09,
+   "y": -4.69822822041764,
+   "zs": 12.663522012578618,
+   "h": 26.163522012578618,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -22.160220399851994,
+   "y": -36.019749590042416,
+   "h": 21.735849056603776
+  }
+ ],
+ "kind": "pocket",
+ "theme": "block",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H151_MonoPocketEdge_V4.stl",
+ "ok": true
+}

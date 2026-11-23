@@ -1,0 +1,56 @@
+{
+ "tris": 27916,
+ "verts": 13956,
+ "volume": 404555.27785294555,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8096617963270128e-05,
+ "bbox_min": [
+  -44.83012771606445,
+  -64.90276336669922,
+  0.0
+ ],
+ "bbox_max": [
+  44.838565826416016,
+  64.83440399169922,
+  49.998992919921875
+ ],
+ "watertight": true,
+ "raw_tris": 551692,
+ "band": 0.714,
+ "secs": 26.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.4,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 5.032390504311479e-09,
+   "y": -2.0708611714326253e-08,
+   "zs": 20.0,
+   "h": 46.33018867924528,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -8.998080691344398,
+   "y": -38.988118053800015,
+   "h": 35.32075471698113
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H087_IncutPinchBlock_V2.stl",
+ "ok": true
+}

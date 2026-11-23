@@ -1,0 +1,45 @@
+H004 Roof Jug                 edge    flow   tris= 53338 vol= 966.9cm3 genus=1/1 OK 139.1s
+H008 Inverted Crescent        edge    flow   tris= 35542 vol= 300.2cm3 genus=1/1 OK 30.5s
+H012 Deep Pocket              edge    stone  tris= 51492 vol= 591.7cm3 genus=1/1 OK 108.8s
+H016 Sloping Jug              edge    stone  tris= 40348 vol= 319.0cm3 genus=1/1 OK 66.2s
+H020 Neon Tube Jug            edge    dual   tris= 29472 vol= 364.6cm3 genus=2/2 OK 24.8s
+H024 Flake Jug                edge    facets tris=  7304 vol= 507.6cm3 genus=2/2 OK 39.0s
+H028 Coastal Wave             edge    stone  tris= 53162 vol= 607.4cm3 genus=1/1 OK 103.3s
+H032 Hex-Rail Jug             edge    block  tris= 25392 vol= 477.5cm3 genus=1/1 OK 31.5s
+H036 Platform Jug             edge    dual   tris= 52576 vol= 639.3cm3 genus=1/1 OK 29.5s
+H040 Eroded Pinch             edge    stone  tris= 41628 vol= 400.5cm3 genus=1/1 OK 72.2s
+H044 Incut Edge               edge    facets tris=  9076 vol= 143.7cm3 genus=1/1 OK 15.5s
+H048 Skyline Rail             edge    block  tris= 16758 vol= 310.1cm3 genus=1/1 OK 23.5s
+H052 Three-Finger Pocket      edge    stone  tris= 39886 vol= 269.0cm3 genus=1/1 OK 52.1s
+H056 Crimp-to-Jug             edge    facets tris= 22834 vol= 222.2cm3 genus=1/1 OK 20.4s
+H060 Crescent Edge            edge    flow   tris= 32854 vol= 120.2cm3 genus=1/1 OK 36.5s
+H064 Swirl Jug                edge    flow   tris= 49762 vol= 492.4cm3 genus=1/1 OK 89.5s
+H068 Coral Pinch              edge    stone  tris= 44000 vol= 434.1cm3 genus=1/1 OK 80.3s
+H072 Cut-out Mini Jug         edge    dual   tris= 49866 vol= 241.0cm3 genus=1/1 OK 15.9s
+H076 Incut Crimp              edge    block  tris= 22274 vol= 108.1cm3 genus=1/1 OK 9.8s
+H080 Asymmetrical Crimp       edge    facets tris= 26304 vol=  50.8cm3 genus=1/1 OK 6.5s
+H084 Shallow Mono             pocket  stone  tris= 36700 vol= 125.3cm3 genus=1/1 OK 31.4s
+H088 Pyramid Sloper           sloper  facets tris= 20306 vol= 569.5cm3 genus=1/1 OK 32.3s
+H092 Triple Edge              edge    facets tris= 11856 vol= 340.3cm3 genus=1/1 OK 24.6s
+H096 Angled Block Edge        edge    block  tris= 23176 vol= 187.5cm3 genus=1/1 OK 19.2s
+H100 Continuous Concave       edge    flow   tris= 35558 vol= 138.3cm3 genus=1/1 OK 34.1s
+H104 Diamond Edge             edge    block  tris= 31166 vol=  80.2cm3 genus=1/1 OK 6.8s
+H108 Slanted Rail             edge    block  tris= 21954 vol= 129.0cm3 genus=1/1 OK 12.4s
+H112 Slash Edge               edge    flow   tris= 32982 vol=  66.5cm3 genus=3/3 OK 15.4s
+H116 Razor Edge               edge    stone  tris= 28616 vol=  63.3cm3 genus=3/3 CHECK! 19.6s
+H120 Rounded Micro Crimp      edge    flow   tris= 29690 vol=  45.4cm3 genus=3/3 OK 13.5s
+H124 Inverted V-Crimp         edge    block  tris= 27582 vol=  41.6cm3 genus=3/3 OK 5.0s
+H128 Thumb-Catch Crimp        edge    block  tris= 27440 vol=  67.5cm3 genus=3/3 OK 6.2s
+H132 Fossil Edge              edge    stone  tris= 37360 vol=  75.5cm3 genus=3/3 OK 19.6s
+H136 Flowing Edge             edge    flow   tris= 36372 vol=  57.6cm3 genus=3/3 OK 16.9s
+H140 Asymmetric Sloper        sloper  flow   tris= 34648 vol= 172.8cm3 genus=1/1 OK 42.5s
+H144 Narrow Pinch             pinch   block  tris= 21332 vol= 165.6cm3 genus=1/1 OK 7.5s
+H148 Micro Pinch              pinch   dual   tris= 38414 vol= 103.3cm3 genus=1/1 OK 6.5s
+H152 Sloping Pocket           pocket  dual   tris= 47566 vol= 135.5cm3 genus=1/1 OK 10.2s
+H156 Convex Micro Crimp       edge    flow   tris= 25988 vol=  31.5cm3 genus=3/3 OK 6.6s
+H160 Thumb-Press Crimp        edge    dual   tris= 39578 vol=  64.2cm3 genus=3/3 OK 7.1s
+H164 Angled Razor             edge    block  tris= 17918 vol=  39.3cm3 genus=3/3 OK 3.9s
+H168 Stepped Razor            edge    block  tris= 17680 vol=  44.6cm3 genus=3/3 OK 4.2s
+H172 Spline Micro             edge    stone  tris= 25112 vol=  26.3cm3 genus=3/3 OK 11.0s
+H176 Dual-Tex Blocker         sloper  block  tris= 28884 vol= 232.3cm3 genus=1/1 OK 11.1s
+H180 The Monolith Macro       edge    facets tris= 27166 vol=1571.6cm3 genus=1/1 OK 48.1s

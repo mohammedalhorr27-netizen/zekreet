@@ -1,0 +1,56 @@
+{
+ "tris": 24888,
+ "verts": 12442,
+ "volume": 102590.67862455906,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.5075490005739207e-05,
+ "bbox_min": [
+  -18.084821701049805,
+  -69.60572814941406,
+  0.0
+ ],
+ "bbox_max": [
+  18.08959197998047,
+  53.94337463378906,
+  40.00332260131836
+ ],
+ "watertight": true,
+ "raw_tris": 252636,
+ "band": 0.491,
+ "secs": 5.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.24,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -7.105427357601002e-15,
+   "y": 0.3144468735409873,
+   "zs": 20.0,
+   "h": 40.125786163522015,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -1.8959916595925677,
+   "y": -39.57448216759806,
+   "h": 38.742138364779876
+  }
+ ],
+ "kind": "pinch",
+ "theme": "block",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H133_ArrowheadPinch_V3.stl",
+ "ok": true
+}

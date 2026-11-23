@@ -1,0 +1,19 @@
+{
+ "v": 4,
+ "createdOnFiles": {"v": 1, "at": "2026-10-23T09:30:00Z"},
+ "lists": "css",
+ "title": "عرض زكريت بورد للهاكاثون",
+ "order": ["cover", "zekreet", "problem", "why-climbing", "solution", "how-it-works", "community", "vision-2030", "compare", "business", "traction", "ask", "thank-you"],
+ "sections": {
+  "s1": {"description": "لماذا: نقص الرياضات المثيرة، والتسلق غير منتشر", "start": "cover"},
+  "s2": {"description": "ماذا: لوحنا ومسكاتنا وتطبيقنا الذكي، مصمّمة للأماكن المجتمعية", "start": "solution"},
+  "s3": {"description": "لماذا ينجح: رؤية 2030، ونموذج عمل مستدام، ومنتج جاهز", "start": "vision-2030"},
+  "s4": {"description": "الطلب: تجربة بعشرة ألواح", "start": "ask"}
+ },
+ "faces": {
+  "cairo": {"family": "Cairo", "href": "https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap"},
+  "ibm-plex-sans-arabic": {"family": "IBM Plex Sans Arabic", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap"},
+  "barlow-condensed": {"family": "Barlow Condensed", "href": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&display=swap"}
+ },
+ "designSystems": []
+}

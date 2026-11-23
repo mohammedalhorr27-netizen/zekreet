@@ -1,0 +1,56 @@
+{
+ "tris": 55450,
+ "verts": 27723,
+ "volume": 412841.974835938,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.299050826579332e-06,
+ "bbox_min": [
+  -59.839210510253906,
+  -79.6717300415039,
+  0.0
+ ],
+ "bbox_max": [
+  59.839176177978516,
+  79.6724853515625,
+  48.64228820800781
+ ],
+ "watertight": true,
+ "raw_tris": 655122,
+ "band": 0.536,
+ "secs": 98.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.77,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 44.490566037735846,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -29.919917088990143,
+   "y": -26.557219441314558,
+   "h": 32.94339622641509
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H050_SandDuneSloper_V1.stl",
+ "ok": true
+}

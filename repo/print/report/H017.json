@@ -1,0 +1,56 @@
+{
+ "tris": 23698,
+ "verts": 11847,
+ "volume": 436618.6898067457,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.272104909483671e-05,
+ "bbox_min": [
+  -74.80945587158203,
+  -44.86734390258789,
+  0.0
+ ],
+ "bbox_max": [
+  74.8277587890625,
+  44.830509185791016,
+  54.978515625
+ ],
+ "watertight": true,
+ "raw_tris": 691796,
+ "band": 0.725,
+ "secs": 23.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.18,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.387317507185799e-09,
+   "y": -2.999451641873449,
+   "zs": 20.0,
+   "h": 48.996855345911946,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 39.98781337566352,
+   "y": -4.499177455641814,
+   "h": 51.94968553459119
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H017_UnderclingJug_V0.stl",
+ "ok": true
+}

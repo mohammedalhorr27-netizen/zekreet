@@ -1,0 +1,56 @@
+{
+ "tris": 94226,
+ "verts": 47111,
+ "volume": 588781.6211763463,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.6007951030192664e-05,
+ "bbox_min": [
+  -79.78372955322266,
+  -79.78581237792969,
+  0.0
+ ],
+ "bbox_max": [
+  79.7855224609375,
+  79.78682708740234,
+  48.375770568847656
+ ],
+ "watertight": true,
+ "raw_tris": 837600,
+ "band": 0.517,
+ "secs": 30.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 4.71,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 44.29245283018868,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.8932227853202,
+   "y": -2.659548185688024,
+   "h": 41.77358490566038
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H097_SmoothDomeSloper_V2.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 19646,
+ "verts": 9821,
+ "volume": 337008.6585103835,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.5265781656408927e-05,
+ "bbox_min": [
+  -68.04486083984375,
+  -48.06946563720703,
+  0.0
+ ],
+ "bbox_max": [
+  68.07413482666016,
+  41.655941009521484,
+  49.985836029052734
+ ],
+ "watertight": true,
+ "raw_tris": 545442,
+ "band": 0.663,
+ "secs": 27.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.98,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -0.18181818181817988,
+   "zs": 20.0,
+   "h": 48.02830188679245,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -29.55562985789914,
+   "y": -27.18181818181818,
+   "h": 40.75471698113207
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H054_WideWedge_V1.stl",
+ "ok": true
+}

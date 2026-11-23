@@ -1,0 +1,56 @@
+{
+ "tris": 26758,
+ "verts": 13377,
+ "volume": 218216.66269281053,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.2314746941614578e-05,
+ "bbox_min": [
+  -47.62454605102539,
+  -65.22740936279297,
+  0.0
+ ],
+ "bbox_max": [
+  47.65095138549805,
+  66.75653839111328,
+  49.964237213134766
+ ],
+ "watertight": true,
+ "raw_tris": 424366,
+ "band": 0.445,
+ "secs": 17.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.34,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 46.33018867924528,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -40.0788804768612,
+   "h": 26.150943396226413
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H077_IntersectionPinch_V2.stl",
+ "ok": true
+}

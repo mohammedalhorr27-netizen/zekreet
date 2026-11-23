@@ -1,0 +1,60 @@
+{
+ "tris": 15726,
+ "verts": 7859,
+ "volume": 33979.45704020807,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 4.6897252185262956e-05,
+ "bbox_min": [
+  -54.81237030029297,
+  -14.993481636047363,
+  0.0
+ ],
+ "bbox_max": [
+  54.8475456237793,
+  10.178755760192871,
+  17.950504302978516
+ ],
+ "watertight": true,
+ "raw_tris": 123412,
+ "band": 0.859,
+ "secs": 4.3,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 0.79,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -45.73981072625436,
+   "y": -3.4991387786256247,
+   "h": 15.635220125786164
+  },
+  {
+   "t": "screw",
+   "x": 45.73981073855573,
+   "y": -4.778911488756421e-09,
+   "h": 17.0188679245283
+  },
+  {
+   "t": "screw",
+   "x": 6.1506852944148704e-09,
+   "y": -5.498646649395175,
+   "h": 14.80503144654088
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 3,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H173_TheCreditCard_V4.stl",
+ "ok": true
+}

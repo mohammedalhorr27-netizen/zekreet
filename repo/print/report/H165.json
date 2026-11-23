@@ -1,0 +1,56 @@
+{
+ "tris": 27376,
+ "verts": 13686,
+ "volume": 207571.63755945335,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.5861357815183773e-05,
+ "bbox_min": [
+  -54.98665237426758,
+  -54.986026763916016,
+  0.0
+ ],
+ "bbox_max": [
+  54.98647689819336,
+  54.985328674316406,
+  32.770503997802734
+ ],
+ "watertight": true,
+ "raw_tris": 437852,
+ "band": 0.72,
+ "secs": 11.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.37,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.150699505269586e-09,
+   "y": -1.75226659848704e-08,
+   "zs": 17.433962264150942,
+   "h": 30.933962264150942,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -10.99729328308183,
+   "y": -38.490526529836494,
+   "h": 16.433962264150942
+  }
+ ],
+ "kind": "sloper",
+ "theme": "block",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H165_DoubleSloperBlock_V4.stl",
+ "ok": true
+}

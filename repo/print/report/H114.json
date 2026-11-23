@@ -1,0 +1,56 @@
+{
+ "tris": 47716,
+ "verts": 23856,
+ "volume": 120499.14334153512,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8737387421510746e-05,
+ "bbox_min": [
+  -39.716835021972656,
+  -46.596370697021484,
+  0.0
+ ],
+ "bbox_max": [
+  39.72275161743164,
+  46.58914566040039,
+  31.651975631713867
+ ],
+ "watertight": true,
+ "raw_tris": 314796,
+ "band": 0.758,
+ "secs": 8.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.39,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -6.215253020624125,
+   "zs": 16.30188679245283,
+   "h": 29.80188679245283,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -3.977700997853759,
+   "y": -37.29151812374475,
+   "h": 22.867924528301888
+  }
+ ],
+ "kind": "pocket",
+ "theme": "dual",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H114_SlickMonoPocket_V3.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 39518,
+ "verts": 19757,
+ "volume": 404666.3908034999,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.6900674627674285e-05,
+ "bbox_min": [
+  -69.478271484375,
+  -44.79438400268555,
+  0.0
+ ],
+ "bbox_max": [
+  69.52721405029297,
+  44.77324676513672,
+  64.99720001220703
+ ],
+ "watertight": true,
+ "raw_tris": 656544,
+ "band": 0.625,
+ "secs": 98.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.98,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": -2.990278944084899,
+   "zs": 20.0,
+   "h": 58.34905660377359,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -37.12520932950714,
+   "y": -17.941673664509405,
+   "h": 55.113207547169814
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H001_StandardJug_V0.stl",
+ "ok": true
+}

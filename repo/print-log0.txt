@@ -1,0 +1,45 @@
+H001 Standard Jug             edge    flow   tris= 38456 vol= 406.0cm3 genus=1/1 OK 83.6s
+H005 Organic Jug              edge    stone  tris= 67952 vol= 965.3cm3 genus=1/1 OK 143.8s
+H009 Flat-Top Jug             edge    dual   tris= 69438 vol= 834.8cm3 genus=1/1 OK 45.1s
+H013 Ergonomic Jug            edge    block  tris= 40104 vol= 556.4cm3 genus=1/1 OK 30.1s
+H017 Undercling Jug           edge    block  tris= 22164 vol= 438.0cm3 genus=1/1 OK 25.7s
+H021 Diagonal Swoosh          edge    flow   tris= 23898 vol= 346.3cm3 genus=1/1 OK 39.1s
+H025 Cut Dome Jug             edge    dual   tris= 83366 vol= 895.7cm3 genus=1/1 OK 41.1s
+H029 Cornerstone Jug          edge    facets tris= 14742 vol= 727.1cm3 genus=1/1 OK 45.0s
+H033 Porous Jug               edge    stone  tris= 58092 vol= 703.0cm3 genus=1/1 OK 111.6s
+H037 Standard Mini-Jug        edge    stone  tris= 39296 vol= 211.2cm3 genus=1/1 OK 47.1s
+H041 Swoosh Pinch             edge    flow   tris= 38908 vol= 310.8cm3 genus=1/1 OK 56.6s
+H045 Crystal Pinch            edge    facets tris= 17608 vol= 243.0cm3 genus=1/1 OK 16.9s
+H049 Wave Pinch               edge    flow   tris= 34536 vol= 476.8cm3 genus=1/1 OK 72.4s
+H053 Drip Pinch               edge    dual   tris= 46412 vol= 300.7cm3 genus=1/1 OK 18.5s
+H057 Flared Pinch             edge    flow   tris= 22918 vol= 394.5cm3 genus=1/1 OK 75.0s
+H061 Corner Pinch             edge    block  tris= 15476 vol= 208.7cm3 genus=1/1 OK 15.8s
+H065 Flat Iron Sloper         sloper  facets tris= 17888 vol= 136.9cm3 genus=1/1 OK 16.7s
+H069 Slotted Edge             edge    block  tris= 18410 vol= 287.5cm3 genus=1/1 OK 19.0s
+H073 Crystalline Edge         edge    facets tris= 10566 vol= 139.9cm3 genus=1/1 OK 12.2s
+H077 Intersection Pinch       edge    facets tris= 25232 vol= 219.0cm3 genus=1/1 OK 17.9s
+H081 Low Profile Pinch        edge    dual   tris= 51162 vol= 301.1cm3 genus=1/1 OK 17.1s
+H085 Swoop Edge               edge    flow   tris= 39478 vol=  82.6cm3 genus=3/3 OK 25.5s
+H089 Offset Crystal Sloper    sloper  facets tris= 16376 vol= 149.9cm3 genus=1/1 OK 14.0s
+H093 Downward Pocket          pocket  stone  tris= 40256 vol= 265.0cm3 genus=1/1 OK 51.3s
+H097 Smooth Dome Sloper       sloper  dual   tris= 93050 vol= 589.9cm3 genus=1/1 OK 28.6s
+H101 The "Tooth" Pinch        edge    facets tris= 25670 vol= 154.6cm3 genus=1/1 OK 13.0s
+H105 Pitted Sloper            sloper  stone  tris= 49136 vol= 316.8cm3 genus=1/1 OK 72.4s
+H109 Sweeping Sloper          sloper  dual   tris= 64764 vol= 287.6cm3 genus=1/1 OK 18.8s
+H113 Shallow Pinch            pinch   block  tris= 25282 vol= 144.5cm3 genus=1/1 OK 10.3s
+H117 Offset Tech Pinch        pinch   block  tris= 19366 vol= 165.6cm3 genus=1/1 OK 8.6s
+H121 Droplet Sloper           sloper  flow   tris= 27962 vol=  95.2cm3 genus=1/1 OK 16.7s
+H125 Pinch Edge               edge    block  tris= 24198 vol= 137.4cm3 genus=1/1 OK 9.3s
+H129 Crescent Sloper          sloper  dual   tris= 48678 vol= 130.6cm3 genus=1/1 OK 14.1s
+H133 Arrowhead Pinch          pinch   block  tris= 23374 vol= 103.6cm3 genus=1/1 OK 8.0s
+H137 Undercut Micro           edge    block  tris= 18776 vol=  49.2cm3 genus=3/3 OK 4.1s
+H141 Half-Dome Sloper         sloper  dual   tris= 52058 vol= 175.1cm3 genus=1/1 OK 11.9s
+H145 Razor Incut              edge    block  tris= 15302 vol=  29.5cm3 genus=2/2 OK 3.2s
+H149 90-Degree Corner         edge    block  tris= 18688 vol=  37.4cm3 genus=1/1 OK 4.6s
+H153 35-Degree Block          sloper  block  tris= 25344 vol= 153.0cm3 genus=1/1 OK 13.2s
+H157 Concave Micro Crimp      edge    flow   tris= 26796 vol=  31.5cm3 genus=3/3 CHECK! 7.6s
+H161 Shallow Dish             sloper  dual   tris= 61146 vol= 196.5cm3 genus=1/1 OK 14.8s
+H165 Double-Sloper Block      sloper  block  tris= 25970 vol= 208.1cm3 genus=1/1 OK 12.2s
+H169 Rounded Undercut         edge    flow   tris= 24656 vol=  45.1cm3 genus=3/3 CHECK! 12.9s
+H173 The "Credit Card"        edge    block  tris= 17270 vol=  33.9cm3 genus=3/3 OK 4.0s
+H177 Micro Screw-On A         edge    stone  tris= 17170 vol=  20.7cm3 genus=2/2 OK 7.8s

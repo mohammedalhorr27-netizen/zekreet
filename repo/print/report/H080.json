@@ -1,0 +1,56 @@
+{
+ "tris": 28118,
+ "verts": 14057,
+ "volume": 50289.37154105234,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.3598060010683271e-05,
+ "bbox_min": [
+  -48.01601028442383,
+  -28.10274314880371,
+  0.0
+ ],
+ "bbox_max": [
+  51.51015853881836,
+  28.072036743164062,
+  29.979351043701172
+ ],
+ "watertight": true,
+ "raw_tris": 186812,
+ "band": 0.518,
+ "secs": 5.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.41,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 12.163522012578618,
+   "h": 25.663522012578618,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -34.350577747992155,
+   "y": -0.9368339385816036,
+   "h": 13.685534591194969
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H080_AsymmetricalCrimp_V2.stl",
+ "ok": true
+}

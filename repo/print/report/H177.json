@@ -1,0 +1,54 @@
+{
+ "tris": 16360,
+ "verts": 8178,
+ "volume": 20679.518286673207,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.554004810259038e-06,
+ "bbox_min": [
+  -34.85107421875,
+  -14.988592147827148,
+  0.0
+ ],
+ "bbox_max": [
+  34.8795166015625,
+  10.009688377380371,
+  18.138519287109375
+ ],
+ "watertight": true,
+ "raw_tris": 80532,
+ "band": 0.831,
+ "secs": 5.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.82,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -25.6112549321468,
+   "y": -4.998115116953073,
+   "h": 15.49685534591195
+  },
+  {
+   "t": "screw",
+   "x": 25.611254939974955,
+   "y": -4.778907936042742e-09,
+   "h": 16.60377358490566
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H177_MicroScrewOnA_V4.stl",
+ "ok": true
+}

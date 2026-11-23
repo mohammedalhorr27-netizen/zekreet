@@ -1,0 +1,11 @@
+H090 Strict Neon Crimp        edge    block  tris= 19082 vol=  85.9cm3 genus=3/3 OK 8.5s
+H112 Slash Edge               edge    flow   tris= 32858 vol=  66.6cm3 genus=3/3 OK 14.7s
+H123 V-Shaped Crimp           edge    block  tris= 29546 vol=  32.2cm3 genus=3/3 OK 6.0s
+H132 Fossil Edge              edge    stone  tris= 37580 vol=  75.6cm3 genus=3/3 OK 19.6s
+H142 Tilted Crimp             edge    block  tris= 19070 vol=  62.9cm3 genus=3/3 OK 5.1s
+H147 Razor Sloper             edge    block  tris= 17800 vol=  39.2cm3 genus=3/3 OK 4.1s
+H156 Convex Micro Crimp       edge    flow   tris= 25746 vol=  31.5cm3 genus=3/3 OK 7.4s
+H163 3-Finger Geometric       edge    block  tris= 15634 vol=  35.0cm3 genus=2/2 OK 3.2s
+H169 Rounded Undercut         edge    flow   tris= 24602 vol=  44.9cm3 genus=3/3 OK 12.6s
+H174 Offset 45-Corner         edge    block  tris= 13096 vol=  36.2cm3 genus=2/2 OK 3.4s
+H179 Screw-On Jib             edge    block  tris= 20906 vol=  30.5cm3 genus=2/2 OK 3.0s

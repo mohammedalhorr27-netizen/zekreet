@@ -1,0 +1,60 @@
+{
+ "tris": 25128,
+ "verts": 12560,
+ "volume": 76547.4630265124,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 1.6550530140222763e-05,
+ "bbox_min": [
+  -45.433353424072266,
+  -32.408203125,
+  0.0
+ ],
+ "bbox_max": [
+  49.101600646972656,
+  36.518856048583984,
+  24.991695404052734
+ ],
+ "watertight": true,
+ "raw_tris": 214466,
+ "band": 0.633,
+ "secs": 9.7,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 1.26,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -36.24948853429691,
+   "y": 7.843617238365226,
+   "h": 9.30188679245283
+  },
+  {
+   "t": "screw",
+   "x": 37.70743426422653,
+   "y": -10.558642120850433,
+   "h": 9.30188679245283
+  },
+  {
+   "t": "screw",
+   "x": -4.3135445985708785,
+   "y": -20.90991301040924,
+   "h": 12.037735849056602
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": true,
+ "stl": "H127_CrystalClusterCrimp_V3.stl",
+ "ok": true
+}

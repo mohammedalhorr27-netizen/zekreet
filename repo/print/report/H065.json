@@ -1,0 +1,56 @@
+{
+ "tris": 19666,
+ "verts": 9831,
+ "volume": 136511.02029720187,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.98017999947784e-05,
+ "bbox_min": [
+  -52.375762939453125,
+  -43.080963134765625,
+  0.0
+ ],
+ "bbox_max": [
+  55.528053283691406,
+  83.11608123779297,
+  37.12024688720703
+ ],
+ "watertight": true,
+ "raw_tris": 352464,
+ "band": 0.34,
+ "secs": 18.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.98,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.9264919060102912,
+   "zs": 20.0,
+   "h": 34.4748427672956,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -29.144402459319643,
+   "y": -26.472447527869093,
+   "h": 9.553459119496855
+  }
+ ],
+ "kind": "sloper",
+ "theme": "facets",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H065_FlatIronSloper_V1.stl",
+ "ok": true
+}

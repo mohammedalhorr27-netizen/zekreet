@@ -1,0 +1,35 @@
+H002 Block Jug                edge    facets tris= 13594 vol= 486.7cm3 genus=2/2 OK 37.6s
+H006 Pinch-Jug                edge    block  tris= 32040 vol= 751.1cm3 genus=2/2 OK 49.8s
+H010 Crystalline Jug          edge    facets tris= 14862 vol= 569.1cm3 genus=2/2 OK 49.2s
+H014 Downclimb Jug            edge    flow   tris= 60136 vol=1187.3cm3 genus=2/2 OK 167.9s
+H018 Boulder Jug              edge    facets tris= 14210 vol=1035.9cm3 genus=2/2 OK 54.3s
+H022 Massive Pinch            edge    block  tris= 37974 vol=1366.6cm3 genus=2/2 OK 44.1s
+H026 Hook Jug                 edge    flow   tris= 39448 vol= 379.2cm3 genus=2/2 OK 66.3s
+H030 Fat Pinch Jug            edge    flow   tris= 49396 vol= 799.0cm3 genus=2/2 OK 89.9s
+H034 Angular Jug              edge    facets tris= 18790 vol= 525.0cm3 genus=2/2 OK 27.8s
+H038 Wide Pinch Block         edge    block  tris= 30284 vol= 576.0cm3 genus=2/2 OK 33.9s
+H042 Hexagon Pinch            edge    block  tris= 29336 vol= 425.4cm3 genus=2/2 OK 32.6s
+H046 Offset Mini-Jug          edge    flow   tris= 38678 vol= 192.3cm3 genus=2/2 OK 54.0s
+H050 Sand-Dune Sloper         sloper  stone  tris= 55450 vol= 412.8cm3 genus=2/2 OK 98.8s
+H054 Wide Wedge               edge    block  tris= 19646 vol= 337.0cm3 genus=2/2 OK 27.1s
+H058 Tapered Pinch            edge    flow   tris= 39350 vol= 709.1cm3 genus=2/2 OK 139.6s
+H062 Ribbed Pinch             edge    block  tris= 30284 vol= 576.0cm3 genus=2/2 OK 39.4s
+H066 Asymmetrical Block       edge    facets tris= 12988 vol= 200.3cm3 genus=2/2 OK 20.4s
+H070 Fluid Sloper             sloper  flow   tris= 32192 vol= 216.1cm3 genus=2/2 OK 32.9s
+H074 Geometric Sloper         sloper  block  tris= 31556 vol= 399.9cm3 genus=2/2 OK 21.7s
+H078 Wide Sloping Edge        sloper  stone  tris= 38586 vol= 200.7cm3 genus=2/2 OK 52.7s
+H082 Eroded Edge              edge    stone  tris= 31932 vol= 150.7cm3 genus=2/2 OK 38.8s
+H087 Incut Pinch Block        edge    block  tris= 27916 vol= 404.6cm3 genus=2/2 OK 26.9s
+H092 Triple Edge              edge    facets tris= 13812 vol= 339.7cm3 genus=2/2 OK 22.1s
+H096 Angled Block Edge        edge    block  tris= 24774 vol= 186.6cm3 genus=2/2 OK 13.2s
+H100 Continuous Concave       edge    flow   tris= 36656 vol= 137.6cm3 genus=2/2 OK 33.9s
+H105 Pitted Sloper            sloper  stone  tris= 50170 vol= 316.1cm3 genus=2/2 OK 59.5s
+H109 Sweeping Sloper          sloper  dual   tris= 65826 vol= 286.7cm3 genus=2/2 OK 18.2s
+H117 Offset Tech Pinch        pinch   block  tris= 21144 vol= 164.6cm3 genus=2/2 OK 11.2s
+H125 Pinch Edge               edge    block  tris= 25220 vol= 136.8cm3 genus=2/2 OK 7.5s
+H131 Smooth Pebble            sloper  dual   tris= 47744 vol= 118.7cm3 genus=2/2 OK 9.2s
+H139 Sharp Arete Pinch        pinch   facets tris= 21402 vol= 109.6cm3 genus=2/2 OK 7.4s
+H148 Micro Pinch              pinch   dual   tris= 39226 vol= 102.6cm3 genus=2/2 OK 7.2s
+H153 35-Degree Block          sloper  block  tris= 26436 vol= 152.4cm3 genus=2/2 OK 9.1s
+H165 Double-Sloper Block      sloper  block  tris= 27376 vol= 207.6cm3 genus=2/2 OK 11.6s
+H180 The Monolith Macro       edge    facets tris= 28712 vol=1569.8cm3 genus=2/2 OK 49.3s

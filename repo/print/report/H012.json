@@ -1,0 +1,56 @@
+{
+ "tris": 52608,
+ "verts": 26302,
+ "volume": 590294.9402024364,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.7091053198091686e-05,
+ "bbox_min": [
+  -64.65836334228516,
+  -64.7249755859375,
+  0.0
+ ],
+ "bbox_max": [
+  64.66914367675781,
+  64.67425537109375,
+  65.93634033203125
+ ],
+ "watertight": true,
+ "raw_tris": 782406,
+ "band": 0.595,
+ "secs": 129.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.63,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 61.38679245283019,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -32.39468856091977,
+   "y": -23.75610494467449,
+   "h": 55.113207547169814
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H012_DeepPocket_V0.stl",
+ "ok": true
+}

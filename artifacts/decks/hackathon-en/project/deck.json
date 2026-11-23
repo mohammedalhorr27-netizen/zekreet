@@ -1,0 +1,20 @@
+{
+ "v": 4,
+ "createdOnFiles": {"v": 1, "at": "2026-10-23T09:00:00Z"},
+ "lists": "css",
+ "title": "Zekreet Board Hackathon Pitch",
+ "order": ["cover", "zekreet", "problem", "why-climbing", "solution", "how-it-works", "community", "vision-2030", "compare", "business", "traction", "ask", "thank-you"],
+ "sections": {
+  "s1": {"description": "Why: too few exciting sports, and climbing hasn’t spread", "start": "cover"},
+  "s2": {"description": "What: our board, holds and AI app, built for community spaces", "start": "solution"},
+  "s3": {"description": "Why it works: Vision 2030, a sustainable model and a working product", "start": "vision-2030"},
+  "s4": {"description": "The ask: a 10-board pilot", "start": "ask"}
+ },
+ "faces": {
+  "barlow": {"family": "Barlow", "href": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"},
+  "barlow-condensed": {"family": "Barlow Condensed", "href": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&display=swap"},
+  "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"},
+  "cairo": {"family": "Cairo", "href": "https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap"}
+ },
+ "designSystems": []
+}

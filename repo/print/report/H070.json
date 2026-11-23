@@ -1,0 +1,56 @@
+{
+ "tris": 32192,
+ "verts": 16094,
+ "volume": 216105.33662430887,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.382054273970425e-06,
+ "bbox_min": [
+  -58.63932800292969,
+  -55.3669319152832,
+  0.0
+ ],
+ "bbox_max": [
+  58.64113998413086,
+  43.8626708984375,
+  50.31596374511719
+ ],
+ "watertight": true,
+ "raw_tris": 439168,
+ "band": 0.514,
+ "secs": 32.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.61,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -0.7892639525641414,
+   "zs": 20.0,
+   "h": 48.25471698113207,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.09520026179567,
+   "y": -9.059003666791064,
+   "h": 20.037735849056602
+  }
+ ],
+ "kind": "sloper",
+ "theme": "flow",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H070_FluidSloper_V1.stl",
+ "ok": true
+}

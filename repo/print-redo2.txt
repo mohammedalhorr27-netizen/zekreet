@@ -1,0 +1,10 @@
+H102 Strict Flat Crimp        edge    block  tris= 19326 vol=  62.5cm3 genus=3/3 OK 6.6s
+H116 Razor Edge               edge    stone  tris= 28392 vol=  63.3cm3 genus=3/3 CHECK! 18.7s
+H124 Inverted V-Crimp         edge    block  tris= 27646 vol=  41.5cm3 genus=3/3 OK 5.7s
+H134 Diagonal Razor           edge    block  tris= 17900 vol=  66.7cm3 genus=3/3 OK 7.7s
+H143 Three-Step Edge          edge    stone  tris= 34264 vol= 118.1cm3 genus=3/3 OK 35.5s
+H149 90-Degree Corner         edge    block  tris= 20368 vol=  36.8cm3 genus=2/2 OK 5.0s
+H157 Concave Micro Crimp      edge    flow   tris= 25400 vol=  31.6cm3 genus=3/3 CHECK! 6.1s
+H164 Angled Razor             edge    block  tris= 17800 vol=  39.2cm3 genus=3/3 OK 3.6s
+H171 Slipping Edge            edge    dual   tris= 38638 vol=  45.4cm3 genus=3/3 OK 4.4s
+H175 Screw-On Rail            edge    block  tris= 14476 vol= 141.0cm3 genus=3/3 OK 12.1s

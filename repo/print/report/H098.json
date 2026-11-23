@@ -1,0 +1,56 @@
+{
+ "tris": 32496,
+ "verts": 16246,
+ "volume": 159804.65627019588,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.9416418029944917e-05,
+ "bbox_min": [
+  -54.905216217041016,
+  -39.99028396606445,
+  0.0
+ ],
+ "bbox_max": [
+  54.91786575317383,
+  39.9178352355957,
+  30.489892959594727
+ ],
+ "watertight": true,
+ "raw_tris": 353112,
+ "band": 0.816,
+ "secs": 42.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.62,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.150692399842228e-09,
+   "y": -1.274375449611398e-08,
+   "zs": 13.874213836477988,
+   "h": 27.37421383647799,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -36.654316007362205,
+   "y": -15.996062978900149,
+   "h": 24.163522012578618
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H098_PocketCrimp_V2.stl",
+ "ok": true
+}

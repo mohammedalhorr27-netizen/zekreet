@@ -1,0 +1,56 @@
+{
+ "tris": 34048,
+ "verts": 17022,
+ "volume": 119376.615320699,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.5892795731314797e-05,
+ "bbox_min": [
+  -74.93598937988281,
+  -29.973735809326172,
+  0.0
+ ],
+ "bbox_max": [
+  74.9383316040039,
+  26.88636016845703,
+  38.92613983154297
+ ],
+ "watertight": true,
+ "raw_tris": 350696,
+ "band": 0.554,
+ "secs": 49.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.7,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -12.146561518977656,
+   "zs": 9.861635220125784,
+   "h": 23.361635220125784,
+   "bolt": 35
+  },
+  {
+   "t": "screw",
+   "x": 34.99998693318611,
+   "y": -13.261400699257393,
+   "h": 28.50314465408805
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H060_CrescentEdge_V1.stl",
+ "ok": true
+}
