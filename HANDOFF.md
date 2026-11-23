@@ -2,6 +2,8 @@
 
 > **ملخص بالعربي:** هذا الملف يجمع مشروع زكريت بورد كاملًا لنقله إلى حسابك الثاني في Claude: كود التطبيق 2.2 مع تاريخه، وملفات المسكات الـ180، والعروض الأربعة، والمستندات، وملفات جدار التسلق (PDF)، وسجلّ المحادثة. في الحساب الجديد افتح جلسة Claude Code وقل له: «اقرأ HANDOFF.md ثم history/conversation-log.md وكمّل من هناك». الـ Artifacts لا تنتقل ملكيتها بين الحسابات: إمّا تشاركها من الحساب القديم (زر Share) أو تطلب من Claude في الحساب الجديد يعيد إنشاءها من الملفات الموجودة هنا (الطريقة في القسم 5).
 >
+> **على GitHub:** كل المشروع في مستودع خاص واحد `mohammedalhorr27-netizen/zekreet`، والتطبيق 2.5 مع تاريخه في مجلد `app/`.
+>
 > **تحديث 23 نوفمبر 2026:** أضواء LED استُبدلت بجهاز ليزر (Zekreet Laser) يرسم المسار على المسكات. التطبيق 2.5 يتحكم فيه عبر البلوتوث، ودليل البناء بالأسلاك المصححة في مستند «Zekreet Laser: build guide». لم يُجرَّب على الجهاز الحقيقي بعد.
 
 Exported 2026-11-03 from the Claude Code session that built everything below (owner: Mohammed). Start a new Claude
@@ -307,21 +309,9 @@ The links (new account):
 | Page | OpenBoard holds | https://claude.ai/artifact/TmfssX2FbfW69tKFugMbcf |
 | Page | Batch 1 holds (print checklist) | https://claude.ai/artifact/KBqqVhMxsMPNas8RrHBoeb |
 
-**Code in the new account:** Claude Code on the web works from GitHub repos. Put the app in its own private repo; it
-already has git history, and Codemagic needs it there anyway.
-
-```bash
-cd app-source/zekreet-board-app
-git remote add origin https://github.com/<you>/zekreet-board-app.git
-git push -u origin master
-```
-
-Put everything else in a second private repo:
-1. Run `git init` in this folder.
-2. Add `app-source/` to `.gitignore`, so the app isn't nested inside it.
-3. Commit and push.
-
-The largest file is 29 MB, under GitHub's 100 MB limit. Then connect GitHub in the new account, start a session on
-the repo, and say: *"Read HANDOFF.md and history/conversation-log.md, then continue."*
+**Code on GitHub (23 Nov 2026):** everything is in one private repo, `mohammedalhorr27-netizen/zekreet`. The app (2.5, full
+history) is in `app/`; the rest is at the top level (see `README.md`). Folder names below that say `app-source/zekreet-board-app/`
+now mean `app/`. Start a Claude Code session on the repo and say: *"Read HANDOFF.md and history/conversation-log.md, then continue."*
+For Codemagic, point the build at the `app/` folder (set the working directory in `codemagic.yaml` or the workflow settings).
 
 **Conversation history** can't be moved between accounts. `history/conversation-log.md` is the record of it.
