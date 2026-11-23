@@ -1,0 +1,60 @@
+{
+ "tris": 38630,
+ "verts": 19311,
+ "volume": 82650.0236946112,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 3.2629081055979015e-05,
+ "bbox_min": [
+  -69.92932891845703,
+  -25.666790008544922,
+  0.0
+ ],
+ "bbox_max": [
+  69.92938995361328,
+  31.436681747436523,
+  29.8931884765625
+ ],
+ "watertight": true,
+ "raw_tris": 275376,
+ "band": 0.605,
+ "secs": 23.9,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 1.93,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -60.66633933364889,
+   "y": 5.746340500210131,
+   "h": 25.446540880503147
+  },
+  {
+   "t": "screw",
+   "x": 60.66633933364889,
+   "y": 7.650267414356126,
+   "h": 26.729559748427675
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -16.148819012468813,
+   "h": 23.735849056603776
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": true,
+ "stl": "H085_SwoopEdge_V2.stl",
+ "ok": true
+}

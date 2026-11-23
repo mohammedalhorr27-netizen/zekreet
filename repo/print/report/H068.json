@@ -1,0 +1,56 @@
+{
+ "tris": 45144,
+ "verts": 22570,
+ "volume": 432888.5454747086,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.909514010513993e-05,
+ "bbox_min": [
+  -44.75450897216797,
+  -74.53854370117188,
+  0.0
+ ],
+ "bbox_max": [
+  44.81563186645508,
+  74.48746490478516,
+  60.658203125
+ ],
+ "watertight": true,
+ "raw_tris": 619898,
+ "band": 0.603,
+ "secs": 80.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.26,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 56.644654088050316,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -4.487987563348469,
+   "y": -39.77701289638173,
+   "h": 47.89937106918239
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H068_CoralPinch_V1.stl",
+ "ok": true
+}

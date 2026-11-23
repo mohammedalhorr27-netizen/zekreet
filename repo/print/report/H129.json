@@ -1,0 +1,56 @@
+{
+ "tris": 49502,
+ "verts": 24749,
+ "volume": 129910.73742172313,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.180169349162613e-05,
+ "bbox_min": [
+  -79.99969482421875,
+  -38.552494049072266,
+  0.0
+ ],
+ "bbox_max": [
+  80.0,
+  48.23820495605469,
+  32.37932586669922
+ ],
+ "watertight": true,
+ "raw_tris": 401266,
+ "band": 0.457,
+ "secs": 13.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.48,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -8.174747319564538,
+   "zs": 9.584905660377359,
+   "h": 23.08490566037736,
+   "bolt": 35
+  },
+  {
+   "t": "screw",
+   "x": -39.99999998357515,
+   "y": -9.621228029740369,
+   "h": 23.79874213836478
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H129_CrescentSloper_V3.stl",
+ "ok": true
+}

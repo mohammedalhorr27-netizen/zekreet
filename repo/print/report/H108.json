@@ -1,0 +1,56 @@
+{
+ "tris": 23398,
+ "verts": 11697,
+ "volume": 128304.92241626675,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.793457108171374e-05,
+ "bbox_min": [
+  -77.15306091308594,
+  -24.989669799804688,
+  0.0
+ ],
+ "bbox_max": [
+  77.13800048828125,
+  24.881986618041992,
+  30.00054359436035
+ ],
+ "watertight": true,
+ "raw_tris": 320682,
+ "band": 0.741,
+ "secs": 14.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.17,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -0.8333333333333321,
+   "zs": 11.735849056603776,
+   "h": 25.235849056603776,
+   "bolt": 35
+  },
+  {
+   "t": "screw",
+   "x": -38.587032558935014,
+   "y": -11.666666666666666,
+   "h": 23.735849056603776
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H108_SlantedRail_V2.stl",
+ "ok": true
+}

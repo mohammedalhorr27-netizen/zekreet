@@ -1,0 +1,56 @@
+{
+ "tris": 66700,
+ "verts": 33348,
+ "volume": 860552.1105531264,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 7.819424335513802e-05,
+ "bbox_min": [
+  -79.8992919921875,
+  -93.58917999267578,
+  0.0
+ ],
+ "bbox_max": [
+  79.8987045288086,
+  63.659767150878906,
+  64.9931640625
+ ],
+ "watertight": true,
+ "raw_tris": 1032082,
+ "band": 0.548,
+ "secs": 42.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.34,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.8031253157000293,
+   "zs": 20.0,
+   "h": 63.79245283018868,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -16.0,
+   "y": -35.911180615733024,
+   "h": 55.9811320754717
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H031_ShieldJug_V0.stl",
+ "ok": true
+}

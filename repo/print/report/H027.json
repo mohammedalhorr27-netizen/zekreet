@@ -1,0 +1,56 @@
+{
+ "tris": 37506,
+ "verts": 18751,
+ "volume": 1295392.1127609375,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.677771357819438e-05,
+ "bbox_min": [
+  -74.80096435546875,
+  -74.83052062988281,
+  0.0
+ ],
+ "bbox_max": [
+  74.8122329711914,
+  74.811279296875,
+  80.00114440917969
+ ],
+ "watertight": true,
+ "raw_tris": 1210570,
+ "band": 0.591,
+ "secs": 50.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.88,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.387317507185799e-09,
+   "y": -2.389454323292739e-08,
+   "zs": 20.0,
+   "h": 75.4622641509434,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 8.387317507185799e-09,
+   "y": -39.992688391050805,
+   "h": 64.45283018867924
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H027_DoubleTieredJug_V0.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 30086,
+ "verts": 15041,
+ "volume": 231347.9069508883,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.9925579047194853e-05,
+ "bbox_min": [
+  -79.31661224365234,
+  -33.92009735107422,
+  0.0
+ ],
+ "bbox_max": [
+  79.31946563720703,
+  45.85868835449219,
+  41.60133743286133
+ ],
+ "watertight": true,
+ "raw_tris": 452952,
+ "band": 0.584,
+ "secs": 11.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.5,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.6483470389655253,
+   "zs": 20.0,
+   "h": 34.166666666666664,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.66041995763901,
+   "y": -4.670749332410502,
+   "h": 36.056603773584904
+  }
+ ],
+ "kind": "sloper",
+ "theme": "block",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H176_DualTexBlocker_V4.stl",
+ "ok": true
+}

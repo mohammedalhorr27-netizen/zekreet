@@ -1,0 +1,54 @@
+{
+ "tris": 15142,
+ "verts": 7569,
+ "volume": 34981.09944518041,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.7195837708568914e-05,
+ "bbox_min": [
+  -39.90814971923828,
+  -19.98943519592285,
+  0.0
+ ],
+ "bbox_max": [
+  39.9263916015625,
+  15.009997367858887,
+  17.978679656982422
+ ],
+ "watertight": true,
+ "raw_tris": 114040,
+ "band": 0.864,
+ "secs": 3.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.76,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -30.642168736906335,
+   "y": -8.663747427747644,
+   "h": 13.836477987421384
+  },
+  {
+   "t": "screw",
+   "x": 30.642168745852814,
+   "y": 3.9986526496476955,
+   "h": 17.572327044025158
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H163_3FingerGeometric_V4.stl",
+ "ok": true
+}

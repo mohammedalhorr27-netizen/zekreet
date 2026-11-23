@@ -1,0 +1,56 @@
+{
+ "tris": 42208,
+ "verts": 21102,
+ "volume": 246953.47318680104,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.816832669073999e-05,
+ "bbox_min": [
+  -63.226539611816406,
+  -48.1776123046875,
+  0.0
+ ],
+ "bbox_max": [
+  63.20392608642578,
+  41.735130310058594,
+  39.99033737182617
+ ],
+ "watertight": true,
+ "raw_tris": 455776,
+ "band": 0.692,
+ "secs": 16.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.11,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -7.105427357601002e-15,
+   "y": -0.18181818181817277,
+   "zs": 20.0,
+   "h": 37.75157232704402,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -29.53015950016836,
+   "y": -27.181818181818173,
+   "h": 30.163522012578614
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H094_TexturedWedge_V2.stl",
+ "ok": true
+}

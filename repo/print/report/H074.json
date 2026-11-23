@@ -1,0 +1,56 @@
+{
+ "tris": 31556,
+ "verts": 15776,
+ "volume": 399932.9625920174,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.475384619378019e-05,
+ "bbox_min": [
+  -68.2362060546875,
+  -70.01470184326172,
+  0.0
+ ],
+ "bbox_max": [
+  68.23657989501953,
+  70.01040649414062,
+  47.93375778198242
+ ],
+ "watertight": true,
+ "raw_tris": 638244,
+ "band": 0.511,
+ "secs": 21.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.58,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -1.4210854715202004e-14,
+   "zs": 20.0,
+   "h": 44.29245283018868,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -4.549129818204591,
+   "y": -39.67695387438404,
+   "h": 33.9622641509434
+  }
+ ],
+ "kind": "sloper",
+ "theme": "block",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H074_GeometricSloper_V2.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 57744,
+ "verts": 28870,
+ "volume": 418081.882321723,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0377893038326202e-05,
+ "bbox_min": [
+  -64.6204605102539,
+  -54.79081344604492,
+  0.0
+ ],
+ "bbox_max": [
+  64.63217163085938,
+  54.74877166748047,
+  54.99983215332031
+ ],
+ "watertight": true,
+ "raw_tris": 633320,
+ "band": 0.638,
+ "secs": 34.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.89,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 51.965408805031444,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -34.523871160463095,
+   "y": -20.10131956857073,
+   "h": 47.12578616352201
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H059_OverhangingPocket_V1.stl",
+ "ok": true
+}

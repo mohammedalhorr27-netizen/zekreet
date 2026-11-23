@@ -1,0 +1,56 @@
+{
+ "tris": 16474,
+ "verts": 8235,
+ "volume": 207312.7641671731,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.354506061918202e-05,
+ "bbox_min": [
+  -36.51626968383789,
+  -36.5284538269043,
+  0.0
+ ],
+ "bbox_max": [
+  69.98823547363281,
+  69.98820495605469,
+  59.98942947387695
+ ],
+ "watertight": true,
+ "raw_tris": 457756,
+ "band": 0.461,
+ "secs": 19.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.82,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -6.4387301872172,
+   "y": -4.660616276661358,
+   "zs": 20.0,
+   "h": 52.619496855345915,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 23.789206292232272,
+   "y": -25.997983203331565,
+   "h": 51.522012578616355
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H061_CornerPinch_V1.stl",
+ "ok": true
+}

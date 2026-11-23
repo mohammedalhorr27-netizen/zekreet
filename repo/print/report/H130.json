@@ -1,0 +1,56 @@
+{
+ "tris": 29872,
+ "verts": 14934,
+ "volume": 141513.96273638465,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8806618775425497e-05,
+ "bbox_min": [
+  -34.870967864990234,
+  -46.89797592163086,
+  0.0
+ ],
+ "bbox_max": [
+  34.87969970703125,
+  46.871700286865234,
+  31.973222732543945
+ ],
+ "watertight": true,
+ "raw_tris": 320108,
+ "band": 0.873,
+ "secs": 8.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.49,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 3.914081503353373e-09,
+   "y": -6.264304288898877,
+   "zs": 16.30188679245283,
+   "h": 29.80188679245283,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -22.160220399851994,
+   "y": -36.019749590042416,
+   "h": 24.90566037735849
+  }
+ ],
+ "kind": "pocket",
+ "theme": "block",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H130_StrictTwoFinger_V3.stl",
+ "ok": true
+}

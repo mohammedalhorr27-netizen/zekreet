@@ -1,0 +1,56 @@
+{
+ "tris": 77272,
+ "verts": 38634,
+ "volume": 544519.5726890812,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.7611523556682197e-05,
+ "bbox_min": [
+  -85.03227233886719,
+  -74.3823471069336,
+  0.0
+ ],
+ "bbox_max": [
+  85.09156799316406,
+  88.82791900634766,
+  55.000022888183594
+ ],
+ "watertight": true,
+ "raw_tris": 913178,
+ "band": 0.461,
+ "secs": 40.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.86,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -1.4210854715202004e-14,
+   "y": -0.9224709624203911,
+   "zs": 20.0,
+   "h": 46.399371069182386,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -22.70506380878814,
+   "y": -33.5814729291372,
+   "h": 46.0125786163522
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H015_PopArtStar_V0.stl",
+ "ok": true
+}

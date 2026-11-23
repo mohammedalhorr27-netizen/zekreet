@@ -1,0 +1,56 @@
+{
+ "tris": 33574,
+ "verts": 16785,
+ "volume": 323430.1517321759,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.631765904897992e-05,
+ "bbox_min": [
+  -65.83171081542969,
+  -49.9754753112793,
+  0.0
+ ],
+ "bbox_max": [
+  65.8614501953125,
+  39.36869812011719,
+  64.98768615722656
+ ],
+ "watertight": true,
+ "raw_tris": 615942,
+ "band": 0.612,
+ "secs": 44.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.68,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": -8.249204892606073,
+   "zs": 20.0,
+   "h": 57.91509433962264,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.57966428485746,
+   "y": -14.2176370353802,
+   "h": 47.301886792452834
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H035_TaperedSwoop_V0.stl",
+ "ok": true
+}

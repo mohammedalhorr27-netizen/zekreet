@@ -1,0 +1,12 @@
+H020 Neon Tube Jug            edge    dual   tris= 29382 vol= 364.6cm3 genus=2/2 OK 26.0s
+H102 Strict Flat Crimp        edge    block  tris= 18604 vol=  62.6cm3 genus=3/3 OK 5.7s
+H116 Razor Edge               edge    stone  tris= 27484 vol=  63.3cm3 genus=3/3 OK 17.5s
+H124 Inverted V-Crimp         edge    block  tris= 27296 vol=  41.5cm3 genus=3/3 OK 6.8s
+H134 Diagonal Razor           edge    block  tris= 17364 vol=  66.7cm3 genus=3/3 OK 6.3s
+H143 Three-Step Edge          edge    stone  tris= 33902 vol= 118.2cm3 genus=3/3 OK 35.9s
+H149 90-Degree Corner         edge    block  tris= 19674 vol=  36.8cm3 genus=2/2 OK 3.5s
+H157 Concave Micro Crimp      edge    flow   tris= 24516 vol=  31.6cm3 genus=3/3 OK 6.6s
+H163 3-Finger Geometric       edge    block  tris= 15142 vol=  35.0cm3 genus=2/2 OK 3.0s
+H169 Rounded Undercut         edge    flow   tris= 24108 vol=  44.9cm3 genus=3/3 OK 11.8s
+H174 Offset 45-Corner         edge    block  tris= 12504 vol=  36.3cm3 genus=2/2 OK 3.0s
+H179 Screw-On Jib             edge    block  tris= 20598 vol=  30.5cm3 genus=2/2 OK 2.7s

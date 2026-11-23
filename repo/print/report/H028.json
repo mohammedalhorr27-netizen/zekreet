@@ -1,0 +1,56 @@
+{
+ "tris": 54370,
+ "verts": 27183,
+ "volume": 605796.1960438066,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.9819891600508165e-05,
+ "bbox_min": [
+  -79.53777313232422,
+  -54.788997650146484,
+  0.0
+ ],
+ "bbox_max": [
+  79.58960723876953,
+  54.769168853759766,
+  65.50575256347656
+ ],
+ "watertight": true,
+ "raw_tris": 826274,
+ "band": 0.59,
+ "secs": 102.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.72,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -1.4210854715202004e-14,
+   "zs": 20.0,
+   "h": 60.08490566037736,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.835235954397206,
+   "y": -3.6568787553210313,
+   "h": 62.49056603773585
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H028_CoastalWave_V0.stl",
+ "ok": true
+}

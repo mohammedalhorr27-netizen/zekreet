@@ -1,0 +1,56 @@
+{
+ "tris": 35588,
+ "verts": 17792,
+ "volume": 171943.41409969938,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8679758534125873e-05,
+ "bbox_min": [
+  -74.57902526855469,
+  -34.11137008666992,
+  0.0
+ ],
+ "bbox_max": [
+  74.57935333251953,
+  39.318756103515625,
+  35.46669387817383
+ ],
+ "watertight": true,
+ "raw_tris": 399156,
+ "band": 0.599,
+ "secs": 38.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.78,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -1.4210854715202004e-14,
+   "y": 0.15780934981346206,
+   "zs": 12.352201257861633,
+   "h": 25.852201257861633,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": 39.777011437473206,
+   "y": -3.513733900780732,
+   "h": 30.163522012578614
+  }
+ ],
+ "kind": "sloper",
+ "theme": "flow",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H140_AsymmetricSloper_V3.stl",
+ "ok": true
+}

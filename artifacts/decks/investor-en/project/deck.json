@@ -1,0 +1,22 @@
+{
+ "v": 4,
+ "createdOnFiles": {"v": 1, "at": "2026-10-17T15:30:00Z"},
+ "lists": "css",
+ "title": "Zekreetboard Pitch Deck",
+ "order": ["cover", "problem-price", "problem-access", "problem-diy", "solution", "board", "hold-families", "hold-library", "manufacturing", "quality", "app", "ai-edge", "vision-2030", "healthier-nation", "market-global", "market-gulf", "market-qatar", "competition", "size-compare", "why-us", "pricing", "revenue-streams", "board-share", "cost", "comfort", "customers", "go-to-market", "community", "grow-community", "moat", "routes", "revenue", "roadmap", "traction", "ask", "thank-you", "sources", "brand"],
+ "sections": {
+  "s1": {"description": "The problem: imported boards are expensive and Qatar has almost no climbing infrastructure", "start": "cover"},
+  "s2": {"description": "The product: a standard board, our own holds, standardised quality and a finished app", "start": "solution"},
+  "s3": {"description": "Why now: Vision 2030, a healthier Qatar and a Gulf climbing market at its start", "start": "vision-2030"},
+  "s4": {"description": "The business: competition, pricing, revenue streams, board sharing, costs and customers", "start": "competition"},
+  "s5": {"description": "Growth: community, loyalty, our moat, revenue, roadmap and traction", "start": "community"},
+  "s6": {"description": "The ask and sources", "start": "ask"}
+ },
+ "faces": {
+  "barlow": {"family": "Barlow", "href": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"},
+  "barlow-condensed": {"family": "Barlow Condensed", "href": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&display=swap"},
+  "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"},
+  "cairo": {"family": "Cairo", "href": "https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap"}
+ },
+ "designSystems": []
+}

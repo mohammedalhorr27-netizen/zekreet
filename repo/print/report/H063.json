@@ -1,0 +1,56 @@
+{
+ "tris": 50806,
+ "verts": 25401,
+ "volume": 475898.7646389546,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.4062199402434954e-05,
+ "bbox_min": [
+  -68.20291900634766,
+  -60.691165924072266,
+  0.0
+ ],
+ "bbox_max": [
+  66.0795669555664,
+  61.547119140625,
+  55.75900650024414
+ ],
+ "watertight": true,
+ "raw_tris": 671150,
+ "band": 0.587,
+ "secs": 110.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.54,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -1.0583232259357516,
+   "y": 0.4424913437342681,
+   "zs": 20.0,
+   "h": 51.594339622641506,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.16980052176473,
+   "y": -11.790520142833891,
+   "h": 52.32075471698113
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H063_AsymmetricPocket_V1.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 12678,
+ "verts": 6337,
+ "volume": 194065.09419396895,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.3938083268280627e-05,
+ "bbox_min": [
+  -59.89790344238281,
+  -39.9906120300293,
+  0.0
+ ],
+ "bbox_max": [
+  59.913726806640625,
+  39.91448211669922,
+  39.98825454711914
+ ],
+ "watertight": true,
+ "raw_tris": 405158,
+ "band": 0.677,
+ "secs": 17.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.63,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.709832689466566e-09,
+   "y": -1.2743761601541337e-08,
+   "zs": 20.0,
+   "h": 36.367924528301884,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.98652655348606,
+   "y": -1.3330286947043675,
+   "h": 22.41509433962264
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H107_SplitCrystal_V2.stl",
+ "ok": true
+}

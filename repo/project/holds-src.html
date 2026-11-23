@@ -1,0 +1,264 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Zekreetboard Holds v7 — Print STL generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+/*IMPORTMAP*/
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15161a;color:#e8e6e1;font:13px/1.4 system-ui,sans-serif;display:grid;grid-template-columns:260px 1fr;height:100vh;overflow:hidden}
+#side{border-right:1px solid #2c2e35;display:flex;flex-direction:column;min-height:0}
+#side h1{font-size:14px;margin:0;padding:14px 14px 4px}#side p{margin:0;padding:0 14px 10px;color:#9a9890;font-size:12px}
+#gf{display:flex;gap:6px;padding:0 14px 10px}#gf button{flex:1}
+#list{overflow:auto;flex:1;padding:0 6px 10px}
+.it{padding:5px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.it:hover{background:#23252c}.it.on{background:#e8742a;color:#15161a}
+.it small{opacity:.65}
+button,select{background:#262830;color:#e8e6e1;border:1px solid #3a3d47;border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer}button:hover{border-color:#e8742a}
+button.p{background:#e8742a;color:#15161a;border-color:#e8742a;font-weight:600}
+#main{display:grid;grid-template-rows:1fr auto;min-width:0;min-height:0}
+#cv{position:relative;min-height:0}#cv canvas{display:block}
+#hud{position:absolute;left:14px;top:12px;font-size:12px;line-height:1.6;pointer-events:none;text-shadow:0 1px 2px #000}
+#hud b{font-size:16px}.ok{color:#7fd17a}.bad{color:#ff6a55}
+#bar{border-top:1px solid #2c2e35;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#msg{color:#9a9890;font-size:12px;flex:1 1 100%}
+</style></head><body>
+<div id="side"><h1>Hold generator v7</h1><p>Solid model → closed mesh. Click a hold to preview.</p>
+<div id="gf"></div><div id="list"></div></div>
+<div id="main"><div id="cv"><div id="hud"></div></div>
+<div id="bar"><label>Mesh detail <select id="res"><option value="1.25">Draft 1.25 mm</option><option value="1" selected>Print 1.0 mm</option><option value="0.8">Fine 0.8 mm</option></select></label>
+<label><input type="checkbox" id="wf"> wireframe</label><button id="dl1" class="p">Download this STL</button><span id="zb" style="display:flex;gap:6px;flex-wrap:wrap"></span><div id="msg"></div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+/*POLY*/
+const HOLDS = /*DATA*/;
+const GR = ['V0','V1','V2','V3','V4'];
+const RB = 5.25, RC = 9.5, SRB = 2.75, SRC = 5.5, BOLTS = [35,40,45,50,55,60,65,70,80,90,100];
+
+// ---------- 2-D helpers ----------
+function smoothPoly(p, sp, R){
+  let q = [];
+  for (let i=0;i<p.length;i++){ const a=p[i], b=p[(i+1)%p.length], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/sp));
+    for (let k=0;k<n;k++) q.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); }
+  const it = Math.round(R*R/(0.5*sp*sp));
+  for (let t=0;t<it;t++){ const N=q.length; q = q.map((v,i)=>{ const a=q[(i+N-1)%N], b=q[(i+1)%N]; return [0.25*a[0]+0.5*v[0]+0.25*b[0], 0.25*a[1]+0.5*v[1]+0.25*b[1]]; }); }
+  return q;
+}
+function sdfPoly(q, x, y){
+  let d = 1e9, inside = false;
+  for (let i=0,N=q.length,j=N-1;i<N;j=i++){
+    const ax=q[j][0], ay=q[j][1], bx=q[i][0], by=q[i][1], ex=bx-ax, ey=by-ay;
+    const t = clamp(((x-ax)*ex+(y-ay)*ey)/(ex*ex+ey*ey||1),0,1), dx=x-ax-ex*t, dy=y-ay-ey*t, dd=dx*dx+dy*dy;
+    if (dd<d) d=dd;
+    if ((ay>y)!==(by>y) && x < ax + (y-ay)/(by-ay)*ex) inside = !inside;
+  }
+  d = Math.sqrt(d); return inside ? d : -d;
+}
+function boxBlur(a, nx, ny, r, passes=3){
+  if (r<1) return a; let s = Float32Array.from(a), t = new Float32Array(a.length);
+  for (let p=0;p<passes;p++){
+    for (let j=0;j<ny;j++){ const o=j*nx; let acc=0; for (let k=-r;k<=r;k++) acc+=s[o+clamp(k,0,nx-1)];
+      for (let i=0;i<nx;i++){ t[o+i]=acc/(2*r+1); acc+=s[o+Math.min(nx-1,i+r+1)]-s[o+Math.max(0,i-r)]; } }
+    for (let i=0;i<nx;i++){ let acc=0; for (let k=-r;k<=r;k++) acc+=t[clamp(k,0,ny-1)*nx+i];
+      for (let j=0;j<ny;j++){ s[j*nx+i]=acc/(2*r+1); acc+=t[Math.min(ny-1,j+r+1)*nx+i]-t[Math.max(0,j-r)*nx+i]; } }
+  }
+  return s;
+}
+
+// ---------- solid model: implicit field, inside > 0 ----------
+function model(hd, c){
+  const u = rngFrom(hd.n*7919+311), Hb = hd.t, mt = hd.mt, scr = hd.so > 0;
+  const poly = smoothPoly(polyShape(hd.shape, hd.W, hd.H, u), 2, mt==='pinch' ? 6 : 5);
+  const xs = poly.map(p=>p[0]), ys = poly.map(p=>p[1]), m = 4*c+4;
+  const x0 = Math.min(...xs)-m, y0 = Math.min(...ys)-m, nx = Math.ceil((Math.max(...xs)+m-x0)/c)+1, ny = Math.ceil((Math.max(...ys)+m-y0)/c)+1;
+  const z0 = -0.5*c, nz = Math.ceil((Hb+3*c-z0)/c)+1, NC = nx*ny;
+  const U = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++) U[i+nx*j] = sdfPoly(poly, x0+i*c, y0+j*c);
+  let Us = boxBlur(U.map(v=>Math.max(v,0)), nx, ny, Math.round(7/c));
+  let umax = 0, usmax = 0; for (let i=0;i<NC;i++){ umax=Math.max(umax,U[i]); usmax=Math.max(usmax,Us[i]); }
+  const gx = (a,i,j) => (a[Math.min(nx-1,i+1)+nx*j]-a[Math.max(0,i-1)+nx*j])/((Math.min(nx-1,i+1)-Math.max(0,i-1))*c);
+  const gy = (a,i,j) => (a[i+nx*Math.min(ny-1,j+1)]-a[i+nx*Math.max(0,j-1)])/((Math.min(ny-1,j+1)-Math.max(0,j-1))*c);
+  // grip weight: where the outline faces the grip direction
+  const D = hd.d, e0 = mt==='pinch' ? 10 : 8, GW = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const a=gx(U,i,j), b=gy(U,i,j), l=Math.hypot(a,b)||1, nxo=-a/l, nyo=-b/l;
+    GW[i+nx*j] = mt==='pinch' ? sstep(0.45,0.85,Math.abs(nxo)) : sstep(0.3,0.8,nyo); }
+  const GWs = boxBlur(GW, nx, ny, Math.round(4/c));
+  const HS = GWs.map(w => e0 + (Math.min(D,Hb-4)-e0)*w);
+  const und = Array.from({length:3}, () => ({ k:2*Math.PI/(45+60*u()), a:Math.atan2(u()-.5,u()-.5), p:u()*6.28, m:0.5+u() }));
+  const lipR = hd.r, Z = new Float32Array(NC), RR = new Float32Array(NC), TI = new Float32Array(NC), tI = Math.tan(hd.inc*Math.PI/180);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const k=i+nx*j, x=x0+i*c, y=y0+j*c, w=GWs[k];
+    const s = clamp(Us[k]/(0.78*usmax),0,1), dome = 1-Math.pow(1-s,2.2);
+    let z = HS[k] + (Hb-HS[k])*dome;
+    if (mt!=='pocket') for (const q of und) z += 1.1*q.m*Math.sin(q.k*(x*Math.cos(q.a)+y*Math.sin(q.a))+q.p)*s*(1-s)*4;
+    Z[k] = clamp(z, 3, Hb); RR[k] = clamp(3.2 + (lipR-3.2)*w, 2, 8); TI[k] = (mt==='sloper'||mt==='pinch' ? 0 : tI)*w; }
+  const Zs = boxBlur(Z, nx, ny, Math.max(1,Math.round(2/c)), 2); Z.set(Zs);
+  const G = new Float32Array(NC);
+  for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const a=gx(Z,i,j), b=gy(Z,i,j); G[i+nx*j] = Math.sqrt(1+a*a+b*b); }
+  const bil = (A,x,y) => { const fx=clamp((x-x0)/c,0,nx-1.001), fy=clamp((y-y0)/c,0,ny-1.001), i=fx|0, j=fy|0, tx=fx-i, ty=fy-j, k=i+nx*j;
+    return (A[k]*(1-tx)+A[k+1]*tx)*(1-ty)+(A[k+nx]*(1-tx)+A[k+nx+1]*tx)*ty; };
+  // ----- holes / cavities (outside-positive distance fields) -----
+  const holes = [];
+  const zs = scr ? Math.max(3, Hb-2.5) : Math.min(Hb-11, 20);
+  const rb = scr ? SRB : RB, rc = scr ? SRC : RC;
+  holes.push({ t:'main', R:rc+2 });
+  const ext = (dx,dy) => { let r=0; for (let s=0;s<=200;s+=0.5){ if (sdfPoly(poly,dx*s,dy*s)<0) break; r=s; } return r; };
+  const scrs = [];
+  if (scr){ const n = hd.so-1, ex = [ext(1,0), ext(-1,0)];
+    const side = n>=2 ? [1,-1] : [ex[0]>=ex[1] ? 1 : -1];
+    for (const sg of side){ const r = Math.min(ex[sg>0?0:1]-10.5, 0.6*ex[sg>0?0:1]); if (r >= rc+11) scrs.push([sg*r, 0]); } }
+  else if (hd.anti){ const r = ext(0,-1)-10.5; if (r >= rc+11) scrs.push([0,-r]); }
+  scrs.forEach(([sx,sy]) => holes.push({ t:'scr', x:sx, y:sy, zc:bil(Z,sx,sy)-4, R:SRC+2 }));
+  let pocket = null;
+  if (mt==='pocket'){ const rx = hd.fing*7.5+2, ry = 9, yp = rc+11+ry, zc = bil(Z,0,yp), dep = Math.min(D, zc-8);
+    pocket = { t:'pocket', yp, rx, ry, dep, zc, R:Math.max(rx,ry,dep)+2 }; holes.push(pocket); }
+  const hd_ = (x,y,h,z) => { let d = 1e9;
+    for (const o of holes){
+      if (o.t==='main'){ const r=Math.hypot(x,y); if (r>o.R) continue; d = Math.min(d, Math.max(r-rb, h-zs), Math.max(r-(rc+Math.max(0,h-(z-1.2))), zs-h)); }
+      else if (o.t==='scr'){ const r=Math.hypot(x-o.x,y-o.y); if (r>o.R) continue; d = Math.min(d, r-SRB, Math.max(r-(SRC+Math.max(0,h-(z-1))), o.zc-h)); }
+      else { const q=Math.sqrt((x/o.rx)**2+((y-o.yp)/o.ry)**2+((h-o.zc)/o.dep)**2); d = Math.min(d, (q-1)*Math.min(o.rx,o.ry,o.dep)*0.9); }
+    }
+    return d; };
+  const fv = (Uc,Zc,Gc,HSc,RRc,TIc,h) => { const A = Uc - TIc*Math.max(0,HSc-h), B = (Zc-h)/Gc; let f;
+    if (A<RRc && B<RRc) f = RRc-Math.hypot(RRc-A,RRc-B); else f = Math.min(A,B); return Math.min(f,h); };
+  const F = new Float32Array(nx*ny*nz);
+  for (let k=0;k<nz;k++){ const h = z0+k*c, o = nx*ny*k;
+    for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const q=i+nx*j;
+      let f = fv(U[q],Z[q],G[q],HS[q],RR[q],TI[q],h);
+      if (f > -2*c){ const d = hd_(x0+i*c,y0+j*c,h,Z[q]); if (d<f) f=d; }
+      F[o+q] = f; } }
+  const pt = (x,y,h) => { const z=bil(Z,x,y); let f = fv(bil(U,x,y),z,bil(G,x,y),bil(HS,x,y),bil(RR,x,y),bil(TI,x,y),h); const d=hd_(x,y,h,z); return d<f ? d : f; };
+  return { F, nx, ny, nz, c, x0, y0, z0, pt, info:{ umax, zs, bolt: scr ? null : BOLTS.find(b=>b>=zs+18+6), scrs, pocket:!!pocket } };
+}
+
+// ---------- surface nets + projection ----------
+function mesh(M){
+  const { F, nx, ny, nz, c, x0, y0, z0, pt } = M, cx = nx-1, cy = ny-1, cz = nz-1;
+  const cid = new Int32Array(cx*cy*cz).fill(-1), V = [];
+  const E = [0,1,0,2,0,4,1,3,1,5,2,3,2,6,3,7,4,5,4,6,5,7,6,7], f8 = new Float32Array(8), O = [0,1,nx,nx+1,nx*ny,nx*ny+1,nx*ny+nx,nx*ny+nx+1];
+  for (let k=0;k<cz;k++) for (let j=0;j<cy;j++) for (let i=0;i<cx;i++){
+    const n0 = i+nx*(j+ny*k); let mask = 0;
+    for (let q=0;q<8;q++){ f8[q]=F[n0+O[q]]; if (f8[q]>0) mask|=1<<q; }
+    if (mask===0 || mask===255) continue;
+    let sx=0, sy=0, sz=0, cnt=0;
+    for (let e=0;e<12;e++){ const a=E[2*e], b=E[2*e+1]; if (((mask>>a)&1)===((mask>>b)&1)) continue;
+      const t = f8[a]/(f8[a]-f8[b]); sx += (a&1)+((b&1)-(a&1))*t; sy += ((a>>1)&1)+(((b>>1)&1)-((a>>1)&1))*t; sz += ((a>>2)&1)+(((b>>2)&1)-((a>>2)&1))*t; cnt++; }
+    cid[i+cx*(j+cy*k)] = V.length/3; V.push(x0+(i+sx/cnt)*c, y0+(j+sy/cnt)*c, z0+(k+sz/cnt)*c);
+  }
+  const T = [], C = (i,j,k) => cid[i+cx*(j+cy*k)];
+  const quad = (a,b,c2,d,flip) => { if (flip){ const t=b; b=d; d=t; }
+    const dx=(p,q)=>{const i=p*3,l=q*3; return (V[i]-V[l])**2+(V[i+1]-V[l+1])**2+(V[i+2]-V[l+2])**2;};
+    if (dx(a,c2) <= dx(b,d)) T.push(a,b,c2, a,c2,d); else T.push(a,b,d, b,c2,d); };
+  for (let k=1;k<cz;k++) for (let j=1;j<cy;j++) for (let i=1;i<cx;i++){
+    const n = i+nx*(j+ny*k), a = F[n]>0;
+    if (i<cx && (F[n+1]>0)!==a) quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k),!a);
+    if (j<cy && (F[n+nx]>0)!==a) quad(C(i-1,j,k-1),C(i-1,j,k),C(i,j,k),C(i,j,k-1),!a);
+    if (k<cz && (F[n+nx*ny]>0)!==a) quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k),!a);
+  }
+  // project vertices onto the exact surface; base plane is snapped flat
+  const e = 0.05*c;
+  for (let v=0; v<V.length; v+=3){
+    let x=V[v], y=V[v+1], h=V[v+2];
+    if (h < 0.6*c){ h = 0; }
+    for (let it=0; it<3; it++){
+      const f = pt(x,y,h); if (Math.abs(f) < 1e-4) break;
+      const gx=(pt(x+e,y,h)-pt(x-e,y,h))/(2*e), gy=(pt(x,y+e,h)-pt(x,y-e,h))/(2*e), gz=(pt(x,y,h+e)-pt(x,y,h-e))/(2*e), g2=gx*gx+gy*gy+gz*gz||1;
+      let sx=-f*gx/g2, sy=-f*gy/g2, sz=-f*gz/g2; const l=Math.hypot(sx,sy,sz); if (l>0.6*c){ const k=0.6*c/l; sx*=k; sy*=k; sz*=k; }
+      const nx2=x+sx, ny2=y+sy, nh=h+sz;
+      if (Math.abs(pt(nx2,ny2,nh)) < Math.abs(f)){ x=nx2; y=ny2; h=nh; if (h<0.6*c && h<0) h=0; } else break;
+    }
+    if (h < 0.35*c) h = 0;
+    V[v]=x; V[v+1]=y; V[v+2]=h;
+  }
+  // drop degenerate triangles, check closed manifold + volume
+  const tri = []; 
+  for (let i=0;i<T.length;i+=3){ const a=T[i],b=T[i+1],d=T[i+2]; if (a===b||b===d||a===d) continue;
+    const ax=V[a*3],ay=V[a*3+1],az=V[a*3+2],ux=V[b*3]-ax,uy=V[b*3+1]-ay,uz=V[b*3+2]-az,wx=V[d*3]-ax,wy=V[d*3+1]-ay,wz=V[d*3+2]-az;
+    if (Math.hypot(uy*wz-uz*wy,uz*wx-ux*wz,ux*wy-uy*wx) < 1e-7) continue; tri.push(a,b,d); }
+  const ec = new Map(); const NV = V.length/3; let bad = 0;
+  for (let i=0;i<tri.length;i+=3) for (let q=0;q<3;q++){ const a=tri[i+q], b=tri[i+(q+1)%3], key=a*NV+b; ec.set(key,(ec.get(key)||0)+1); }
+  for (const [key,n] of ec){ const a=Math.floor(key/NV), b=key-a*NV; if (n!==1 || ec.get(b*NV+a)!==1) bad++; }
+  let vol=0, mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+  for (let i=0;i<tri.length;i+=3){ const a=tri[i]*3,b=tri[i+1]*3,d=tri[i+2]*3;
+    vol += (V[a]*(V[b+1]*V[d+2]-V[b+2]*V[d+1]) - V[a+1]*(V[b]*V[d+2]-V[b+2]*V[d]) + V[a+2]*(V[b]*V[d+1]-V[b+1]*V[d]))/6; }
+  for (let i=0;i<V.length;i+=3) for (let q=0;q<3;q++){ mn[q]=Math.min(mn[q],V[i+q]); mx[q]=Math.max(mx[q],V[i+q]); }
+  return { V:Float32Array.from(V), tri:Uint32Array.from(tri), bad, vol, dims:mx.map((v,i)=>v-mn[i]), minZ:mn[2] };
+}
+function stl(r, name){
+  const n = r.tri.length/3, buf = new ArrayBuffer(84+n*50), dv = new DataView(buf);
+  new TextEncoder().encodeInto(('Zekreetboard '+name).slice(0,79), new Uint8Array(buf,0,80)); dv.setUint32(80,n,true);
+  const V=r.V; let o=84;
+  for (let i=0;i<n;i++){ const a=r.tri[i*3]*3,b=r.tri[i*3+1]*3,d=r.tri[i*3+2]*3;
+    const ux=V[b]-V[a],uy=V[b+1]-V[a+1],uz=V[b+2]-V[a+2],wx=V[d]-V[a],wy=V[d+1]-V[a+1],wz=V[d+2]-V[a+2];
+    let nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx; const l=Math.hypot(nx,ny,nz)||1; nx/=l; ny/=l; nz/=l;
+    dv.setFloat32(o,nx,true); dv.setFloat32(o+4,ny,true); dv.setFloat32(o+8,nz,true); o+=12;
+    for (const p of [a,b,d]){ dv.setFloat32(o,V[p],true); dv.setFloat32(o+4,V[p+1],true); dv.setFloat32(o+8,V[p+2],true); o+=12; }
+    dv.setUint16(o,0,true); o+=2; }
+  return new Uint8Array(buf);
+}
+const stlName = h => h.id+'_'+h.name.replace(/[^A-Za-z0-9]+/g,'')+'_'+GR[h.g]+'.stl';
+const res = () => +document.getElementById('res').value;
+function make(h){ const M = model(h, res()), r = mesh(M); r.info = M.info; return r; }
+
+// ---------- zip (store) ----------
+const CT = (()=>{ const t=new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc = b => { let c=~0; for (let i=0;i<b.length;i++) c = CT[(c^b[i])&255]^(c>>>8); return ~c>>>0; };
+function zip(files){
+  const parts=[], cen=[]; let off=0; const enc=new TextEncoder(), d=new Date(), dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate()), tm=(d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1);
+  for (const f of files){ const nm=enc.encode(f.name), data=f.data, cr=crc(data), lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(10,tm,true); lh.setUint16(12,dt,true); lh.setUint32(14,cr,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nm.length,true);
+    parts.push(lh,nm,data);
+    const ch=new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(12,tm,true); ch.setUint16(14,dt,true); ch.setUint32(16,cr,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nm.length,true); ch.setUint32(42,off,true);
+    cen.push(ch,nm); off += 30+nm.length+data.length; }
+  let cs=0; cen.forEach(p=>cs+=p.byteLength||p.length);
+  const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e],{type:'application/zip'});
+}
+const save = (blob, name) => { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000); };
+const $ = id => document.getElementById(id), msg = s => $('msg').textContent = s, tick = () => new Promise(r=>setTimeout(r,0));
+const csvRow = h => [h.id,h.name,GR[h.g],h.cls,Math.round(h.W)+'x'+Math.round(h.H),h.t,h.d,h.inc,h.r,h.so?('screw-on x'+h.so):('M10 bolt '+(h.bolt||'')+'mm'),h.anti?'anti-spin screw':''].map(v=>'"'+v+'"').join(',');
+const README = g => `ZEKREETBOARD · Set 01 · ${GR[g]} · v7 print files
+
+UNITS: millimetres. Z-up, flat base on the print bed. DO NOT RESCALE.
+Orientation: base (wall side) down, grip lip toward +Y. No supports needed (max overhang ~3 deg incut).
+Material: ASA (or PETG). 0.2 mm layers, 0.4 mm nozzle, 4-5 walls, 5+ top/bottom layers.
+Infill: gyroid or cubic 25-40 % (60+ % for jugs over 70 mm tall and all pinches).
+Bolt hole 10.5 mm clearance (M10), counterbore 19 mm for the head; screw-on holds use 5.5 mm pilot holes.
+Every STL is a closed (watertight) solid, checked automatically at export. See holds.csv for the per-hold bolt length.`;
+
+// ---------- UI + preview ----------
+let cur = HOLDS[0], last = null, mdl = null;
+const cv = $('cv'), R = new THREE.WebGLRenderer({ antialias:true }); R.setPixelRatio(devicePixelRatio); cv.appendChild(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15161a);
+const cam = new THREE.PerspectiveCamera(35,1,1,3000), ctl = new OrbitControls(cam, R.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x303040,1.1)); const dl = new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(200,-300,500); scene.add(dl);
+const mat = new THREE.MeshStandardMaterial({ color:0xd8a070, roughness:.55, metalness:0 });
+const size = () => { const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }; addEventListener('resize',size); size();
+(function loop(){ requestAnimationFrame(loop); ctl.update(); R.render(scene,cam); })();
+function show(h){
+  cur = h; document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on', e.dataset.n==h.n));
+  msg('Building '+h.id+'…'); setTimeout(()=>{
+    const t0 = performance.now(); last = make(h);
+    if (mdl){ scene.remove(mdl); mdl.geometry.dispose(); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(last.V,3)); g.setIndex(new THREE.BufferAttribute(last.tri,1)); g.computeVertexNormals();
+    mdl = new THREE.Mesh(g, mat); mat.wireframe = $('wf').checked; scene.add(mdl);
+    g.computeBoundingBox(); const b=g.boundingBox, ctr=b.getCenter(new THREE.Vector3()), s=b.getSize(new THREE.Vector3()), dist=Math.max(s.x,s.y,s.z)*3.2;
+    ctl.target.copy(ctr); cam.up.set(0,0,1); cam.position.set(ctr.x+dist*.35, ctr.y-dist*.75, ctr.z+dist*.6); cam.lookAt(ctr);
+    const ok = last.bad===0 && last.vol>0, tris = last.tri.length/3;
+    $('hud').innerHTML = `<b>${h.id} · ${h.name}</b><br>${GR[h.g]} · ${h.cls}<br>${last.dims.map(v=>v.toFixed(1)).join(' × ')} mm (W × H × height)<br>${(tris/1000).toFixed(0)}k triangles · ${(tris*50/1e6).toFixed(1)} MB · volume ${(last.vol/1000).toFixed(0)} cm³<br>` +
+      `<span class="${ok?'ok':'bad'}">${ok?'✓ closed watertight solid':'✗ '+last.bad+' open/non-manifold edges'}</span> · ${last.minZ===0?'✓ flat base':'base z='+last.minZ.toFixed(2)}<br>` + (h.so ? `screw-on, ${h.sl} mm screws` : `M10 × ${last.info.bolt} mm bolt`);
+    msg('Built in '+Math.round(performance.now()-t0)+' ms. Drag to orbit, scroll to zoom.');
+  },30);
+}
+$('wf').onchange = () => mat.wireframe = $('wf').checked;
+HOLDS.forEach(h => { const d=document.createElement('div'); d.className='it'; d.dataset.n=h.n; d.innerHTML=`<span>${h.id} ${h.name}</span><small>${GR[h.g]}</small>`; d.onclick=()=>show(h); $('list').appendChild(d); });
+$('dl1').onclick = () => { if (last) save(new Blob([stl(last, cur.id)]), stlName(cur)); };
+async function grade(g){
+  const hs = HOLDS.filter(h=>h.g===g), files = [], rep = []; let badN = 0;
+  for (const h of hs){ msg(`${GR[g]}: building ${h.id} (${files.length+1}/${hs.length})…`); await tick(); const r = make(h);
+    if (r.bad || r.vol<=0){ badN++; rep.push(h.id+' NOT CLOSED ('+r.bad+')'); }
+    h.bolt = r.info.bolt; files.push({ name:stlName(h), data:stl(r,h.id) }); }
+  files.push({ name:'holds.csv', data:new TextEncoder().encode('id,name,grade,class,footprint,height_mm,grip_depth_mm,incut_deg,lip_radius_mm,fixing,notes\n'+hs.map(csvRow).join('\n')) });
+  files.push({ name:'README.txt', data:new TextEncoder().encode(README(g)) });
+  msg(`${GR[g]}: zipping…`); await tick(); save(zip(files), `zekreetboard_set01_v7_${GR[g]}.zip`);
+  msg(`${GR[g]}: ${hs.length} STLs downloaded` + (badN ? ' — WARNING: '+rep.join(', ') : ' — all closed solids ✓'));
+}
+GR.forEach((n,g) => { const b=document.createElement('button'); b.textContent='ZIP '+n+' (36)'; b.onclick=()=>grade(g); $('zb').appendChild(b); });
+show(HOLDS[0]);
+</script></body></html>

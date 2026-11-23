@@ -1,0 +1,56 @@
+{
+ "tris": 53510,
+ "verts": 26753,
+ "volume": 637843.1365069541,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8316696679518536e-05,
+ "bbox_min": [
+  -74.83863067626953,
+  -49.91923141479492,
+  0.0
+ ],
+ "bbox_max": [
+  74.85568237304688,
+  49.85737991333008,
+  69.98051452636719
+ ],
+ "watertight": true,
+ "raw_tris": 863304,
+ "band": 0.66,
+ "secs": 32.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.68,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.387317507185799e-09,
+   "y": -1.5929686014715116e-08,
+   "zs": 20.0,
+   "h": 65.72641509433963,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -32.491336448569974,
+   "y": -23.32906823010417,
+   "h": 59.106918238993714
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H036_PlatformJug_V0.stl",
+ "ok": true
+}

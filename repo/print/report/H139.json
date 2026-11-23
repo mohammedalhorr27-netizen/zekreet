@@ -1,0 +1,56 @@
+{
+ "tris": 21402,
+ "verts": 10699,
+ "volume": 109640.90707713463,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.4760594575659822e-05,
+ "bbox_min": [
+  -22.556743621826172,
+  -64.06307983398438,
+  0.0
+ ],
+ "bbox_max": [
+  22.553882598876953,
+  64.06107330322266,
+  44.9991455078125
+ ],
+ "watertight": true,
+ "raw_tris": 277068,
+ "band": 0.403,
+ "secs": 7.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.07,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 45.30188679245283,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -0.7802332961723764,
+   "y": -39.32375812708773,
+   "h": 31.12578616352201
+  }
+ ],
+ "kind": "pinch",
+ "theme": "facets",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H139_SharpAretePinch_V3.stl",
+ "ok": true
+}

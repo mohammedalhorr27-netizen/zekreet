@@ -1,0 +1,181 @@
+id,name,grade,cls,kind,theme,size_mm,grip_depth_mm,incut_deg,lip_r_mm,fixing,grade_0_20_40,volume_cm3,triangles,status,converted,stl
+H001,Standard Jug,V0,Jug,edge,flow,139 x 90 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,404.7,39518,OK,,H001_StandardJug_V0.stl
+H002,Block Jug,V0,Jug,edge,facets,130 x 100 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V0/V1,486.7,13594,OK,,H002_BlockJug_V0.stl
+H003,Asymmetrical Jug,V0,Jug,edge,block,143 x 77 x 60,40,8,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,156.7,27920,OK,,H003_AsymmetricalJug_V0.stl
+H004,Roof Jug,V0,Jug,edge,flow,179 x 120 x 80,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,965.4,54578,OK,,H004_RoofJug_V0.stl
+H005,Organic Jug,V0,Jug,edge,stone,162 x 144 x 76,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,963.7,69122,OK,,H005_OrganicJug_V0.stl
+H006,Pinch-Jug,V0,Jug,edge,block,90 x 160 x 75,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,751.1,32040,OK,,H006_PinchJug_V0.stl
+H007,Crescent Jug,V0,Jug,edge,flow,200 x 77 x 54,40,8,4.0,M10x40 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V0/V1,284.0,40204,OK,,H007_CrescentJug_V0.stl
+H008,Inverted Crescent,V0,Jug,edge,flow,200 x 77 x 60,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V0/V1,299.1,36296,OK,,H008_InvertedCrescent_V0.stl
+H009,Flat-Top Jug,V0,Jug,edge,dual,140 x 140 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,833.2,70698,OK,,H009_FlatTopJug_V0.stl
+H010,Crystalline Jug,V0,Jug,edge,facets,146 x 120 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V0/V1,569.1,14862,OK,,H010_CrystallineJug_V0.stl
+H011,Wave Jug,V0,Jug,edge,flow,169 x 92 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,485.3,39090,OK,,H011_WaveJug_V0.stl
+H012,Deep Pocket,V0,Jug,edge,stone,129 x 129 x 66,41,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,590.3,52608,OK,,H012_DeepPocket_V0.stl
+H013,Ergonomic Jug,V0,Jug,edge,block,149 x 109 x 60,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,554.9,41660,OK,,H013_ErgonomicJug_V0.stl
+H014,Downclimb Jug,V0,Jug,edge,flow,159 x 159 x 80,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x90 countersunk wood screw (anti-spin),V0/V0/V1,1187.3,60136,OK,,H014_DownclimbJug_V0.stl
+H015,Pop-Art Star,V0,Jug,edge,dual,170 x 163 x 55,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V0/V1,544.5,77272,OK,,H015_PopArtStar_V0.stl
+H016,Sloping Jug,V0,Jug,edge,stone,103 x 109 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,317.7,41288,OK,,H016_SlopingJug_V0.stl
+H017,Undercling Jug,V0,Jug,edge,block,150 x 90 x 55,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,436.6,23698,OK,,H017_UnderclingJug_V0.stl
+H018,Boulder Jug,V0,Jug,edge,facets,170 x 146 x 80,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,1035.9,14210,OK,,H018_BoulderJug_V0.stl
+H019,Split-Finger Jug,V0,Jug,edge,flow,139 x 109 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V0/V1,523.6,45152,OK,,H019_SplitFingerJug_V0.stl
+H020,Neon Tube Jug,V0,Jug,edge,dual,160 x 70 x 60,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,364.6,29382,OK,,H020_NeonTubeJug_V0.stl
+H021,Diagonal Swoosh,V0,Jug,edge,flow,163 x 87 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V0/V1,344.9,24918,OK,,H021_DiagonalSwoosh_V0.stl
+H022,Massive Pinch,V0,Jug,edge,block,130 x 170 x 85,41,25,4.0,M10x45 SHCS + M10 washer + 1x 5x85 countersunk wood screw (anti-spin),V0/V0/V1,1366.6,37974,OK,,H022_MassivePinch_V0.stl
+H023,Symmetrical Bucket,V0,Jug,edge,stone,189 x 130 x 86,41,25,4.0,M10x45 SHCS + M10 washer + 1x 5x80 countersunk wood screw (anti-spin),V0/V0/V1,1200.2,74456,OK,,H023_SymmetricalBucket_V0.stl
+H024,Flake Jug,V0,Jug,edge,facets,200 x 70 x 75,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,507.6,7224,OK,,H024_FlakeJug_V0.stl
+H025,Cut Dome Jug,V0,Jug,edge,dual,149 x 149 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x80 countersunk wood screw (anti-spin),V0/V0/V1,894.0,84570,OK,,H025_CutDomeJug_V0.stl
+H026,Hook Jug,V0,Jug,edge,flow,113 x 106 x 60,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V0/V1,379.2,39448,OK,,H026_HookJug_V0.stl
+H027,Double-Tiered Jug,V0,Jug,edge,block,150 x 150 x 80,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x80 countersunk wood screw (anti-spin),V0/V0/V1,1295.4,37506,OK,,H027_DoubleTieredJug_V0.stl
+H028,Coastal Wave,V0,Jug,edge,stone,159 x 110 x 66,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,605.8,54370,OK,,H028_CoastalWave_V0.stl
+H029,Cornerstone Jug,V0,Jug,edge,facets,177 x 177 x 75,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,725.6,16052,OK,,H029_CornerstoneJug_V0.stl
+H030,Fat Pinch Jug,V0,Jug,edge,flow,119 x 149 x 80,41,25,4.0,M10x45 SHCS + M10 washer + 1x 5x90 countersunk wood screw (anti-spin),V0/V0/V1,799.0,49396,OK,,H030_FatPinchJug_V0.stl
+H031,Shield Jug,V0,Jug,edge,dual,160 x 157 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V0/V1,860.6,66700,OK,,H031_ShieldJug_V0.stl
+H032,Hex-Rail Jug,V0,Jug,edge,block,194 x 80 x 60,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,476.2,26818,OK,,H032_HexRailJug_V0.stl
+H033,Porous Jug,V0,Jug,edge,stone,173 x 114 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,701.7,59222,OK,,H033_PorousJug_V0.stl
+H034,Angular Jug,V0,Jug,edge,facets,137 x 110 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V0/V1,525.0,18790,OK,,H034_AngularJug_V0.stl
+H035,Tapered Swoop,V0,Jug,edge,flow,132 x 89 x 65,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V0/V1,323.4,33574,OK,,H035_TaperedSwoop_V0.stl
+H036,Platform Jug,V0,Jug,edge,dual,150 x 100 x 70,40,25,4.0,M10x45 SHCS + M10 washer + 1x 5x75 countersunk wood screw (anti-spin),V0/V0/V1,637.8,53510,OK,,H036_PlatformJug_V0.stl
+H037,Standard Mini-Jug,V1,Mini-jug,edge,stone,109 x 80 x 50,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,210.1,40192,OK,,H037_StandardMiniJug_V1.stl
+H038,Wide Pinch Block,V1,Mini-jug,edge,block,100 x 150 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,576.0,30284,OK,,H038_WidePinchBlock_V1.stl
+H039,Sloping Mini-Jug,V1,Mini-jug,edge,flow,88 x 89 x 50,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V0/V1/V2,160.9,34704,OK,,H039_SlopingMiniJug_V1.stl
+H040,Eroded Pinch,V1,Mini-jug,edge,stone,90 x 139 x 61,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,399.3,42728,OK,,H040_ErodedPinch_V1.stl
+H041,Swoosh Pinch,V1,Mini-jug,edge,flow,80 x 130 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,309.7,39958,OK,,H041_SwooshPinch_V1.stl
+H042,Hexagon Pinch,V1,Mini-jug,edge,block,107 x 130 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,425.4,29336,OK,,H042_HexagonPinch_V1.stl
+H043,V-Pinch,V1,Mini-jug,edge,dual,124 x 106 x 50,35,15,3.5,M10x40 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,138.8,37632,OK,,H043_VPinch_V1.stl
+H044,Incut Edge,V1,Mini-jug,edge,facets,129 x 70 x 40,31,15,3.5,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V0/V1/V2,143.2,10216,OK,,H044_IncutEdge_V1.stl
+H045,Crystal Pinch,V1,Mini-jug,edge,facets,104 x 104 x 65,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V0/V1/V2,242.1,18818,OK,,H045_CrystalPinch_V1.stl
+H046,Offset Mini-Jug,V1,Mini-jug,edge,flow,119 x 65 x 50,30,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V3,192.3,38678,OK,,H046_OffsetMiniJug_V1.stl
+H047,Bulbous Pinch,V1,Mini-jug,edge,stone,99 x 139 x 66,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V1/V2,493.1,47216,OK,,H047_BulbousPinch_V1.stl
+H048,Skyline Rail,V1,Mini-jug,edge,block,190 x 60 x 45,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V0/V1/V2,309.1,17836,OK,,H048_SkylineRail_V1.stl
+H049,Wave Pinch,V1,Mini-jug,edge,flow,90 x 150 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,475.7,35826,OK,,H049_WavePinch_V1.stl
+H050,Sand-Dune Sloper,V1,Sloper,sloper,stone,120 x 159 x 49,30,0,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V0/V1/V4,412.8,55450,OK,,H050_SandDuneSloper_V1.stl
+H051,Deep Two-Finger,V1,Mini-jug,edge,stone,109 x 109 x 50,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,310.2,41590,OK,,H051_DeepTwoFinger_V1.stl
+H052,Three-Finger Pocket,V1,Mini-jug,edge,stone,119 x 100 x 45,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V0/V1/V2,268.2,40864,OK,,H052_ThreeFingerPocket_V1.stl
+H053,Drip Pinch,V1,Mini-jug,edge,dual,76 x 157 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,299.5,47372,OK,,H053_DripPinch_V1.stl
+H054,Wide Wedge,V1,Mini-jug,edge,block,136 x 90 x 50,32,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,337.0,19646,OK,,H054_WideWedge_V1.stl
+H055,Block Edge,V1,Mini-jug,edge,block,130 x 73 x 40,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V0/V1/V2,270.1,16300,OK,,H055_BlockEdge_V1.stl
+H056,Crimp-to-Jug,V1,Mini-jug,edge,facets,109 x 90 x 50,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V0/V1/V2,221.4,24376,OK,,H056_CrimptoJug_V1.stl
+H057,Flared Pinch,V1,Mini-jug,edge,flow,88 x 140 x 60,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,393.3,24008,OK,,H057_FlaredPinch_V1.stl
+H058,Tapered Pinch,V1,Mini-jug,edge,flow,110 x 160 x 60,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x70 countersunk wood screw (anti-spin),V0/V1/V2,709.1,39350,OK,,H058_TaperedPinch_V1.stl
+H059,Overhanging Pocket,V1,Mini-jug,edge,dual,129 x 110 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,418.1,57744,OK,,H059_OverhangingPocket_V1.stl
+H060,Crescent Edge,V1,Mini-jug,edge,flow,150 x 57 x 39,35,8,3.5,M10x35 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V0/V1/V2,119.4,34048,OK,,H060_CrescentEdge_V1.stl
+H061,Corner Pinch,V1,Mini-jug,edge,block,107 x 107 x 60,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V1/V2,207.3,16474,OK,,H061_CornerPinch_V1.stl
+H062,Ribbed Pinch,V1,Mini-jug,edge,block,100 x 150 x 55,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,576.0,30284,OK,,H062_RibbedPinch_V1.stl
+H063,Asymmetric Pocket,V1,Mini-jug,edge,stone,134 x 122 x 56,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x65 countersunk wood screw (anti-spin),V0/V1/V2,475.9,50806,OK,,H063_AsymmetricPocket_V1.stl
+H064,Swirl Jug,V1,Mini-jug,edge,flow,139 x 139 x 45,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V0/V1/V2,491.4,51252,OK,,H064_SwirlJug_V1.stl
+H065,Flat Iron Sloper,V1,Sloper,sloper,facets,108 x 126 x 37,30,0,3.0,M10x45 SHCS + M10 washer + 1x 5x25 countersunk wood screw (anti-spin),V0/V1/V4,136.5,19666,OK,,H065_FlatIronSloper_V1.stl
+H066,Asymmetrical Block,V1,Mini-jug,edge,facets,132 x 80 x 40,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V0/V1/V2,200.3,12988,OK,,H066_AsymmetricalBlock_V1.stl
+H067,Slick-Top Jug,V1,Mini-jug,edge,dual,130 x 90 x 50,32,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,354.5,46186,OK,,H067_SlickTopJug_V1.stl
+H068,Coral Pinch,V1,Mini-jug,edge,stone,90 x 149 x 61,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x60 countersunk wood screw (anti-spin),V0/V1/V2,432.9,45144,OK,,H068_CoralPinch_V1.stl
+H069,Slotted Edge,V1,Mini-jug,edge,block,150 x 70 x 45,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,286.4,19856,OK,,H069_SlottedEdge_V1.stl
+H070,Fluid Sloper,V1,Sloper,sloper,flow,117 x 99 x 50,30,0,3.0,M10x45 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V0/V1/V4,216.1,32192,OK,,H070_FluidSloper_V1.stl
+H071,Faceted Pinch,V1,Mini-jug,edge,facets,97 x 130 x 60,35,15,3.5,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V0/V1/V2,359.8,19176,OK,,H071_FacetedPinch_V1.stl
+H072,Cut-out Mini Jug,V1,Mini-jug,edge,dual,119 x 90 x 45,33,15,3.5,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V0/V1/V2,239.9,50978,OK,,H072_CutoutMiniJug_V1.stl
+H073,Crystalline Edge,V2,Training edge,edge,facets,120 x 70 x 35,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V1/V2/V4,139.3,12086,OK,,H073_CrystallineEdge_V2.stl
+H074,Geometric Sloper,V2,Sloper,sloper,block,136 x 140 x 48,25,0,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V5,399.9,31556,OK,,H074_GeometricSloper_V2.stl
+H075,Training Edge,V2,Training edge,edge,block,130 x 60 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V4,142.7,23280,OK,,H075_TrainingEdge_V2.stl
+H076,Incut Crimp,V2,Training edge,edge,block,110 x 55 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,107.4,23484,OK,,H076_IncutCrimp_V2.stl
+H077,Intersection Pinch,V2,Training edge,edge,facets,95 x 132 x 50,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,218.2,26758,OK,,H077_IntersectionPinch_V2.stl
+H078,Wide Sloping Edge,V2,Sloper,sloper,stone,150 x 70 x 34,25,0,3.0,M10x40 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V5,200.7,38586,OK,,H078_WideSlopingEdge_V2.stl
+H079,Rounded Crimp,V2,Sloper,sloper,flow,119 x 60 x 34,25,0,3.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V5,104.2,34940,OK,,H079_RoundedCrimp_V2.stl
+H080,Asymmetrical Crimp,V2,Training edge,edge,facets,100 x 56 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x25 countersunk wood screw (anti-spin),V1/V2/V4,50.3,28118,OK,,H080_AsymmetricalCrimp_V2.stl
+H081,Low Profile Pinch,V2,Training edge,edge,dual,90 x 130 x 40,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,300.3,52070,OK,,H081_LowProfilePinch_V2.stl
+H082,Eroded Edge,V2,Training edge,edge,stone,120 x 70 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,150.7,31932,OK,,H082_ErodedEdge_V2.stl
+H083,Shallow Two-Finger,V2,Pocket · 3-finger,pocket,stone,99 x 93 x 35,20,8,3.5,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,166.6,40476,OK,,H083_ShallowTwoFinger_V2.stl
+H084,Shallow Mono,V2,Pocket · 3-finger,pocket,stone,79 x 93 x 34,20,8,3.5,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,124.7,37720,OK,,H084_ShallowMono_V2.stl
+H085,Swoop Edge,V2,Training edge,edge,flow,140 x 57 x 30,20,7,3.0,screw-on: 3x 5x35/40 countersunk wood screw,V1/V2/V4,82.7,38630,OK,converted to screw-on,H085_SwoopEdge_V2.stl
+H086,Sloping Pinch Block,V2,Training edge,edge,block,90 x 130 x 50,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V1/V2/V4,404.6,27916,OK,,H086_SlopingPinchBlock_V2.stl
+H087,Incut Pinch Block,V2,Training edge,edge,block,90 x 130 x 50,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V1/V2/V4,404.6,27916,OK,,H087_IncutPinchBlock_V2.stl
+H088,Pyramid Sloper,V2,Sloper,sloper,facets,150 x 140 x 53,25,0,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V5,568.6,22024,OK,,H088_PyramidSloper_V2.stl
+H089,Offset Crystal Sloper,V2,Sloper,sloper,facets,98 x 127 x 43,25,0,3.0,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V1/V2/V5,149.4,17840,OK,,H089_OffsetCrystalSloper_V2.stl
+H090,Strict Neon Crimp,V2,Training edge,edge,block,110 x 45 x 25,20,7,3.0,screw-on: 3x 5x30/35/40 countersunk wood screw,V1/V2/V4,85.9,18184,OK,converted to screw-on,H090_StrictNeonCrimp_V2.stl
+H091,Raised Bar Pinch,V2,Training edge,edge,block,70 x 150 x 45,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V4,321.9,25808,OK,,H091_RaisedBarPinch_V2.stl
+H092,Triple Edge,V2,Training edge,edge,facets,130 x 110 x 45,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V1/V2/V4,339.7,13812,OK,,H092_TripleEdge_V2.stl
+H093,Downward Pocket,V2,Pocket · 3-finger,pocket,stone,109 x 109 x 40,20,8,3.5,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V1/V2/V4,264.1,41390,OK,,H093_DownwardPocket_V2.stl
+H094,Textured Wedge,V2,Training edge,edge,dual,126 x 90 x 40,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V4,247.0,42208,OK,,H094_TexturedWedge_V2.stl
+H095,Pinch-to-Crimp,V2,Training edge,edge,block,100 x 110 x 40,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V4,156.6,27732,OK,,H095_PinchtoCrimp_V2.stl
+H096,Angled Block Edge,V2,Training edge,edge,block,120 x 70 x 35,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V4,186.6,24774,OK,,H096_AngledBlockEdge_V2.stl
+H097,Smooth Dome Sloper,V2,Sloper,sloper,dual,160 x 160 x 48,25,0,3.0,M10x45 SHCS + M10 washer + 1x 5x55 countersunk wood screw (anti-spin),V1/V2/V5,588.8,94226,OK,,H097_SmoothDomeSloper_V2.stl
+H098,Pocket-Crimp,V2,Training edge,edge,stone,110 x 80 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,159.8,32496,OK,,H098_PocketCrimp_V2.stl
+H099,Continuous Convex,V2,Training edge,edge,flow,129 x 70 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V4,137.9,36512,OK,,H099_ContinuousConvex_V2.stl
+H100,Continuous Concave,V2,Training edge,edge,flow,129 x 70 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V4,137.6,36656,OK,,H100_ContinuousConcave_V2.stl
+H101,"The ""Tooth"" Pinch",V2,Training edge,edge,facets,75 x 113 x 55,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,153.8,26648,OK,,H101_TheToothPinch_V2.stl
+H102,Strict Flat Crimp,V2,Training edge,edge,block,100 x 40 x 23,20,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V1/V2/V4,62.6,18604,OK,,H102_StrictFlatCrimp_V2.stl
+H103,Blocked Crimp,V2,Training edge,edge,dual,120 x 60 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V4,127.5,43382,OK,,H103_BlockedCrimp_V2.stl
+H104,Diamond Edge,V2,Training edge,edge,block,133 x 57 x 30,20,7,3.0,M10x40 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V1/V2/V4,79.4,32286,OK,,H104_DiamondEdge_V2.stl
+H105,Pitted Sloper,V2,Sloper,sloper,stone,142 x 116 x 43,25,0,3.0,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V1/V2/V5,316.1,50170,OK,,H105_PittedSloper_V2.stl
+H106,Wave Pinch B,V2,Training edge,edge,flow,80 x 150 x 50,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V1/V2/V4,382.7,34420,OK,,H106_WavePinchB_V2.stl
+H107,Split Crystal,V2,Training edge,edge,facets,120 x 80 x 40,20,7,3.0,M10x45 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V4,194.1,12678,OK,,H107_SplitCrystal_V2.stl
+H108,Slanted Rail,V2,Training edge,edge,block,154 x 50 x 30,20,7,3.0,M10x35 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V1/V2/V4,128.3,23398,OK,,H108_SlantedRail_V2.stl
+H109,Sweeping Sloper,V3,Sloper,sloper,dual,169 x 90 x 41,20,0,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V2/V3/V6,286.7,65826,OK,,H109_SweepingSloper_V3.stl
+H110,Micro Incut Crimp,V3,Training edge,edge,block,90 x 35 x 23,20,4,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,49.1,17796,OK,,H110_MicroIncutCrimp_V3.stl
+H111,Micro Flat Crimp,V3,Training edge,edge,block,90 x 35 x 23,20,4,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,49.1,17796,OK,,H111_MicroFlatCrimp_V3.stl
+H112,Slash Edge,V3,Advanced crimp,edge,flow,143 x 48 x 25,15,7,3.0,screw-on: 3x 5x30/40 countersunk wood screw,V2/V3/V5,66.6,32178,OK,converted to screw-on,H112_SlashEdge_V3.stl
+H113,Shallow Pinch,V3,Pinch,pinch,block,48 x 126 x 35,40,9,4.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V2/V3/V5,143.6,27136,OK,,H113_ShallowPinch_V3.stl
+H114,Slick Mono Pocket,V3,Pocket · 2-finger,pocket,dual,79 x 93 x 32,22,8,3.5,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V2/V3/V5,120.5,47716,OK,,H114_SlickMonoPocket_V3.stl
+H115,Severe Sloper Dome,V3,Sloper,sloper,stone,170 x 170 x 39,20,0,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V2/V3/V6,547.5,72858,OK,,H115_SevereSloperDome_V3.stl
+H116,Razor Edge,V3,Advanced crimp,edge,stone,110 x 45 x 19,15,7,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V2/V3/V5,63.3,27484,OK,,H116_RazorEdge_V3.stl
+H117,Offset Tech Pinch,V3,Pinch,pinch,block,46 x 128 x 40,40,9,4.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V2/V3/V5,164.6,21144,OK,,H117_OffsetTechPinch_V3.stl
+H118,Micro Pinch,V3,Pinch,pinch,block,48 x 108 x 30,40,9,4.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V2/V3/V5,128.1,22332,OK,,H118_MicroPinch_V3.stl
+H119,Sloping Two-Finger,V3,Pocket · 2-finger,pocket,stone,99 x 93 x 32,22,8,3.5,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V2/V3/V5,158.3,39828,OK,,H119_SlopingTwoFinger_V3.stl
+H120,Rounded Micro Crimp,V3,Training edge,edge,flow,89 x 40 x 23,20,4,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,45.5,28792,OK,,H120_RoundedMicroCrimp_V3.stl
+H121,Droplet Sloper,V3,Sloper,sloper,flow,68 x 127 x 33,20,0,3.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V2/V3/V6,94.7,29124,OK,,H121_DropletSloper_V3.stl
+H122,Crimp Block,V3,Advanced crimp,edge,dual,100 x 50 x 25,15,7,3.0,screw-on: 3x 5x30/40 countersunk wood screw,V2/V3/V5,79.1,42848,OK,converted to screw-on,H122_CrimpBlock_V3.stl
+H123,V-Shaped Crimp,V3,Advanced crimp,edge,block,104 x 57 x 22,15,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,32.2,28308,OK,,H123_VShapedCrimp_V3.stl
+H124,Inverted V-Crimp,V3,Advanced crimp,edge,block,104 x 57 x 22,15,7,3.0,screw-on: 3x 5x35 countersunk wood screw,V2/V3/V5,41.5,27296,OK,,H124_InvertedVCrimp_V3.stl
+H125,Pinch Edge,V3,Training edge,edge,block,70 x 90 x 35,20,4,3.0,M10x45 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V2/V3/V5,136.8,25220,OK,,H125_PinchEdge_V3.stl
+H126,Sloping Rail,V3,Sloper,sloper,stone,160 x 60 x 30,20,0,3.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V2/V3/V6,160.6,37274,OK,,H126_SlopingRail_V3.stl
+H127,Crystal Cluster Crimp,V3,Advanced crimp,edge,facets,95 x 69 x 25,15,7,3.0,screw-on: 3x 5x25 countersunk wood screw,V2/V3/V5,76.5,25128,OK,converted to screw-on,H127_CrystalClusterCrimp_V3.stl
+H128,Thumb-Catch Crimp,V3,Advanced crimp,edge,block,100 x 70 x 22,15,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,67.4,26732,OK,,H128_ThumbCatchCrimp_V3.stl
+H129,Crescent Sloper,V3,Sloper,sloper,dual,160 x 87 x 32,20,0,3.0,M10x35 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V2/V3/V6,129.9,49502,OK,,H129_CrescentSloper_V3.stl
+H130,Strict Two-Finger,V3,Pocket · 2-finger,pocket,block,70 x 94 x 32,22,8,3.5,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V2/V3/V5,141.5,29872,OK,,H130_StrictTwoFinger_V3.stl
+H131,Smooth Pebble,V3,Sloper,sloper,dual,99 x 99 x 30,20,0,3.0,M10x40 SHCS + M10 washer + 1x 5x25 countersunk wood screw (anti-spin),V2/V3/V6,118.7,47744,OK,,H131_SmoothPebble_V3.stl
+H132,Fossil Edge,V3,Advanced crimp,edge,stone,109 x 60 x 22,15,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,75.6,37032,OK,,H132_FossilEdge_V3.stl
+H133,Arrowhead Pinch,V3,Pinch,pinch,block,36 x 124 x 40,40,9,4.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V2/V3/V5,102.6,24888,OK,,H133_ArrowheadPinch_V3.stl
+H134,Diagonal Razor,V3,Advanced crimp,edge,block,130 x 40 x 18,15,7,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V2/V3/V5,66.7,17364,OK,,H134_DiagonalRazor_V3.stl
+H135,Blocked Pocket,V3,Pocket · 2-finger,pocket,stone,109 x 100 x 35,22,8,3.5,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V2/V3/V5,209.8,42016,OK,,H135_BlockedPocket_V3.stl
+H136,Flowing Edge,V3,Advanced crimp,edge,flow,118 x 50 x 22,15,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,57.7,35766,OK,,H136_FlowingEdge_V3.stl
+H137,Undercut Micro,V3,Training edge,edge,block,90 x 35 x 23,20,4,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,49.1,17796,OK,,H137_UndercutMicro_V3.stl
+H138,Flared Sloper Block,V3,Sloper,sloper,stone,110 x 70 x 37,20,0,3.0,M10x45 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V2/V3/V6,153.5,37222,OK,,H138_FlaredSloperBlock_V3.stl
+H139,Sharp Arete Pinch,V3,Pinch,pinch,facets,45 x 128 x 45,40,9,4.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V2/V3/V5,109.6,21402,OK,,H139_SharpAretePinch_V3.stl
+H140,Asymmetric Sloper,V3,Sloper,sloper,flow,149 x 73 x 35,20,0,3.0,M10x40 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V2/V3/V6,171.9,35588,OK,,H140_AsymmetricSloper_V3.stl
+H141,Half-Dome Sloper,V3,Sloper,sloper,dual,139 x 70 x 42,20,0,3.0,M10x45 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V2/V3/V6,174.4,52700,OK,,H141_HalfDomeSloper_V3.stl
+H142,Tilted Crimp,V3,Advanced crimp,edge,block,100 x 45 x 20,15,7,3.0,screw-on: 3x 5x30/35 countersunk wood screw,V2/V3/V5,62.9,18592,OK,,H142_TiltedCrimp_V3.stl
+H143,Three-Step Edge,V3,Advanced crimp,edge,stone,120 x 60 x 25,15,7,3.0,screw-on: 3x 5x30/40 countersunk wood screw,V2/V3/V5,118.2,33902,OK,converted to screw-on,H143_ThreeStepEdge_V3.stl
+H144,Narrow Pinch,V3,Pinch,pinch,block,48 x 118 x 35,40,9,4.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V2/V3/V5,164.7,23154,OK,,H144_NarrowPinch_V3.stl
+H145,Razor Incut,V4,Advanced crimp,edge,block,80 x 30 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V5,29.5,14264,OK,,H145_RazorIncut_V4.stl
+H146,Razor Flat,V4,Advanced crimp,edge,block,80 x 30 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V5,29.5,14264,OK,,H146_RazorFlat_V4.stl
+H147,Razor Sloper,V4,Advanced crimp,edge,block,90 x 35 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,39.2,17030,OK,,H147_RazorSloper_V4.stl
+H148,Micro Pinch,V4,Pinch,pinch,dual,48 x 88 x 30,32,9,4.0,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V3/V4/V6,102.6,39226,OK,,H148_MicroPinch_V4.stl
+H149,90-Degree Corner,V4,Advanced crimp,edge,block,67 x 67 x 25,15,5,3.0,screw-on: 2x 5x35/40 countersunk wood screw,V3/V4/V5,36.8,19674,OK,converted to screw-on,H149_90DegreeCorner_V4.stl
+H150,Sloping Pinch,V4,Pinch,pinch,block,48 x 108 x 35,32,9,4.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V3/V4/V6,149.7,23118,OK,,H150_SlopingPinch_V4.stl
+H151,Mono Pocket Edge,V4,Pocket · 2-finger,pocket,block,70 x 94 x 28,18,8,3.5,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V3/V4/V6,124.4,29452,OK,,H151_MonoPocketEdge_V4.stl
+H152,Sloping Pocket,V4,Pocket · 2-finger,pocket,dual,89 x 93 x 30,18,8,3.5,M10x40 SHCS + M10 washer + 1x 5x40 countersunk wood screw (anti-spin),V3/V4/V6,134.8,48430,OK,,H152_SlopingPocket_V4.stl
+H153,35-Degree Block,V4,Sloper,sloper,block,110 x 70 x 37,15,0,3.0,M10x45 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V3/V4/V7,152.4,26436,OK,,H153_35DegreeBlock_V4.stl
+H154,Sharp Crimp,V4,Advanced crimp,edge,stone,100 x 40 x 18,15,3,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V6,51.0,27616,OK,,H154_SharpCrimp_V4.stl
+H155,Asymmetrical Micro,V4,Advanced crimp,edge,facets,71 x 31 x 18,15,5,3.0,screw-on: 2x 5x25 countersunk wood screw,V3/V4/V5,14.6,18790,OK,,H155_AsymmetricalMicro_V4.stl
+H156,Convex Micro Crimp,V4,Advanced crimp,edge,flow,88 x 35 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,31.5,24636,OK,,H156_ConvexMicroCrimp_V4.stl
+H157,Concave Micro Crimp,V4,Advanced crimp,edge,flow,88 x 35 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,31.6,24516,OK,,H157_ConcaveMicroCrimp_V4.stl
+H158,Blocked Mono,V4,Pocket · 2-finger,pocket,dual,70 x 93 x 30,18,8,3.5,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V3/V4/V6,97.4,46508,OK,,H158_BlockedMono_V4.stl
+H159,Sliver Edge,V4,Advanced crimp,edge,flow,110 x 27 x 18,15,3,3.0,screw-on: 3x 5x30 countersunk wood screw,V3/V4/V6,19.8,20246,OK,,H159_SliverEdge_V4.stl
+H160,Thumb-Press Crimp,V4,Advanced crimp,edge,dual,90 x 55 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,64.2,38592,OK,,H160_ThumbPressCrimp_V4.stl
+H161,Shallow Dish,V4,Sloper,sloper,dual,130 x 130 x 26,15,0,3.0,M10x35 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V3/V4/V7,195.9,62218,OK,,H161_ShallowDish_V4.stl
+H162,Inverted Pyramid,V4,Pinch,pinch,block,46 x 88 x 40,32,9,4.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V3/V4/V6,112.8,20676,OK,,H162_InvertedPyramid_V4.stl
+H163,3-Finger Geometric,V4,Advanced crimp,edge,block,80 x 35 x 18,15,5,3.0,screw-on: 2x 5x25/30 countersunk wood screw,V3/V4/V5,35.0,15142,OK,,H163_3FingerGeometric_V4.stl
+H164,Angled Razor,V4,Advanced crimp,edge,block,90 x 35 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,39.2,17030,OK,,H164_AngledRazor_V4.stl
+H165,Double-Sloper Block,V4,Sloper,sloper,block,110 x 110 x 33,15,0,3.0,M10x45 SHCS + M10 washer + 1x 5x30 countersunk wood screw (anti-spin),V3/V4/V7,207.6,27376,OK,,H165_DoubleSloperBlock_V4.stl
+H166,Smooth Marble,V4,Sloper,sloper,dual,89 x 89 x 25,15,0,3.0,screw-on: 3x 5x25 countersunk wood screw,V3/V4/V7,85.4,46136,OK,converted to screw-on,H166_SmoothMarble_V4.stl
+H167,Micro-Pinch,V4,Pinch,pinch,facets,44 x 89 x 30,32,9,4.0,M10x40 SHCS + M10 washer + 1x 5x35 countersunk wood screw (anti-spin),V3/V4/V6,49.9,20470,OK,,H167_MicroPinch_V4.stl
+H168,Stepped Razor,V4,Advanced crimp,edge,block,100 x 35 x 18,15,3,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V6,44.5,16920,OK,,H168_SteppedRazor_V4.stl
+H169,Rounded Undercut,V4,Advanced crimp,edge,flow,90 x 40 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,44.9,24108,OK,,H169_RoundedUndercut_V4.stl
+H170,Pocket-Pinch,V4,Pinch,pinch,stone,48 x 106 x 36,32,9,4.0,M10x45 SHCS + M10 washer + 1x 5x45 countersunk wood screw (anti-spin),V3/V4/V6,118.6,32276,OK,,H170_PocketPinch_V4.stl
+H171,Slipping Edge,V4,Advanced crimp,edge,dual,90 x 40 x 18,15,5,3.0,screw-on: 3x 5x25/30 countersunk wood screw,V3/V4/V5,45.4,37848,OK,,H171_SlippingEdge_V4.stl
+H172,Spline Micro,V4,Advanced crimp,edge,stone,97 x 32 x 18,15,3,3.0,screw-on: 3x 5x30 countersunk wood screw,V3/V4/V6,26.2,24430,OK,,H172_SplineMicro_V4.stl
+H173,"The ""Credit Card""",V4,Advanced crimp,edge,block,110 x 25 x 18,15,3,3.0,screw-on: 3x 5x30 countersunk wood screw,V3/V4/V6,34.0,15726,OK,,H173_TheCreditCard_V4.stl
+H174,Offset 45-Corner,V4,Advanced crimp,edge,block,72 x 69 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V5,36.3,12504,OK,,H174_Offset45Corner_V4.stl
+H175,Screw-On Rail,V4,Advanced crimp,edge,block,300 x 35 x 18,15,3,3.0,screw-on: 3x 5x30 countersunk wood screw,V3/V4/V6,141.0,14036,OK,,H175_ScrewOnRail_V4.stl
+H176,Dual-Tex Blocker,V4,Sloper,sloper,block,159 x 80 x 42,15,0,3.0,M10x45 SHCS + M10 washer + 1x 5x50 countersunk wood screw (anti-spin),V3/V4/V7,231.3,30086,OK,,H176_DualTexBlocker_V4.stl
+H177,Micro Screw-On A,V4,Advanced crimp,edge,stone,70 x 25 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V5,20.7,16360,OK,,H177_MicroScrewOnA_V4.stl
+H178,Micro Screw-On B,V4,Advanced crimp,edge,stone,70 x 25 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V5,20.9,17560,OK,,H178_MicroScrewOnB_V4.stl
+H179,Screw-On Jib,V4,Advanced crimp,edge,block,65 x 45 x 18,15,5,3.0,screw-on: 2x 5x30 countersunk wood screw,V3/V4/V6,30.5,20598,OK,,H179_ScrewOnJib_V4.stl
+H180,The Monolith Macro,V4,Advanced crimp,edge,facets,195 x 150 x 100,15,3,3.0,M10x45 SHCS + M10 washer + 1x 5x85 countersunk wood screw (anti-spin),V3/V4/V6,1569.8,28712,OK,,H180_TheMonolithMacro_V4.stl

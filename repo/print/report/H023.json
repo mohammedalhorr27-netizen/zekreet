@@ -1,0 +1,56 @@
+{
+ "tris": 74456,
+ "verts": 37226,
+ "volume": 1200157.4938040813,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.637099032893411e-05,
+ "bbox_min": [
+  -94.53614807128906,
+  -64.77043151855469,
+  0.0
+ ],
+ "bbox_max": [
+  94.57809448242188,
+  64.76913452148438,
+  85.70664978027344
+ ],
+ "watertight": true,
+ "raw_tris": 1214920,
+ "band": 0.499,
+ "secs": 142.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.72,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 79.30503144654088,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -15.782027760516911,
+   "y": -36.759864761092146,
+   "h": 66.61006289308176
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H023_SymmetricalBucket_V0.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 32276,
+ "verts": 16136,
+ "volume": 118559.57209167989,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.2884232721573633e-06,
+ "bbox_min": [
+  -23.95429229736328,
+  -52.944969177246094,
+  0.0
+ ],
+ "bbox_max": [
+  23.936006546020508,
+  52.947227478027344,
+  35.64621353149414
+ ],
+ "watertight": true,
+ "raw_tris": 247788,
+ "band": 0.58,
+ "secs": 23.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.61,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 34.367924528301884,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -5.800756577017193,
+   "y": -39.55091817513092,
+   "h": 32.62264150943396
+  }
+ ],
+ "kind": "pinch",
+ "theme": "stone",
+ "incut_built": 9,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H170_PocketPinch_V4.stl",
+ "ok": true
+}

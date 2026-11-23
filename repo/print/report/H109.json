@@ -1,0 +1,56 @@
+{
+ "tris": 65826,
+ "verts": 32911,
+ "volume": 286671.5747210923,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 0.00010445992521784336,
+ "bbox_min": [
+  -84.65019989013672,
+  -41.720550537109375,
+  0.0
+ ],
+ "bbox_max": [
+  84.65060424804688,
+  48.07549285888672,
+  40.774627685546875
+ ],
+ "watertight": true,
+ "raw_tris": 555012,
+ "band": 0.59,
+ "secs": 18.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.29,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.18679112023608013,
+   "zs": 20.0,
+   "h": 34.4748427672956,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.50327567104487,
+   "y": -5.799922678641167,
+   "h": 36.36477987421384
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H109_SweepingSloper_V3.stl",
+ "ok": true
+}

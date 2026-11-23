@@ -1,0 +1,56 @@
+{
+ "tris": 24918,
+ "verts": 12457,
+ "volume": 344939.2263598528,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.011303536601207e-05,
+ "bbox_min": [
+  -81.71183013916016,
+  -43.32088851928711,
+  0.0
+ ],
+ "bbox_max": [
+  81.74413299560547,
+  43.25627517700195,
+  65.0018081665039
+ ],
+ "watertight": true,
+ "raw_tris": 625628,
+ "band": 0.515,
+ "secs": 44.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.25,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -7.227406033657417,
+   "zs": 20.0,
+   "h": 56.17924528301887,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 38.14466981713217,
+   "y": -18.791255687509278,
+   "h": 46.86792452830189
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H021_DiagonalSwoosh_V0.stl",
+ "ok": true
+}

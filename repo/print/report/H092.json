@@ -1,0 +1,56 @@
+{
+ "tris": 13812,
+ "verts": 6904,
+ "volume": 339742.9337730158,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8539814482526395e-05,
+ "bbox_min": [
+  -64.89263153076172,
+  -54.98804473876953,
+  0.0
+ ],
+ "bbox_max": [
+  64.90840911865234,
+  54.904685974121094,
+  44.99641799926758
+ ],
+ "watertight": true,
+ "raw_tris": 574132,
+ "band": 0.638,
+ "secs": 22.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.69,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.269008506227692e-09,
+   "y": -1.7522680195725115e-08,
+   "zs": 20.0,
+   "h": 41.87106918238994,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -10.83066762606606,
+   "y": -38.491789663134504,
+   "h": 16.641509433962263
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H092_TripleEdge_V2.stl",
+ "ok": true
+}

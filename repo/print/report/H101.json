@@ -1,0 +1,56 @@
+{
+ "tris": 26648,
+ "verts": 13322,
+ "volume": 153832.6608020436,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0362284805602234e-05,
+ "bbox_min": [
+  -37.716487884521484,
+  -56.70599365234375,
+  0.0
+ ],
+ "bbox_max": [
+  37.690269470214844,
+  56.697410583496094,
+  54.914100646972656
+ ],
+ "watertight": true,
+ "raw_tris": 352946,
+ "band": 0.489,
+ "secs": 13.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.33,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 50.85220125786163,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -2.521298196553097,
+   "y": -39.710446595711296,
+   "h": 28.943396226415093
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H101_TheToothPinch_V2.stl",
+ "ok": true
+}

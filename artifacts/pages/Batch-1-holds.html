@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batch 1 holds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ply:#E9D8B7; --ply-deep:#D6BD8F; --ink:#2F2A20; --muted:#6E6451;
+  --card:#F7EFDF; --line:#CDB88F; --olive:#8E7F4E; --done:#6F7A3A;
+  --chip-grey:#8E8F93; --chip-white:#F4F2EE; --chip-olive:#A99567;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ply:#231F18; --ply-deep:#3A3226; --ink:#EFE6D3; --muted:#B3A68B;
+    --card:#2C261D; --line:#4A3F2E; --olive:#C2B27E; --done:#A7B46A;
+  }
+}
+:root[data-theme="dark"]{
+  --ply:#231F18; --ply-deep:#3A3226; --ink:#EFE6D3; --muted:#B3A68B;
+  --card:#2C261D; --line:#4A3F2E; --olive:#C2B27E; --done:#A7B46A;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ply);color:var(--ink);font:16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font:700 44px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin:0 0 6px;letter-spacing:.2px}
+.sub{color:var(--muted);margin:0 0 20px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ply);padding:10px 0 12px;border-bottom:2px solid var(--line);margin-bottom:22px}
+.count{font:700 22px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.track{height:8px;background:var(--ply-deep);border-radius:4px;margin-top:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--done);transition:width .25s}
+.spools{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 26px;padding:0;list-style:none}
+.spools li{display:flex;align-items:center;gap:8px;font-weight:500}
+.chip{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);flex:none}
+.grey{background:var(--chip-grey)} .white{background:var(--chip-white)} .olive{background:var(--chip-olive)}
+section{margin:0 0 28px}
+h2{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin:0;display:flex;align-items:baseline;gap:10px}
+h2 .n{color:var(--olive)}
+.meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin:4px 0 10px}
+.meta a{color:var(--ink);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:0 0 10px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+label.row{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+label.row:first-child{border-top:0}
+label.row input{width:20px;height:20px;accent-color:var(--done);margin:0}
+.name{font-weight:600}
+.mir{display:block;font-size:13px;font-weight:500;color:var(--olive)}
+.qty{font:700 20px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;min-width:40px;text-align:right}
+label.row:has(input:checked) .name,label.row:has(input:checked) .qty{color:var(--muted);text-decoration:line-through}
+label.row:focus-within{outline:2px solid var(--olive);outline-offset:-2px}
+.settings{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.settings ul{margin:0;padding-left:18px}
+.settings li{margin:4px 0}
+button.reset{margin-top:18px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 12px;font:500 14px Barlow,Arial,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Batch 1 holds</h1>
+  <p class="sub">153 pieces for the climbing wall (includes the 5 batch 2 jugs). Print in the order below and tick each line when it's done.</p>
+
+  <div class="bar" aria-live="polite">
+    <div class="count"><span id="done">0</span> of 153 printed</div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <ul class="spools" aria-label="Filament for batch 1">
+    <li><span class="chip grey"></span>Grey: about 4.5 kg, from the 8 kg you have</li>
+    <li><span class="chip white"></span>White: 8 spools</li>
+    <li><span class="chip olive"></span>Olive Brown: 8 spools</li>
+  </ul>
+
+  <div id="list"></div>
+
+  <section>
+    <h2>Settings for every piece</h2>
+    <div class="settings">
+      <ul>
+        <li>ASA, 0.2 mm layers, 6 walls</li>
+        <li>Infill 40% gyroid for hands, 30% for feet</li>
+        <li>Fuzzy skin on hand holds, off for feet</li>
+        <li>Crag holds: use the screw-on version, not the bolt-on</li>
+        <li>Load test each one: hang 120 kg from hand holds, press 80 kg on feet</li>
+        <li>Mirrored means flip the model in the slicer before printing</li>
+      </ul>
+    </div>
+    <button class="reset" id="reset" type="button">Clear all ticks</button>
+  </section>
+</main>
+
+<script>
+const SETS = [
+  {n:1, title:"Feet", colour:"grey", source:"Moonboard Footholds", url:"https://makerworld.com/en/models/2427848-moonboard-footholds-for-climbing-wall",
+   note:"Make three sizes with the model's customiser. Not mirrored.",
+   rows:[["Small foothold",16],["Medium foothold",18],["Large foothold",12]]},
+  {n:2, title:"Big jugs", colour:"olive", source:"Crag Creation, Wave Collection", url:"https://makerworld.com/en/models/1592474-rock-climbing-holds-wave-collection",
+   note:"The set has 3 plates. Print plates 1 and 2 once each, about 13 jugs: 8 for batch 1 and 5 extra for batch 2. Skip plate 3. Not mirrored.",
+   rows:[["Plate 1",null,"Once"],["Plate 2",null,"Once"],["Total jugs",13]]},
+  {n:3, title:"Tension holds", colour:"white", source:"Tension Board 1 Hold Set", url:"https://makerworld.com/en/models/1891908-tension-board-1-hold-set-unofficial",
+   note:"2 of every file. STP is used as a foot, so print it in grey.",
+   rows:[["30S",2],["30M",2],["30L",2],["FLTS",2],["FLTM",2],["IF",2],["SF",2],["LCS",2],["LCM",2],["LCD",2],["RES",2],["REM",2],["REL",2],["SCC",2],["SCV",2],
+         ["SHPW",2,"1 of the 2 mirrored"],["SHPN",2,"1 of the 2 mirrored"],["SHPE",2,"1 of the 2 mirrored"],["STP",2,"Grey"],
+         ["4",2],["5",2],["5I",2],["5J",2],["6",2],["TPMI",2],["BPS",2,"1 of the 2 mirrored"],["BPL",2,"1 of the 2 mirrored"],
+         ["FBS",2],["FBM",2],["FBL",2],["FBXL",2]]},
+  {n:4, title:"Medium rock holds", colour:"olive", source:"Crag Creation, Realistic Rock Holds vol. 2", url:"https://makerworld.com/en/models/1570922",
+   note:"Print plates until you have 20 holds.",
+   rows:[["Plate 1",null,"Normal"],["Plate 2",null,"Mirrored"],["Plate 3, if needed",null,"Normal"],["Total from vol. 2",20]]},
+  {n:5, title:"Hard rock holds", colour:"olive", source:"Crag Creation, Realistic Rock Holds vol. 1", url:"https://makerworld.com/en/models/1561758-realistic-rock-climbing-holds",
+   note:"Print plates until you have 12 holds.",
+   rows:[["Plate 1",null,"Normal"],["Plate 2, if needed",null,"Mirrored"],["Total from vol. 1",12]]}
+];
+
+const KEY="batch1-holds-v1";
+let state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ state={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+const list=document.getElementById("list");
+SETS.forEach(set=>{
+  const s=document.createElement("section");
+  s.innerHTML=`<h2><span class="n">${set.n}</span>${set.title}</h2>
+    <div class="meta"><span class="chip ${set.colour}"></span><a href="${set.url}" target="_blank" rel="noopener">${set.source}</a></div>
+    <p class="note">${set.note}</p><div class="rows"></div>`;
+  const rows=s.querySelector(".rows");
+  set.rows.forEach(([name,qty,extra])=>{
+    const id=`${set.n}-${name}`;
+    const l=document.createElement("label"); l.className="row";
+    l.innerHTML=`<input type="checkbox" ${state[id]?"checked":""}>
+      <span class="name">${name}${extra?`<span class="mir">${extra}</span>`:""}</span>
+      <span class="qty">${qty?`×${qty}`:""}</span>`;
+    const cb=l.querySelector("input");
+    cb.dataset.qty=qty||0; cb.dataset.id=id;
+    cb.addEventListener("change",()=>{ state[id]=cb.checked; save(); update(); });
+    rows.appendChild(l);
+  });
+  list.appendChild(s);
+});
+
+function update(){
+  let n=0;
+  document.querySelectorAll("input[type=checkbox]").forEach(cb=>{ if(cb.checked) n+=Number(cb.dataset.qty); });
+  document.getElementById("done").textContent=n;
+  document.getElementById("fill").style.width=Math.min(100,n/153*100)+"%";
+}
+document.getElementById("reset").addEventListener("click",()=>{
+  state={}; save();
+  document.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.checked=false);
+  update();
+});
+update();
+</script>
+</body>
+</html>

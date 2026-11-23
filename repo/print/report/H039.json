@@ -1,0 +1,56 @@
+{
+ "tris": 34704,
+ "verts": 17350,
+ "volume": 160923.4982609159,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0464335290389338e-05,
+ "bbox_min": [
+  -43.86342239379883,
+  -49.76659393310547,
+  0.0
+ ],
+ "bbox_max": [
+  43.89128112792969,
+  39.364559173583984,
+  49.986454010009766
+ ],
+ "watertight": true,
+ "raw_tris": 371384,
+ "band": 0.646,
+ "secs": 32.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.74,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -0.719634305652761,
+   "zs": 20.0,
+   "h": 48.367924528301884,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -2.9309668162661424,
+   "y": -39.36814952569078,
+   "h": 28.867924528301884
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H039_SlopingMiniJug_V1.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 84570,
+ "verts": 42283,
+ "volume": 894025.2639387822,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 6.699185398546311e-05,
+ "bbox_min": [
+  -74.66041564941406,
+  -74.7299575805664,
+  0.0
+ ],
+ "bbox_max": [
+  74.67781829833984,
+  74.68672943115234,
+  70.00017547607422
+ ],
+ "watertight": true,
+ "raw_tris": 1008324,
+ "band": 0.531,
+ "secs": 40.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 4.23,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 66.19182389937107,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.8932227853202,
+   "y": -2.493326424082511,
+   "h": 66.55345911949685
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H025_CutDomeJug_V0.stl",
+ "ok": true
+}

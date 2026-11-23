@@ -1,0 +1,34 @@
+H004 Roof Jug                 edge    flow   tris= 54578 vol= 965.4cm3 genus=2/2 OK 170.5s
+H008 Inverted Crescent        edge    flow   tris= 36296 vol= 299.1cm3 genus=2/2 OK 35.6s
+H012 Deep Pocket              edge    stone  tris= 52608 vol= 590.3cm3 genus=2/2 OK 129.6s
+H016 Sloping Jug              edge    stone  tris= 41288 vol= 317.7cm3 genus=2/2 OK 67.0s
+H020 Neon Tube Jug            edge    dual   tris= 29382 vol= 364.6cm3 genus=2/2 OK 24.8s
+H024 Flake Jug                edge    facets tris=  7224 vol= 507.6cm3 genus=2/2 OK 34.3s
+H028 Coastal Wave             edge    stone  tris= 54370 vol= 605.8cm3 genus=2/2 OK 102.9s
+H032 Hex-Rail Jug             edge    block  tris= 26818 vol= 476.2cm3 genus=2/2 OK 29.4s
+H036 Platform Jug             edge    dual   tris= 53510 vol= 637.8cm3 genus=2/2 OK 32.1s
+H040 Eroded Pinch             edge    stone  tris= 42728 vol= 399.3cm3 genus=2/2 OK 96.7s
+H044 Incut Edge               edge    facets tris= 10216 vol= 143.2cm3 genus=2/2 OK 14.7s
+H048 Skyline Rail             edge    block  tris= 17836 vol= 309.1cm3 genus=2/2 OK 32.0s
+H052 Three-Finger Pocket      edge    stone  tris= 40864 vol= 268.2cm3 genus=2/2 OK 73.7s
+H056 Crimp-to-Jug             edge    facets tris= 24376 vol= 221.4cm3 genus=2/2 OK 26.8s
+H060 Crescent Edge            edge    flow   tris= 34048 vol= 119.4cm3 genus=2/2 OK 49.4s
+H064 Swirl Jug                edge    flow   tris= 51252 vol= 491.4cm3 genus=2/2 OK 106.0s
+H068 Coral Pinch              edge    stone  tris= 45144 vol= 432.9cm3 genus=2/2 OK 80.0s
+H072 Cut-out Mini Jug         edge    dual   tris= 50978 vol= 239.9cm3 genus=2/2 OK 17.3s
+H076 Incut Crimp              edge    block  tris= 23484 vol= 107.4cm3 genus=2/2 OK 10.0s
+H080 Asymmetrical Crimp       edge    facets tris= 28118 vol=  50.3cm3 genus=2/2 OK 5.8s
+H084 Shallow Mono             pocket  stone  tris= 37720 vol= 124.7cm3 genus=2/2 OK 34.3s
+H089 Offset Crystal Sloper    sloper  facets tris= 17840 vol= 149.4cm3 genus=2/2 OK 18.0s
+H094 Textured Wedge           edge    dual   tris= 42208 vol= 247.0cm3 genus=2/2 OK 16.0s
+H098 Pocket-Crimp             edge    stone  tris= 32496 vol= 159.8cm3 genus=2/2 OK 42.8s
+H103 Blocked Crimp            edge    dual   tris= 43382 vol= 127.5cm3 genus=2/2 OK 11.2s
+H107 Split Crystal            edge    facets tris= 12678 vol= 194.1cm3 genus=2/2 OK 17.3s
+H114 Slick Mono Pocket        pocket  dual   tris= 47716 vol= 120.5cm3 genus=2/2 OK 8.5s
+H119 Sloping Two-Finger       pocket  stone  tris= 39828 vol= 158.3cm3 genus=2/2 OK 37.4s
+H129 Crescent Sloper          sloper  dual   tris= 49502 vol= 129.9cm3 genus=2/2 OK 13.2s
+H135 Blocked Pocket           pocket  stone  tris= 42016 vol= 209.8cm3 genus=2/2 OK 45.2s
+H141 Half-Dome Sloper         sloper  dual   tris= 52700 vol= 174.4cm3 genus=2/2 OK 12.3s
+H151 Mono Pocket Edge         pocket  block  tris= 29452 vol= 124.4cm3 genus=2/2 OK 8.4s
+H161 Shallow Dish             sloper  dual   tris= 62218 vol= 195.9cm3 genus=2/2 OK 14.4s
+H170 Pocket-Pinch             pinch   stone  tris= 32276 vol= 118.6cm3 genus=2/2 OK 23.9s

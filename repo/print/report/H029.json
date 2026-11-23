@@ -1,0 +1,56 @@
+{
+ "tris": 16052,
+ "verts": 8024,
+ "volume": 725577.8164837733,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.925543712359108e-05,
+ "bbox_min": [
+  -59.901947021484375,
+  -59.92070007324219,
+  0.0
+ ],
+ "bbox_max": [
+  116.67687225341797,
+  116.66893005371094,
+  74.9908447265625
+ ],
+ "watertight": true,
+ "raw_tris": 1002390,
+ "band": 0.332,
+ "secs": 42.1,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.8,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -1.105024334270965,
+   "y": -1.105024334270965,
+   "zs": 20.0,
+   "h": 70.06603773584905,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.38675851699484,
+   "y": -12.88401946741677,
+   "h": 57.138364779874216
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H029_CornerstoneJug_V0.stl",
+ "ok": true
+}

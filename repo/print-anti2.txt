@@ -1,0 +1,34 @@
+H003 Asymmetrical Jug         edge    block  tris= 27920 vol= 156.7cm3 genus=2/2 OK 17.4s
+H007 Crescent Jug             edge    flow   tris= 40204 vol= 284.0cm3 genus=2/2 OK 100.4s
+H011 Wave Jug                 edge    flow   tris= 39090 vol= 485.3cm3 genus=2/2 OK 76.5s
+H015 Pop-Art Star             edge    dual   tris= 77272 vol= 544.5cm3 genus=2/2 OK 40.7s
+H019 Split-Finger Jug         edge    flow   tris= 45152 vol= 523.6cm3 genus=2/2 OK 105.0s
+H023 Symmetrical Bucket       edge    stone  tris= 74456 vol=1200.2cm3 genus=2/2 OK 142.6s
+H027 Double-Tiered Jug        edge    block  tris= 37506 vol=1295.4cm3 genus=2/2 OK 50.0s
+H031 Shield Jug               edge    dual   tris= 66700 vol= 860.6cm3 genus=2/2 OK 42.7s
+H035 Tapered Swoop            edge    flow   tris= 33574 vol= 323.4cm3 genus=2/2 OK 44.3s
+H039 Sloping Mini-Jug         edge    flow   tris= 34704 vol= 160.9cm3 genus=2/2 OK 32.8s
+H043 V-Pinch                  edge    dual   tris= 37632 vol= 138.8cm3 genus=2/2 OK 18.6s
+H047 Bulbous Pinch            edge    stone  tris= 47216 vol= 493.1cm3 genus=2/2 OK 106.2s
+H051 Deep Two-Finger          edge    stone  tris= 41590 vol= 310.2cm3 genus=2/2 OK 86.2s
+H055 Block Edge               edge    block  tris= 16300 vol= 270.1cm3 genus=2/2 OK 24.3s
+H059 Overhanging Pocket       edge    dual   tris= 57744 vol= 418.1cm3 genus=2/2 OK 34.8s
+H063 Asymmetric Pocket        edge    stone  tris= 50806 vol= 475.9cm3 genus=2/2 OK 110.3s
+H067 Slick-Top Jug            edge    dual   tris= 46186 vol= 354.5cm3 genus=2/2 OK 25.0s
+H071 Faceted Pinch            edge    facets tris= 19176 vol= 359.8cm3 genus=2/2 OK 23.2s
+H075 Training Edge            edge    block  tris= 23280 vol= 142.7cm3 genus=2/2 OK 13.2s
+H079 Rounded Crimp            sloper  flow   tris= 34940 vol= 104.2cm3 genus=2/2 OK 27.5s
+H083 Shallow Two-Finger       pocket  stone  tris= 40476 vol= 166.6cm3 genus=2/2 OK 40.8s
+H088 Pyramid Sloper           sloper  facets tris= 22024 vol= 568.6cm3 genus=2/2 OK 36.6s
+H093 Downward Pocket          pocket  stone  tris= 41390 vol= 264.1cm3 genus=2/2 OK 55.0s
+H097 Smooth Dome Sloper       sloper  dual   tris= 94226 vol= 588.8cm3 genus=2/2 OK 30.3s
+H101 The "Tooth" Pinch        edge    facets tris= 26648 vol= 153.8cm3 genus=2/2 OK 13.5s
+H106 Wave Pinch B             edge    flow   tris= 34420 vol= 382.7cm3 genus=2/2 OK 60.8s
+H113 Shallow Pinch            pinch   block  tris= 27136 vol= 143.6cm3 genus=2/2 OK 7.9s
+H118 Micro Pinch              pinch   block  tris= 22332 vol= 128.1cm3 genus=2/2 OK 6.3s
+H126 Sloping Rail             sloper  stone  tris= 37274 vol= 160.6cm3 genus=2/2 OK 35.4s
+H133 Arrowhead Pinch          pinch   block  tris= 24888 vol= 102.6cm3 genus=2/2 OK 5.2s
+H140 Asymmetric Sloper        sloper  flow   tris= 35588 vol= 171.9cm3 genus=2/2 OK 38.0s
+H150 Sloping Pinch            pinch   block  tris= 23118 vol= 149.7cm3 genus=2/2 OK 7.1s
+H158 Blocked Mono             pocket  dual   tris= 46508 vol=  97.4cm3 genus=2/2 OK 7.7s
+H167 Micro-Pinch              pinch   facets tris= 20470 vol=  49.9cm3 genus=2/2 OK 5.0s

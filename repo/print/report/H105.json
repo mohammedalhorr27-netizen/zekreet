@@ -1,0 +1,56 @@
+{
+ "tris": 50170,
+ "verts": 25083,
+ "volume": 316078.70757880685,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.0046889656223357e-05,
+ "bbox_min": [
+  -72.40612030029297,
+  -59.07046890258789,
+  0.0
+ ],
+ "bbox_max": [
+  69.97941589355469,
+  56.50819396972656,
+  43.02077102661133
+ ],
+ "watertight": true,
+ "raw_tris": 561492,
+ "band": 0.587,
+ "secs": 59.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.51,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.1604407473835607,
+   "y": 0.6480734652934999,
+   "zs": 20.0,
+   "h": 40.02201257861635,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -15.451275120964723,
+   "y": -35.953789815539025,
+   "h": 24.962264150943394
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H105_PittedSloper_V2.stl",
+ "ok": true
+}

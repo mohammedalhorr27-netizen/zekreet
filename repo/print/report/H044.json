@@ -1,0 +1,56 @@
+{
+ "tris": 10216,
+ "verts": 5106,
+ "volume": 143156.56047859183,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 0.00010698456046025192,
+ "bbox_min": [
+  -64.3137435913086,
+  -34.98249816894531,
+  0.0
+ ],
+ "bbox_max": [
+  64.58350372314453,
+  34.913414001464844,
+  39.9841194152832
+ ],
+ "watertight": true,
+ "raw_tris": 372258,
+ "band": 0.611,
+ "secs": 14.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.51,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.269008506227692e-09,
+   "y": -1.1150802947668126e-08,
+   "zs": 20.0,
+   "h": 37.198113207547166,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -32.48774822234431,
+   "y": -23.32835737212767,
+   "h": 17.9874213836478
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H044_IncutEdge_V1.stl",
+ "ok": true
+}

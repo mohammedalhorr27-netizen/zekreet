@@ -1,0 +1,56 @@
+{
+ "tris": 12086,
+ "verts": 6041,
+ "volume": 139308.87073042573,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 9.560415709077039e-06,
+ "bbox_min": [
+  -59.89106750488281,
+  -34.99076461791992,
+  0.0
+ ],
+ "bbox_max": [
+  59.91376876831055,
+  34.9154052734375,
+  34.9866943359375
+ ],
+ "watertight": true,
+ "raw_tris": 338970,
+ "band": 0.702,
+ "secs": 15.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.6,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.709854005748639e-09,
+   "y": -1.115078873681341e-08,
+   "zs": 17.67924528301887,
+   "h": 31.17924528301887,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.98492089127575,
+   "y": -1.1664001078663162,
+   "h": 17.41509433962264
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H073_CrystallineEdge_V2.stl",
+ "ok": true
+}

@@ -1,0 +1,60 @@
+{
+ "tris": 33902,
+ "verts": 16947,
+ "volume": 118151.80682528118,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 3.340591945598454e-05,
+ "bbox_min": [
+  -59.90143585205078,
+  -29.99295425415039,
+  0.0
+ ],
+ "bbox_max": [
+  59.91702651977539,
+  29.91936683654785,
+  25.12385368347168
+ ],
+ "watertight": true,
+ "raw_tris": 280172,
+ "band": 0.873,
+ "secs": 35.9,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 1.7,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -49.976748496425344,
+   "y": -15.996344193085132,
+   "h": 17.32704402515723
+  },
+  {
+   "t": "screw",
+   "x": 49.97674850984506,
+   "y": 5.998629059264925,
+   "h": 24.440251572327043
+  },
+  {
+   "t": "screw",
+   "x": -3.998139873540957,
+   "y": 10.997486616617213,
+   "h": 24.987421383647796
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": true,
+ "stl": "H143_ThreeStepEdge_V3.stl",
+ "ok": true
+}

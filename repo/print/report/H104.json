@@ -1,0 +1,56 @@
+{
+ "tris": 32286,
+ "verts": 16141,
+ "volume": 79449.60437717759,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.8629410218595187e-05,
+ "bbox_min": [
+  -66.37350463867188,
+  -28.443714141845703,
+  0.0
+ ],
+ "bbox_max": [
+  66.3728256225586,
+  28.37212562561035,
+  30.001283645629883
+ ],
+ "watertight": true,
+ "raw_tris": 249500,
+ "band": 0.575,
+ "secs": 8.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.61,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 13.018867924528301,
+   "h": 26.5188679245283,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.82938443489515,
+   "y": -2.844956031063937,
+   "h": 29.50943396226415
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H104_DiamondEdge_V2.stl",
+ "ok": true
+}

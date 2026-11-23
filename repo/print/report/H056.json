@@ -1,0 +1,56 @@
+{
+ "tris": 24376,
+ "verts": 12186,
+ "volume": 221388.3485722704,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.6391062652596312e-05,
+ "bbox_min": [
+  -54.5900764465332,
+  -44.79173278808594,
+  0.0
+ ],
+ "bbox_max": [
+  54.63216781616211,
+  44.747459411621094,
+  49.992942810058594
+ ],
+ "watertight": true,
+ "raw_tris": 444018,
+ "band": 0.612,
+ "secs": 26.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.22,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 47.34905660377358,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -36.46225914699278,
+   "y": -16.43203483118195,
+   "h": 26.490566037735846
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H056_CrimptoJug_V1.stl",
+ "ok": true
+}

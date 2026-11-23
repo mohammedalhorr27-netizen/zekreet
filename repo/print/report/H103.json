@@ -1,0 +1,56 @@
+{
+ "tris": 43382,
+ "verts": 21689,
+ "volume": 127475.08754635214,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 5.8545192903974074e-05,
+ "bbox_min": [
+  -59.8923225402832,
+  -29.99295425415039,
+  0.0
+ ],
+ "bbox_max": [
+  59.91313552856445,
+  29.91809844970703,
+  29.983699798583984
+ ],
+ "watertight": true,
+ "raw_tris": 321044,
+ "band": 0.821,
+ "secs": 11.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.17,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.709854005748639e-09,
+   "y": -9.557819424799163e-09,
+   "zs": 12.80503144654088,
+   "h": 26.30503144654088,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": 39.981398809218014,
+   "y": -0.9997715210282756,
+   "h": 28.440251572327046
+  }
+ ],
+ "kind": "edge",
+ "theme": "dual",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H103_BlockedCrimp_V2.stl",
+ "ok": true
+}

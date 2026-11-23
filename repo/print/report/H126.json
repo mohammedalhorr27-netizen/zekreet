@@ -1,0 +1,56 @@
+{
+ "tris": 37274,
+ "verts": 18635,
+ "volume": 160608.1636271016,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 8.994567906484008e-06,
+ "bbox_min": [
+  -79.96229553222656,
+  -29.9938907623291,
+  0.0
+ ],
+ "bbox_max": [
+  79.96184539794922,
+  29.989242553710938,
+  29.957212448120117
+ ],
+ "watertight": true,
+ "raw_tris": 382276,
+ "band": 0.781,
+ "secs": 35.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.86,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.946472007664852e-09,
+   "y": -9.557822977512842e-09,
+   "zs": 12.226415094339622,
+   "h": 25.72641509433962,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.98139879445827,
+   "y": -0.9998270993216529,
+   "h": 26.264150943396228
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H126_SlopingRail_V3.stl",
+ "ok": true
+}

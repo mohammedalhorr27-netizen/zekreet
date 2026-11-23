@@ -1,0 +1,56 @@
+{
+ "tris": 37222,
+ "verts": 18609,
+ "volume": 153467.08246126215,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.5503724208137126e-05,
+ "bbox_min": [
+  -54.977542877197266,
+  -34.99102020263672,
+  0.0
+ ],
+ "bbox_max": [
+  54.97306442260742,
+  34.98478698730469,
+  36.788387298583984
+ ],
+ "watertight": true,
+ "raw_tris": 331204,
+ "band": 0.719,
+ "secs": 40.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.86,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 6.150692399842228e-09,
+   "y": -1.115078873681341e-08,
+   "zs": 19.547169811320757,
+   "h": 33.04716981132076,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 34.82020195481314,
+   "y": -19.828453062948824,
+   "h": 22.138364779874212
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H138_FlaredSloperBlock_V3.stl",
+ "ok": true
+}

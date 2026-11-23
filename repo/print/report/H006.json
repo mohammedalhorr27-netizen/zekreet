@@ -1,0 +1,56 @@
+{
+ "tris": 32040,
+ "verts": 16018,
+ "volume": 751139.1338148412,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.1410229630754081e-05,
+ "bbox_min": [
+  -44.809730529785156,
+  -79.82482147216797,
+  0.0
+ ],
+ "bbox_max": [
+  44.816741943359375,
+  79.81134796142578,
+  74.99729919433594
+ ],
+ "watertight": true,
+ "raw_tris": 847422,
+ "band": 0.653,
+ "secs": 49.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.6,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 5.032390504311479e-09,
+   "y": -2.548750899222796e-08,
+   "zs": 20.0,
+   "h": 70.562893081761,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -23.995850149299535,
+   "y": -31.990250719308484,
+   "h": 63.59748427672956
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H006_PinchJug_V0.stl",
+ "ok": true
+}

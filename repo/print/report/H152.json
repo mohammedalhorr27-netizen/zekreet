@@ -1,0 +1,56 @@
+{
+ "tris": 48430,
+ "verts": 24213,
+ "volume": 134771.83146615126,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.188344154128223e-05,
+ "bbox_min": [
+  -44.6827278137207,
+  -46.71705627441406,
+  0.0
+ ],
+ "bbox_max": [
+  44.69069290161133,
+  46.67801284790039,
+  29.843935012817383
+ ],
+ "watertight": true,
+ "raw_tris": 331490,
+ "band": 0.757,
+ "secs": 8.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.42,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -4.6737986724781635,
+   "zs": 14.5125786163522,
+   "h": 28.0125786163522,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -34.30767110648867,
+   "y": -9.347597344956334,
+   "h": 25.446540880503147
+  }
+ ],
+ "kind": "pocket",
+ "theme": "dual",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H152_SlopingPocket_V4.stl",
+ "ok": true
+}

@@ -1,0 +1,56 @@
+{
+ "tris": 39828,
+ "verts": 19912,
+ "volume": 158322.98503516408,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.4053787179744777e-05,
+ "bbox_min": [
+  -49.66070556640625,
+  -46.71622848510742,
+  0.0
+ ],
+ "bbox_max": [
+  49.68016815185547,
+  46.6762580871582,
+  31.87885856628418
+ ],
+ "watertight": true,
+ "raw_tris": 366576,
+ "band": 0.753,
+ "secs": 37.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.99,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -6.231731563304223,
+   "zs": 15.254716981132077,
+   "h": 28.754716981132077,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.77700997853758,
+   "y": -7.789664454130275,
+   "h": 26.037735849056606
+  }
+ ],
+ "kind": "pocket",
+ "theme": "stone",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H119_SlopingTwoFinger_V3.stl",
+ "ok": true
+}

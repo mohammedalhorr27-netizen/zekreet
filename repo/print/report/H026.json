@@ -1,0 +1,56 @@
+{
+ "tris": 39448,
+ "verts": 19722,
+ "volume": 379214.4213453064,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 6.733234132603558e-05,
+ "bbox_min": [
+  -56.27311325073242,
+  -51.8516731262207,
+  0.0
+ ],
+ "bbox_max": [
+  56.3275260925293,
+  53.871395111083984,
+  60.00064468383789
+ ],
+ "watertight": true,
+ "raw_tris": 610416,
+ "band": 0.67,
+ "secs": 66.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.97,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -7.105427357601002e-15,
+   "y": -0.7413000035784449,
+   "zs": 20.0,
+   "h": 55.839622641509436,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -15.040022598408108,
+   "y": -37.786844154688964,
+   "h": 41.86163522012579
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H026_HookJug_V0.stl",
+ "ok": true
+}

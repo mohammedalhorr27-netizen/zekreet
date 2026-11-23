@@ -1,0 +1,56 @@
+{
+ "tris": 23280,
+ "verts": 11638,
+ "volume": 142712.6940057988,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 6.801869566564392e-05,
+ "bbox_min": [
+  -64.85486602783203,
+  -29.984107971191406,
+  0.0
+ ],
+ "bbox_max": [
+  64.8762435913086,
+  29.878385543823242,
+  29.98368263244629
+ ],
+ "watertight": true,
+ "raw_tris": 333472,
+ "band": 0.822,
+ "secs": 13.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.16,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.269008506227692e-09,
+   "y": -9.557819424799163e-09,
+   "zs": 12.377358490566039,
+   "h": 25.87735849056604,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -34.650545621571396,
+   "y": -19.995734890395134,
+   "h": 20.31446540880503
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H075_TrainingEdge_V2.stl",
+ "ok": true
+}

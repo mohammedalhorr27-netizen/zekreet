@@ -1,0 +1,56 @@
+{
+ "tris": 14210,
+ "verts": 7103,
+ "volume": 1035930.4846145734,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 8.582513602816936e-05,
+ "bbox_min": [
+  -84.26483917236328,
+  -71.1915283203125,
+  0.0
+ ],
+ "bbox_max": [
+  85.54214477539062,
+  75.18537902832031,
+  80.00198364257812
+ ],
+ "watertight": true,
+ "raw_tris": 1133868,
+ "band": 0.467,
+ "secs": 54.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.71,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.6337609857452406,
+   "y": -0.42202432062173045,
+   "zs": 20.0,
+   "h": 74.40566037735849,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -7.870949905121165,
+   "y": -39.51553799386156,
+   "h": 56.0
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H018_BoulderJug_V0.stl",
+ "ok": true
+}

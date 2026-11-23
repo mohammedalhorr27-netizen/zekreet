@@ -1,0 +1,56 @@
+{
+ "tris": 42016,
+ "verts": 21006,
+ "volume": 209810.87549261158,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.436919922953495e-05,
+ "bbox_min": [
+  -54.63148498535156,
+  -49.772029876708984,
+  0.0
+ ],
+ "bbox_max": [
+  54.65747833251953,
+  49.7440185546875,
+  35.02390670776367
+ ],
+ "watertight": true,
+ "raw_tris": 422644,
+ "band": 0.732,
+ "secs": 45.2,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.1,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -3.3196029961983697,
+   "zs": 19.12264150943396,
+   "h": 32.62264150943396,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -38.28537491276741,
+   "y": -14.938213482892671,
+   "h": 29.92452830188679
+  }
+ ],
+ "kind": "pocket",
+ "theme": "stone",
+ "incut_built": 8,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H135_BlockedPocket_V3.stl",
+ "ok": true
+}

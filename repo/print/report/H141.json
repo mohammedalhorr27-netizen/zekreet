@@ -1,0 +1,56 @@
+{
+ "tris": 52700,
+ "verts": 26348,
+ "volume": 174368.1185732646,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.4482554282477176e-05,
+ "bbox_min": [
+  -69.26702117919922,
+  -29.685062408447266,
+  0.0
+ ],
+ "bbox_max": [
+  69.26896667480469,
+  40.08914566040039,
+  41.6016960144043
+ ],
+ "watertight": true,
+ "raw_tris": 391366,
+ "band": 0.613,
+ "secs": 12.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.64,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.4210854715202004e-14,
+   "y": 0.5499857037521245,
+   "zs": 18.81761006289308,
+   "h": 32.31761006289308,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 36.94185095854948,
+   "y": -14.567535624677097,
+   "h": 25.270440251572325
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H141_HalfDomeSloper_V3.stl",
+ "ok": true
+}

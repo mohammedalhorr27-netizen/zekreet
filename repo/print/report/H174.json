@@ -1,0 +1,54 @@
+{
+ "tris": 12504,
+ "verts": 6250,
+ "volume": 36256.32407928923,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 7.216822185342245e-05,
+ "bbox_min": [
+  -26.657508850097656,
+  -26.66623878479004,
+  0.0
+ ],
+ "bbox_max": [
+  45.38080978393555,
+  42.467308044433594,
+  17.969478607177734
+ ],
+ "watertight": true,
+ "raw_tris": 129854,
+ "band": 0.521,
+ "secs": 3.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.63,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -16.44061749398172,
+   "y": 27.0200914899293,
+   "h": 17.9874213836478
+  },
+  {
+   "t": "screw",
+   "x": 27.0200914899293,
+   "y": -16.44061749398172,
+   "h": 15.91194968553459
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H174_Offset45Corner_V4.stl",
+ "ok": true
+}

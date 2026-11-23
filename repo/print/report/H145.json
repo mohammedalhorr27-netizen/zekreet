@@ -1,0 +1,54 @@
+{
+ "tris": 14264,
+ "verts": 7130,
+ "volume": 29489.46000246292,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.166347122564358e-05,
+ "bbox_min": [
+  -39.897457122802734,
+  -17.492963790893555,
+  0.0
+ ],
+ "bbox_max": [
+  39.921485900878906,
+  12.511072158813477,
+  17.966882705688477
+ ],
+ "watertight": true,
+ "raw_tris": 102496,
+ "band": 0.829,
+ "secs": 3.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.71,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -30.636387956239254,
+   "y": -6.997642153609663,
+   "h": 14.251572327044025
+  },
+  {
+   "t": "screw",
+   "x": 30.63638796518572,
+   "y": 2.332547377102692,
+   "h": 17.433962264150942
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 5,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H145_RazorIncut_V4.stl",
+ "ok": true
+}

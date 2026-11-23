@@ -1,0 +1,35 @@
+H001 Standard Jug             edge    flow   tris= 39518 vol= 404.7cm3 genus=2/2 OK 98.8s
+H005 Organic Jug              edge    stone  tris= 69122 vol= 963.7cm3 genus=2/2 OK 171.9s
+H009 Flat-Top Jug             edge    dual   tris= 70698 vol= 833.2cm3 genus=2/2 OK 54.7s
+H013 Ergonomic Jug            edge    block  tris= 41660 vol= 554.9cm3 genus=2/2 OK 34.7s
+H017 Undercling Jug           edge    block  tris= 23698 vol= 436.6cm3 genus=2/2 OK 23.6s
+H021 Diagonal Swoosh          edge    flow   tris= 24918 vol= 344.9cm3 genus=2/2 OK 44.3s
+H025 Cut Dome Jug             edge    dual   tris= 84570 vol= 894.0cm3 genus=2/2 OK 40.7s
+H029 Cornerstone Jug          edge    facets tris= 16052 vol= 725.6cm3 genus=2/2 OK 42.1s
+H033 Porous Jug               edge    stone  tris= 59222 vol= 701.7cm3 genus=2/2 OK 106.4s
+H037 Standard Mini-Jug        edge    stone  tris= 40192 vol= 210.1cm3 genus=2/2 OK 65.4s
+H041 Swoosh Pinch             edge    flow   tris= 39958 vol= 309.7cm3 genus=2/2 OK 67.8s
+H045 Crystal Pinch            edge    facets tris= 18818 vol= 242.1cm3 genus=2/2 OK 21.9s
+H049 Wave Pinch               edge    flow   tris= 35826 vol= 475.7cm3 genus=2/2 OK 95.0s
+H053 Drip Pinch               edge    dual   tris= 47372 vol= 299.5cm3 genus=2/2 OK 27.3s
+H057 Flared Pinch             edge    flow   tris= 24008 vol= 393.3cm3 genus=2/2 OK 93.3s
+H061 Corner Pinch             edge    block  tris= 16474 vol= 207.3cm3 genus=2/2 OK 19.2s
+H065 Flat Iron Sloper         sloper  facets tris= 19666 vol= 136.5cm3 genus=2/2 OK 18.1s
+H069 Slotted Edge             edge    block  tris= 19856 vol= 286.4cm3 genus=2/2 OK 19.8s
+H073 Crystalline Edge         edge    facets tris= 12086 vol= 139.3cm3 genus=2/2 OK 15.0s
+H077 Intersection Pinch       edge    facets tris= 26758 vol= 218.2cm3 genus=2/2 OK 17.3s
+H081 Low Profile Pinch        edge    dual   tris= 52070 vol= 300.3cm3 genus=2/2 OK 18.8s
+H086 Sloping Pinch Block      edge    block  tris= 27916 vol= 404.6cm3 genus=2/2 OK 22.4s
+H091 Raised Bar Pinch         edge    block  tris= 25808 vol= 321.9cm3 genus=2/2 OK 14.6s
+H095 Pinch-to-Crimp           edge    block  tris= 27732 vol= 156.6cm3 genus=2/2 OK 10.4s
+H099 Continuous Convex        edge    flow   tris= 36512 vol= 137.9cm3 genus=2/2 OK 36.2s
+H104 Diamond Edge             edge    block  tris= 32286 vol=  79.4cm3 genus=2/2 OK 8.3s
+H108 Slanted Rail             edge    block  tris= 23398 vol= 128.3cm3 genus=2/2 OK 14.0s
+H115 Severe Sloper Dome       sloper  stone  tris= 72858 vol= 547.5cm3 genus=2/2 OK 91.6s
+H121 Droplet Sloper           sloper  flow   tris= 29124 vol=  94.7cm3 genus=2/2 OK 16.8s
+H130 Strict Two-Finger        pocket  block  tris= 29872 vol= 141.5cm3 genus=2/2 OK 8.9s
+H138 Flared Sloper Block      sloper  stone  tris= 37222 vol= 153.5cm3 genus=2/2 OK 40.5s
+H144 Narrow Pinch             pinch   block  tris= 23154 vol= 164.7cm3 genus=2/2 OK 7.3s
+H152 Sloping Pocket           pocket  dual   tris= 48430 vol= 134.8cm3 genus=2/2 OK 8.9s
+H162 Inverted Pyramid         pinch   block  tris= 20676 vol= 112.8cm3 genus=2/2 OK 5.3s
+H176 Dual-Tex Blocker         sloper  block  tris= 30086 vol= 231.3cm3 genus=2/2 OK 11.3s

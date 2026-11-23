@@ -1,0 +1,56 @@
+{
+ "tris": 34940,
+ "verts": 17468,
+ "volume": 104189.50874611286,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.9378585420781747e-06,
+ "bbox_min": [
+  -59.35493469238281,
+  -29.875165939331055,
+  0.0
+ ],
+ "bbox_max": [
+  59.35491180419922,
+  29.874252319335938,
+  33.9456901550293
+ ],
+ "watertight": true,
+ "raw_tris": 276480,
+ "band": 0.651,
+ "secs": 27.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.75,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 14.30188679245283,
+   "h": 27.80188679245283,
+   "bolt": 40
+  },
+  {
+   "t": "screw",
+   "x": -39.57201172531196,
+   "y": -5.975285393157069,
+   "h": 23.72327044025157
+  }
+ ],
+ "kind": "sloper",
+ "theme": "flow",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H079_RoundedCrimp_V2.stl",
+ "ok": true
+}

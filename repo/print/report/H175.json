@@ -1,0 +1,60 @@
+{
+ "tris": 14036,
+ "verts": 7014,
+ "volume": 141042.02124306376,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 1.0773070007872726e-05,
+ "bbox_min": [
+  -149.8064727783203,
+  -19.994285583496094,
+  0.0
+ ],
+ "bbox_max": [
+  149.83570861816406,
+  15.180282592773438,
+  17.979066848754883
+ ],
+ "watertight": true,
+ "raw_tris": 402028,
+ "band": 0.892,
+ "secs": 12.5,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 0.7,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -139.8914671272633,
+   "y": -6.666057370301569,
+   "h": 14.38993710691824
+  },
+  {
+   "t": "screw",
+   "x": 139.89146716081262,
+   "y": 1.9998172028070265,
+   "h": 17.29559748427673
+  },
+  {
+   "t": "screw",
+   "x": 1.6774663436081028e-08,
+   "y": 6.666057357557808,
+   "h": 17.71069182389937
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 3,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H175_ScrewOnRail_V4.stl",
+ "ok": true
+}

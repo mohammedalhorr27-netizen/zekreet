@@ -1,0 +1,56 @@
+{
+ "tris": 62218,
+ "verts": 31107,
+ "volume": 195915.75358186706,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.9933291421380556e-05,
+ "bbox_min": [
+  -64.78952026367188,
+  -64.78836822509766,
+  0.0
+ ],
+ "bbox_max": [
+  64.78913879394531,
+  64.78923797607422,
+  25.71497917175293
+ ],
+ "watertight": true,
+ "raw_tris": 479980,
+ "band": 0.66,
+ "secs": 14.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.11,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 12.957875424367913,
+   "zs": 11.650943396226417,
+   "h": 25.150943396226417,
+   "bolt": 35
+  },
+  {
+   "t": "screw",
+   "x": -32.39468856091977,
+   "y": -10.798229520306585,
+   "h": 20.471698113207548
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H161_ShallowDish_V4.stl",
+ "ok": true
+}

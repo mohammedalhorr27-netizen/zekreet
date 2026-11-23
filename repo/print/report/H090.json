@@ -1,0 +1,60 @@
+{
+ "tris": 18184,
+ "verts": 9088,
+ "volume": 85946.63008765325,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 2.358644273575465e-05,
+ "bbox_min": [
+  -54.88379669189453,
+  -24.99301528930664,
+  0.0
+ ],
+ "bbox_max": [
+  54.90517044067383,
+  19.54718780517578,
+  24.956729888916016
+ ],
+ "watertight": true,
+ "raw_tris": 205104,
+ "band": 0.818,
+ "secs": 7.7,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 0.91,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -45.80694616169061,
+   "y": -8.331282802837972,
+   "h": 20.245283018867923
+  },
+  {
+   "t": "screw",
+   "x": 45.80694617399202,
+   "y": 5.83189794844634,
+   "h": 24.440251572327043
+  },
+  {
+   "t": "screw",
+   "x": 1.8322778528643582,
+   "y": -15.829437318223786,
+   "h": 16.779874213836475
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": true,
+ "stl": "H090_StrictNeonCrimp_V2.stl",
+ "ok": true
+}

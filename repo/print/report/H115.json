@@ -1,0 +1,56 @@
+{
+ "tris": 72858,
+ "verts": 36427,
+ "volume": 547487.4095656109,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.081920037867332e-05,
+ "bbox_min": [
+  -84.80615234375,
+  -84.80606842041016,
+  0.0
+ ],
+ "bbox_max": [
+  84.8040542602539,
+  84.80603790283203,
+  39.03468704223633
+ ],
+ "watertight": true,
+ "raw_tris": 844120,
+ "band": 0.565,
+ "secs": 91.6,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.64,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 35.42138364779874,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.5763416380187,
+   "y": -5.653763091145535,
+   "h": 34.31446540880503
+  }
+ ],
+ "kind": "sloper",
+ "theme": "stone",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H115_SevereSloperDome_V3.stl",
+ "ok": true
+}

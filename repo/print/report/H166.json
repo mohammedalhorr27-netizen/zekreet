@@ -1,0 +1,60 @@
+{
+ "tris": 46136,
+ "verts": 23064,
+ "volume": 85434.40663282144,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 2.3859189241193235e-05,
+ "bbox_min": [
+  -44.746768951416016,
+  -44.74645233154297,
+  0.0
+ ],
+ "bbox_max": [
+  44.74637985229492,
+  44.74598693847656,
+  24.948184967041016
+ ],
+ "watertight": true,
+ "raw_tris": 243824,
+ "band": 0.632,
+ "secs": 9.6,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 2.31,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -34.30767110648867,
+   "y": -8.949827245170958,
+   "h": 10.138364779874214
+  },
+  {
+   "t": "screw",
+   "x": 34.30767110648867,
+   "y": 8.949827245170958,
+   "h": 11.69811320754717
+  },
+  {
+   "t": "screw",
+   "x": 8.949827245170958,
+   "y": -31.32439535809835,
+   "h": 10.918238993710693
+  }
+ ],
+ "kind": "sloper",
+ "theme": "dual",
+ "incut_built": 0,
+ "lip_r": 3.0,
+ "converted": true,
+ "stl": "H166_SmoothMarble_V4.stl",
+ "ok": true
+}

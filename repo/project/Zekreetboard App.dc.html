@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,800;1,900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e6dccb}
+a{color:#8a1538}a:hover{color:#5e0e26}
+input,textarea{font-family:'Barlow',sans-serif}
+input[type=range]{width:100%}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#e6dccb;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:flex-start;padding:40px 24px;box-sizing:border-box;font-family:'Barlow',sans-serif;color:#1a0d10">
+
+<div style="width:390px;height:844px;flex:none;border-radius:54px;background:{{ t.bg }};color:{{ t.ink }};position:relative;overflow:hidden;box-shadow:0 0 0 11px #0d0808,0 30px 60px rgba(26,13,16,.35)">
+  <div style="height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 15px/1 'Barlow',sans-serif;position:relative;z-index:30">
+    <div>9:41</div>
+    <div style="width:118px;height:32px;border-radius:20px;background:#0d0808;position:absolute;left:136px;top:9px"></div>
+    <div style="display:flex;gap:6px;align-items:center"><div style="width:17px;height:10px;border-radius:2px;border:1.5px solid {{ t.ink }};opacity:.8"></div></div>
+  </div>
+
+  <div style="position:absolute;top:46px;bottom:84px;left:0;right:0;overflow-y:auto">
+
+    <sc-if value="{{ isClimbs }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:6px 16px 20px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="36" height="36" viewBox="0 0 200 200"><defs><clipPath id="zkA"><circle cx="100" cy="100" r="96"></circle></clipPath><clipPath id="zkAs"><path d="M66 77 L70 86 L67 93 L74 104 L72 111 L80 122 L86 133 L90 142 L86 150 L74 157 L68 161 L142 161 L132 155 L122 149 L119 141 L124 131 L131 120 L129 112 L136 101 L133 93 L139 85 L142 76 Z"></path></clipPath></defs><circle cx="100" cy="100" r="96" fill="{{ t.logo }}"></circle><g clip-path="url(#zkA)"><g transform="translate(6 12) scale(.94)"><path d="M14 168 C40 158 62 156 82 158 L132 158 C152 156 172 158 190 166 L190 174 L14 174 Z" fill="#1a0d10"></path><path d="M66 77 L70 86 L67 93 L74 104 L72 111 L80 122 L86 133 L90 142 L86 150 L74 157 L68 161 L142 161 L132 155 L122 149 L119 141 L124 131 L131 120 L129 112 L136 101 L133 93 L139 85 L142 76 Z" fill="#e8d5b0"></path><g clip-path="url(#zkAs)"><path d="M60 93 L150 92" fill="none" stroke="#ae9d83" stroke-width="2.2"></path><path d="M60 111 L150 111" fill="none" stroke="#ae9d83" stroke-width="2.2"></path><rect x="0" y="74" width="200" height="12" fill="#1a0d10" opacity=".55"></rect><path d="M60 150 C90 146 120 146 150 150 L150 164 L60 164 Z" fill="#a08f78"></path></g><path d="M30 64 L33 58 L44 55 L70 54 L78 51 L104 52 L128 49 L150 50 L166 52 L174 57 L173 64 L168 70 L170 74 L160 77 L146 76 L138 80 L120 79 L104 81 L88 79 L70 80 L56 77 L42 76 L34 72 Z" fill="#f4ecde"></path></g><rect x="0" y="172" width="200" height="30" fill="#1a0d10"></rect></g></svg>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Climbs</div>
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+            <div onClick="{{ toggleConn }}" style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid {{ t.line }};background:{{ t.surface }};font:600 12px/1 'JetBrains Mono',monospace;cursor:pointer"><div style="width:8px;height:8px;border-radius:50%;background:{{ connC }}"></div>{{ connLbl }}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search problems, setters, styles" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:0 14px;font-size:15px;outline:none;box-sizing:border-box">
+          <div onClick="{{ openFilter }}" style="height:44px;padding:0 14px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;cursor:pointer">Filter<sc-if value="{{ hasActiveF }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;border-radius:9px;background:{{ t.accentInk }};color:{{ t.accent }};font:700 11px/18px 'JetBrains Mono',monospace;text-align:center">{{ activeF }}</span></sc-if></div>
+        </div>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">
+          <sc-for list="{{ sortChips }}" as="c" hint-placeholder-count="4"><div onClick="{{ c.tap }}" style="padding:8px 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer">{{ c.label }}</div></sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}"><div>{{ resultLbl }}</div><div>{{ filterSummary }}</div></div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ lib }}" as="p" hint-placeholder-count="6">
+            <div onClick="{{ p.open }}" style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.line }};cursor:pointer">
+              <div style="position:relative;width:52px;height:65px;background:#d6b98c;border-radius:6px;flex:none;overflow:hidden"><sc-for list="{{ p.dots }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.x }};top:{{ d.y }};width:6px;height:6px;border-radius:50%;background:{{ d.c }};box-shadow:0 0 4px {{ d.c }}"></div></sc-for></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                <div style="display:flex;gap:6px;align-items:center"><div style="font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><sc-if value="{{ p.bench }}" hint-placeholder-val="{{ false }}"><div style="flex:none;font:700 10px/1 'JetBrains Mono',monospace;padding:3px 5px;border-radius:4px;background:{{ t.accent }};color:{{ t.accentInk }}">B</div></sc-if><sc-if value="{{ p.sent }}" hint-placeholder-val="{{ false }}"><div style="flex:none;font:700 11px/1 'JetBrains Mono',monospace;color:#2f9e5b">✓</div></sc-if><sc-if value="{{ p.proj }}" hint-placeholder-val="{{ false }}"><div style="flex:none;font:700 10px/1 'JetBrains Mono',monospace;color:{{ t.accent }}">PROJ</div></sc-if></div>
+                <div style="font-size:13px;color:{{ t.muted }}">{{ p.sub }}</div>
+                <div style="font:500 12px/1 'JetBrains Mono',monospace;color:{{ t.muted }}"><span style="color:{{ t.accent }}">{{ p.stars }}</span> · {{ p.asc }}</div>
+              </div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;line-height:1">{{ p.grade }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 0;text-align:center;color:{{ t.muted }}">No problems match. <span onClick="{{ resetF }}" style="color:{{ t.accent }};font-weight:700;cursor:pointer">Reset filters</span></div></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLists }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:14px;padding:6px 16px 20px">
+        <sc-if value="{{ noListOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Lists &amp; circuits</div>
+          <div style="display:flex;gap:8px"><input value="{{ newList }}" onChange="{{ setNewList }}" placeholder="New list name" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:0 14px;font-size:15px;outline:none;box-sizing:border-box"><div onClick="{{ createList }}" style="height:44px;padding:0 16px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;font-weight:700;cursor:pointer">Create</div></div>
+          <sc-for list="{{ lists }}" as="l" hint-placeholder-count="4">
+            <div onClick="{{ l.open }}" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:{{ t.surface }};border:1px solid {{ t.line }};cursor:pointer">
+              <div style="width:44px;height:44px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px">{{ l.n }}</div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="font-weight:700;font-size:16px">{{ l.name }}</div><div style="font-size:13px;color:{{ t.muted }}">{{ l.sub }}</div></div>
+              <div style="color:{{ t.muted }};font-size:20px">›</div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ listOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px"><div onClick="{{ closeList }}" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer">‹</div><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;flex:1">{{ lo.name }}</div><sc-if value="{{ lo.deletable }}" hint-placeholder-val="{{ false }}"><div onClick="{{ lo.del }}" style="font-size:13px;font-weight:600;color:{{ t.muted }};cursor:pointer">Delete</div></sc-if></div>
+          <div style="font-size:14px;color:{{ t.muted }}">{{ lo.sub }}</div>
+          <div onClick="{{ lo.start }}" style="height:48px;border-radius:14px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:pointer">▶ Start circuit</div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ lo.items }}" as="p" hint-placeholder-count="4">
+              <div onClick="{{ p.open }}" style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.line }};cursor:pointer">
+                <div style="font:700 12px/1 'JetBrains Mono',monospace;color:{{ t.muted }};width:18px">{{ p.idx }}</div>
+                <div style="position:relative;width:52px;height:65px;background:#d6b98c;border-radius:6px;flex:none;overflow:hidden"><sc-for list="{{ p.dots }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.x }};top:{{ d.y }};width:6px;height:6px;border-radius:50%;background:{{ d.c }};box-shadow:0 0 4px {{ d.c }}"></div></sc-for></div>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div style="font-weight:700;font-size:16px">{{ p.name }}</div><div style="font-size:13px;color:{{ t.muted }}">{{ p.sub }}</div></div>
+                <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px">{{ p.grade }}</div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ lo.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:30px 0;text-align:center;color:{{ t.muted }}">Empty. Add problems from any problem page with ＋ List.</div></sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:6px 16px 24px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Create</div><div style="font:600 11px/1 'JetBrains Mono',monospace;color:{{ t.muted }};text-transform:uppercase;letter-spacing:.06em">{{ cr.angleLbl }} · ZB-1</div></div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ cr.roles }}" as="r" hint-placeholder-count="5"><div onClick="{{ r.tap }}" style="height:44px;border-radius:12px;border:2px solid {{ r.bd }};background:{{ t.surface }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:12px;font-weight:700"><div style="width:12px;height:12px;border-radius:50%;background:{{ r.c }};box-shadow:0 0 6px {{ r.c }}"></div>{{ r.label }}</div></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:14px 1fr;gap:4px">
+          <div></div>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};text-align:center"><sc-for list="{{ cols }}" as="L" hint-placeholder-count="12"><div>{{ L }}</div></sc-for></div>
+          <div style="display:grid;grid-template-rows:repeat(15,1fr);height:{{ pb.h }};font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};align-items:center"><sc-for list="{{ rowsDesc }}" as="n" hint-placeholder-count="15"><div>{{ n }}</div></sc-for></div>
+          <div style="position:relative;width:{{ pb.w }};height:{{ pb.h }};background:#d6b98c;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"><sc-for list="{{ pb.cells }}" as="h" hint-placeholder-count="0"><div onClick="{{ h.tap }}" style="position:absolute;left:{{ h.x }};top:{{ h.y }};width:{{ h.cs }};height:{{ h.cs }};display:flex;align-items:center;justify-content:center;cursor:pointer"><div style="width:{{ h.w }};height:{{ h.h }};border-radius:{{ h.rad }};background:{{ h.fill }};border-top:{{ h.lip }};box-sizing:border-box;transform:rotate({{ h.deg }}deg);opacity:{{ h.op }};box-shadow:{{ h.glow }};display:flex;align-items:center;justify-content:center;font:700 8px/1 'JetBrains Mono',monospace;color:#1a0d10">{{ h.lbl }}</div></div></sc-for></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font:600 12px/1 'JetBrains Mono',monospace">
+          <sc-for list="{{ cr.checks }}" as="k" hint-placeholder-count="4"><div style="padding:6px 8px;border-radius:6px;background:{{ k.bg }};color:{{ k.fg }}">{{ k.label }}</div></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+          <div onClick="{{ cr.undo }}" style="height:40px;border-radius:10px;border:1px solid {{ t.line }};background:{{ t.surface }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer">Undo</div>
+          <div onClick="{{ cr.clear }}" style="height:40px;border-radius:10px;border:1px solid {{ t.line }};background:{{ t.surface }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer">Clear</div>
+          <div onClick="{{ cr.mirror }}" style="height:40px;border-radius:10px;border:1px solid {{ t.line }};background:{{ t.surface }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer">Mirror</div>
+          <div onClick="{{ cr.preview }}" style="height:40px;border-radius:10px;border:1px solid {{ t.line }};background:{{ t.surface }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer">Light</div>
+        </div>
+        <input value="{{ cr.name }}" onChange="{{ cr.setName }}" placeholder="Problem name" style="height:46px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:0 14px;font-size:16px;font-weight:600;outline:none;box-sizing:border-box">
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Your grade</div>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"><sc-for list="{{ cr.grades }}" as="c" hint-placeholder-count="11"><div onClick="{{ c.tap }}" style="padding:9px 11px;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 13px/1 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap">{{ c.label }}</div></sc-for></div>
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Angle</div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ cr.angles }}" as="c" hint-placeholder-count="5"><div onClick="{{ c.tap }}" style="flex:1;padding:9px 0;text-align:center;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 13px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Feet</div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ cr.feet }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.tap }}" style="flex:1;padding:10px 4px;text-align:center;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0"><div style="font-weight:600">Matching allowed</div><div onClick="{{ cr.sw.tap }}" style="width:48px;height:28px;border-radius:14px;background:{{ cr.sw.bg }};position:relative;cursor:pointer"><div style="position:absolute;top:3px;left:{{ cr.sw.x }};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ cr.styles }}" as="c" hint-placeholder-count="6"><div onClick="{{ c.tap }}" style="padding:8px 11px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <textarea value="{{ cr.desc }}" onChange="{{ cr.setDesc }}" placeholder="Beta notes, start rules…" style="min-height:70px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:12px 14px;font-size:15px;outline:none;box-sizing:border-box;resize:vertical"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px">
+          <div onClick="{{ cr.draft }}" style="height:50px;border-radius:14px;border:1.5px solid {{ t.ink }};display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">Save draft</div>
+          <div onClick="{{ cr.publish }}" style="height:50px;border-radius:14px;background:{{ cr.pubBg }};color:{{ cr.pubFg }};display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer">Publish to library</div>
+        </div>
+        <sc-if value="{{ cr.hasDrafts }}" hint-placeholder-val="{{ false }}">
+          <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }};margin-top:8px">Drafts</div>
+          <sc-for list="{{ cr.drafts }}" as="d" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:{{ t.surface }};border:1px solid {{ t.line }}"><div style="flex:1;min-width:0"><div style="font-weight:700">{{ d.name }}</div><div style="font-size:13px;color:{{ t.muted }}">{{ d.sub }}</div></div><div onClick="{{ d.load }}" style="font-weight:700;color:{{ t.accent }};cursor:pointer;padding:6px">Edit</div><div onClick="{{ d.del }}" style="font-weight:600;color:{{ t.muted }};cursor:pointer;padding:6px">Delete</div></div></sc-for>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;padding:6px 16px 24px">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;text-transform:uppercase">Logbook</div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ lg.stats }}" as="s" hint-placeholder-count="4"><div style="padding:12px 10px;border-radius:14px;background:{{ t.surface }};border:1px solid {{ t.line }};display:flex;flex-direction:column;gap:6px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:28px;line-height:1">{{ s.v }}</div><div style="font:600 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:{{ t.muted }}">{{ s.k }}</div></div></sc-for>
+        </div>
+        <div style="padding:16px;border-radius:16px;background:{{ t.surface }};border:1px solid {{ t.line }};display:flex;flex-direction:column;gap:12px">
+          <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Sends by grade</div>
+          <div style="display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;height:120px">
+            <sc-for list="{{ lg.bars }}" as="b" hint-placeholder-count="11"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="font:700 10px/1 'JetBrains Mono',monospace">{{ b.n }}</div><div style="width:100%;height:{{ b.h }};border-radius:4px 4px 0 0;background:{{ t.accent }}"></div></div></sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};text-align:center"><sc-for list="{{ lg.bars }}" as="b" hint-placeholder-count="11"><div>{{ b.lbl }}</div></sc-for></div>
+        </div>
+        <sc-if value="{{ lg.hasProj }}" hint-placeholder-val="{{ false }}">
+          <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Projects</div>
+          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px"><sc-for list="{{ lg.proj }}" as="p" hint-placeholder-count="2"><div onClick="{{ p.open }}" style="flex:none;width:150px;padding:12px;border-radius:14px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;flex-direction:column;gap:6px;cursor:pointer"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1">{{ p.grade }}</div><div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><div style="font:600 11px/1 'JetBrains Mono',monospace">{{ p.tries }}</div></div></sc-for></div>
+        </sc-if>
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Recent</div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ lg.recent }}" as="e" hint-placeholder-count="6"><div onClick="{{ e.open }}" style="display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.line }};cursor:pointer"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px">{{ e.grade }}</div><div style="min-width:0"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.name }}</div><div style="font-size:13px;color:{{ t.muted }}">{{ e.sub }}</div></div><div style="font:700 11px/1 'JetBrains Mono',monospace;padding:5px 7px;border-radius:5px;background:{{ e.bg }};color:{{ e.fg }}">{{ e.type }}</div></div></sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;padding:6px 16px 24px">
+        <div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:24px">ZK</div><div><div style="font-weight:700;font-size:18px">@zk_climber</div><div style="font-size:13px;color:{{ t.muted }}">Home board · ZB-1 layout · 2.4 × 3.0 m</div></div></div>
+        <div onClick="{{ openSetup }}" style="padding:16px;border-radius:16px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;gap:12px;cursor:pointer"><div style="flex:1"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-transform:uppercase;line-height:1">Board setup guide</div><div style="font-size:13px;margin-top:4px">Where each of the 180 holds goes, and which way it faces</div></div><div style="font-size:22px">›</div></div>
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }}">Theme colour</div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ me.swatches }}" as="s" hint-placeholder-count="5"><div onClick="{{ s.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer"><div style="width:48px;height:48px;border-radius:50%;background:{{ s.hex }};box-shadow:{{ s.ring }}"></div><div style="font-size:11px;font-weight:600;text-align:center;line-height:1.1">{{ s.name }}</div></div></sc-for>
+        </div>
+        <div style="border-radius:16px;background:{{ t.surface }};border:1px solid {{ t.line }};display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid {{ t.line }}"><div style="font-weight:600">Appearance</div><div style="display:flex;gap:4px"><sc-for list="{{ me.mode }}" as="c" hint-placeholder-count="2"><div onClick="{{ c.tap }}" style="padding:8px 12px;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;cursor:pointer">{{ c.label }}</div></sc-for></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid {{ t.line }}"><div style="font-weight:600">Grades</div><div style="display:flex;gap:4px"><sc-for list="{{ me.grades }}" as="c" hint-placeholder-count="2"><div onClick="{{ c.tap }}" style="padding:8px 12px;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;cursor:pointer">{{ c.label }}</div></sc-for></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid {{ t.line }}"><div><div style="font-weight:600">Colour-blind LEDs</div><div style="font-size:12px;color:{{ t.muted }}">Blue/orange palette and hold letters</div></div><div onClick="{{ me.cb.tap }}" style="width:48px;height:28px;flex:none;border-radius:14px;background:{{ me.cb.bg }};position:relative;cursor:pointer"><div style="position:absolute;top:3px;left:{{ me.cb.x }};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid {{ t.line }}"><div><div style="font-weight:600">Board connected</div><div style="font-size:12px;color:{{ t.muted }}">Bluetooth · ESP32 controller</div></div><div onClick="{{ me.conn.tap }}" style="width:48px;height:28px;flex:none;border-radius:14px;background:{{ me.conn.bg }};position:relative;cursor:pointer"><div style="position:absolute;top:3px;left:{{ me.conn.x }};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-bottom:1px solid {{ t.line }}"><div style="display:flex;justify-content:space-between"><div style="font-weight:600">LED brightness</div><div style="font:600 13px/1 'JetBrains Mono',monospace">{{ me.bright }}%</div></div><input type="range" min="10" max="100" value="{{ me.bright }}" onChange="{{ me.setBright }}" style="accent-color:{{ t.accent }}"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding:12px 14px"><div style="font-weight:600">Board angle</div><div style="display:flex;gap:6px"><sc-for list="{{ me.angles }}" as="c" hint-placeholder-count="5"><div onClick="{{ c.tap }}" style="flex:1;padding:9px 0;text-align:center;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 13px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div></div>
+        </div>
+        <div style="font-size:12px;line-height:1.5;color:{{ t.muted }}">Layout ZB-1 · Set 01 holds · open source. Every problem you publish works on every Zekreetboard.</div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:{{ t.surface }};border-top:1px solid {{ t.line }};display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 0;box-sizing:border-box;z-index:5">
+    <div onClick="{{ tabs.climbs.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px;color:{{ tabs.climbs.c }};cursor:pointer;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20 L9 9 L13 15 L16 11 L21 20 Z"></path></svg>Climbs</div>
+    <div onClick="{{ tabs.lists.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px;color:{{ tabs.lists.c }};cursor:pointer;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Lists</div>
+    <div onClick="{{ tabs.create.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px;color:{{ tabs.create.c }};cursor:pointer;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Create</div>
+    <div onClick="{{ tabs.log.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px;color:{{ tabs.log.c }};cursor:pointer;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"></path></svg>Log</div>
+    <div onClick="{{ tabs.me.tap }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px;color:{{ tabs.me.c }};cursor:pointer;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Me</div>
+  </div>
+
+  <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:46px;left:0;right:0;bottom:0;background:{{ t.bg }};z-index:10">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:84px;overflow-y:auto">
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 16px 20px">
+          <div style="display:flex;align-items:center;gap:4px">
+            <div onClick="{{ closeDetail }}" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer">‹</div>
+            <div style="flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dp.name }}</div>
+            <div onClick="{{ dp.toggleProj }}" style="width:40px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ dp.projC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ dp.projFill }}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></div>
+            <div onClick="{{ openAddList }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid {{ t.line }};display:flex;align-items:center;font-weight:700;font-size:13px;cursor:pointer">＋ List</div>
+            <div onClick="{{ dp.share }}" style="width:40px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"></path></svg></div>
+          </div>
+          <sc-if value="{{ dp.inCircuit }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:{{ t.soft }};font-size:13px;font-weight:600"><div onClick="{{ dp.prev }}" style="padding:4px 8px;cursor:pointer">‹ Prev</div><div style="flex:1;text-align:center">{{ dp.circuitLbl }}</div><div onClick="{{ dp.next }}" style="padding:4px 8px;cursor:pointer">Next ›</div></div></sc-if>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:52px;line-height:.85;color:{{ t.accent }}">{{ dp.grade }}</div>
+            <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+              <div style="font:600 12px/1.2 'JetBrains Mono',monospace;color:{{ t.muted }}">{{ dp.gradeSub }}</div>
+              <div style="font:600 13px/1.2 'JetBrains Mono',monospace"><span style="color:{{ t.accent }}">{{ dp.stars }}</span> {{ dp.starsN }} · {{ dp.asc }}</div>
+              <div style="font-size:13px;color:{{ t.muted }}">by <b style="color:{{ t.ink }}">{{ dp.setter }}</b> · {{ dp.date }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div style="font:700 12px/1 'JetBrains Mono',monospace;padding:6px 8px;border-radius:6px;border:1px solid {{ t.line }}">{{ dp.angle }}</div><sc-if value="{{ dp.bench }}" hint-placeholder-val="{{ false }}"><div style="font:700 10px/1 'JetBrains Mono',monospace;padding:5px 6px;border-radius:5px;background:{{ t.accent }};color:{{ t.accentInk }}">BENCHMARK</div></sc-if></div>
+          </div>
+          <div style="display:grid;grid-template-columns:14px 1fr;gap:4px">
+            <div></div>
+            <div style="display:grid;grid-template-columns:repeat(12,1fr);font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};text-align:center"><sc-for list="{{ cols }}" as="L" hint-placeholder-count="12"><div>{{ L }}</div></sc-for></div>
+            <div style="display:grid;grid-template-rows:repeat(15,1fr);height:{{ pb.h }};font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};align-items:center"><sc-for list="{{ rowsDesc }}" as="n" hint-placeholder-count="15"><div>{{ n }}</div></sc-for></div>
+            <div style="position:relative;width:{{ pb.w }};height:{{ pb.h }};background:{{ pb.bg }};border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:background .4s"><sc-for list="{{ pb.cells }}" as="h" hint-placeholder-count="0"><div onClick="{{ h.tap }}" style="position:absolute;left:{{ h.x }};top:{{ h.y }};width:{{ h.cs }};height:{{ h.cs }};display:flex;align-items:center;justify-content:center"><div style="width:{{ h.w }};height:{{ h.h }};border-radius:{{ h.rad }};background:{{ h.fill }};border-top:{{ h.lip }};box-sizing:border-box;transform:rotate({{ h.deg }}deg);opacity:{{ h.op }};box-shadow:{{ h.glow }};display:flex;align-items:center;justify-content:center;font:700 8px/1 'JetBrains Mono',monospace;color:#1a0d10;transition:box-shadow .3s,opacity .3s">{{ h.lbl }}</div></div></sc-for></div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font:600 11px/1 'JetBrains Mono',monospace">
+            <sc-for list="{{ dp.legend }}" as="l" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:{{ l.c }};box-shadow:0 0 5px {{ l.c }}"></div>{{ l.label }}</div></sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px">
+            <div onClick="{{ dp.light }}" style="height:48px;border-radius:14px;background:{{ dp.lightBg }};color:{{ dp.lightFg }};display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;cursor:pointer"><div style="width:10px;height:10px;border-radius:50%;background:{{ dp.lightDot }}"></div>{{ dp.lightLbl }}</div>
+            <div onClick="{{ dp.toggleMirror }}" style="height:48px;border-radius:14px;border:1.5px solid {{ dp.mirBd }};background:{{ dp.mirBg }};color:{{ dp.mirFg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;cursor:pointer">⇋ Mirror</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid {{ t.line }}">
+            <sc-for list="{{ dp.tabs }}" as="c" hint-placeholder-count="4"><div onClick="{{ c.tap }}" style="padding:12px 0;text-align:center;font-weight:700;font-size:14px;color:{{ c.fg }};border-bottom:2.5px solid {{ c.bd }};cursor:pointer">{{ c.label }}</div></sc-for>
+          </div>
+          <sc-if value="{{ dp.tInfo }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:15px;line-height:1.45;text-wrap:pretty">{{ dp.desc }}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ dp.tags }}" as="g" hint-placeholder-count="2"><div style="padding:6px 10px;border-radius:999px;background:{{ t.soft }};font-size:13px;font-weight:600">{{ g }}</div></sc-for></div>
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px"><sc-for list="{{ dp.rules }}" as="r" hint-placeholder-count="4"><div style="font:600 11px/1.6 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:{{ t.muted }}">{{ r.k }}</div><div>{{ r.v }}</div></sc-for></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dp.tAsc }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ dp.ascents }}" as="a" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.line }}"><div style="width:34px;height:34px;border-radius:50%;background:{{ a.av }};color:#f4ecde;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">{{ a.ini }}</div><div style="min-width:0"><div style="font-weight:700;font-size:14px">{{ a.user }}</div><div style="font-size:12px;color:{{ t.muted }}">{{ a.sub }}</div></div><div style="text-align:right"><div style="font:700 13px/1 'JetBrains Mono',monospace">{{ a.grade }}</div><div style="font-size:12px;color:{{ t.accent }}">{{ a.stars }}</div></div></div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dp.tCom }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ dp.comments }}" as="c" hint-placeholder-count="2"><div style="padding:12px 14px;border-radius:12px;background:{{ t.surface }};border:1px solid {{ t.line }};display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;color:{{ t.muted }}"><b style="color:{{ t.ink }}">{{ c.u }}</b> · {{ c.d }}</div><div style="font-size:15px;line-height:1.4">{{ c.text }}</div></div></sc-for>
+              <sc-if value="{{ dp.noComments }}" hint-placeholder-val="{{ false }}"><div style="color:{{ t.muted }};font-size:14px">No comments yet.</div></sc-if>
+              <div style="display:flex;gap:8px"><input value="{{ commentDraft }}" onChange="{{ setComment }}" placeholder="Add a comment" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:0 14px;font-size:15px;outline:none;box-sizing:border-box"><div onClick="{{ postComment }}" style="height:44px;padding:0 14px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;font-weight:700;cursor:pointer">Post</div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dp.tBeta }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ dp.beta }}" as="b" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:{{ t.surface }};border:1px solid {{ t.line }}"><div style="width:84px;height:56px;border-radius:8px;background:#1a0d10;color:#f4ecde;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none">▶</div><div style="min-width:0"><div style="font-weight:700;font-size:14px">{{ b.u }}</div><div style="font-size:12px;color:{{ t.muted }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.sub }}</div></div></div></sc-for>
+              <div style="display:flex;gap:8px"><input value="{{ betaDraft }}" onChange="{{ setBeta }}" placeholder="Paste a video link" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.surface }};color:{{ t.ink }};padding:0 14px;font-size:15px;outline:none;box-sizing:border-box"><div onClick="{{ postBeta }}" style="height:44px;padding:0 14px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;font-weight:700;cursor:pointer">Add</div></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:{{ t.surface }};border-top:1px solid {{ t.line }};display:flex;align-items:flex-start;gap:10px;padding:12px 16px 0;box-sizing:border-box">
+        <div style="display:flex;align-items:center;border:1px solid {{ t.line }};border-radius:14px;height:48px">
+          <div onClick="{{ dp.attDec }}" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">−</div>
+          <div style="display:flex;flex-direction:column;align-items:center;min-width:44px"><div style="font:700 16px/1 'JetBrains Mono',monospace">{{ dp.att }}</div><div style="font-size:10px;color:{{ t.muted }};font-weight:600;margin-top:3px">tries today</div></div>
+          <div onClick="{{ dp.attInc }}" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">＋</div>
+        </div>
+        <div onClick="{{ openLog }}" style="flex:1;height:48px;border-radius:14px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:pointer">{{ dp.logLbl }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showSetup }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:46px;left:0;right:0;bottom:0;background:{{ t.bg }};z-index:10;overflow-y:auto">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:0 16px 30px">
+        <div style="display:flex;align-items:center;gap:4px"><div onClick="{{ closeSetup }}" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer">‹</div><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase">Setup · ZB-1</div></div>
+        <div style="font-size:14px;line-height:1.45;color:{{ t.muted }}">Tap any hold to see its ID, grade and which way it faces. Mount on the 200 mm grid, M10 bolt plus anti-spin screw, 4 Nm max.</div>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"><sc-for list="{{ famChips }}" as="c" hint-placeholder-count="9"><div onClick="{{ c.tap }}" style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:12px;white-space:nowrap;cursor:pointer"><div style="width:10px;height:10px;border-radius:3px;background:{{ c.hex }}"></div>{{ c.label }}</div></sc-for></div>
+        <div style="display:grid;grid-template-columns:14px 1fr;gap:4px">
+          <div></div>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};text-align:center"><sc-for list="{{ cols }}" as="L" hint-placeholder-count="12"><div>{{ L }}</div></sc-for></div>
+          <div style="display:grid;grid-template-rows:repeat(15,1fr);height:{{ pb.h }};font:600 9px/1 'JetBrains Mono',monospace;color:{{ t.muted }};align-items:center"><sc-for list="{{ rowsDesc }}" as="n" hint-placeholder-count="15"><div>{{ n }}</div></sc-for></div>
+          <div style="position:relative;width:{{ pb.w }};height:{{ pb.h }};background:#d6b98c;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"><div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(26,13,16,.35)"></div><sc-for list="{{ pb.cells }}" as="h" hint-placeholder-count="0"><div onClick="{{ h.tap }}" style="position:absolute;left:{{ h.x }};top:{{ h.y }};width:{{ h.cs }};height:{{ h.cs }};display:flex;align-items:center;justify-content:center;cursor:pointer"><div style="width:{{ h.w }};height:{{ h.h }};border-radius:{{ h.rad }};background:{{ h.fill }};border-top:{{ h.lip }};box-sizing:border-box;transform:rotate({{ h.deg }}deg);opacity:{{ h.op }};box-shadow:{{ h.glow }}"></div></div></sc-for></div>
+        </div>
+        <sc-if value="{{ hs.has }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:14px;border-radius:14px;background:{{ t.surface }};border:1px solid {{ t.line }};display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:baseline;gap:10px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1">{{ hs.pos }}</div><div style="font-weight:700">{{ hs.title }}</div></div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px"><sc-for list="{{ hs.kv }}" as="r" hint-placeholder-count="4"><div style="font:600 11px/1.6 'JetBrains Mono',monospace;text-transform:uppercase;color:{{ t.muted }}">{{ r.k }}</div><div>{{ r.v }}</div></sc-for></div>
+            <div style="font-size:13px;line-height:1.45;text-wrap:pretty">{{ hs.why }}</div>
+          </div>
+        </sc-if>
+        <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:{{ t.muted }};margin-top:6px">Why this layout</div>
+        <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14px;line-height:1.4"><div style="font:700 12px/1.5 'JetBrains Mono',monospace;color:{{ t.accent }}">{{ p.n }}</div><div><b>{{ p.h }}</b> {{ p.b }}</div></div></sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(10,5,6,.45);z-index:20"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;max-height:720px;overflow-y:auto;background:{{ t.surface }};border-radius:24px 24px 0 0;z-index:21;padding:10px 18px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+      <div style="width:40px;height:5px;border-radius:3px;background:{{ t.line }};align-self:center"></div>
+
+      <sc-if value="{{ sheetFilter }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase">Filter</div><div onClick="{{ resetF }}" style="font-weight:700;color:{{ t.accent }};cursor:pointer">Reset</div></div>
+        <div style="display:flex;justify-content:space-between;font-weight:600"><div>Grade</div><div style="font-family:'JetBrains Mono',monospace">{{ fs.gradeLbl }}</div></div>
+        <div style="display:grid;grid-template-columns:40px 1fr;gap:6px 10px;align-items:center;font:600 11px/1 'JetBrains Mono',monospace;color:{{ t.muted }}"><div>MIN</div><input type="range" min="0" max="10" value="{{ fs.gmin }}" onChange="{{ fs.setGmin }}" style="accent-color:{{ t.accent }}"><div>MAX</div><input type="range" min="0" max="10" value="{{ fs.gmax }}" onChange="{{ fs.setGmax }}" style="accent-color:{{ t.accent }}"></div>
+        <div style="font-weight:600">Angle</div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ fs.angles }}" as="c" hint-placeholder-count="6"><div onClick="{{ c.tap }}" style="flex:1;padding:9px 0;text-align:center;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 12px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="font-weight:600">Quality</div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ fs.stars }}" as="c" hint-placeholder-count="4"><div onClick="{{ c.tap }}" style="flex:1;padding:9px 0;text-align:center;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 12px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="font-weight:600">Minimum ascents</div>
+        <div style="display:flex;gap:6px"><sc-for list="{{ fs.asc }}" as="c" hint-placeholder-count="4"><div onClick="{{ c.tap }}" style="flex:1;padding:9px 0;text-align:center;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 12px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="font-weight:600">Style</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ fs.styles }}" as="c" hint-placeholder-count="7"><div onClick="{{ c.tap }}" style="padding:8px 11px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:600;font-size:13px;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ fs.toggles }}" as="s" hint-placeholder-count="3"><div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid {{ t.line }}"><div style="font-weight:600">{{ s.label }}</div><div onClick="{{ s.tap }}" style="width:48px;height:28px;border-radius:14px;background:{{ s.bg }};position:relative;cursor:pointer"><div style="position:absolute;top:3px;left:{{ s.x }};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div></div></div></sc-for>
+        </div>
+        <div onClick="{{ closeSheet }}" style="height:50px;border-radius:14px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:pointer">{{ fs.showLbl }}</div>
+      </sc-if>
+
+      <sc-if value="{{ sheetLog }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase">Log · {{ dp.name }}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{ ls.types }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.tap }}" style="padding:12px 0;text-align:center;border-radius:12px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:700;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-weight:600">Attempts</div><div style="display:flex;align-items:center;gap:4px;border:1px solid {{ t.line }};border-radius:12px"><div onClick="{{ ls.dec }}" style="width:44px;height:40px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">−</div><div style="font:700 16px/1 'JetBrains Mono',monospace;min-width:28px;text-align:center">{{ ls.attempts }}</div><div onClick="{{ ls.inc }}" style="width:44px;height:40px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">＋</div></div></div>
+        <div style="font-weight:600">Your grade</div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><sc-for list="{{ ls.votes }}" as="c" hint-placeholder-count="5"><div onClick="{{ c.tap }}" style="padding:10px 0;text-align:center;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:700 13px/1 'JetBrains Mono',monospace;cursor:pointer">{{ c.label }}</div></sc-for></div>
+        <div style="font-weight:600">Quality</div>
+        <div style="display:flex;gap:10px"><sc-for list="{{ ls.stars }}" as="s" hint-placeholder-count="3"><div onClick="{{ s.tap }}" style="font-size:34px;line-height:1;color:{{ s.c }};cursor:pointer">★</div></sc-for></div>
+        <textarea value="{{ ls.comment }}" onChange="{{ ls.setComment }}" placeholder="Comment (optional, shared publicly)" style="min-height:64px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.bg }};color:{{ t.ink }};padding:12px 14px;font-size:15px;outline:none;box-sizing:border-box;resize:none"></textarea>
+        <div onClick="{{ ls.save }}" style="height:50px;border-radius:14px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;cursor:pointer">{{ ls.saveLbl }}</div>
+      </sc-if>
+
+      <sc-if value="{{ sheetAdd }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase">Add to list</div>
+        <sc-for list="{{ al.items }}" as="l" hint-placeholder-count="2"><div onClick="{{ l.tap }}" style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px;border:1px solid {{ l.bd }};cursor:pointer"><div style="font-weight:700">{{ l.name }}</div><div style="font:700 14px/1 'JetBrains Mono',monospace;color:{{ t.accent }}">{{ l.mark }}</div></div></sc-for>
+        <div style="display:flex;gap:8px"><input value="{{ newList }}" onChange="{{ setNewList }}" placeholder="New list" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.bg }};color:{{ t.ink }};padding:0 14px;font-size:15px;outline:none;box-sizing:border-box"><div onClick="{{ al.create }}" style="height:44px;padding:0 14px;border-radius:12px;background:{{ t.accent }};color:{{ t.accentInk }};display:flex;align-items:center;font-weight:700;cursor:pointer">Create + add</div></div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:58px;left:20px;right:20px;padding:12px 16px;border-radius:14px;background:#1a0d10;color:#f4ecde;font-weight:600;font-size:14px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center">{{ toast }}</div>
+  </sc-if>
+  <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:{{ t.ink }};opacity:.85;z-index:50"></div>
+</div>
+
+<sc-if value="{{ showSpec }}" hint-placeholder-val="{{ true }}">
+<div style="width:100%;max-width:600px;background:#f4ecde;border-radius:24px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 50px rgba(26,13,16,.12)">
+  <div style="display:flex;align-items:center;gap:14px">
+    <svg width="54" height="54" viewBox="0 0 200 200"><defs><clipPath id="zkB"><circle cx="100" cy="100" r="96"></circle></clipPath><clipPath id="zkBs"><path d="M66 77 L70 86 L67 93 L74 104 L72 111 L80 122 L86 133 L90 142 L86 150 L74 157 L68 161 L142 161 L132 155 L122 149 L119 141 L124 131 L131 120 L129 112 L136 101 L133 93 L139 85 L142 76 Z"></path></clipPath></defs><circle cx="100" cy="100" r="96" fill="#8a1538"></circle><g clip-path="url(#zkB)"><g transform="translate(6 12) scale(.94)"><path d="M14 168 C40 158 62 156 82 158 L132 158 C152 156 172 158 190 166 L190 174 L14 174 Z" fill="#1a0d10"></path><path d="M66 77 L70 86 L67 93 L74 104 L72 111 L80 122 L86 133 L90 142 L86 150 L74 157 L68 161 L142 161 L132 155 L122 149 L119 141 L124 131 L131 120 L129 112 L136 101 L133 93 L139 85 L142 76 Z" fill="#e8d5b0"></path><g clip-path="url(#zkBs)"><path d="M60 93 L150 92" fill="none" stroke="#ae9d83" stroke-width="2.2"></path><path d="M60 111 L150 111" fill="none" stroke="#ae9d83" stroke-width="2.2"></path><rect x="0" y="74" width="200" height="12" fill="#1a0d10" opacity=".55"></rect><path d="M60 150 C90 146 120 146 150 150 L150 164 L60 164 Z" fill="#a08f78"></path></g><path d="M30 64 L33 58 L44 55 L70 54 L78 51 L104 52 L128 49 L150 50 L166 52 L174 57 L173 64 L168 70 L170 74 L160 77 L146 76 L138 80 L120 79 L104 81 L88 79 L70 80 L56 77 L42 76 L34 72 Z" fill="#f4ecde"></path></g><rect x="0" y="172" width="200" height="30" fill="#1a0d10"></rect></g></svg>
+    <div><div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a1538">Standard layout</div><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:40px;line-height:.95;text-transform:uppercase">ZB-1 · 180 holds</div></div>
+  </div>
+  <div style="font-size:15px;line-height:1.5;color:#5b4a44;text-wrap:pretty">12 × 15 grid at 200 mm on a 2.4 × 3.0 m board. Built from Set 01. Tap a hold to inspect it. It stays in sync with the setup guide in the app.</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ famChips }}" as="c" hint-placeholder-count="9"><div onClick="{{ c.tap }}" style="display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid {{ c.sbd }};background:{{ c.sbg }};color:{{ c.sfg }};font-weight:600;font-size:12px;cursor:pointer"><div style="width:10px;height:10px;border-radius:3px;background:{{ c.hex }}"></div>{{ c.label }} <span style="font-family:'JetBrains Mono',monospace;opacity:.7">{{ c.n }}</span></div></sc-for></div>
+  <div style="display:grid;grid-template-columns:18px auto;gap:6px;justify-content:center">
+    <div></div>
+    <div style="display:grid;grid-template-columns:repeat(12,1fr);font:600 11px/1 'JetBrains Mono',monospace;color:#6e5f57;text-align:center"><sc-for list="{{ cols }}" as="L" hint-placeholder-count="12"><div>{{ L }}</div></sc-for></div>
+    <div style="display:grid;grid-template-rows:repeat(15,1fr);height:{{ sb.h }};font:600 11px/1 'JetBrains Mono',monospace;color:#6e5f57;align-items:center"><sc-for list="{{ rowsDesc }}" as="n" hint-placeholder-count="15"><div>{{ n }}</div></sc-for></div>
+    <div style="position:relative;width:{{ sb.w }};height:{{ sb.h }};background:#d6b98c;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)">
+      <div style="position:absolute;left:0;right:0;top:{{ sb.band1 }};border-top:1px dashed rgba(26,13,16,.35)"></div>
+      <div style="position:absolute;left:0;right:0;top:{{ sb.band2 }};border-top:1px dashed rgba(26,13,16,.35)"></div>
+      <div style="position:absolute;left:0;right:0;top:{{ sb.band3 }};border-top:1px dashed rgba(26,13,16,.35)"></div>
+      <div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(26,13,16,.35)"></div>
+      <sc-for list="{{ sb.cells }}" as="h" hint-placeholder-count="0"><div onClick="{{ h.tap }}" style="position:absolute;left:{{ h.x }};top:{{ h.y }};width:{{ h.cs }};height:{{ h.cs }};display:flex;align-items:center;justify-content:center;cursor:pointer"><div style="width:{{ h.w }};height:{{ h.h }};border-radius:{{ h.rad }};background:{{ h.fill }};border-top:{{ h.lip }};box-sizing:border-box;transform:rotate({{ h.deg }}deg);opacity:{{ h.op }};box-shadow:{{ h.glow }}"></div></div></sc-for>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:10px;font:600 11px/1.3 'JetBrains Mono',monospace;color:#6e5f57;text-transform:uppercase;letter-spacing:.05em"><div>Rows 1–2 kicker feet</div><div>3–5 start</div><div>6–12 main field</div><div>13–15 finish</div></div>
+  <sc-if value="{{ hs.has }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px;border-radius:14px;background:#fffaf2;border:1px solid #e3d6c2;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:baseline;gap:10px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;color:#8a1538">{{ hs.pos }}</div><div style="font-weight:700;font-size:16px">{{ hs.title }}</div></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px"><sc-for list="{{ hs.kv }}" as="r" hint-placeholder-count="4"><div style="font:600 11px/1.7 'JetBrains Mono',monospace;text-transform:uppercase;color:#6e5f57">{{ r.k }}</div><div>{{ r.v }}</div></sc-for></div>
+      <div style="font-size:14px;line-height:1.45;text-wrap:pretty">{{ hs.why }}</div>
+    </div>
+  </sc-if>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px">
+    <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:2px solid #8a1538"><div style="font:700 11px/1 'JetBrains Mono',monospace;color:#8a1538">{{ p.n }}</div><div style="font-weight:700;font-size:15px">{{ p.h }}</div><div style="font-size:13px;line-height:1.45;color:#5b4a44;text-wrap:pretty">{{ p.b }}</div></div></sc-for>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showSpec&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;climbs&quot;,&quot;lists&quot;,&quot;create&quot;,&quot;log&quot;,&quot;me&quot;],&quot;default&quot;:&quot;climbs&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  D = this.build();
+  state = this.initState();
+
+  mul(s){ return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  build(){
+    const FAM = {
+      MSH:{name:'Mushroom',fn:'Jug',hex:'#ece5d6'}, FRT:{name:'Film City',fn:'Rail',hex:'#1f6d71'},
+      STR:{name:'Strata',fn:'Edge',hex:'#7e1732'}, SRA:{name:'Plate',fn:'Pinch',hex:'#96461f'},
+      BRC:{name:'Barchan',fn:'Sloper',hex:'#d8a355'}, RSE:{name:'Desert Rose',fn:'Pocket',hex:'#c47d61'},
+      CAP:{name:'Cap',fn:'Foot',hex:'#ff5a1f'}, KRB:{name:'Kerb',fn:'Foot',hex:'#2c2b29'}
+    };
+    const PLAN = [{MSH:14,FRT:10,CAP:12},{MSH:8,FRT:8,STR:8,RSE:4,CAP:8},{MSH:4,STR:8,SRA:6,RSE:6,BRC:6,KRB:6},{STR:10,SRA:6,RSE:6,BRC:8,KRB:6},{STR:12,SRA:6,RSE:6,BRC:6,KRB:6}];
+    const rnd = this.mul(20260928);
+    let n = 0; const pairs = [];
+    PLAN.forEach((p,g) => Object.entries(p).forEach(([f,cnt]) => { for (let i=0;i<cnt/2;i++) pairs.push({f,g,a:++n,b:++n}); }));
+    const G = [...Array(15)].map(() => Array(6).fill(null));
+    const caps = pairs.filter(p => p.f==='CAP'), krbs = pairs.filter(p => p.f==='KRB');
+    const extras = [[2,0],[2,3],[3,1],[3,5],[4,2],[5,0],[5,4]];
+    for (let c=0;c<6;c++){ G[0][c] = ('CKCKCK'[c]==='C'?caps:krbs).shift(); G[1][c] = ('KCKCKC'[c]==='C'?caps:krbs).shift(); }
+    extras.forEach(([r,c],k) => G[r][c] = ('CKCKCKC'[k]==='C'?caps:krbs).shift());
+    const isX = (r,c) => extras.some(e => e[0]===r && e[1]===c);
+    const hs = []; for (let r=2;r<15;r++) for (let c=0;c<6;c++) if (!isX(r,c)) hs.push([r,c]);
+    const hands = pairs.filter(p => p.f!=='CAP' && p.f!=='KRB');
+    for (let i=hands.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [hands[i],hands[j]] = [hands[j],hands[i]]; }
+    hs.forEach(([r,c],k) => G[r][c] = hands[k]);
+    const at = (r,c) => G[r][c<6?c:11-c];
+    const isFoot = f => f==='CAP' || f==='KRB';
+    const bands = [[2,4],[5,7],[8,10],[11,12],[13,14]];
+    const bandSize = bands.map(([a,b]) => hs.filter(([r]) => r>=a && r<=b).length);
+    const famTot = {}; hands.forEach(p => famTot[p.f] = (famTot[p.f]||0)+1);
+    const NB = [[0,1,3],[1,0,3],[1,1,1.5],[1,-1,1.5]];
+    const score = () => { let s = 0; const bc = {};
+      for (const [r,c] of hs){ const p = G[r][c], fn = FAM[p.f].fn;
+        for (const [dr,dc,w] of NB){ const rr=r+dr, cc=c+dc; if (rr>14||cc<0||cc>11) continue; if (c===5&&dc===1&&dr===0) continue; const q = at(rr,cc); if (q.f===p.f){ s+=w; if (q.g===p.g) s+=w*.5; } }
+        let e=0, h=0; for (let dr=-2;dr<=2;dr++) for (let dc=-2;dc<=2;dc++){ if (!dr&&!dc) continue; const rr=r+dr, cc=c+dc; if (rr<2||rr>14||cc<0||cc>11) continue; const q = at(rr,cc); if (isFoot(q.f)) continue; if (q.g<=1) e++; if (q.g>=3) h++; }
+        if (!e) s+=6; if (!h) s+=4; if (e>9) s+=e-9;
+        if (r>=13){ if (fn==='Jug'||fn==='Rail'||fn==='Sloper') s-=2; if (p.f==='STR'&&p.g>=3) s+=2; }
+        if (r<=3){ if (p.f==='STR'&&p.g===4) s+=4; if (p.f==='RSE'&&p.g>=3) s+=3; }
+        if (p.f==='BRC'&&c===0) s+=1.5; if (p.f==='SRA'&&c<=1) s-=1;
+        const b = bands.findIndex(([a,z]) => r>=a && r<=z); bc[p.f+b] = (bc[p.f+b]||0)+1; }
+      for (const f in famTot) bands.forEach((_,b) => { const d = (bc[f+b]||0) - famTot[f]*bandSize[b]/hs.length; s += .6*d*d; });
+      return s; };
+    let cur = score(); const IT = 7000;
+    for (let it=0; it<IT; it++){
+      const T = 3*Math.pow(.02/3, it/IT), i = Math.floor(rnd()*hs.length), j = Math.floor(rnd()*hs.length);
+      const [r1,c1] = hs[i], [r2,c2] = hs[j], A = G[r1][c1], B = G[r2][c2];
+      if (A.f===B.f && A.g===B.g) continue;
+      G[r1][c1] = B; G[r2][c2] = A; const nx = score();
+      if (nx<=cur || rnd() < Math.exp((cur-nx)/T)) cur = nx; else { G[r1][c1] = A; G[r2][c2] = B; }
+    }
+    const pw = opts => { let x = rnd()*opts.reduce((a,o)=>a+o[1],0); for (const o of opts){ x-=o[1]; if (x<=0) return o[0]; } return opts[0][0]; };
+    const O = G.map((row,r) => row.map((p,c) => {
+      switch (p.f){
+        case 'MSH': return (r>=5&&r<=10&&rnd()<.18) ? 180 : pw([[0,.65],[45,.2],[315,.15]]);
+        case 'FRT': return (c<=1&&r>=4&&rnd()<.5) ? 90 : pw([[0,.8],[45,.1],[315,.1]]);
+        case 'STR': return pw([[0,.42],[45,.15],[315,.15],[90,.1],[270,.06]].concat(r>=4?[[180,.12]]:[]));
+        case 'SRA': return pw([[0,.5],[45,.25],[315,.25]]);
+        case 'BRC': return pw([[0,.6],[45,.2],[315,.2]]);
+        case 'RSE': return pw([[0,.8],[45,.1],[315,.1]]);
+        case 'KRB': return pw([[0,.5],[45,.25],[315,.25]]);
+        default: return 0;
+      } }));
+    const DIR = {0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};
+    const LET = 'ABCDEFGHIJKL', SLOTS = [];
+    for (let r=0;r<15;r++) for (let c=0;c<12;c++){
+      const L = c<6, hc = L?c:11-c, p = G[r][hc], d0 = O[r][hc], deg = L ? d0 : (360-d0)%360;
+      SLOTS.push({ i:r*12+c, r, c, pos:LET[c]+(r+1), mpos:LET[11-c]+(r+1), f:p.f, fn:FAM[p.f].fn, g:p.g, id:'ZK-'+String(L?p.a:p.b).padStart(3,'0'), twin:'ZK-'+String(L?p.b:p.a).padStart(3,'0'), deg, dir:DIR[deg], extra:isX(r,hc) });
+    }
+    const oc = {}; SLOTS.forEach(s => { if (s.fn==='Foot') return; const k = s.deg===0?'up':s.deg===180?'under':(s.deg===90||s.deg===270)?'side':'angled'; oc[k]=(oc[k]||0)+1; });
+    const probs = this.genProblems(SLOTS);
+    return { FAM, SLOTS, probs, oc, famCount: Object.fromEntries(Object.keys(FAM).map(k => [k, SLOTS.filter(s=>s.f===k).length])) };
+  }
+
+  genProblems(SLOTS){
+    const NAMES = ['Zekreet Sunrise','Sabkha Shuffle','Dhow Traverse','Mushroom Cap','Film City Rail','Brouq Crimps','Shamal','Pearl Diver','Souq Waqif','Dune Bash','Falcon Dyno','Majlis Mantle','Karak Break','Corniche Run','Barchan Slap','Desert Rose','Khor Al Adaid','Inland Sea','Oryx','Gypsum Dreams','Midday Heat','Low Tide','Mangrove','Al Thakira','Jebel Nakhsh','Sealine','Sandstorm','Mirage','Lusail Lines','West Bay','Doha Nights','Dust Devil','Salt Flat','Qahwa','Luqaimat','Majboos','Dates & Crimps','Frankincense','Wind Tower','Barjeel','Arish','Qanat','Pearl Monument','Ras Laffan','Fuwairit','Umm Bab','Dukhan Ridge','Katara Arch','Msheireb','Tidal Flats','Evening Call','Heat Index','Crescent','Falaj','Dhahl Cave','Zubarah Fort','Bin Ghanim','Film Set','Limestone Cowboy','Shaheen'];
+    const SETTERS = ['@zekreet_crew','@hamad.climbs','@noor_sends','@dohaboulder','@ali.k','@maryam_v','@yousef_b','@sara.crimps','@khalid.dyno','@lina.slopes'];
+    const DESC = ['Start matched, finish matched. Use the kicker as much as you like.','Big move off the start. Keep your hips in and trust the feet.','Crimpy sequence up the middle. Precise feet or nothing.','Compression: squeeze the plates and walk the feet up.','Drop-knee on the left, then reach for the finish.','Flows through the jugs. A good warm-up.','Tension-heavy: feet stay on through the crux.','Cross-through to the undercling, then pop to the top.','Slopers all the way. Best in the evening when it is cool.','Pocket pulling. Warm your fingers up first.'];
+    const COMS = ['Soft for the grade at 35°.','Crux is the third move. Heel hook helps.','Classic. Must do.','Felt a grade harder for short people.','Great flow, loved the finish.','Feet are key. Do not skip the kicker.','Mirror is harder, try both.','Perfect benchmark for the grade.'];
+    const hands = SLOTS.filter(s => s.fn!=='Foot'), feet = SLOTS.filter(s => s.fn==='Foot');
+    const BENCH = new Set([2,7,11,16,21,27,33,38,44,51]);
+    const pickI = (u,w) => { let x = u()*w.reduce((a,b)=>a+b,0); for (let i=0;i<w.length;i++){ x-=w[i]; if (x<=0) return i; } return 0; };
+    return NAMES.map((name,k) => {
+      const u = this.mul(7000+k*977);
+      const G = pickI(u,[5,6,8,9,9,8,7,5,4,2,1]);
+      const hi = Math.min(4,G), lo = Math.min(hi, G>=8?3:G>=6?2:G>=4?1:0);
+      const pool = hands.filter(s => s.g<=hi && s.g>=lo);
+      const used = new Set(), H = [];
+      const near = (r,c,pl,wr=1) => { let b=null, bd=1e9; for (const s of pl){ if (used.has(s.i)) continue; const d=(s.r-r)**2*wr+(s.c-c)**2*1.2; if (d<bd){ bd=d; b=s; } } return b; };
+      const add = (s,role) => { if (!s) return null; used.add(s.i); H.push({i:s.i,role}); return s; };
+      const s1 = add(near(2+Math.floor(u()*3), 1+u()*10, pool.filter(s=>s.r<=6)), 'start');
+      if (u()<.45) add(near(s1.r+(u()<.5?0:1), s1.c+(u()<.5?-1.6:1.6), pool.filter(s=>s.r<=6)), 'start');
+      let cur = s1, guard = 0; const reach = 1.3 + G*.17;
+      while (cur.r < 12 && guard++ < 14){ const tr = cur.r + reach*(.7+u()*.6), tc = Math.max(0,Math.min(11,cur.c+(u()*5-2.5))); const h = near(tr,tc,pool.filter(s=>s.r>=cur.r && s.r<=12)); if (!h) break; add(h,'hand'); cur = h; }
+      const fpool = hands.filter(s => s.r>=13 && (G<=3 ? ['Jug','Rail','Sloper'].includes(s.fn) : s.g<=hi));
+      const f1 = add(near(14, cur.c+(u()*2-1), fpool, 2), 'finish');
+      if (f1 && u()<.2) add(near(f1.r, f1.c+(u()<.5?-1:1), fpool), 'finish');
+      const campus = G>=7 && u()<.15;
+      if (!campus){ const nf = 1+Math.floor(u()*3); for (let j=0;j<nf;j++) add(near(.5, s1.c+(u()*4-2), feet.filter(s=>s.r<=1)), 'foot'); if (u()<.6) add(near(3.5, s1.c+(u()*4-2), feet.filter(s=>s.r>=2)), 'foot'); }
+      const hh = H.filter(h=>h.role!=='foot').map(h=>SLOTS[h.i]), cnt = fn => hh.filter(s=>s.fn===fn).length;
+      const tags = [];
+      if (cnt('Edge')/hh.length>=.4) tags.push('Crimpy'); if (cnt('Sloper')>=2) tags.push('Slopey'); if (cnt('Pinch')>=2) tags.push('Pinchy'); if (cnt('Pocket')>=2) tags.push('Pockets');
+      if (reach>=2.3) tags.push('Dynamic'); if (H.filter(h=>h.role==='foot').length>=3) tags.push('Technical'); if (campus) tags.push('Campus'); if (!tags.length) tags.push(G<=2?'Juggy':'Power');
+      const bench = BENCH.has(k);
+      const nc = Math.floor(u()*4), comments = []; for (let j=0;j<nc;j++) comments.push({u:SETTERS[Math.floor(u()*SETTERS.length)], text:COMS[Math.floor(u()*COMS.length)], days:Math.floor(u()*200)});
+      return { id:'p'+k, name, setter:SETTERS[k%SETTERS.length], sg:Math.max(0,Math.min(10,G+(u()<.3?(u()<.5?-1:1):0))), cg:Math.max(0,Math.min(10,G+(u()-.5)*.8)),
+        stars: bench ? 2.6+u()*.4 : 1+u()*2, ascents: bench ? 400+Math.floor(u()*3600) : Math.floor(Math.exp(u()*6.2)),
+        angle: bench ? 40 : [20,25,30,35,40][pickI(u,[1,1,2,2,6])], bench, days:Math.floor(u()*720), holds:H, tags,
+        desc: DESC[Math.floor(u()*DESC.length)], match: u()<.6, feet: campus ? 'none' : u()<.25 ? 'follow' : 'marked', comments, seed:k };
+    });
+  }
+
+  initState(){
+    const P = this.D.probs, now = Date.now(), day = 864e5;
+    const easy = P.filter(p => p.cg<=1.5).slice(0,6).map(p=>p.id), mid = P.filter(p => p.cg>=3 && p.cg<=5.5).slice(0,5).map(p=>p.id);
+    const logs = P.filter(p => p.cg<=5.4).slice(0,18).map((p,i) => ({ pid:p.id, ts: now - (i*3+1)*day, type: i%4===0?'flash':i%5===2?'attempt':'send', attempts: i%4===0?1:2+i%4, vote: Math.round(p.cg), stars: 1+i%3, comment:'' }));
+    const proj = P.filter(p => p.cg>=5.5 && p.cg<=6.6).slice(0,3).map(p=>p.id);
+    let saved = null; try { saved = JSON.parse(localStorage.getItem('zekreetboard-app-v1')||'null'); } catch(e){}
+    const prefs = Object.assign({ accent:'maroon', mode:'light', grades:'V', cb:false, bright:70, angle:40, connected:true }, saved && saved.prefs);
+    const user = Object.assign({ logs, projects:proj, lists:[{id:'l1',name:'Warm-up circuit',pids:easy},{id:'l2',name:'Thursday crew',pids:mid}], drafts:[], created:[], comments:{}, beta:{} }, saved && saved.user);
+    return { tab: this.props.startTab || 'climbs', detail:null, mirror:false, sheet:null, q:'', sort:'popular',
+      f:{ gmin:0, gmax:10, angle:'any', stars:0, minAsc:0, bench:false, hideSent:false, projects:false, styles:[] },
+      lit:'off', dtab:'info', lf:{ type:'send', attempts:1, vote:null, stars:0, comment:'' }, att:{},
+      cr:{ role:'hand', holds:{}, hist:[], name:'', grade:3, angle:prefs.angle, match:true, feet:'marked', desc:'', styles:[], draftId:null },
+      listOpen:null, circuit:null, newList:'', setup:false, sel:null, fam:'all', commentDraft:'', betaDraft:'', toast:null, prefs, user };
+  }
+
+  save(){ try { localStorage.setItem('zekreetboard-app-v1', JSON.stringify({ prefs:this.state.prefs, user:this.state.user })); } catch(e){} }
+  up(fn){ this.setState(fn, () => this.save()); }
+  setU(fn){ this.up(s => ({ user: fn(s.user) })); }
+  setP(k,v){ this.up(s => ({ prefs: Object.assign({}, s.prefs, {[k]:v}) })); }
+  toast(m){ clearTimeout(this._tt); this.setState({ toast:m }); this._tt = setTimeout(() => this.setState({ toast:null }), 1900); }
+  componentWillUnmount(){ clearTimeout(this._tt); clearTimeout(this._lt); }
+
+  theme(){
+    const P = this.state.prefs, dark = P.mode==='dark';
+    const PAL = { maroon:['#8a1538','#f4ecde'], army:['#4b5320','#f4ecde'], olive:['#6b5a36','#f4ecde'], stone:['#8c8a85','#1a0d10'], black:['#1a0d10','#f4ecde'] };
+    let [accent, accentInk] = PAL[P.accent] || PAL.maroon;
+    if (dark && P.accent==='black') { accent = '#f4ecde'; accentInk = '#1a0d10'; }
+    if (dark && P.accent==='army') accent = '#6b7a2c';
+    if (dark && P.accent==='olive') accent = '#8a7548';
+    const base = dark ? { bg:'#120a0c', surface:'#1f1215', ink:'#f4ecde', muted:'#b3a196', line:'#3a262b' } : { bg:'#f4ecde', surface:'#fffaf2', ink:'#1a0d10', muted:'#6e5f57', line:'#e3d6c2' };
+    return Object.assign(base, { accent, accentInk, soft:`color-mix(in oklab, ${accent} 14%, transparent)`, logo: P.accent==='black' ? '#1a0d10' : (PAL[P.accent]||PAL.maroon)[0] });
+  }
+
+  led(){ return this.state.prefs.cb ? { start:'#0072b2', hand:'#56b4e9', foot:'#f0e442', finish:'#d55e00' } : { start:'#2fbf5b', hand:'#1fb6e0', foot:'#f5b400', finish:'#e0359b' }; }
+  gl(g){ const F = ['4','5','5+','6A','6B','6C','7A','7A+','7B','7C','7C+']; g = Math.max(0,Math.min(10,Math.round(g))); return this.state.prefs.grades==='V' ? 'V'+g : F[g]; }
+  stars(x){ const n = Math.round(x); return n ? '★'.repeat(n)+'☆'.repeat(3-n) : '☆☆☆'; }
+  dlabel(days){ if (days<=0) return 'Today'; if (days===1) return 'Yesterday'; if (days<7) return days+'d ago'; return new Date(Date.now()-days*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year: days>300?'numeric':undefined}); }
+  fmtN(n){ return n>=1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(n); }
+
+  all(){
+    const U = this.state.user;
+    return this.D.probs.concat(U.created).map(p => {
+      const mine = U.logs.filter(l => l.pid===p.id), sends = mine.filter(l => l.type!=='attempt');
+      return Object.assign({}, p, { mine, sent: sends.length>0, proj: U.projects.includes(p.id), asc: p.ascents + sends.length, allComments: p.comments.concat(U.comments[p.id]||[]) });
+    });
+  }
+
+  roleColor(role){ return this.led()[role]; }
+
+  board(W, opt){
+    const cell = W/12, FAM = this.D.FAM, t = this.theme(), LED = this.led(), cb = this.state.prefs.cb;
+    const SH = { MSH:[.78,.5,'50% 50% 35% 35% / 80% 80% 30% 30%'], FRT:[.9,.3,'6px'], STR:[.66,.26,'3px 3px 9px 9px'], SRA:[.3,.7,'45%'], BRC:[.74,.56,'50% 50% 42% 42% / 90% 90% 25% 25%'], RSE:[.56,.56,'50%'], CAP:[.44,.44,'50%'], KRB:[.42,.36,'30% 20% 35% 25%'] };
+    const LBL = { start:'S', hand:'H', foot:'·', finish:'T' };
+    const cells = this.D.SLOTS.map(s => {
+      const k = SH[s.f], sc = s.fn==='Foot' ? 1 : 1.12-.07*s.g, role = opt.role ? opt.role(s.i) : null;
+      let op = 1, glow = '0 1px 1.5px rgba(0,0,0,.35)';
+      if (opt.dim && !role) op = .32;
+      if (opt.fam && opt.fam!=='all' && s.f!==opt.fam) op = .14;
+      if (role){ const c = LED[role]; glow = `0 0 0 2px ${c}, 0 0 ${opt.lit?14:6}px ${opt.lit?5:2}px ${c}`; }
+      if (opt.sel===s.i) glow = `0 0 0 3px ${t.accent}, 0 0 0 5px #fff`;
+      return { x:s.c*cell+'px', y:(14-s.r)*cell+'px', cs:cell+'px', w:k[0]*cell*sc+'px', h:k[1]*cell*sc+'px', rad:k[2],
+        fill: s.f==='RSE' ? `radial-gradient(circle at 50% 42%, #3a1f18 0 30%, ${FAM.RSE.hex} 33%)` : FAM[s.f].hex,
+        lip: s.f==='CAP'||s.f==='RSE' ? 'none' : s.f==='KRB' ? '2px solid rgba(255,255,255,.35)' : '2px solid rgba(0,0,0,.35)',
+        deg: s.deg, op, glow, lbl: cb && role ? LBL[role] : '', tap: opt.tap ? () => opt.tap(s.i) : undefined };
+    });
+    return { w:W+'px', h:cell*15+'px', cells, bg: opt.lit ? '#b89c70' : '#d6b98c', band1: cell*2+'px', band2: cell*10+'px', band3: cell*13+'px' };
+  }
+
+  dots(p, mirror){ const LED = this.led(), SL = this.D.SLOTS, cw = 52/12; return p.holds.map(h => { const s = SL[h.i], c = mirror ? 11-s.c : s.c; return { x:(c+.5)*cw-3+'px', y:(14-s.r+.5)*cw-3+'px', c:LED[h.role] }; }); }
+
+  open(pid, circuit){ this.setState({ detail:pid, dtab:'info', lit:'off', mirror:false, circuit: circuit||null, commentDraft:'', betaDraft:'' }); }
+
+  renderVals(){
+    const S = this.state, D = this.D, P = S.prefs, U = S.user, t = this.theme(), LED = this.led();
+    const chip = (label,on,tap) => ({ label, tap, bg:on?t.accent:t.surface, fg:on?t.accentInk:t.ink, bd:on?t.accent:t.line });
+    const sw = (on,tap) => ({ on, tap, bg:on?t.accent:t.line, x:on?'23px':'3px' });
+    const all = this.all(), byId = Object.fromEntries(all.map(p => [p.id,p]));
+    const row = (p,extra) => Object.assign({ name:p.name, sub:p.setter+' · '+p.angle+'° · '+p.tags.slice(0,2).join(', '), grade:this.gl(p.cg), stars:this.stars(p.stars), asc:this.fmtN(p.asc)+' ascents', bench:p.bench, sent:p.sent, proj:p.proj, dots:this.dots(p,false), open:() => this.open(p.id) }, extra||{});
+
+    // library
+    const f = S.f, q = S.q.trim().toLowerCase();
+    let lib = all.filter(p => { const g = Math.round(p.cg);
+      if (g<f.gmin || g>f.gmax) return false; if (f.angle!=='any' && p.angle!==f.angle) return false;
+      if (f.stars && p.stars < f.stars-.25) return false; if (p.asc < f.minAsc) return false;
+      if (f.bench && !p.bench) return false; if (f.hideSent && p.sent) return false; if (f.projects && !p.proj) return false;
+      if (f.styles.length && !f.styles.every(st => p.tags.includes(st))) return false;
+      if (q && !(p.name.toLowerCase().includes(q) || p.setter.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q))) return false;
+      return true; });
+    const SORT = { popular:(a,b)=>b.asc-a.asc, quality:(a,b)=>b.stars-a.stars||b.asc-a.asc, newest:(a,b)=>a.days-b.days, grade:(a,b)=>a.cg-b.cg };
+    lib.sort(SORT[S.sort]);
+    const activeF = (f.gmin>0||f.gmax<10?1:0)+(f.angle!=='any'?1:0)+(f.stars?1:0)+(f.minAsc?1:0)+(f.bench?1:0)+(f.hideSent?1:0)+(f.projects?1:0)+f.styles.length;
+    const setF = patch => this.setState(s => ({ f:Object.assign({}, s.f, patch) }));
+    const resetF = () => this.setState({ f:{ gmin:0, gmax:10, angle:'any', stars:0, minAsc:0, bench:false, hideSent:false, projects:false, styles:[] }, q:'' });
+    const STYLES = ['Crimpy','Slopey','Pinchy','Pockets','Dynamic','Technical','Juggy','Power'];
+
+    const fs = {
+      gmin:f.gmin, gmax:f.gmax, gradeLbl: this.gl(f.gmin)+' – '+this.gl(f.gmax),
+      setGmin: e => { const v = +e.target.value; setF({ gmin:v, gmax:Math.max(v,f.gmax) }); },
+      setGmax: e => { const v = +e.target.value; setF({ gmax:v, gmin:Math.min(v,f.gmin) }); },
+      angles: ['any',20,25,30,35,40].map(a => chip(a==='any'?'Any':a+'°', f.angle===a, () => setF({ angle:a }))),
+      stars: [0,1,2,3].map(n => chip(n?'★'.repeat(n)+'+':'Any', f.stars===n, () => setF({ stars:n }))),
+      asc: [0,10,100,1000].map(n => chip(n?this.fmtN(n)+'+':'Any', f.minAsc===n, () => setF({ minAsc:n }))),
+      styles: STYLES.map(st => chip(st, f.styles.includes(st), () => setF({ styles: f.styles.includes(st) ? f.styles.filter(x=>x!==st) : f.styles.concat(st) }))),
+      toggles: [['Benchmarks only','bench'],['Hide my sends','hideSent'],['My projects only','projects']].map(([label,k]) => Object.assign(sw(f[k], () => setF({ [k]:!f[k] })), { label })),
+      showLbl: 'Show '+lib.length+' problems'
+    };
+
+    // detail
+    const dpP = S.detail ? byId[S.detail] : null;
+    let dp = {}, pb = { w:'336px', h:'420px', cells:[] };
+    if (dpP){
+      const mir = S.mirror, roles = {}; dpP.holds.forEach(h => { roles[mir ? h.i - D.SLOTS[h.i].c + (11-D.SLOTS[h.i].c) : h.i] = h.role; });
+      pb = this.board(336, { role:i => roles[i], dim:true, lit:S.lit==='on' });
+      const cntR = r => dpP.holds.filter(h=>h.role===r).length;
+      const u = this.mul(dpP.seed*31+5), USERS = ['@noor_sends','@ali.k','@maryam_v','@yousef_b','@sara.crimps','@khalid.dyno','@lina.slopes','@fatima.b','@omar.climbs','@reem_v'], AV = ['#8a1538','#4b5320','#6b5a36','#1a0d10','#5b4a44'];
+      const comm = Array.from({ length: Math.min(6, dpP.ascents) }, (_,i) => { const us = USERS[Math.floor(u()*USERS.length)], fl = u()<.3; return { user:us, ini:us[1].toUpperCase(), av:AV[i%AV.length], sub:(fl?'Flash':Math.ceil(u()*6)+' tries')+' · '+this.dlabel(Math.floor(u()*120)), grade:this.gl(dpP.cg+(u()-.5)*1.4), stars:this.stars(1+u()*2) }; });
+      const mineA = dpP.mine.map(l => ({ user:'You', ini:'Y', av:t.accent, sub:(l.type==='flash'?'Flash':l.type==='send'?l.attempts+' tries':'Attempts: '+l.attempts)+' · '+this.dlabel(Math.floor((Date.now()-l.ts)/864e5)), grade:this.gl(l.vote==null?dpP.cg:l.vote), stars:this.stars(l.stars) }));
+      const circ = S.circuit, att = S.att[dpP.id]||0;
+      const tabs = [['info','Info'],['asc','Ascents'],['com','Comments'],['beta','Beta']];
+      const litLbl = { off:'Light up board', connecting:'Connecting…', on:'Lit on board' }[S.lit];
+      dp = { name:dpP.name, grade:this.gl(dpP.cg), gradeSub:'avg '+dpP.cg.toFixed(1)+' · setter '+this.gl(dpP.sg), stars:this.stars(dpP.stars), starsN:dpP.stars.toFixed(1), asc:this.fmtN(dpP.asc)+' ascents', setter:dpP.setter, date:this.dlabel(dpP.days), angle:dpP.angle+'°', bench:dpP.bench,
+        legend:[['start','Start'],['hand','Hand'],['foot','Foot'],['finish','Finish']].filter(([r])=>cntR(r)).map(([r,l]) => ({ c:LED[r], label:l+' '+cntR(r) })),
+        light: () => { if (S.lit!=='off'){ this.setState({ lit:'off' }); return; } if (!P.connected){ this.toast('Board not connected. Turn it on in Me.'); return; } this.setState({ lit:'connecting' }); this._lt = setTimeout(() => this.setState({ lit:'on' }), 900); },
+        lightLbl: litLbl, lightBg: S.lit==='on' ? LED.start : t.accent, lightFg: S.lit==='on' ? '#0d2a17' : t.accentInk, lightDot: S.lit==='on' ? '#0d2a17' : S.lit==='connecting' ? '#f5b400' : t.accentInk,
+        toggleMirror: () => this.setState(s => ({ mirror:!s.mirror })), mirBd: S.mirror ? t.accent : t.line, mirBg: S.mirror ? t.soft : 'transparent', mirFg: S.mirror ? t.accent : t.ink,
+        tabs: tabs.map(([k,l]) => ({ label: k==='com' ? l+' '+dpP.allComments.length : l, tap:() => this.setState({ dtab:k }), fg: S.dtab===k ? t.ink : t.muted, bd: S.dtab===k ? t.accent : 'transparent' })),
+        tInfo:S.dtab==='info', tAsc:S.dtab==='asc', tCom:S.dtab==='com', tBeta:S.dtab==='beta',
+        desc:dpP.desc, tags:dpP.tags,
+        rules:[{k:'Start',v:cntR('start')===2?'Two hands, one on each start hold':'Both hands matched on the start hold'},{k:'Feet',v:{marked:'Marked feet only',follow:'Feet follow hands',none:'No feet (campus)'}[dpP.feet]},{k:'Match',v:dpP.match?'Matching allowed':'No matching'},{k:'Finish',v:'Control the finish '+(cntR('finish')===2?'holds':'hold')+' with both hands'},{k:'Board',v:'ZB-1 · '+dpP.angle+'°'+(S.mirror?' · mirrored':'')}],
+        ascents: mineA.concat(comm),
+        comments: dpP.allComments.map(c => ({ u:c.u, text:c.text, d:this.dlabel(c.days||0) })), noComments: !dpP.allComments.length,
+        beta: [{ u:'@'+dpP.setter.slice(1), sub:'First ascent · setter beta' }].concat((U.beta[dpP.id]||[]).map(b => ({ u:'You', sub:b }))),
+        projC: dpP.proj ? t.accent : t.ink, projFill: dpP.proj ? t.accent : 'none',
+        toggleProj: () => { const on = U.projects.includes(dpP.id); this.setU(u => Object.assign({}, u, { projects: on ? u.projects.filter(x=>x!==dpP.id) : u.projects.concat(dpP.id) })); this.toast(on ? 'Removed from projects' : 'Saved as a project'); },
+        share: () => this.toast('Link copied: zekreetboard.qa/p/'+dpP.id),
+        inCircuit: !!circ, circuitLbl: circ ? (circ.idx+1)+' / '+circ.pids.length+' · '+circ.name : '',
+        prev: () => { if (!circ) return; const i = Math.max(0, circ.idx-1); this.open(circ.pids[i], Object.assign({}, circ, { idx:i })); },
+        next: () => { if (!circ) return; if (circ.idx+1>=circ.pids.length){ this.toast('Circuit done'); return; } const i = circ.idx+1; this.open(circ.pids[i], Object.assign({}, circ, { idx:i })); },
+        att, attInc: () => this.setState(s => ({ att:Object.assign({}, s.att, { [dpP.id]:(s.att[dpP.id]||0)+1 }) })), attDec: () => this.setState(s => ({ att:Object.assign({}, s.att, { [dpP.id]:Math.max(0,(s.att[dpP.id]||0)-1) }) })),
+        logLbl: dpP.sent ? 'Log another ascent' : 'Log ascent'
+      };
+    }
+
+    // log sheet
+    const lf = S.lf, setLf = patch => this.setState(s => ({ lf:Object.assign({}, s.lf, patch) }));
+    const baseG = dpP ? Math.round(dpP.cg) : 3;
+    const ls = {
+      types: [['flash','Flash'],['send','Send'],['attempt','Attempts']].map(([k,l]) => chip(l, lf.type===k, () => setLf({ type:k, attempts: k==='flash' ? 1 : Math.max(lf.attempts, 2) }))),
+      attempts: lf.attempts, inc: () => setLf({ attempts: lf.attempts+1, type: lf.type==='flash' ? 'send' : lf.type }), dec: () => setLf({ attempts: Math.max(1, lf.attempts-1) }),
+      votes: [-2,-1,0,1,2].map(d => baseG+d).filter(g => g>=0 && g<=10).map(g => chip(this.gl(g), lf.vote===g, () => setLf({ vote:g }))),
+      stars: [1,2,3].map(n => ({ c: n<=lf.stars ? t.accent : t.line, tap: () => setLf({ stars:n }) })),
+      comment: lf.comment, setComment: e => setLf({ comment:e.target.value }),
+      saveLbl: lf.type==='attempt' ? 'Save attempts' : 'Save '+(lf.type==='flash'?'flash':'send'),
+      save: () => { if (!dpP) return; const entry = { pid:dpP.id, ts:Date.now(), type:lf.type, attempts:lf.attempts, vote:lf.vote, stars:lf.stars, comment:lf.comment };
+        this.up(s => { const u = Object.assign({}, s.user, { logs:[entry].concat(s.user.logs) }); if (lf.comment.trim()){ u.comments = Object.assign({}, u.comments, { [dpP.id]:(u.comments[dpP.id]||[]).concat({ u:'@zk_climber', text:lf.comment.trim(), days:0 }) }); } return { user:u, sheet:null, att:Object.assign({}, s.att, { [dpP.id]:0 }) }; });
+        this.toast(lf.type==='attempt' ? 'Attempts logged' : (lf.type==='flash'?'Flash':'Send')+' logged · '+this.gl(lf.vote==null?dpP.cg:lf.vote)); }
+    };
+
+    // lists
+    const sysLists = [{ id:'bench', name:'Benchmarks', pids: all.filter(p=>p.bench).sort((a,b)=>a.cg-b.cg).map(p=>p.id), sys:true }, { id:'proj', name:'My projects', pids:U.projects, sys:true }];
+    const lists = sysLists.concat(U.lists);
+    const lsub = l => { const ps = l.pids.map(id=>byId[id]).filter(Boolean); if (!ps.length) return 'Empty'; const gs = ps.map(p=>Math.round(p.cg)); return ps.length+' problems · '+this.gl(Math.min(...gs))+'–'+this.gl(Math.max(...gs)); };
+    const listItems = lists.map(l => ({ name:l.name, n:l.pids.length, sub:lsub(l)+(l.sys?' · auto':''), open:() => this.setState({ listOpen:l.id }) }));
+    const L = lists.find(l => l.id===S.listOpen);
+    const lo = L ? { name:L.name, sub:lsub(L), deletable:!L.sys, empty:!L.pids.length,
+      del: () => { this.setU(u => Object.assign({}, u, { lists:u.lists.filter(x=>x.id!==L.id) })); this.setState({ listOpen:null }); },
+      start: () => { const ps = L.pids.filter(id=>byId[id]); if (!ps.length){ this.toast('Add problems first'); return; } this.open(ps[0], { name:L.name, pids:ps, idx:0 }); },
+      items: L.pids.map(id=>byId[id]).filter(Boolean).map((p,i) => row(p, { idx:i+1, open:() => this.open(p.id, { name:L.name, pids:L.pids.filter(x=>byId[x]), idx:i }) })) } : {};
+    const createList = (addPid) => { const name = S.newList.trim(); if (!name){ this.toast('Name the list first'); return; } const id = 'l'+Date.now(); this.setU(u => Object.assign({}, u, { lists:u.lists.concat({ id, name, pids: addPid ? [addPid] : [] }) })); this.setState({ newList:'' }); this.toast(addPid ? 'Added to '+name : 'List created'); };
+    const al = { items: U.lists.map(l => { const inL = dpP && l.pids.includes(dpP.id); return { name:l.name, mark: inL ? '✓ Added' : '＋', bd: inL ? t.accent : t.line, tap: () => this.setU(u => Object.assign({}, u, { lists:u.lists.map(x => x.id!==l.id ? x : Object.assign({}, x, { pids: inL ? x.pids.filter(p=>p!==dpP.id) : x.pids.concat(dpP.id) })) })) }; }), create: () => dpP && createList(dpP.id) };
+
+    // create
+    const C = S.cr, setC = patch => this.setState(s => ({ cr:Object.assign({}, s.cr, patch) }));
+    const cnt = r => Object.values(C.holds).filter(x=>x===r).length;
+    const nS = cnt('start'), nF = cnt('finish'), nH = cnt('hand'), nFt = cnt('foot');
+    const valid = nS>=1 && nS<=2 && nF>=1 && nF<=2 && (nH+nS+nF)>=3 && C.name.trim().length>0;
+    const tapCreate = i => this.setState(s => { const h = Object.assign({}, s.cr.holds), role = s.cr.role; if (role==='erase' || h[i]===role) delete h[i]; else { if ((role==='start'||role==='finish') && Object.values(h).filter(x=>x===role).length>=2 && h[i]!==role){ return null; } h[i] = role; } return { cr:Object.assign({}, s.cr, { holds:h, hist:s.cr.hist.concat([s.cr.holds]).slice(-40) }) }; });
+    if (S.tab==='create' && !dpP && !S.setup) pb = this.board(336, { role:i => C.holds[i], tap:tapCreate });
+    const ok = (c,l) => ({ label:l, bg: c ? 'color-mix(in oklab, #2f9e5b 16%, transparent)' : t.soft, fg: c ? '#2f7d4c' : t.ink });
+    const newProblem = () => ({ id:'u'+Date.now(), name:C.name.trim(), setter:'@zk_climber', sg:C.grade, cg:C.grade, stars:0, ascents:0, angle:C.angle, bench:false, days:0, holds:Object.entries(C.holds).map(([i,role]) => ({ i:+i, role })), tags:C.styles.length?C.styles:['Power'], desc:C.desc.trim()||'No description yet.', match:C.match, feet:C.feet, comments:[], seed:Date.now()%100000 });
+    const blankC = { role:'hand', holds:{}, hist:[], name:'', grade:3, angle:P.angle, match:true, feet:'marked', desc:'', styles:[], draftId:null };
+    const cr = {
+      angleLbl: C.angle+'°',
+      roles: [['start','Start'],['hand','Hand'],['foot','Foot'],['finish','Finish'],['erase','Erase']].map(([k,l]) => ({ label:l, c: k==='erase' ? 'transparent' : LED[k], bd: C.role===k ? t.accent : t.line, tap:() => setC({ role:k }) })),
+      checks: [ok(nS>=1&&nS<=2,'Start '+nS+'/2'), ok(nH>=1,'Hands '+nH), ok(nFt>=1||C.feet!=='marked','Feet '+nFt), ok(nF>=1&&nF<=2,'Finish '+nF+'/2'), ok(C.name.trim().length>0,'Name')],
+      undo: () => this.setState(s => { const h = s.cr.hist; if (!h.length) return null; return { cr:Object.assign({}, s.cr, { holds:h[h.length-1], hist:h.slice(0,-1) }) }; }),
+      clear: () => setC({ holds:{}, hist:C.hist.concat([C.holds]) }),
+      mirror: () => { const m = {}; Object.entries(C.holds).forEach(([i,r]) => { const s = D.SLOTS[i]; m[s.r*12+11-s.c] = r; }); setC({ holds:m, hist:C.hist.concat([C.holds]) }); this.toast('Mirrored across the centre line'); },
+      preview: () => this.toast(P.connected ? 'Draft lit on the board' : 'Board not connected'),
+      name: C.name, setName: e => setC({ name:e.target.value }), desc: C.desc, setDesc: e => setC({ desc:e.target.value }),
+      grades: Array.from({length:11},(_,g) => chip(this.gl(g), C.grade===g, () => setC({ grade:g }))),
+      angles: [20,25,30,35,40].map(a => chip(a+'°', C.angle===a, () => setC({ angle:a }))),
+      feet: [['marked','Marked'],['follow','Follow hands'],['none','No feet']].map(([k,l]) => chip(l, C.feet===k, () => setC({ feet:k }))),
+      sw: sw(C.match, () => setC({ match:!C.match })),
+      styles: STYLES.map(st => chip(st, C.styles.includes(st), () => setC({ styles: C.styles.includes(st) ? C.styles.filter(x=>x!==st) : C.styles.concat(st) }))),
+      pubBg: valid ? t.accent : t.line, pubFg: valid ? t.accentInk : t.muted,
+      publish: () => { if (!valid){ this.toast(!C.name.trim() ? 'Add a name first' : 'Needs 1–2 starts, 1–2 finishes, 3+ holds'); return; } const p = newProblem(); this.up(s => ({ user:Object.assign({}, s.user, { created:s.user.created.concat(p), drafts:s.user.drafts.filter(d=>d.id!==C.draftId) }), cr:blankC, sort:'newest' })); this.open(p.id); this.toast('Published. It now works on every Zekreetboard'); },
+      draft: () => { if (!Object.keys(C.holds).length){ this.toast('Place some holds first'); return; } const id = C.draftId || 'd'+Date.now(); const d = Object.assign({}, C, { id, hist:[], name:C.name||'Untitled draft' }); this.up(s => ({ user:Object.assign({}, s.user, { drafts:s.user.drafts.filter(x=>x.id!==id).concat(d) }), cr:blankC })); this.toast('Draft saved'); },
+      hasDrafts: U.drafts.length>0,
+      drafts: U.drafts.map(d => ({ name:d.name, sub:Object.keys(d.holds).length+' holds · '+this.gl(d.grade)+' · '+d.angle+'°', load:() => this.setState({ cr:Object.assign({}, blankC, d, { draftId:d.id, hist:[] }) }), del:() => this.setU(u => Object.assign({}, u, { drafts:u.drafts.filter(x=>x.id!==d.id) })) }))
+    };
+
+    // logbook
+    const sends = U.logs.filter(l => l.type!=='attempt' && byId[l.pid]);
+    const gOf = l => Math.round(l.vote==null ? byId[l.pid].cg : l.vote);
+    const hist = Array(11).fill(0); sends.forEach(l => hist[gOf(l)]++);
+    const mx = Math.max(1, ...hist);
+    const TY = { flash:['FLASH','#f5b400','#1a0d10'], send:['SEND',t.accent,t.accentInk], attempt:['TRIES',t.line,t.ink] };
+    const lg = {
+      stats: [{k:'Sends',v:sends.length},{k:'Flashes',v:sends.filter(l=>l.type==='flash').length},{k:'Hardest',v:sends.length?this.gl(Math.max(...sends.map(gOf))):'–'},{k:'Sessions',v:new Set(U.logs.map(l=>new Date(l.ts).toDateString())).size}],
+      bars: hist.map((n,g) => ({ n: n||'', h: Math.round(n/mx*90)+'px', lbl:this.gl(g) })),
+      hasProj: U.projects.length>0,
+      proj: U.projects.map(id=>byId[id]).filter(Boolean).map(p => ({ name:p.name, grade:this.gl(p.cg), tries: p.mine.reduce((a,l)=>a+l.attempts,0)+' tries logged', open:() => this.open(p.id) })),
+      recent: U.logs.filter(l=>byId[l.pid]).slice(0,14).map(l => { const p = byId[l.pid], ty = TY[l.type]; return { name:p.name, grade:this.gl(l.vote==null?p.cg:l.vote), sub:this.dlabel(Math.floor((Date.now()-l.ts)/864e5))+' · '+(l.type==='flash'?'1 try':l.attempts+' tries')+(l.stars?' · '+'★'.repeat(l.stars):''), type:ty[0], bg:ty[1], fg:ty[2], open:() => this.open(p.id) }; })
+    };
+
+    // me
+    const SW = [['maroon','Maroon','#8a1538'],['army','Army green','#4b5320'],['olive','Olive brown','#6b5a36'],['stone','Stone gray','#8c8a85'],['black','Black','#1a0d10']];
+    const me = {
+      swatches: SW.map(([k,n,hex]) => ({ name:n, hex, tap:() => this.setP('accent',k), ring: P.accent===k ? `0 0 0 3px ${t.bg}, 0 0 0 5px ${t.ink}` : `0 0 0 1px ${t.line}` })),
+      mode: [['light','Light'],['dark','Dark']].map(([k,l]) => chip(l, P.mode===k, () => this.setP('mode',k))),
+      grades: [['V','V-scale'],['F','Font']].map(([k,l]) => chip(l, P.grades===k, () => this.setP('grades',k))),
+      cb: sw(P.cb, () => this.setP('cb',!P.cb)), conn: sw(P.connected, () => this.setP('connected',!P.connected)),
+      bright: P.bright, setBright: e => this.setP('bright', +e.target.value),
+      angles: [20,25,30,35,40].map(a => chip(a+'°', P.angle===a, () => this.setP('angle',a)))
+    };
+
+    // setup / spec
+    const selTap = i => this.setState(s => ({ sel: s.sel===i ? null : i }));
+    if (S.setup) pb = this.board(336, { sel:S.sel, fam:S.fam, tap:selTap });
+    const sb = this.board(Math.min(440, 440), { sel:S.sel, fam:S.fam, tap:selTap });
+    const famChips = [['all','All',t.ink]].concat(Object.entries(D.FAM).map(([k,v]) => [k, v.name+' · '+v.fn, v.hex])).map(([k,l,hex]) => { const on = S.fam===k; return { label:l, hex, n: k==='all' ? 180 : D.famCount[k], tap:() => this.setState({ fam:k }), bg:on?t.accent:t.surface, fg:on?t.accentInk:t.ink, bd:on?t.accent:t.line, sbg:on?'#8a1538':'#fffaf2', sfg:on?'#f4ecde':'#1a0d10', sbd:on?'#8a1538':'#e3d6c2' }; });
+    const s = S.sel!=null ? D.SLOTS[S.sel] : null;
+    const DIRTXT = { N:'upright', S:'undercling', E:'sidepull', W:'sidepull', NE:'angled 45°', NW:'angled 45°' };
+    const why = s => { const z = s.r<=1 ? 'Kicker foot: big, positive feet low on the wall, where every problem starts.' : s.fn==='Foot' ? 'Intermediate foot, so problems can step up before the first big move.' : s.r<=4 ? 'Start band: only sturdy holds here, because feet and start moves hit this area hardest.' : s.r>=12 ? 'Finish band: mostly positive jugs, rails and slopers, so problems can top out cleanly.' : 'Main field: its neighbours are different families, so every move offers a choice of grip.';
+      const o = s.dir==='S' ? ' Set as an undercling for body-tension moves.' : (s.dir==='E'||s.dir==='W') ? ' Set as a sidepull, facing the centre line.' : (s.dir==='NE'||s.dir==='NW') ? ' Angled 45° for gastons and cross-throughs.' : ''; return z+o; };
+    const hsv = s ? { has:true, pos:s.pos, title:s.id+' · '+D.FAM[s.f].name+' '+s.fn.toLowerCase(),
+      kv:[{k:'Rated',v:'V'+s.g+' hold (easiest problem it sets at)'},{k:'Faces',v:s.dir+' · '+s.deg+'° · '+(DIRTXT[s.dir]||'')},{k:'Mirror',v:s.mpos+' · twin '+s.twin},{k:'Zone',v:s.r<=1?'Kicker feet':s.fn==='Foot'?'Intermediate feet':s.r<=4?'Start band':s.r>=12?'Finish band':'Main field'},{k:'Mount',v:'M10 bolt + anti-spin screw · 4 Nm'}], why:why(s) } : { has:false, kv:[] };
+    const oc = D.oc, nh = 142;
+    const principles = [
+      { n:'01', h:'Mirror-symmetric.', b:'Columns A–F mirror L–G. Every hold has a same-family, same-grade twin in the mirror position, so every problem can be flipped in one tap to train both sides. For exact mirrors, print each twin as the flipped STL.' },
+      { n:'02', h:'Zoned by height.', b:'Rows 1–2: 24 kicker feet, plus 14 intermediate feet in rows 3–6. Rows 3–5 are the start band, rows 6–12 the main field, and rows 13–15 a positive finish band.' },
+      { n:'03', h:'Easy and hard everywhere.', b:'Every hand position has a V0–V1 hold and a V3–V4 hold within two grid spaces, so a V1 and a V8 can both go anywhere on the board.' },
+      { n:'04', h:'No clumps.', b:'Positions were optimised so neighbouring holds are different families. Every family is spread evenly across the height bands.' },
+      { n:'05', h:'Varied grip directions.', b:oc.up+' upright, '+(oc.angled||0)+' angled, '+(oc.side||0)+' sidepulls and '+(oc.under||0)+' underclings out of '+nh+' hand holds, using MoonBoard-style compass orientation.' },
+      { n:'06', h:'Built to last.', b:'Thin V4 crimps and small pockets stay out of rows 3–4, where feet and start moves wear holds fastest. The low rows carry the chunkiest holds. ASA prints at 4 Nm with an anti-spin screw.' }
+    ];
+
+    const tabKeys = ['climbs','lists','create','log','me'];
+    const tabs = Object.fromEntries(tabKeys.map(k => [k, { c: S.tab===k ? t.accent : t.muted, tap:() => this.setState({ tab:k, detail:null, setup:false, sheet:null, listOpen: k==='lists' ? S.listOpen : null }) }]));
+    const conn = P.connected;
+
+    return {
+      t, tabs, cols:'ABCDEFGHIJKL'.split(''), rowsDesc:Array.from({length:15},(_,i)=>15-i), pb, sb,
+      isClimbs:S.tab==='climbs', isLists:S.tab==='lists', isCreate:S.tab==='create', isLog:S.tab==='log', isMe:S.tab==='me',
+      connC: conn ? '#2fbf5b' : '#b3a196', connLbl: conn ? 'ZB-1 · '+P.angle+'°' : 'Offline', toggleConn:() => { this.setP('connected',!conn); this.toast(conn ? 'Board disconnected' : 'Connected to ZB-1 over Bluetooth'); },
+      q:S.q, setQ:e => this.setState({ q:e.target.value }),
+      openFilter:() => this.setState({ sheet:'filter' }), hasActiveF:activeF>0, activeF, resetF,
+      sortChips:[['popular','Popular'],['quality','Quality'],['newest','Newest'],['grade','Grade']].map(([k,l]) => chip(l, S.sort===k, () => this.setState({ sort:k }))),
+      resultLbl: lib.length+' problems', filterSummary: this.gl(f.gmin)+'–'+this.gl(f.gmax)+' · '+(f.angle==='any'?'all angles':f.angle+'°'),
+      lib: lib.map(p => row(p)), noResults: !lib.length, fs,
+      showDetail:!!dpP, dp, closeDetail:() => this.setState({ detail:null, lit:'off' }),
+      openLog:() => this.setState({ sheet:'log', lf:{ type:(S.att[S.detail]||0)>1?'send':'flash', attempts:Math.max(1,S.att[S.detail]||1), vote:null, stars:0, comment:'' } }),
+      openAddList:() => this.setState({ sheet:'add' }),
+      commentDraft:S.commentDraft, setComment:e => this.setState({ commentDraft:e.target.value }),
+      postComment:() => { const txt = S.commentDraft.trim(); if (!txt || !dpP) return; this.up(s => ({ commentDraft:'', user:Object.assign({}, s.user, { comments:Object.assign({}, s.user.comments, { [dpP.id]:(s.user.comments[dpP.id]||[]).concat({ u:'@zk_climber', text:txt, days:0 }) }) }) })); },
+      betaDraft:S.betaDraft, setBeta:e => this.setState({ betaDraft:e.target.value }),
+      postBeta:() => { const txt = S.betaDraft.trim(); if (!txt || !dpP) return; this.up(s => ({ betaDraft:'', user:Object.assign({}, s.user, { beta:Object.assign({}, s.user.beta, { [dpP.id]:(s.user.beta[dpP.id]||[]).concat(txt) }) }) })); this.toast('Beta video added'); },
+      sheetOn:!!S.sheet, sheetFilter:S.sheet==='filter', sheetLog:S.sheet==='log', sheetAdd:S.sheet==='add', closeSheet:() => this.setState({ sheet:null }), ls, al,
+      lists:listItems, noListOpen:!L, listOpen:!!L, lo, closeList:() => this.setState({ listOpen:null }), newList:S.newList, setNewList:e => this.setState({ newList:e.target.value }), createList:() => createList(null),
+      cr, lg, me,
+      showSetup:S.setup, openSetup:() => this.setState({ setup:true }), closeSetup:() => this.setState({ setup:false }),
+      famChips, hs:hsv, principles,
+      hasToast:!!S.toast, toast:S.toast,
+      showSpec: this.props.showSpec ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

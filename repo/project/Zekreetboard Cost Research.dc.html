@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f4ecde}a{color:#8a1538;text-underline-offset:3px}a:hover{color:#1a0d10}</style>
+</helmet>
+<div style="min-height:100vh;background:#f4ecde;color:#1a0d10;font-family:'Barlow',sans-serif;padding:48px 24px 80px">
+<div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+
+<header style="display:flex;flex-direction:column;gap:18px;border-bottom:4px solid #1a0d10;padding-bottom:28px">
+<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8a1538"><span>Zekreetboard · Research brief</span><span>September 2026</span></div>
+<h1 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(44px,7vw,88px);line-height:.9;text-transform:uppercase;text-wrap:balance">What a home spray wall really costs, and where we save</h1>
+<p style="margin:0;font-size:20px;line-height:1.5;max-width:780px;color:#3d302c;text-wrap:pretty">Published build logs, retailer prices and board-maker price lists, compared with our own bill of materials. All prices converted at the fixed 3.64 QAR per US dollar.</p>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;border-top:3px solid #8a1538;padding-top:16px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:.9;color:#8a1538">~6,700</div><div style="font-size:17px;line-height:1.45">QAR for our full kit: wall, 180 printed holds, LEDs and controller, crash pad. Our estimate from your supplier prices.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:3px solid #8a1538;padding-top:16px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:.9;color:#8a1538">10–14k</div><div style="font-size:17px;line-height:1.45">QAR to build the same thing DIY with retail holds and an off-the-shelf LED system. Our calculation from sourced prices below.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:3px solid #8a1538;padding-top:16px"><div style="font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:.9;color:#8a1538">24,020</div><div style="font-size:17px;line-height:1.45">QAR for a Kilter Home Wall Full Ride (holds and lights only, no wall), before shipping to Qatar.</div></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px;background:#1a0d10;color:#f4ecde;padding:32px;border-radius:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#e8d5b0">Headline</div>
+<p style="margin:0;font-size:22px;line-height:1.5;text-wrap:pretty">The wall and the crash pad cost about the same whether you buy or build. The money is in the <strong style="color:#e8d5b0">holds</strong> and the <strong style="color:#e8d5b0">lights</strong>, the two parts we make ourselves. Printing 180 holds from about 20 kg of ASA costs roughly a third of buying retail holds. An ESP32 and pixel strings cost about a quarter of a branded LED kit.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:.95;text-transform:uppercase">1 · What climbers pay to build one</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:820px;color:#3d302c">Climbing magazine puts the average garage wall at <a href="https://www.aol.com/news/home-wall-primer-part-1-061529733.html" target="_blank">$1,500–5,000</a> (5,460–18,200 QAR), without lights. The author's own build came to about $2,000, with $1,000 of that on holds. Prices are from 2017.</p>
+<div style="display:flex;flex-direction:column;border-top:2px solid #1a0d10">
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:12px 0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b5a52;border-bottom:1px solid #d8c8b4"><span>Item</span><span>Published price</span><span>Source</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>14 sheets ¾" plywood, 1,250 T-nuts, framing lumber</span><span>$756 · 2,750 QAR</span><a href="https://www.climbing.com/skills/home-wall-primer-part-1planning-and-construction/" target="_blank">Climbing, 2017 prices</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>Average price per retail hold</span><span>$5–10 · 18–36 QAR</span><a href="https://www.megalithclimbing.com/blogs/news/build-vs-buy" target="_blank">Megalith Climbing</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>Beginner hold set, 30–50 holds</span><span>$100–150</span><a href="https://ledgeclimbing.com/blogs/new-stuff/how-much-does-it-really-cost-to-build-a-home-climbing-wall" target="_blank">Ledge Climbing, 2024</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>Crash pad</span><span>$100–300 · 364–1,092 QAR</span><a href="https://ledgeclimbing.com/blogs/new-stuff/how-much-does-it-really-cost-to-build-a-home-climbing-wall" target="_blank">Ledge Climbing, 2024</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>MoonBoard LED system (controller + LEDs)</span><span>$1,020 · 3,713 QAR</span><a href="https://us.moonclimbing.com/collections/moonboards" target="_blank">Moon Climbing USA</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>MoonBoard 2024 hold set bundle</span><span>$3,370 · 12,267 QAR</span><a href="https://us.moonclimbing.com/collections/moonboards" target="_blank">Moon Climbing USA</a></div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-bottom:1px solid #d8c8b4;font-size:17px"><span>Professionally installed basic 8 ft wall, 15 holds</span><span>$4,500–6,500</span><a href="https://latestcost.com/climbing-wall-construction-costs-price-estimates/" target="_blank">LatestCost, 2026</a></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:.95;text-transform:uppercase">2 · The fuss</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:820px;color:#3d302c">The same complaints come up in build guides again and again.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">Holds cost more than the wall</div><div style="font-size:16px;line-height:1.5;color:#3d302c">Climbing writes that <a href="https://www.climbing.com/skills/home-wall-primer-choosing-holds/" target="_blank">"the average climber has no clue how expensive holds are"</a>, and cites a single $190 feature hold.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">Hidden hardware costs</div><div style="font-size:16px;line-height:1.5;color:#3d302c">One review found a $320 hold set <a href="https://rockclimbingrealms.com/best-climbing-holds-for-home-wall/" target="_blank">becomes $370–420</a> once you add the bolts and T-nuts sold separately.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">Spinning holds and T-nuts</div><div style="font-size:16px;line-height:1.5;color:#3d302c">REI warns that holds <a href="https://www.rei.com/learn/expert-advice/build-home-climbing-wall.html" target="_blank">"regularly spin or break"</a>. Cheap plywood makes T-nuts spin more often.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">Time and tools</div><div style="font-size:16px;line-height:1.5;color:#3d302c">One family build spent most of a weekend <a href="https://growingslower.com/build-a-home-climbing-wall/" target="_blank">drilling 300 T-nut holes</a>. Tools add $50–150 if you don't own them.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">DIY lights are unsupported</div><div style="font-size:16px;line-height:1.5;color:#3d302c">An open-source ESP32 MoonBoard LED project <a href="https://github.com/labs-tibox/moonboard-esp32-ledble" target="_blank">warns it "might break at any time"</a> and tells buyers who want reliability to buy Moon's kit.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:22px;background:#ebdfcc;border-radius:12px"><div style="font-size:20px;font-weight:600">Everything is imported</div><div style="font-size:16px;line-height:1.5;color:#3d302c">MoonBoard kits <a href="https://us.moonclimbing.com/products/mini-moonboard-2025-diy-kit" target="_blank">ship from the USA</a> and you still build the frame yourself. Qatar has no local supplier.</div></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:.95;text-transform:uppercase">3 · Our bill of materials vs buying retail</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:820px;color:#3d302c">One complete board with 180 holds. Our column uses your non-bulk prices. The retail column prices the same parts bought ready-made.</p>
+<div style="display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px"><span style="font-weight:600">Holds · 20 kg ASA at 115 QAR/kg</span><span style="font-family:'JetBrains Mono',monospace;font-size:15px">2,300 vs 3,280–6,550</span></div><div style="display:flex;flex-direction:column;gap:5px"><div style="height:16px;width:17%;background:#8a1538;border-radius:3px"></div><div style="height:16px;width:48%;background:#d8c8b4;border-radius:3px"></div></div><div style="font-size:15px;color:#6b5a52">Retail: 180 holds at $5–10 each.</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px"><span style="font-weight:600">LEDs + ESP32 controller</span><span style="font-family:'JetBrains Mono',monospace;font-size:15px">~900 vs 3,713</span></div><div style="display:flex;flex-direction:column;gap:5px"><div style="height:16px;width:7%;background:#8a1538;border-radius:3px"></div><div style="height:16px;width:27%;background:#d8c8b4;border-radius:3px"></div></div><div style="font-size:15px;color:#6b5a52">Ours: four 50-pixel WS2811 strings (<a href="https://www.ebay.de/itm/362503568210" target="_blank">$23</a>–<a href="https://www.lightingnext.com/ws2811-ws2818-diffused-thin-digital-rgb-led-pixels.html" target="_blank">$59</a> each), plus an ESP32, power supply and wiring (our estimate). Retail: MoonBoard LED system.</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px"><span style="font-weight:600">Plywood wall, connectors, adjustable angle</span><span style="font-family:'JetBrains Mono',monospace;font-size:15px">2,500 vs ~2,750</span></div><div style="display:flex;flex-direction:column;gap:5px"><div style="height:16px;width:18%;background:#8a1538;border-radius:3px"></div><div style="height:16px;width:20%;background:#d8c8b4;border-radius:3px"></div></div><div style="font-size:15px;color:#6b5a52">Retail: Climbing magazine's plywood, T-nut and lumber list (2017 US prices).</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px"><span style="font-weight:600">Crash pad</span><span style="font-family:'JetBrains Mono',monospace;font-size:15px">1,000 vs 364–1,092</span></div><div style="display:flex;flex-direction:column;gap:5px"><div style="height:16px;width:7%;background:#8a1538;border-radius:3px"></div><div style="height:16px;width:8%;background:#d8c8b4;border-radius:3px"></div></div><div style="font-size:15px;color:#6b5a52">Same either way. This drops with bulk orders.</div></div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:3px solid #1a0d10;font-size:22px"><span style="font-weight:600">Total</span><span style="font-family:'JetBrains Mono',monospace;font-size:18px"><span style="color:#8a1538;font-weight:600">~6,700</span> vs 10,100–14,100 QAR</span></div>
+<div style="display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:#6b5a52"><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:#8a1538;border-radius:3px"></span>Zekreetboard</span><span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:#d8c8b4;border-radius:3px"></span>DIY with retail parts</span></div>
+</div>
+<p style="margin:0;font-size:17px;line-height:1.6;max-width:820px;color:#3d302c">Against the 8,000 QAR per board in the pitch, this leaves about 1,300 QAR for bolts, printer wear, electricity, labour and delivery. Bulk filament and pads would lower it further.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:22px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:.95;text-transform:uppercase">4 · Why printing in ASA fits Qatar</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;font-size:17px;line-height:1.6;color:#3d302c">
+<p style="margin:0">A comparison of Bambu Lab data sheets found <a href="https://www.upsideparts.com/post/compare-asa-vs-petg-for-your-3d-printing-project" target="_blank">ASA has higher stiffness and heat stability than PETG</a> and holds up better in sunlight. That matters in a hot garage or an outdoor gym.</p>
+<p style="margin:0">Printing needs no moulds and no minimum order. A new hold design can go from file to wall in a day, and replacing a broken hold costs a few riyals of plastic.</p>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:18px;padding:28px;border:2px solid #8a1538;border-radius:14px">
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:36px;line-height:.95;text-transform:uppercase;color:#8a1538">What to watch</h2>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.55">
+<div><strong>Printed holds already exist.</strong> <a href="https://openholds.com/pages/print-guide" target="_blank">Open Holds</a> sells printable hold files and recommends PETG-CF. It proves demand, but printing holds alone isn't a unique idea. Our edge is the complete, standard, locally installed system with its app.</div>
+<div><strong>Very cheap holds exist.</strong> Budget packs sell for <a href="https://rockclimbingrealms.com/best-climbing-holds-for-home-wall/" target="_blank">about $1.40 per hold</a>, less than our filament cost. The same review calls them fine for getting started but not built for training.</div>
+<div><strong>Strength must be proven.</strong> Every design needs documented load tests before gym sales.</div>
+<div><strong>Some prices are dated.</strong> The magazine's build costs are 2017 US prices. The LED controller, power supply and wiring figure is our estimate, not a quote.</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px;border-top:2px solid #1a0d10;padding-top:24px">
+<h2 style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8a1538">Sources</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 32px;font-size:15px;line-height:1.45">
+<a href="https://www.climbing.com/skills/home-wall-primer-part-1planning-and-construction/" target="_blank">Climbing · Home Wall Primer Part 1 (2017 prices)</a>
+<a href="https://www.climbing.com/skills/home-wall-primer-choosing-holds/" target="_blank">Climbing · Home Wall Primer Part 2, holds</a>
+<a href="https://www.megalithclimbing.com/blogs/news/build-vs-buy" target="_blank">Megalith Climbing · Build vs Buy</a>
+<a href="https://ledgeclimbing.com/blogs/new-stuff/how-much-does-it-really-cost-to-build-a-home-climbing-wall" target="_blank">Ledge Climbing · Home wall cost, 2024</a>
+<a href="https://rockclimbingrealms.com/best-climbing-holds-for-home-wall/" target="_blank">Rock Climbing Realms · Holds buyer traps, 2026</a>
+<a href="https://www.rei.com/learn/expert-advice/build-home-climbing-wall.html" target="_blank">REI · Build a home climbing wall</a>
+<a href="https://growingslower.com/build-a-home-climbing-wall/" target="_blank">Growing Slower · DIY wall build log</a>
+<a href="https://latestcost.com/climbing-wall-construction-costs-price-estimates/" target="_blank">LatestCost · Installed wall prices, 2026</a>
+<a href="https://us.moonclimbing.com/collections/moonboards" target="_blank">Moon Climbing USA · MoonBoard prices</a>
+<a href="https://www.climbing.com/gear/first-look-kilter-home-wall/" target="_blank">Climbing · Kilter Home Wall ($6,600)</a>
+<a href="https://github.com/labs-tibox/moonboard-esp32-ledble" target="_blank">GitHub · ESP32 MoonBoard LED project</a>
+<a href="https://www.lightingnext.com/ws2811-ws2818-diffused-thin-digital-rgb-led-pixels.html" target="_blank">LightingNext · WS2811 50-pixel string</a>
+<a href="https://www.upsideparts.com/post/compare-asa-vs-petg-for-your-3d-printing-project" target="_blank">Upside Parts · ASA vs PETG</a>
+<a href="https://openholds.com/pages/print-guide" target="_blank">Open Holds · Print guide</a>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+ "tris": 37032,
+ "verts": 18512,
+ "volume": 75563.9192048387,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -4,
+ "genus": 3,
+ "min_area": 3.863847583237588e-05,
+ "bbox_min": [
+  -54.34318542480469,
+  -29.87311553955078,
+  0.0
+ ],
+ "bbox_max": [
+  54.38426208496094,
+  29.85285186767578,
+  22.046192169189453
+ ],
+ "watertight": true,
+ "raw_tris": 218886,
+ "band": 0.768,
+ "secs": 20.0,
+ "genus_m3": 3,
+ "status": "Error.NoError",
+ "expected_genus": 3,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -4,
+ "file_mb": 1.85,
+ "hardware": [
+  {
+   "t": "screw",
+   "x": -45.34292977031544,
+   "y": -0.9958808988589283,
+   "h": 21.58490566037736
+  },
+  {
+   "t": "screw",
+   "x": 45.34292977031545,
+   "y": 0.9958808988589247,
+   "h": 21.257861635220124
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -18.921737078319605,
+   "h": 15.861635220125786
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 7,
+ "lip_r": 3.0,
+ "converted": false,
+ "stl": "H132_FossilEdge_V3.stl",
+ "ok": true
+}

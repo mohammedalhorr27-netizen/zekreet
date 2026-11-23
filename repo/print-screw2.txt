@@ -1,0 +1,11 @@
+H024 Flake Jug                edge    facets tris=  7224 vol= 507.6cm3 genus=2/2 OK 34.7s
+H110 Micro Incut Crimp        edge    block  tris= 17796 vol=  49.1cm3 genus=3/3 OK 4.6s
+H120 Rounded Micro Crimp      edge    flow   tris= 28792 vol=  45.5cm3 genus=3/3 OK 11.6s
+H127 Crystal Cluster Crimp    edge    facets tris= 25128 vol=  76.5cm3 genus=3/3 OK 9.7s
+H136 Flowing Edge             edge    flow   tris= 35766 vol=  57.7cm3 genus=3/3 OK 17.0s
+H145 Razor Incut              edge    block  tris= 14264 vol=  29.5cm3 genus=2/2 OK 3.4s
+H154 Sharp Crimp              edge    stone  tris= 27616 vol=  51.0cm3 genus=3/3 OK 13.6s
+H159 Sliver Edge              edge    flow   tris= 20246 vol=  19.8cm3 genus=3/3 OK 2.6s
+H164 Angled Razor             edge    block  tris= 17030 vol=  39.2cm3 genus=3/3 OK 3.5s
+H171 Slipping Edge            edge    dual   tris= 37848 vol=  45.4cm3 genus=3/3 OK 4.7s
+H175 Screw-On Rail            edge    block  tris= 14036 vol= 141.0cm3 genus=3/3 OK 12.5s

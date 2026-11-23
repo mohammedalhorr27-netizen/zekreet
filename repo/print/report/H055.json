@@ -1,0 +1,56 @@
+{
+ "tris": 16300,
+ "verts": 8148,
+ "volume": 270061.91637049144,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.3969910085680319e-05,
+ "bbox_min": [
+  -64.83787536621094,
+  -39.90763854980469,
+  0.0
+ ],
+ "bbox_max": [
+  64.85493469238281,
+  33.283634185791016,
+  39.99013900756836
+ ],
+ "watertight": true,
+ "raw_tris": 428472,
+ "band": 0.75,
+ "secs": 24.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.82,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.269022717082407e-09,
+   "y": -1.274375449611398e-08,
+   "zs": 20.0,
+   "h": 35.5377358490566,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -34.654989678234074,
+   "y": -19.995734893581066,
+   "h": 32.10062893081761
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H055_BlockEdge_V1.stl",
+ "ok": true
+}

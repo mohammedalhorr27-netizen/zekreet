@@ -1,0 +1,56 @@
+{
+ "tris": 18818,
+ "verts": 9407,
+ "volume": 242050.60021982997,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0075981761103735e-05,
+ "bbox_min": [
+  -52.08564758300781,
+  -52.17789840698242,
+  0.0
+ ],
+ "bbox_max": [
+  52.11524963378906,
+  52.10797882080078,
+  64.9913330078125
+ ],
+ "watertight": true,
+ "raw_tris": 473956,
+ "band": 0.452,
+ "secs": 21.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.94,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 61.38679245283019,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -40.01537638259015,
+   "h": 31.67924528301887
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H045_CrystalPinch_V1.stl",
+ "ok": true
+}

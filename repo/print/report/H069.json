@@ -1,0 +1,56 @@
+{
+ "tris": 19856,
+ "verts": 9926,
+ "volume": 286409.0304945629,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.521443380302797e-05,
+ "bbox_min": [
+  -74.8153305053711,
+  -34.892250061035156,
+  0.0
+ ],
+ "bbox_max": [
+  74.83898162841797,
+  34.84379577636719,
+  44.980716705322266
+ ],
+ "watertight": true,
+ "raw_tris": 515898,
+ "band": 0.767,
+ "secs": 19.8,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.99,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 8.387317507185799e-09,
+   "y": -1.1150802947668126e-08,
+   "zs": 20.0,
+   "h": 40.02201257861635,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.98492088960817,
+   "y": -1.1664534218595293,
+   "h": 43.14465408805031
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H069_SlottedEdge_V1.stl",
+ "ok": true
+}

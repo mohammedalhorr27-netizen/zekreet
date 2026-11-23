@@ -1,0 +1,56 @@
+{
+ "tris": 69122,
+ "verts": 34559,
+ "volume": 963658.3709914231,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.9945348129437125e-05,
+ "bbox_min": [
+  -82.15878295898438,
+  -77.1727066040039,
+  0.0
+ ],
+ "bbox_max": [
+  79.68719482421875,
+  66.79114532470703,
+  75.82858276367188
+ ],
+ "watertight": true,
+ "raw_tris": 1048852,
+ "band": 0.504,
+ "secs": 171.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.46,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -1.245302034456003,
+   "y": -0.3693705521630335,
+   "zs": 20.0,
+   "h": 71.05974842767296,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 20.37022621771888,
+   "y": -34.00458750865843,
+   "h": 63.59748427672956
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H005_OrganicJug_V0.stl",
+ "ok": true
+}

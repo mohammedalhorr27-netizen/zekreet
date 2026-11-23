@@ -1,0 +1,56 @@
+{
+ "tris": 17836,
+ "verts": 8916,
+ "volume": 309079.64201316534,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 6.238267504213323e-05,
+ "bbox_min": [
+  -94.79843139648438,
+  -29.893842697143555,
+  0.0
+ ],
+ "bbox_max": [
+  94.83558654785156,
+  29.844165802001953,
+  44.97034454345703
+ ],
+ "watertight": true,
+ "raw_tris": 579484,
+ "band": 0.781,
+ "secs": 32.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.89,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 1.0623935509102012e-08,
+   "y": -2.9995638041893002,
+   "zs": 20.0,
+   "h": 39.40566037735849,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 37.98232895570237,
+   "y": -15.997673580925717,
+   "h": 36.672955974842765
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H048_SkylineRail_V1.stl",
+ "ok": true
+}

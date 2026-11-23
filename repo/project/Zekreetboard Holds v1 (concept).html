@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZEKREETBOARD — Set 01 West Coast</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  three-d-stage:not(:defined){visibility:hidden}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#161514;color:#ece6d9;font-family:Archivo,"Helvetica Neue",Helvetica,sans-serif}
+  a{color:#ff6a2e}a:hover{color:#ece6d9}
+  .app{display:flex;flex-wrap:wrap;height:100vh}
+  .panel{width:min(380px,100%);height:100vh;display:flex;flex-direction:column;background:#161514;overflow:auto}
+  .stagewrap{flex:1 1 320px;min-width:0;height:100vh;position:relative}
+  three-d-stage{display:block;width:100%;height:100%}
+  header{padding:22px 22px 16px;border-bottom:2px solid #2c2a27}
+  .mark{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:46px;line-height:.86;letter-spacing:.01em;text-transform:uppercase;margin:0}
+  .mark span{color:#ff5a1f}
+  .tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #3a3733;padding:3px 7px;color:#cfc8ba}
+  .tag.hot{background:#ff5a1f;border-color:#ff5a1f;color:#161514;font-weight:600}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .filters{padding:12px 22px 4px;display:flex;flex-direction:column;gap:8px}
+  .lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;color:#8d877c;text-transform:uppercase}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid #3a3733;background:transparent;padding:5px 9px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.04em;cursor:pointer;color:#ece6d9;text-transform:uppercase}
+  .chip:hover{border-color:#ece6d9}
+  .chip[aria-pressed="true"]{background:#ece6d9;color:#161514;border-color:#ece6d9}
+  .sw{width:10px;height:10px;flex:none;border:1px solid #0006}
+  .card{margin:12px 22px;padding:14px 16px;background:#211f1d;font-size:12px;border-left:0}
+  .card h2{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+  .card .blurb{margin-top:6px;color:#bdb6a8;line-height:1.4;text-wrap:pretty}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:11px}
+  .kv span:nth-child(odd){color:#8d877c;text-transform:uppercase;letter-spacing:.05em}
+  .grade{display:inline-block;font:700 11px/1 "JetBrains Mono",monospace;padding:3px 5px;background:#ff5a1f;color:#161514}
+  .btn{margin-top:14px;width:100%;padding:9px;border:1px solid #ece6d9;background:transparent;color:#ece6d9;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .btn:hover{background:#ece6d9;color:#161514}
+  .list{flex:1 0 260px;min-height:260px;overflow:auto;border-top:2px solid #2c2a27}
+  .row{display:grid;grid-template-columns:10px 58px 1fr auto auto;gap:10px;align-items:center;padding:8px 22px;font-size:12px;cursor:pointer;border-bottom:1px solid #24221f}
+  .row:hover{background:#211f1d}
+  .row.sel{background:#2c2a27}
+  .row .fam{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+  .muted{color:#8d877c}
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:#6b655b;pointer-events:none;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header>
+      <h1 class="mark">Zekreet<br>board<span>.</span></h1>
+      <div class="tagline">
+        <span class="tag hot">Set 01 / West Coast</span>
+        <span class="tag"><span id="count">180</span> holds</span>
+        <span class="tag">V0–V4</span>
+        <span class="tag">M10 bolt-on</span>
+      </div>
+    </header>
+    <div class="filters">
+      <div class="lbl">Grade</div><div class="chips" id="gchips"></div>
+      <div class="lbl">Family</div><div class="chips" id="fchips"></div>
+    </div>
+    <div class="card" id="detail"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="stagewrap">
+    <three-d-stage name="zekreetboard_set01" background="#e4dccb"></three-d-stage>
+    <div class="loading" id="loading">Cutting 180 holds…</div>
+  </div>
+</div>
+<script src="three-d-stage.js"></script>
+<script type="module">
+const stage = document.querySelector('three-d-stage');
+const { THREE } = await stage.ready;
+
+// ---- Mounting standard (mm) ----
+const RB = 5.25, RC = 9.5, PLY = 18;
+const BOLTS = [25,30,35,40,45,50,55,60,65,70,80];
+const GRADES = ['V0','V1','V2','V3','V4'];
+
+const FAM = {
+  MSH:{ name:'Mushroom',   hex:'#e9e3d5', rough:.92, metal:0,   blurb:'Chalk caps undercut by the west-coast wind. Incut rim all the way round, layered like the Zekreet limestone.' },
+  STR:{ name:'Strata',     hex:'#7e1732', rough:.85, metal:0,   blurb:'Stacked limestone ledges. Every riser faces up the wall — every riser is an edge.' },
+  SRA:{ name:'Plate',      hex:'#96461f', rough:.7,  metal:.15, blurb:'Leaning weathering-steel slabs from the Brouq corridor. Flat faces, hard arrises, pinch both sides.' },
+  BRC:{ name:'Barchan',    hex:'#d8a355', rough:.88, metal:0,   blurb:'Crescent dunes: long windward back, rounded crest, horns pointing down the wall.' },
+  RSE:{ name:'Desert Rose',hex:'#c47d61', rough:.9,  metal:0,   blurb:'Gypsum rosettes off the sabkha. Petals are pinches; the gaps between them are pockets.' },
+  FRT:{ name:'Film City',  hex:'#1f6d71', rough:.8,  metal:0,   blurb:'Battlements from the ghost-town set. Merlons and crenels read as a row of edges.' },
+  CAP:{ name:'Cap',        hex:'#ff5a1f', rough:.6,  metal:0,   blurb:'Spray-can actuator caps, blown up to foothold size. Dish on top, nozzle slot facing up.' },
+  KRB:{ name:'Kerb',       hex:'#262523', rough:.95, metal:0,   blurb:'Low-poly asphalt chips. Faceted feet with crisp edges.' },
+};
+const MATS = {};
+for (const [k,f] of Object.entries(FAM)){ const m = new THREE.MeshStandardMaterial({ color:f.hex, roughness:f.rough, metalness:f.metal }); m.name = `zk_${f.name.toLowerCase().replace(/\s+/g,'_')}`; MATS[k] = m; }
+
+const PLAN = [
+  { MSH:14, FRT:6, CAP:8, KRB:8 },
+  { MSH:8, STR:8, SRA:6, RSE:4, CAP:4, KRB:6 },
+  { MSH:4, STR:6, SRA:6, RSE:6, BRC:6, FRT:4, KRB:4 },
+  { STR:8, SRA:6, RSE:6, BRC:8, FRT:4, KRB:4 },
+  { STR:10, SRA:6, RSE:6, BRC:8, KRB:6 },
+];
+
+function rngFrom(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const sstep = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+const up = (th,p=1) => Math.max(0, Math.sin(th))**p;
+const blade = (th,k,phi,p) => Math.abs(Math.cos(k*(th-phi)/2))**p;
+const softFloor = (h, step) => { const q = h/step, k = Math.floor(q); return step*(k + sstep(0.78,1,q-k)); };
+
+function rayPoly(poly, th){
+  const dx = Math.cos(th), dz = Math.sin(th); let best = 1e9;
+  for (let i=0;i<poly.length;i++){
+    const [ax,az] = poly[i], [bx,bz] = poly[(i+1)%poly.length], ex = bx-ax, ez = bz-az;
+    const den = dx*ez - dz*ex; if (Math.abs(den) < 1e-9) continue;
+    const r = (ax*ez - az*ex)/den, u = (ax*dz - az*dx)/den;
+    if (r > 0 && u >= -1e-6 && u <= 1+1e-6) best = Math.min(best, r);
+  }
+  return best;
+}
+function footE(P, th){
+  const c = Math.cos(th), s = Math.sin(th);
+  const f = r => Math.abs(r*c/P.ax)**P.n + Math.abs((r*s-P.cz)/P.az)**P.n - 1;
+  let lo = 0, hi = 300;
+  for (let i=0;i<30;i++){ const m=(lo+hi)/2; if (f(m)>0) hi=m; else lo=m; }
+  let k = 1; for (const h of P.harm||[]) k += h.a*Math.cos(h.k*th+h.f);
+  if (P.bite) k *= 1 - P.bite.b*Math.exp(-((((th - P.bite.at + Math.PI*3) % (Math.PI*2) - Math.PI)/P.bite.w)**2));
+  return lo*k;
+}
+const harmonics = (u, amp) => [2,3,4,5].map(k => ({ k, a:(amp/k)*(u()*2-1), f:u()*Math.PI*2 }));
+
+// ---- Families ----
+function params(fam, g, u){
+  const rr = (a,b) => a + (b-a)*u();
+  const P = { fam, rho:3, sharp:false, flat:false, t0:0.75, incut:0, W:th=>up(th,1.5) };
+  if (fam==='MSH'){
+    Object.assign(P,{ ax:rr(48,66)-5*g, n:rr(2,2.4), cz:rr(-3,8), harm:harmonics(u,0.07) });
+    P.az = P.ax*rr(0.72,0.95);
+    const lobes = [2,3,5][Math.floor(u()*3)], la = rr(0.04,0.1), lf = u()*6.28;
+    P.harm.push({ k:lobes, a:la, f:lf });
+    const H = rr(40,47)-3*g, cap = rr(15,19)-2*g, step = rr(4.5,7), lx = rr(-0.12,0.12), lz = rr(-0.1,0.15);
+    P.incut = rr(14,19)-4*g; P.rho = 4; P.t0 = 0.88;
+    P.W = th => 0.45 + 0.55*up(th,1.2);
+    P.E = th => cap*(0.85 + 0.15*up(th));
+    P.top = (x,z,t) => { const d = cap + (H-cap)*Math.max(0,1-t*t)**0.55 + (lx*x + lz*z)*t*(1-t)*2; return cap + softFloor(d-cap, step); };
+    P.grip = cap; P.note = `${Math.round(step)} mm strata`;
+  }
+  if (fam==='STR'){
+    const steps = g<=2 ? 2 + (u()<.3?1:0) : 3 + (u()<.4?1:0);
+    const stepH = [0,12,10,8,6.5][g] + rr(-1,1), Etop = g<=2 ? rr(13,17) : rr(10,13);
+    Object.assign(P,{ ax:rr(44,62)-3*g, az:rr(26,33)-g + steps*1.5, n:rr(2.6,4), cz:rr(0,5), harm:harmonics(u,0.1) });
+    const pitch = 2*P.az/(steps+1.3), wa = rr(1,5), wf = rr(0.04,0.12), wp = u()*6.28, lat = rr(0.2,0.45);
+    P.incut = Math.max(1, 8-1.5*g+rr(-1,1)); P.rho = 2.5; P.t0 = 0.72;
+    P.W = th => up(th,2.5);
+    P.E = th => Etop*up(th,1.2) + 4*(1-up(th,1.2));
+    P.top = (x,z) => { const uu = (P.cz+P.az - z + wa*Math.sin(x*wf+wp))/pitch; const k = Math.floor(uu);
+      const st = uu<=0 ? 0 : k>=steps ? steps : k + sstep(0.8,1,uu-k); return (Etop + stepH*st)*(1 - lat*(x/P.ax)**4); };
+    P.grip = Etop; P.note = `${steps+1} edges × ${Math.round(stepH)} mm`;
+  }
+  if (fam==='SRA'){
+    const hw = rr(14,18) + (4-g)*0.8, hl = rr(36,54), ang = rr(-0.4,0.4), lean = rr(-8,8), s1 = rr(-6,6), s2 = rr(-6,6);
+    const pts = [[-hw,-hl],[hw,-hl+s1],[hw+lean,hl],[-hw+lean,hl+s2]].map(([x,z]) => [x*Math.cos(ang)-z*Math.sin(ang), x*Math.sin(ang)+z*Math.cos(ang)]);
+    const H0 = rr(30,40)-1.5*g, gz = rr(-0.28,0.28), gx = rr(-0.15,0.15);
+    const slot = g>=2 && u()<0.5, sd = rr(8,12), sw = rr(5,7);
+    Object.assign(P,{ poly:pts, sharp:true, flat:true, rho:0.6, t0:1, incut:Math.max(0,6-1.2*g+rr(-1,1)) });
+    P.W = th => Math.abs(Math.cos(th-ang))**4;
+    P.top = (x,z) => { let h = H0 + gz*z + gx*x; if (slot){ const xl = x*Math.cos(ang)+z*Math.sin(ang); h -= sd*(1-sstep(sw*0.5, sw*0.5+1.5, Math.abs(xl))); } return h; };
+    P.grip = H0; P.note = slot ? 'split twin plate' : 'single plate';
+  }
+  if (fam==='BRC'){
+    Object.assign(P,{ ax:rr(55,70)-2*(g-2), az:rr(40,50), n:2, cz:rr(-6,0), harm:harmonics(u,0.05), bite:{ b:rr(0.3,0.48), at:-Math.PI/2 + rr(-0.4,0.4), w:rr(0.4,0.6) } });
+    const H = rr(36,44)-2*(g-2), slip = rr(10,15)+3*(g-2), cc = rr(-0.3,0.3);
+    P.rho = 5; P.t0 = 0.8; P.incut = Math.max(0, 3-(g-2)*1.5);
+    P.E = () => 6;
+    P.top = (x,z) => { const xn = x/P.ax, zc = P.cz + 0.25*P.az - 0.45*P.az*(xn-cc*0.3)**2, lat = 1-0.6*xn*xn, cr = 5+(H-5)*lat, zmin = P.cz-P.az;
+      if (z < zc) return 6 + (cr-6)*sstep(0,1,(z-zmin)/(zc-zmin))**0.45;
+      return 5 + (cr-5)*(1-sstep(0,slip,z-zc)); };
+    P.grip = 4; P.note = `${Math.round(slip)} mm slip face`;
+  }
+  if (fam==='RSE'){
+    const k = [0,4,5,6,7][g] + (u()<.4?1:0), phi = u()*6.28, E = rr(8,12);
+    Object.assign(P,{ ax:rr(36,46)-g, n:2, cz:rr(-3,3), harm:[{k, a:0.13, f:-k*phi}] });
+    P.az = P.ax*rr(0.9,1.08);
+    const H = rr(34,40)-g;
+    P.rho = 3; P.t0 = 0.85; P.incut = rr(5,9)-g;
+    P.W = th => 0.3 + 0.7*blade(th,k,phi,2);
+    P.E = () => E;
+    P.top = (x,z,t,th,r) => { const t1 = E + (H-E)*Math.max(0,1-t**2.2)*(0.08+0.92*blade(th,k,phi,3.5));
+      const t2 = E + (0.72*H-E)*Math.max(0,1-(t/0.85)**2)*(0.05+0.95*blade(th,k,phi+Math.PI/k,4));
+      const p = Math.max(t1,t2); const f = sstep(RC, RC+9, r); return (H-2)*(1-f) + p*f; };
+    P.grip = E; P.note = `${k} petals`;
+  }
+  if (fam==='FRT'){
+    const w2 = rr(48,62)-4*g, w1 = w2*rr(0.6,0.8), h2 = rr(28,33), h1 = rr(18,24), c = rr(3,6);
+    P.poly = [[-w1+c,-h1],[w1-c,-h1],[w1,-h1+c],[w2,h2-c],[w2-c,h2],[-w2+c,h2],[-w2,h2-c],[-w1,-h1+c]];
+    const H = rr(30,36)-g, cren = rr(8,10), pitch = rr(18,24), ph = u()*6.28, lowF = rr(0.5,0.62);
+    Object.assign(P,{ sharp:true, flat:false, rho:1.2, t0:1, incut:Math.max(0,rr(5,9)-g) });
+    P.W = th => up(th,2);
+    P.top = (x,z) => { let h = H*(0.45 + 0.55*sstep(-h1, -h1+16, z));
+      if (z > h2-cren){ const m = sstep(-0.45,0.45, Math.sin(2*Math.PI*x/pitch+ph)); h = Math.min(h, H*(lowF + (1-lowF)*m)); } return h; };
+    P.grip = H*lowF; P.note = `${Math.round(pitch)} mm crenels`;
+  }
+  if (fam==='CAP'){
+    Object.assign(P,{ ax:rr(28,34)-g, n:2, cz:rr(-2,2), harm:harmonics(u,0.03) });
+    P.az = P.ax*rr(0.88,1);
+    const H = rr(20,24), E = H - rr(2,4), rd = rr(6.5,8.5), zc = RC + rd + 1.5, ang = rr(-0.5,0.5);
+    P.rho = 2.5; P.t0 = 0.95; P.incut = 3 - g;
+    P.E = () => E;
+    P.top = (x,z,t) => { const xr = x*Math.cos(ang)-z*Math.sin(ang), zr = x*Math.sin(ang)+z*Math.cos(ang);
+      let h = E + (H-E)*Math.max(0,1-t**4);
+      h -= 4*(1-sstep(0.6,1,Math.hypot(xr, zr-zc)/rd));
+      if (zr > zc) h -= 3*(1-sstep(1.2,2.4,Math.abs(xr)))*sstep(zc, zc+2, zr);
+      h -= 1.2*Math.exp(-(((t-0.8)/0.035)**2)); return h; };
+    P.grip = E; P.note = 'actuator dish + nozzle slot';
+  }
+  if (fam==='KRB'){
+    const nv = 5 + Math.floor(u()*4), rx = rr(24,33)-g, rz = rx*rr(0.75,1), a0 = u()*6.28;
+    P.poly = Array.from({length:nv}, (_,i) => { const a = a0 + i/nv*6.283 + rr(-0.25,0.25), r = rr(0.9,1.1); return [Math.cos(a)*rx*r, Math.sin(a)*rz*r]; });
+    const H = rr(19,24)-0.5*g, e = rr(6,10)-0.8*g;
+    Object.assign(P,{ sharp:true, flat:true, rho:0, t0:1, incut:Math.max(0,3-g) });
+    P.top = (x,z,t) => e + (H-e)*(1-t);
+    P.grip = e; P.note = `${nv}-facet chip`;
+  }
+  return P;
+}
+
+function buildGeometry(P){
+  const N = 96, TR = 24, SK = P.sharp ? 3 : 10;
+  const pos = [], idx = [];
+  const TH = Array.from({length:N}, (_,j) => j/N*Math.PI*2);
+  const ring = fn => TH.map((th,j) => fn(th, Math.cos(th), Math.sin(th), j));
+  const strip = rings => { const b = pos.length/3; rings.forEach(r => r.forEach(v => pos.push(v[0],v[1],v[2])));
+    for (let k=0;k<rings.length-1;k++) for (let j=0;j<N;j++){ const a=b+k*N+j, bb=b+k*N+(j+1)%N, c=b+(k+1)*N+(j+1)%N, d=b+(k+1)*N+j; idx.push(a,bb,c, a,c,d); } };
+  const R = TH.map(th => P.poly ? rayPoly(P.poly, th) : footE(P, th));
+  const W = TH.map(th => P.W ? P.W(th) : 0);
+  const E = TH.map((th,j) => P.E ? P.E(th) : P.top(R[j]*Math.cos(th), R[j]*Math.sin(th), 1, th, R[j]));
+  const top = [];
+  for (let k=0;k<=TR;k++){ const t = k/TR;
+    top.push(ring((th,c,s,j) => { const r = RC + t*(R[j]-RC), x = r*c, z = r*s;
+      let h = P.top(x,z,t,th,r); if (P.t0 < 1) h += (E[j]-h)*sstep(P.t0,1,t);
+      h = Math.max(h, 2.5, 19 - 12*sstep(RC+2, RC+10, r)); return [x,h,z]; })); }
+  const h0 = top[0].map(v => v[1]);
+  P.zs = clamp(Math.min(...h0) - 11, 8, 25);
+  P.bolt = BOLTS.find(b => b >= P.zs + PLY - 1);
+  P.recess = Math.min(...h0) - P.zs;
+  for (let m=1;m<=SK;m++){ const s = m/SK;
+    top.push(ring((th,c,sn,j) => { const rho = Math.min(P.rho, 0.45*E[j]+0.5);
+      const r = Math.max(RC+3, R[j] + rho*Math.sin(Math.PI*s) - P.incut*W[j]*s*s);
+      const y = m===SK ? 0 : P.sharp ? E[j]*(1-s) : E[j]*Math.cos(Math.PI*s/2); return [r*c, y, r*sn]; })); }
+  const base = top[top.length-1];
+  const at = (r,y) => ring((th,c,s) => [r*c, y, r*s]);
+  strip([base, at(RB,0)]);
+  strip([at(RB,0), at(RB,P.zs)]);
+  strip([at(RB,P.zs), at(RC,P.zs)]);
+  strip([at(RC,P.zs), ring((th,c,s,j) => [RC*c, h0[j], RC*s])]);
+  strip(top);
+  let geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  geo.setIndex(idx);
+  let vol = 0;
+  for (let i=0;i<idx.length;i+=3){ const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3, p=pos;
+    vol += (p[a]*(p[b+1]*p[c+2]-p[b+2]*p[c+1]) - p[a+1]*(p[b]*p[c+2]-p[b+2]*p[c]) + p[a+2]*(p[b]*p[c+1]-p[b+1]*p[c]))/6; }
+  geo.scale(0.001,0.001,0.001);
+  if (P.flat) geo = geo.toNonIndexed();
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  P.dims = [(bb.max.x-bb.min.x)*1000, (bb.max.z-bb.min.z)*1000, bb.max.y*1000].map(Math.round);
+  P.vol = vol/1000;
+  return geo;
+}
+
+// ---- Generate ----
+const HOLDS = [], famCount = {};
+let n = 0;
+PLAN.forEach((plan, g) => Object.entries(plan).forEach(([fam, count]) => {
+  for (let i=0;i<count;i++){
+    n++; famCount[fam] = (famCount[fam]||0) + 1;
+    const P = params(fam, g, rngFrom(n*7919 + 101));
+    const id = `ZK-${String(n).padStart(3,'0')}`, num = String(famCount[fam]).padStart(2,'0');
+    const geo = buildGeometry(P);
+    const name = `${id}_${FAM[fam].name.replace(/\s+/g,'')}-${num}_${GRADES[g]}`;
+    geo.name = `${name}_geo`;
+    HOLDS.push({ id, g, fam, num, P, geo, name });
+  }
+}));
+
+const meshOf = h => { const m = new THREE.Mesh(h.geo, MATS[h.fam]); m.name = h.name; return m; };
+const FORDER = Object.keys(FAM);
+
+function setGroup(list){
+  const root = new THREE.Group(); root.name = 'Zekreetboard_Set01_WestCoast';
+  const COLS = 12, SP = 0.2; let row = 0;
+  GRADES.forEach((G, g) => {
+    const items = list.filter(h => h.g===g).sort((a,b) => FORDER.indexOf(a.fam)-FORDER.indexOf(b.fam)); if (!items.length) return;
+    const cols = Math.min(COLS, items.length);
+    const grp = new THREE.Group(); grp.name = `Grade_${G}`;
+    items.forEach((h,i) => { const m = meshOf(h); m.position.set((i%cols - (cols-1)/2)*SP, 0, (row + Math.floor(i/cols))*SP); grp.add(m); });
+    row += Math.ceil(items.length/cols) + 0.4; root.add(grp);
+  });
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3());
+  root.children.forEach(ch => ch.position.z -= c.z);
+  return root;
+}
+
+// ---- UI ----
+let gF = 'all', fF = 'all', selected = null;
+const $ = id => document.getElementById(id);
+const visible = () => HOLDS.filter(h => (gF==='all' || GRADES[h.g]===gF) && (fF==='all' || h.fam===fF));
+const title = h => `${FAM[h.fam].name} ${h.num}`;
+
+function chips(el, opts, cur, set){
+  el.innerHTML = opts.map(o => `<button class="chip" aria-pressed="${cur===o.id}" data-v="${o.id}">${o.hex?`<span class="sw" style="background:${o.hex}"></span>`:''}${o.label}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => { set(b.dataset.v); selected = null; renderAll(); showSet(); });
+}
+function renderList(){
+  const v = visible(); $('count').textContent = v.length;
+  $('list').innerHTML = v.map(h => `<div class="row${selected===h?' sel':''}" data-id="${h.id}"><span class="sw" style="background:${FAM[h.fam].hex}"></span><span class="mono muted">${h.id}</span><span class="fam">${title(h)}</span><span class="grade">${GRADES[h.g]}</span><span class="mono muted">${h.P.dims.join('×')}</span></div>`).join('');
+  $('list').querySelectorAll('.row').forEach(r => r.onclick = () => { selected = HOLDS.find(h => h.id===r.dataset.id); renderAll(); showHold(selected); });
+}
+function renderDetail(){
+  if (!selected){
+    const v = visible(), bolts = {};
+    v.forEach(h => bolts[h.P.bolt] = (bolts[h.P.bolt]||0)+1);
+    const head = fF!=='all' ? FAM[fF].name : gF!=='all' ? `Grade ${gF}` : 'Full set';
+    const blurb = fF!=='all' ? FAM[fF].blurb : 'Eight families cut from the Zekreet peninsula and the street. Laid flat on a 200 mm grid; the far edge of each hold points up the wall.';
+    $('detail').innerHTML = `<h2>${head}</h2><div class="blurb">${blurb}</div>
+      <div class="kv"><span>Holds</span><span>${v.length}</span>
+      <span>Hardware</span><span>M10 socket cap + 4-prong T-nut</span>
+      <span>Bolts</span><span>${Object.entries(bolts).map(([k,c])=>`${c}× M10×${k}`).join(', ')}</span></div>`;
+    return;
+  }
+  const h = selected, P = h.P;
+  $('detail').innerHTML = `<h2>${title(h)}</h2>
+    <div class="blurb"><span class="grade">${GRADES[h.g]}</span> <span class="mono">${h.id}</span> · ${P.note}</div>
+    <div class="kv">
+      <span>W × H × D</span><span>${P.dims[0]} × ${P.dims[1]} × ${P.dims[2]} mm</span>
+      <span>Grip</span><span>${Math.round(P.grip)} mm${P.incut>0.5?` · ${Math.round(P.incut)} mm incut`:''}</span>
+      <span>Volume</span><span>${P.vol.toFixed(0)} cm³ · ≈${Math.round(P.vol*1.1)} g PU</span>
+      <span>Bolt</span><span>M10×${P.bolt} socket cap</span>
+      <span>Hole</span><span>Ø10.5 through · Ø19 c'bore</span>
+      <span>Head recess</span><span>${Math.round(P.recess)} mm · ${Math.round(P.zs)} mm under head</span>
+    </div>
+    <button class="btn" id="back">← Back to set</button>`;
+  $('back').onclick = () => { selected = null; renderAll(); showSet(); };
+}
+function renderAll(){
+  chips($('gchips'), [{id:'all',label:'All'}, ...GRADES.map(g => ({id:g,label:g}))], gF, v => gF = v);
+  chips($('fchips'), [{id:'all',label:'All'}, ...FORDER.map(k => ({id:k,label:FAM[k].name,hex:FAM[k].hex}))], fF, v => fF = v);
+  renderList(); renderDetail();
+}
+function showSet(){ const v = visible(); if (!v.length) return; stage.setAttribute('name', `zekreetboard_set01_${gF}_${fF}`); stage.setObject(setGroup(v)); }
+function showHold(h){ const g = new THREE.Group(); g.name = h.name; g.add(meshOf(h)); stage.setAttribute('name', h.name); stage.setObject(g); }
+
+renderAll(); showSet();
+$('loading').remove();
+</script>
+</body>
+</html>

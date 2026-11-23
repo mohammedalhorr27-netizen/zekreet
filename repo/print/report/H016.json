@@ -1,0 +1,56 @@
+{
+ "tris": 41288,
+ "verts": 20642,
+ "volume": 317737.1179126883,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.2646511871574082e-05,
+ "bbox_min": [
+  -51.24803924560547,
+  -60.80635452270508,
+  0.0
+ ],
+ "bbox_max": [
+  51.30828094482422,
+  48.101402282714844,
+  65.4596939086914
+ ],
+ "watertight": true,
+ "raw_tris": 581414,
+ "band": 0.605,
+ "secs": 67.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.06,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -2.679365998530855,
+   "zs": 20.0,
+   "h": 62.68867924528302,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 0.0,
+   "y": -42.67381724957092,
+   "h": 49.0377358490566
+  }
+ ],
+ "kind": "edge",
+ "theme": "stone",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H016_SlopingJug_V0.stl",
+ "ok": true
+}

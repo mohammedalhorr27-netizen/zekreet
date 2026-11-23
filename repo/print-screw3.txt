@@ -1,0 +1,11 @@
+H085 Swoop Edge               edge    flow   tris= 38630 vol=  82.7cm3 genus=3/3 OK 23.9s
+H111 Micro Flat Crimp         edge    block  tris= 17796 vol=  49.1cm3 genus=3/3 OK 4.5s
+H122 Crimp Block              edge    dual   tris= 42848 vol=  79.1cm3 genus=3/3 OK 8.8s
+H128 Thumb-Catch Crimp        edge    block  tris= 26732 vol=  67.4cm3 genus=3/3 OK 8.3s
+H137 Undercut Micro           edge    block  tris= 17796 vol=  49.1cm3 genus=3/3 OK 5.1s
+H146 Razor Flat               edge    block  tris= 14264 vol=  29.5cm3 genus=2/2 OK 3.4s
+H155 Asymmetrical Micro       edge    facets tris= 18790 vol=  14.6cm3 genus=2/2 OK 2.2s
+H160 Thumb-Press Crimp        edge    dual   tris= 38592 vol=  64.2cm3 genus=3/3 OK 6.7s
+H166 Smooth Marble            sloper  dual   tris= 46136 vol=  85.4cm3 genus=3/3 OK 9.6s
+H172 Spline Micro             edge    stone  tris= 24430 vol=  26.2cm3 genus=3/3 OK 8.9s
+H177 Micro Screw-On A         edge    stone  tris= 16360 vol=  20.7cm3 genus=2/2 OK 5.2s

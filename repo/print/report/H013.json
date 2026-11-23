@@ -1,0 +1,56 @@
+{
+ "tris": 41660,
+ "verts": 20828,
+ "volume": 554910.5071151032,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.51400879593422e-05,
+ "bbox_min": [
+  -74.5167236328125,
+  -54.72147750854492,
+  0.0
+ ],
+ "bbox_max": [
+  74.55860137939453,
+  54.729557037353516,
+  60.004493713378906
+ ],
+ "watertight": true,
+ "raw_tris": 770586,
+ "band": 0.609,
+ "secs": 34.7,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.08,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": -1.4210854715202004e-14,
+   "zs": 20.0,
+   "h": 56.644654088050316,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 39.835235954380465,
+   "y": -3.6568787553210313,
+   "h": 57.15723270440252
+  }
+ ],
+ "kind": "edge",
+ "theme": "block",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H013_ErgonomicJug_V0.stl",
+ "ok": true
+}

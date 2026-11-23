@@ -1,0 +1,56 @@
+{
+ "tris": 24008,
+ "verts": 12002,
+ "volume": 393272.5809920069,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 4.546562001415596e-05,
+ "bbox_min": [
+  -43.90350341796875,
+  -74.8964614868164,
+  0.0
+ ],
+ "bbox_max": [
+  43.88741683959961,
+  64.92615509033203,
+  59.995731353759766
+ ],
+ "watertight": true,
+ "raw_tris": 584788,
+ "band": 0.632,
+ "secs": 93.3,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.2,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": -7.105427357601002e-15,
+   "y": -0.2828282824084738,
+   "zs": 20.0,
+   "h": 57.85220125786164,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -4.402194290536443,
+   "y": -39.94949494882027,
+   "h": 47.89937106918239
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H057_FlaredPinch_V1.stl",
+ "ok": true
+}

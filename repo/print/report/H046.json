@@ -1,0 +1,56 @@
+{
+ "tris": 38678,
+ "verts": 19337,
+ "volume": 192304.11880907963,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 1.8327194734837053e-05,
+ "bbox_min": [
+  -59.410099029541016,
+  -30.264440536499023,
+  0.0
+ ],
+ "bbox_max": [
+  59.401527404785156,
+  34.84186935424805,
+  49.9668083190918
+ ],
+ "watertight": true,
+ "raw_tris": 403342,
+ "band": 0.721,
+ "secs": 54.0,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 1.93,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 7.105427357601002e-15,
+   "y": -2.041714794592675,
+   "zs": 20.0,
+   "h": 40.89622641509434,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 39.676202703818106,
+   "y": -7.473431309900445,
+   "h": 45.84905660377358
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H046_OffsetMiniJug_V1.stl",
+ "ok": true
+}

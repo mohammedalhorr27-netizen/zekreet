@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><pre id="o">loading</pre>
+<script type="module">
+const o=document.getElementById('o');const L=s=>o.textContent+='\n'+s;
+try{
+const m=await import('https://cdn.jsdelivr.net/npm/manifold-3d@3.0.1/manifold.js');
+L('imported '+Object.keys(m).join(','));
+const wasm=await m.default({locateFile:f=>'https://cdn.jsdelivr.net/npm/manifold-3d@3.0.1/'+f});
+wasm.setup();
+const {Manifold,CrossSection}=wasm;
+L('Manifold keys: '+Object.getOwnPropertyNames(Manifold).join(' '));
+L('proto: '+Object.getOwnPropertyNames(Manifold.prototype).join(' '));
+L('XS proto: '+Object.getOwnPropertyNames(CrossSection.prototype).join(' '));
+const s=Manifold.sphere(10,64);L('sphere tris '+s.numTri()+' genus '+s.genus()+' vol '+s.volume().toFixed(1));
+}catch(e){L('ERR '+e.message)}
+</script>

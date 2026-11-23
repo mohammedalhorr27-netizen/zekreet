@@ -1,0 +1,56 @@
+{
+ "tris": 12988,
+ "verts": 6492,
+ "volume": 200293.44554137872,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 8.512851906395168e-05,
+ "bbox_min": [
+  -64.3941650390625,
+  -39.99052810668945,
+  0.0
+ ],
+ "bbox_max": [
+  67.87715911865234,
+  39.91695022583008,
+  39.83681106567383
+ ],
+ "watertight": true,
+ "raw_tris": 398918,
+ "band": 0.606,
+ "secs": 20.4,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 0.65,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 36.367924528301884,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": 27.158715286495962,
+   "y": -29.333333333333336,
+   "h": 14.943396226415095
+  }
+ ],
+ "kind": "edge",
+ "theme": "facets",
+ "incut_built": 15,
+ "lip_r": 3.5,
+ "converted": false,
+ "stl": "H066_AsymmetricalBlock_V1.stl",
+ "ok": true
+}

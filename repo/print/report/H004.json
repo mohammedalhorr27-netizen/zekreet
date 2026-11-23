@@ -1,0 +1,56 @@
+{
+ "tris": 54578,
+ "verts": 27287,
+ "volume": 965389.0846101654,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 3.512964243704482e-05,
+ "bbox_min": [
+  -89.47862243652344,
+  -59.77127456665039,
+  0.0
+ ],
+ "bbox_max": [
+  89.53446197509766,
+  59.7696647644043,
+  80.00189971923828
+ ],
+ "watertight": true,
+ "raw_tris": 1067154,
+ "band": 0.533,
+ "secs": 170.5,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 2.73,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 75.4622641509434,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -2.987687187147884,
+   "y": -39.90891593749784,
+   "h": 60.22641509433962
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H004_RoofJug_V0.stl",
+ "ok": true
+}

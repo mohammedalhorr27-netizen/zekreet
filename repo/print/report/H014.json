@@ -1,0 +1,56 @@
+{
+ "tris": 60136,
+ "verts": 30066,
+ "volume": 1187280.1102552488,
+ "dup_edges": 0,
+ "open_edges": 0,
+ "euler": -2,
+ "genus": 2,
+ "min_area": 2.0335182435612584e-05,
+ "bbox_min": [
+  -79.63455963134766,
+  -79.69474792480469,
+  0.0
+ ],
+ "bbox_max": [
+  79.6465835571289,
+  79.64527130126953,
+  80.0009765625
+ ],
+ "watertight": true,
+ "raw_tris": 1167506,
+ "band": 0.493,
+ "secs": 167.9,
+ "genus_m3": 2,
+ "status": "Error.NoError",
+ "expected_genus": 2,
+ "file_watertight": true,
+ "file_winding": true,
+ "file_bodies": 1,
+ "file_degenerate": 0,
+ "file_euler": -2,
+ "file_mb": 3.01,
+ "hardware": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0,
+   "h": 75.4622641509434,
+   "bolt": 45
+  },
+  {
+   "t": "screw",
+   "x": -39.8932227853202,
+   "y": -2.659548185688024,
+   "h": 75.54716981132076
+  }
+ ],
+ "kind": "edge",
+ "theme": "flow",
+ "incut_built": 25,
+ "lip_r": 4.0,
+ "converted": false,
+ "stl": "H014_DownclimbJug_V0.stl",
+ "ok": true
+}
