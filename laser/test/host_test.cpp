@@ -382,6 +382,19 @@ static void testLaserState() {
   // the nine test holes are A1 G1 M1 A10 G10 M10 A19 G19 M19
   Pt p0, p8; holeXY(L.test[0].hole, p0); holeXY(L.test[8].hole, p8);
   CHECK(p0.x == -1200 && p0.y == 0 && p8.x == 1200 && p8.y == 3600, "test holes");
+  // the phone drops (or the app closes) half-way through lining up: the crosses go, the problem comes back
+  cmd({ 'K', 0, 20 });
+  L.disconnected();
+  CHECK(L.mode == M_SHOW, "still lining up after the phone went away");
+  cmd({ 'K', 0, 20 });
+  cmd({ 'R', 3, 10, 0, 2 });
+  CHECK(L.mode == M_SHOW && L.count == 1, "a show did not end lining up");
+  // the same angle, brightness and idle time again: nothing to save
+  L.saveSettings = false;
+  cmd({ 'A', L.angle }); cmd({ 'B', L.brightness }); cmd({ 'O', L.idleMinutes });
+  CHECK(!L.saveSettings, "saved unchanged settings");
+  cmd({ 'O', (uint8_t)(L.idleMinutes + 1) });
+  CHECK(L.saveSettings, "changed idle time not saved");
   // calibration ignores out-of-range points and indexes
   cmd({ 'K', 0, 0 });
   cmd({ 'K', 1, 9, 0, 0, 0, 0 });

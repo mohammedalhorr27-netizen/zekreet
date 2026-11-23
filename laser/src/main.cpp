@@ -59,6 +59,7 @@ static NimBLECharacteristic *txChar = nullptr, *otaCtl = nullptr;
 static NimBLEServer *server = nullptr;
 static volatile bool connected = false;
 static volatile uint16_t connHandle = 0;
+static volatile bool phoneGone = false;   // set by Bluetooth, handled in the command loop
 static uint32_t lastCommand = 0;
 
 // ---- the output loop (core 1) and its two frames ----
@@ -288,7 +289,7 @@ static int ringPop() {
 class ServerCallbacks : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer *, ble_gap_conn_desc *desc) override { connHandle = desc->conn_handle; connected = true; }
   void onDisconnect(NimBLEServer *, ble_gap_conn_desc *) override {
-    connected = false; parser.reset(); otaGone = true; NimBLEDevice::startAdvertising();
+    connected = false; parser.reset(); otaGone = true; phoneGone = true; NimBLEDevice::startAdvertising();
   }
 };
 class RxCallbacks : public NimBLECharacteristicCallbacks {
@@ -341,6 +342,7 @@ static void commandTask(void *) {
     while ((b = ringPop()) >= 0 && k++ < 1024) { parser.feed((uint8_t)b, handle); lastByte = now; }
     if (parser.busy() && now - lastByte > 50) parser.flush(handle);
     otaLoop();
+    if (phoneGone) { phoneGone = false; L.disconnected(); }
     if (!trialDone && now > 5000) confirmFirmware();
 
     if (L.saveSettings) { L.saveSettings = false; saveSettings(); }

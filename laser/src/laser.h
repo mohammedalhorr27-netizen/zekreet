@@ -132,9 +132,14 @@ struct Laser {
     count = 0;
     for (int i = 0; i < HOLES; i++)
       if (staging[i]) items[count++] = Item{ (uint16_t)i, (uint8_t)(staging[i] & 0x7F), (uint8_t)(staging[i] & 0x80 ? 1 : 0) };
-    if (mode == M_TEST) mode = M_SHOW;
+    // a show only comes when the app isn't lining up (or the app was closed half-way): leave the crosses
+    if (mode == M_TEST || mode == M_CAL) mode = M_SHOW;
     dirty = true;
   }
+
+  // The phone went away. Half-way through lining up, go back to the problem: the crosses must not stay on the
+  // board with nobody to finish them (main.cpp calls this on disconnect).
+  void disconnected() { if (mode == M_CAL) { mode = M_SHOW; dirty = true; } }
 
   // One complete command. `now` = milliseconds. reply(payload, len) sends a notification frame.
   template <typename Reply>
@@ -168,10 +173,10 @@ struct Laser {
         dirty = true;
         break;
       case 'B':
-        if (len >= 2) { brightness = p[1]; saveSettings = true; }
+        if (len >= 2 && brightness != p[1]) { brightness = p[1]; saveSettings = true; }
         break;
       case 'O':
-        if (len >= 2) { idleMinutes = p[1]; saveSettings = true; }
+        if (len >= 2 && idleMinutes != p[1]) { idleMinutes = p[1]; saveSettings = true; }
         break;
       case 'T':
         if (len < 2) return;
@@ -198,9 +203,7 @@ struct Laser {
       case 'A':
         if (len < 2) return;
         if (p[1] > 90) return;
-        angle = p[1];
-        saveSettings = true;
-        loadMap();
+        if (angle != p[1]) { angle = p[1]; saveSettings = true; loadMap(); }
         break;
       case 'Q': {
         if (len >= 2 && p[1] == 0xFF) {

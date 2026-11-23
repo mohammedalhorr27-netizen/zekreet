@@ -4591,7 +4591,7 @@ async function lightsConnect(opt = {}) {
     if (opt.pick || !dev || (!LB.nat() && !(opt.again && LB.web))) { dev = await LB.pick(); S.set.ledDev = dev; saveSettings(); }
     await LB.connect(dev.id, lightsGone);
     await LB.notify(lightsReply);
-    Lights.st = 'on'; Lights.key = null; Lights.retry = 0; Lights.failed = 0; Lights.rx = []; Lights.angleSent = null; Lights.noted = null; Lights.must = [];
+    Lights.st = 'on'; Lights.key = null; Lights.retry = 0; Lights.failed = 0; Lights.rx = []; Lights.angleSent = null; Lights.must = [];
     await LB.write(Uint8Array.from([...ledSettingsBytes(), ...ledCmd(0x49)]));
     if (!opt.quiet) toast(t('Board lights connected: {name}', { name: iso(dev.name || 'Zekreet LEDs') }));
     renderLights(); lightsUpdate(true);
