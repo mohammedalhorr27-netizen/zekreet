@@ -1,15 +1,16 @@
-# Zekreet Board (زكريت بورد): everything except the app code
+# Zekreet Board (زكريت بورد)
 
-The app has its own repository (`zekreet-board-app`). This one holds the rest of the project.
+The whole project in one place. The app (version 2.5, with the laser) is in `app/` with its full history; read `app/CLAUDE.md` before changing it.
 
 Start with `HANDOFF.md`: what exists, what was decided and what is still open.
 
 | Folder | What's in it |
 | --- | --- |
+| `app/` | The Zekreet Board app (Capacitor 8): source, Android and iOS projects, laser firmware source in `app/laser/`, LED firmware in `app/firmware/` |
 | `HANDOFF.md` | Project state, decisions, links to every deck and doc (updated 23 Nov 2026, app 2.5 with the laser) |
 | `app-2.5/` | `Zekreet-Board-2.5.apk` (debug build) and `zekreet-app-2.5-laser.zip` (changes and patches on top of 2.4) |
 | `laser/docs/` | LZRvision build guide and quick start (PDFs), the corrected wiring diagram (`wiring.png`, `diagram.html`) |
-| `laser/firmware/` | Zekreet Laser firmware 2.0.0: `-full.bin` for the first USB flash, the other for updates from the app. Source is in the app repo under `laser/` |
+| `laser/firmware/` | Zekreet Laser firmware 2.0.0: `-full.bin` for the first USB flash, the other for updates from the app. Source is in `app/laser/` |
 | `firmware-builds/` | LED controller firmware 1.1.0 (the LED system the laser replaces) |
 | `print-set01-v10/` | Current hold set: Set 01 v10 3MF files by colour and grade, `board.csv`, `shapes.csv`, README with print settings |
 | `repo/` | The hold generator (`holdgen/`), Set 01 v8 STL/3MF and catalogue (`print/`), design handoff (`project/`), older app builds (`app-update/`) |
