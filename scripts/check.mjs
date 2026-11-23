@@ -272,6 +272,133 @@ const PAGE = {
       Lights.st = 'off'; Lights.info = null; S.set.ledDev = null; OTA.st = 'idle'; OTA.pick = null; closeSheet(); V.route = 'list'; render(true);
     }
     return bad.length ? bad.join('\\n') : null;`,
+  // the Zekreet Laser (lights.js, app 2.5) against a pretend laser controller: info with the laser bit, holes sent with
+  // their roles ('R'), the board angle ('A'), the Line up the laser sheet ('K'), tuning ('Q'), replies cut in pieces,
+  // laser firmware files, and the Board tab's laser check
+  'board lights: laser': `
+    const bad = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (f, ms = 3000) => { for (let w = 0; w < ms && !f(); w += 20) await sleep(20); return f(); };
+    const frames = b => { const out = []; for (let i = 0; i + 4 < b.length;) { if (b[i] !== 1) { i++; continue; } const n = b[i + 1]; out.push(Array.from(b.slice(i + 4, i + 4 + n))); i += n + 5; } return out; };
+    const fake = { got: [], calMask: 5, angle: 20, pts: Array.from({ length: 9 }, (_, i) => [1000 + (i % 3) * 1000, 800 + Math.floor(i / 3) * 1200]), sel: 0, split: false };
+    const send = p => { const f = ledFrame(p); if (fake.split) { setTimeout(() => fake.note(Uint8Array.from(f.slice(0, 9))), 1); setTimeout(() => fake.note(Uint8Array.from(f.slice(9))), 5); } else setTimeout(() => fake.note(Uint8Array.from(f)), 1); };
+    const kReply = res => { const p = [0x6B, res, fake.angle, fake.calMask, fake.sel]; for (const [u, v] of fake.pts) p.push(u & 255, u >> 8, v & 255, v >> 8); send(p); };
+    fake.handle = p => {
+      fake.got.push(p);
+      if (p[0] === 0x49) send([0x69, 2, 0, 207, 1, 102, 15, 0, 0, 3, fake.calMask, fake.angle]);
+      if (p[0] === 0x41) fake.angle = p[1];
+      if (p[0] === 0x51 && p[1] === 0xFF) send([0x71, 32, 78, 80, 0, 22, 0, 180, 0, 6, 0, 3, 0, 1, 0, 76, 4]);
+      if (p[0] === 0x4B) {
+        const sub = p[1];
+        if (sub === 0) { fake.angle = p[2]; fake.sel = 0; kReply(0); }
+        else if (sub === 2) { fake.sel = p[2]; kReply(0); }
+        else if (sub === 7) { fake.sel = p[2]; const dx = p[3] << 24 >> 24, dy = p[4] << 24 >> 24; fake.pts[fake.sel][0] += dx; fake.pts[fake.sel][1] += dy; fake.lastNudge = [dx, dy]; kReply(0); }
+        else if (sub === 4) { if (fake.refuse) kReply(2); else { fake.calMask |= 1 << Math.round(fake.angle / 10); kReply(1); } }
+        else if (sub === 5) kReply(3);
+        else kReply(0);
+      }
+    };
+    const saved = Object.assign({}, LB), savedAngle = S.set.angle;
+    Object.assign(LB, {
+      available: () => true, nat: () => null, web: { d: {} },
+      pick: async () => ({ id: 'laser', name: 'Zekreet Laser' }),
+      connect: async (id, onGone) => { fake.gone = onGone; },
+      notify: async fn => { fake.note = fn; },
+      write: async b => { for (const p of frames(b)) fake.handle(p); },
+    });
+    const last = c => [...fake.got].reverse().find(p => p[0] === c);
+    try {
+      S.set.angle = 20; S.set.ledDev = null; S.set.ledAuto = true;
+      await lightsConnect({ quiet: true });
+      if (!(await until(() => isLaser()))) return 'laser not recognised from the info reply';
+      if (Lights.info.fw !== '2.0.0' || Lights.info.calMask !== 5) bad.push('info read as ' + JSON.stringify(Lights.info));
+      await until(() => last(0x41));
+      if (!last(0x41) || last(0x41)[1] !== 20) bad.push('board angle not sent');
+      // a problem on screen goes out as 'R' with a shape code per role, never as 'S'
+      const p = allProblems().find(x => x.frames && /r12/.test(x.frames) && /r15/.test(x.frames) && /r14/.test(x.frames)) || allProblems()[0];
+      fake.got = []; A.open({ dataset: { id: p.id } }); lightsUpdate(true);
+      await until(() => last(0x52));
+      const r = last(0x52), want = lightsTarget().list;
+      if (!r) bad.push('no R frame for a problem');
+      else {
+        if (fake.got.some(q => q[0] === 0x53)) bad.push('S frame sent to the laser');
+        const got = new Map(); for (let i = 2; i + 2 < r.length; i += 3) got.set(r[i] | r[i + 1] << 8, r[i + 2]);
+        const codes = { 12: 1, 13: 2, 14: 3, 15: 4 };
+        const wrong = want.filter(o => got.get(o.led) !== codes[o.role]);
+        if (wrong.length || got.size !== want.length) bad.push('R holes/roles wrong: ' + wrong.length + ' of ' + want.length + ', got ' + got.size);
+        if (r[1] !== 3) bad.push('R flags ' + r[1]);
+      }
+      // the encoder splits big lists at 80 holes a frame, first and last part flagged
+      const big = frames(laserShowBytes(Array.from({ length: 170 }, (_, i) => ({ led: i, code: 2 }))));
+      if (big.length !== 3 || big[0][1] !== 1 || big[1][1] !== 0 || big[2][1] !== 2 || big[2].length !== 2 + 10 * 3) bad.push('R parts wrong: ' + big.map(f => f[1] + '/' + f.length).join(' '));
+      if (laserCode(13, true) !== 0x82 || laserCode(0) !== 5) bad.push('role codes wrong');
+      // changing the board angle sends it, and an angle without calibration is flagged
+      S.set.angle = 10; render(); lightsUpdate();
+      await until(() => last(0x41) && last(0x41)[1] === 10);
+      if (fake.angle !== 10) bad.push('new angle not sent');
+      sheetLights();
+      if (!$('#sheet').textContent.includes(t('Nothing is drawn at {a}° until the laser is lined up for that angle.', { a: 10 }))) bad.push('no warning for an angle that is not lined up');
+      if ($('#ledBright')) bad.push('brightness shown for the laser');
+      if (!$('#sheet').textContent.includes(t('Lined up for: {list}.', { list: '0°, 20°' }))) bad.push('lined-up angles not listed');
+      // Line up the laser: start, select, nudge (big steps), refused save, good save
+      A.laserCal();
+      await until(() => last(0x4B) && last(0x4B)[1] === 0);
+      if (!$('.lzgrid') || $$('.lzpt').length !== 9) bad.push('no calibration sheet');
+      if (last(0x4B)[2] !== 10) bad.push('calibration started for the wrong angle');
+      await until(() => Lights.tune);
+      if (!Lights.tune || Lights.tune.radius !== 80) bad.push('tuning not read: ' + JSON.stringify(Lights.tune));
+      fake.split = true;   // replies now come in two notifications each
+      A.laserSel({ dataset: { v: 8 } }); A.laserStep({ dataset: { v: 40 } }); A.laserNudge({ dataset: { x: 1, y: 0 } }); A.laserNudge({ dataset: { x: 0, y: -1 } });
+      await until(() => fake.lastNudge && fake.lastNudge[1] === -40);
+      if (fake.sel !== 8 || fake.pts[8][0] !== 3040 || fake.pts[8][1] !== 3160) bad.push('nudges: ' + fake.pts[8] + ' sel ' + fake.sel);
+      await until(() => Lights.cal && Lights.cal.sel === 8);
+      if (!$('.lzpt[data-v="8"][aria-pressed="true"]') || !$('.lzpt[data-v="8"].done')) bad.push('selected cross not shown');
+      // a tuning slider sends 'Q'
+      const sl = $('.lztune[data-key="settle"]'); sl.value = 12; sl.dispatchEvent(new Event('change', { bubbles: true }));
+      await until(() => last(0x51) && last(0x51)[1] === 4);
+      if (!last(0x51) || last(0x51)[1] !== 4 || last(0x51)[2] !== 12) bad.push('tuning not sent');
+      fake.refuse = true; A.laserSave();
+      await until(() => Lights.cal && Lights.cal.msg);
+      if (!$('#lzMsg') || $('#lzMsg').hidden) bad.push('refused save not explained');
+      fake.refuse = false; A.laserSave();
+      await until(() => !Lights.cal);
+      if (Lights.cal || !(Lights.info.calMask & 2)) bad.push('save not taken: ' + Lights.info.calMask);
+      // while lining up, the screen doesn't drive the laser; after it, it does again
+      fake.got = []; lightsUpdate(true); await until(() => last(0x52));
+      if (!last(0x52)) bad.push('shows did not come back after lining up');
+      // Cancel sends 'K' 5 and gives the board back
+      A.laserCal(); await until(() => Lights.cal && last(0x4B) && last(0x4B)[1] === 0); closeSheet();
+      await until(() => last(0x4B) && last(0x4B)[1] === 5);
+      if (Lights.cal || last(0x4B)[1] !== 5) bad.push('cancel did not stop lining up');
+      fake.split = false;
+      // laser firmware files: classic ESP32 with ZKLASER is taken, the LED controller's is refused
+      const mkImg = async (tag, chip) => {
+        const n = 20000, b = new Uint8Array(((24 + 8 + n) | 15) + 1 + 32), end = b.length - 32;
+        b[0] = 0xE9; b[1] = 1; b[12] = chip; b[23] = 1; b[28] = n & 255; b[29] = n >> 8 & 255;
+        for (let i = 0; i < n; i++) b[32 + i] = (i * 5 + 1) & 255;
+        for (let i = 0; i < tag.length; i++) b[200 + i] = tag.charCodeAt(i);
+        let s = 0xEF; for (let i = 32; i < 32 + n; i++) s ^= b[i]; b[end - 1] = s;
+        b.set(new Uint8Array(await crypto.subtle.digest('SHA-256', b.slice(0, end))), end);
+        return b;
+      };
+      const ok = await otaCheck(await mkImg('ZKLASER:2.0.1', 0)), led = await otaCheck(await mkImg('ZKLEDFW:1.2.0', 9)), wrongTag = await otaCheck(await mkImg('ZKLEDFW:1.2.0', 0));
+      if (ok.err || ok.version !== '2.0.1') bad.push('laser firmware refused: ' + ok.err);
+      if (led.err !== 'chip') bad.push('LED firmware not refused for the laser: ' + (led.err || 'taken'));
+      if (wrongTag.err !== 'notours') bad.push('wrong tag read as ' + (wrongTag.err || 'good'));
+      // the Board tab: laser check instead of LED strings
+      V.tab = 'board'; render(true);
+      if (!$('#panel').textContent.includes(t('Laser check'))) bad.push('no Laser check card');
+      A.ledckStart(); if (!$('.instcard') || !$('.instcard').textContent.includes(ZK.holeByLed[0].label) || $('[data-act="ledckString"]')) bad.push('laser check view wrong');
+      fake.got = []; A.ledckWhite(); await until(() => last(0x54));
+      if (!last(0x54) || last(0x54)[1] !== 1) bad.push('every hole test not sent');
+      A.ledckEnd(); V.tab = 'climb';
+      // the link drops while lining up: the sheet closes
+      A.laserCal(); await until(() => Lights.cal); fake.gone();
+      if (Lights.cal || (sheetOpen() && SH.laserCal)) bad.push('calibration sheet left open after the link dropped');
+    } finally {
+      Object.assign(LB, saved); S.set.angle = savedAngle;
+      Lights.st = 'off'; Lights.info = null; Lights.cal = null; S.set.ledDev = null; if (sheetOpen()) closeSheet(); V.route = 'list'; V.tab = 'climb'; render(true);
+    }
+    return bad.length ? bad.join('\\n') : null;`,
   'sync between phones: the Settings section': `
     V.tab = 'more'; render(true);
     if (!CLOUD_CFG && !$('#panel').textContent.includes(t('Sync between phones isn’t set up in this version of the app. Backups and Share my problems still move things from one phone to another.'))) return 'no note that sync isn’t set up';

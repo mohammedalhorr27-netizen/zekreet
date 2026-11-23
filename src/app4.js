@@ -150,7 +150,7 @@ const PAL_PREVIEW = {
   grey: ['#8C8A85', '#F4ECDE', '#1A0D10'], black: ['#1A0D10', '#E8D5B0', '#F4ECDE'], white: ['#FFFFFF', '#1A0D10', '#8A1538'],
 };
 const PAL_NAME = { maroon: N('Maroon'), army: N('Army green'), olive: N('Olive brown'), grey: N('Stone gray'), black: N('Black'), white: N('White') };
-const APP_VERSION = '2.4';
+const APP_VERSION = '2.5';
 function viewMore() {
   const s = S.set, fixedMode = s.palette === 'black' || s.palette === 'white';
   const pal = Object.keys(PAL_NAME).map(k => `<button aria-pressed="${s.palette === k}" data-act="palette" data-k="${k}"><span class="sws">${PAL_PREVIEW[k].map(c => `<i style="background:${c}"></i>`).join('')}</span>${t(PAL_NAME[k])}</button>`).join('');

@@ -178,7 +178,13 @@ round initials button next to it switches climber.
     colour-blind set included) and sends it only when it changes. Protocol v1 encoder (same as `firmware/src/protocol.h`),
     the Bluetooth link (the phone bridge, or Web Bluetooth in Chrome), the bulb button in the top bar, the Board lights
     sheet (auto on or off, brightness, idle time, test, off, disconnect, the controller's firmware version and
-    "Update the controller") and quiet reconnects at start and on resume. `lightsUpdate()` runs after every render; it
+    "Update the controller") and quiet reconnects at start and on resume. App 2.5: the laser (`isLaser()` from the
+    info reply): shows go out as `laserShowBytes()` ('R', roles instead of colours), the board angle goes with
+    `lightsSend(bytes, true)` (the `must` queue: commands that may not be replaced by a newer show), replies are
+    collected across notifications (`lightsReply` → `lightsMsg`: 'i', 'k', 'q'), and the Board lights sheet has
+    `laserSection()` and the Line up the laser sheet (`sheetLaserCal`, `LASER_ACTIONS`; replies repaint it in place).
+    install.js shows a Laser check instead of the LED check when the laser is connected; ota.js takes a classic-ESP32
+    image tagged `ZKLASER:` for the laser (`otaKind`, `otaBundledFw`). `lightsUpdate()` runs after every render; it
     and `lightsSend()` do nothing while a firmware update runs (`otaBusy()`). The info reply `i` from firmware 1.1 has
     two more bytes (patch number, features bit 0 = takes updates): `Lights.info = { fw: '1.1.0', count, ota }`.
   - `ota.js`: firmware updates for the LED controller over Bluetooth (controller firmware 1.1+; the messages are in
@@ -216,6 +222,15 @@ round initials button next to it switches climber.
   App 2.4: every LED sits 85 mm below its T-nut (`LED_DROP` in core.js) and every shape stays within 70 mm of its
   fixing, so no hold at any turn covers an LED. `leds.py` checks that and writes the LED drill map.
   LED numbers follow the wiring order: main column c row r = 37c + r − 1; offset column c row j = 37c + 19 + 18 − j.
+- `laser/` (app 2.5): the Zekreet Laser controller, which replaces the LED lights on the owner's board. Classic ESP32
+  + MCP4922 + TL072 + galvo set + a ≤5 mW TTL laser. Same Bluetooth service and frames as the LED controller (it
+  includes `../firmware/src/protocol.h` and `ota.h`), plus laser commands in `laser/src/laser.h`: `R` (holes with a
+  role code: 1 start, 2 hand, 3 finish, 4 foot, 5 mark, +0x80 dashed), `A` (board angle), `K` (calibration: nine
+  crosses on A1 G1 M1 / A10 G10 M10 / A19 G19 M19, stored per angle 0-40), `Q` (tuning). Its info reply sets
+  features bit 1 and adds calMask and angle. `laser/README.md` has the files, safety rules and build; the owner's
+  build guide (corrected wiring) is the Claude doc "Zekreet Laser: build guide". Host tests: `laser/test/run_test.sh`
+  (a model of the projector and board, the app's bytes from `make_vectors.cjs`, the state rules). Firmware 2.0.0;
+  `src/firmware/zekreet-laser-<v>.bin` is bundled as `FW_BUNDLED_LASER`. Not yet run on hardware.
 - `firmware/`: the ESP32-S3 LED controller (PlatformIO; NimBLE + FastLED). See `firmware/README.md` for flashing
   from Chrome with no tools, building with PlatformIO and updating from the app. Firmware 1.1 (`FW_MAJOR/MINOR/PATCH`
   and the `FW_ID` tag in `src/main.cpp`) adds the update service: `src/ota.h` is the state machine (no Arduino code),
@@ -365,6 +380,8 @@ from each shape's dimensions, one LED rule, 500 new built-in problems (the v8 an
 pictures, board angles in 10° steps only (the board's settings), sync between phones (board groups, SYNC.md), and
 controller firmware 1.1 with `ota.js` for firmware updates over Bluetooth from the Board lights sheet. The LED hardware
 plan is the owner's doc "Zekreet board LED lights: the full integration plan".
+
+App 2.5: the Zekreet Laser (laser/, see above) in place of the LED lights, with Line up the laser per board angle.
 
 ## Not in this version (ask before building)
 - Sync between devices is built (app 2.2, board groups through Firebase, SYNC.md), but it needs the owner's own

@@ -81,7 +81,11 @@ const fwDir = path.join(root, 'src', 'firmware');
 const fwFiles = (fs.existsSync(fwDir) ? fs.readdirSync(fwDir) : []).map(f => /^zekreet-leds-(\d+)\.(\d+)\.(\d+)\.bin$/.exec(f)).filter(Boolean)
   .sort((a, b) => (+b[1] - +a[1]) || (+b[2] - +a[2]) || (+b[3] - +a[3]));
 const fwBundled = fwFiles.length ? { file: 'firmware/' + fwFiles[0][0], version: fwFiles[0].slice(1, 4).join('.') } : null;
-const fwJs = native => `const FW_BUNDLED = ${JSON.stringify(native ? fwBundled : null)};`;
+// The same for the laser controller (laser/, app 2.5): the newest src/firmware/zekreet-laser-<x.y.z>.bin.
+const lzFiles = (fs.existsSync(fwDir) ? fs.readdirSync(fwDir) : []).map(f => /^zekreet-laser-(\d+)\.(\d+)\.(\d+)\.bin$/.exec(f)).filter(Boolean)
+  .sort((a, b) => (+b[1] - +a[1]) || (+b[2] - +a[2]) || (+b[3] - +a[3]));
+const lzBundled = lzFiles.length ? { file: 'firmware/' + lzFiles[0][0], version: lzFiles[0].slice(1, 4).join('.') } : null;
+const fwJs = native => `const FW_BUNDLED = ${JSON.stringify(native ? fwBundled : null)}; const FW_BUNDLED_LASER = ${JSON.stringify(native ? lzBundled : null)};`;
 
 function page({ native }) {
   const fonts = native
@@ -154,10 +158,9 @@ fs.rmSync(path.join(www, 'holds'), { recursive: true, force: true });
 fs.mkdirSync(path.join(www, 'holds'), { recursive: true });
 for (const f of picFiles) fs.copyFileSync(path.join(picDir, f), path.join(www, 'holds', f));
 fs.rmSync(path.join(www, 'firmware'), { recursive: true, force: true });
-if (fwBundled) {
-  fs.mkdirSync(path.join(www, 'firmware'), { recursive: true });
-  fs.copyFileSync(path.join(fwDir, fwFiles[0][0]), path.join(www, fwBundled.file));
-}
+if (fwBundled || lzBundled) fs.mkdirSync(path.join(www, 'firmware'), { recursive: true });
+if (fwBundled) fs.copyFileSync(path.join(fwDir, fwFiles[0][0]), path.join(www, fwBundled.file));
+if (lzBundled) fs.copyFileSync(path.join(fwDir, lzFiles[0][0]), path.join(www, lzBundled.file));
 await build({
   entryPoints: [path.join(root, 'src', 'native.js')],
   bundle: true, format: 'iife', minify: true, target: 'es2020',
@@ -171,4 +174,4 @@ fs.mkdirSync(path.dirname(web), { recursive: true });
 fs.writeFileSync(web, page({ native: false }));
 console.log(out ? `Built the phone and web pages in ${out}` + (cloudCfg ? ' with sync' : '')
   : 'Built www/index.html (phone app) and dist/zekreet-board-web.html (web)' + (cloudCfg ? `, with sync between phones (Firebase project ${cloudCfg.projectId})` : ', without sync between phones (no cloud-config.json)')
-  + (fwBundled ? `, with controller firmware ${fwBundled.version}` : ''));
+  + (fwBundled ? `, with controller firmware ${fwBundled.version}` : '') + (lzBundled ? `, with laser firmware ${lzBundled.version}` : ''));

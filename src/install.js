@@ -26,7 +26,7 @@ function viewInstall() {
       ${h.screwOn ? '' : `<dt>${t('Anti-spin')}</dt><dd>${h.screw ? t('5 × {n} mm countersunk wood screw', { n: h.screw }) : t('None, bolt only')}</dd>`}
     </dl></div>
   <div class="instnav"><button class="btn" data-act="installStep" data-d="-1" ${i ? '' : 'disabled'}>${ICON.left}${t('Back')}</button><button class="btn primary" data-act="installStep" data-d="1" ${i < INSTALL_ORDER.length - 1 ? '' : 'disabled'}>${t('Next hold')}${ICON.right}</button></div>
-  <p class="small muted">${lightsOn() ? t('The board lights this hole in the hold’s colour.') : t('Connect the board lights and the board shows each hole as you go.')} ${t('Tap any hole on the board to jump to it.')}</p>
+  <p class="small muted">${lightsOn() ? (isLaser() ? t('The laser rings this hole.') : t('The board lights this hole in the hold’s colour.')) : t('Connect the board lights and the board shows each hole as you go.')} ${t('Tap any hole on the board to jump to it.')}</p>
   <label class="field"><span>${t('Jump to a hold')}</span><select id="instJump">${INSTALL_ORDER.map((x, j) => `<option value="${j}"${j === i ? ' selected' : ''}>${x.hold.id} · ${x.label}</option>`).join('')}</select></label>
 </div>`;
 }
@@ -40,6 +40,7 @@ function ledckAuto(on) {
   render();
 }
 function viewLedCheck() {
+  if (isLaser()) return viewLaserCheck();
   const c = V.ledck, hole = ZK.holeByLed[c.n], on = lightsOn(), s = Math.floor(c.n / LED_STRING);
   return `<div class="panel-in">
   <div class="pv-nav"><button class="btn ghost" data-act="ledckEnd">${ICON.left}${t('Board')}</button></div>
@@ -54,6 +55,21 @@ function viewLedCheck() {
   <div class="field"><span>${t('Light a whole string')}</span><div class="chips">${Array.from({ length: LED_STRINGS }, (_, k) => `<button class="chip" data-act="ledckString" data-v="${k}" aria-pressed="${c.str === k}">${k + 1}</button>`).join('')}</div></div>
   <div class="row wrap" style="margin-top:12px"><button class="btn" data-act="ledTest" ${on ? '' : 'disabled'}>${t('Sweep test')}</button><button class="btn" data-act="ledckWhite" ${on ? '' : 'disabled'}>${t('All white')}</button><button class="btn" data-act="ledOff" ${on ? '' : 'disabled'}>${t('Lights off')}</button></div>
   <p class="small muted" style="margin-top:8px">${t('All white runs every LED at the power limit. Check the power supply stays cool, then turn the lights off.')}</p>
+</div>`;
+}
+// With the laser (app 2.5) the same walk rings each hole in turn, to check the laser is lined up everywhere; there are
+// no strings to check, and "every hole" draws them page by page.
+function viewLaserCheck() {
+  const c = V.ledck, hole = ZK.holeByLed[c.n];
+  return `<div class="panel-in">
+  <div class="pv-nav"><button class="btn ghost" data-act="ledckEnd">${ICON.left}${t('Board')}</button></div>
+  <p class="eyebrow">${t('Laser check')}</p>
+  <div class="instcard card"><h2 class="ph">${hole.label}</h2>
+    <p class="small">${t('The laser draws a ring round {spot}. Check the hole sits in the middle of the ring.', { spot: hole.label })}${hole.hold ? ' ' + t('The hold there is {hold}.', { hold: hole.hold.id }) : ''}</p>
+    <p class="small muted">${laserReady(S.set.angle) ? '' : t('Nothing is drawn at {a}° until the laser is lined up for that angle.', { a: S.set.angle })}</p></div>
+  <div class="instnav"><button class="btn" data-act="ledckStep" data-d="-1">${ICON.left}${t('Back')}</button><button class="btn" data-act="ledckAuto">${c.auto ? t('Stop') : ICON.play + t('Walk on its own')}</button><button class="btn primary" data-act="ledckStep" data-d="1">${t('Next hole')}${ICON.right}</button></div>
+  <div class="field"><span>${t('Speed')}</span><div class="seg">${[1, 2, 5].map(v => `<button aria-pressed="${c.speed === v}" data-act="ledckSpeed" data-v="${v}" dir="ltr">${v}/s</button>`).join('')}</div></div>
+  <div class="row wrap" style="margin-top:12px"><button class="btn" data-act="ledTest">${t('Test the laser')}</button><button class="btn" data-act="ledckWhite">${t('Every hole')}</button><button class="btn" data-act="ledOff">${t('Lights off')}</button></div>
 </div>`;
 }
 // what the board lights show for these tools (lights.js asks this first on the Board tab)
@@ -77,7 +93,8 @@ function toolsSection() {
   return `<h3 class="h2">${t('Board tools')}</h3>
   <div class="tcards">
     <button class="tcard" data-act="installStart"><span class="num" aria-hidden="true">${ICON.holds}</span><span class="tn">${t('Install mode')}<small dir="ltr">${UI.instAt ? (UI.instAt + 1) + ' / ' + INSTALL_ORDER.length : ''}</small></span><span class="tl">${t('Mount the holds one by one. Each step shows the hold, where it goes and how it turns, and lights its hole on the board.')}</span></button>
-    <button class="tcard" data-act="ledckStart"><span class="num" aria-hidden="true">${ICON.bulb}</span><span class="tn">${t('LED check')}</span><span class="tl">${t('Walk through all {n} LEDs to find a dead one or one under the wrong hole, or light a whole string to check its wiring.', { n: ZK.LED_COUNT })}</span></button>
+    <button class="tcard" data-act="ledckStart"><span class="num" aria-hidden="true">${ICON.bulb}</span>${isLaser() ? `<span class="tn">${t('Laser check')}</span><span class="tl">${t('Walk through all {n} holes to check the laser rings each one in the right place.', { n: ZK.LED_COUNT })}</span>`
+      : `<span class="tn">${t('LED check')}</span><span class="tl">${t('Walk through all {n} LEDs to find a dead one or one under the wrong hole, or light a whole string to check its wiring.', { n: ZK.LED_COUNT })}</span>`}</button>
   </div>`;
 }
 
@@ -91,5 +108,5 @@ const INSTALL_ACTIONS = {
   ledckAuto() { ledckAuto(!V.ledck.auto); },
   ledckSpeed(el) { V.ledck.speed = +el.dataset.v; if (V.ledck.auto) ledckAuto(true); else render(); },
   ledckString(el) { const c = V.ledck; ledckAuto(false); c.str = c.str === +el.dataset.v ? null : +el.dataset.v; render(); },
-  ledckWhite() { if (lightsOn()) { Lights.key = null; lightsSend(ledCmd(0x54, 1)); } },
+  ledckWhite() { if (lightsOn()) { Lights.key = null; lightsSend(ledCmd(0x54, 1), isLaser()); } },
 };

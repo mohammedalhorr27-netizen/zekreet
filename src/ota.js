@@ -42,15 +42,20 @@ function otaMd5(data) {
   return out;
 }
 
+// Which controller the file must be for: the LED controller (ESP32-S3, chip 9, tag ZKLEDFW:) or the laser
+// (classic ESP32, chip 0, tag ZKLASER:, laser/). Decided by the controller that is connected.
+const otaKind = laser => laser ? { chip: 0, tag: 'ZKLASER:' } : { chip: 9, tag: 'ZKLEDFW:' };
+const otaForLaser = () => typeof Lights !== 'undefined' && !!(Lights.info && Lights.info.laser);
 // Is this .bin controller firmware? Returns { app, version, sha } (app = the bytes to send) or { err }:
 // magic, chip, damaged, big, notours. An ESP32 app image starts 0xE9, segment count; bytes 12-13 are the chip
 // (9 = ESP32-S3), byte 23 = 1 when a SHA-256 follows. Then the segments (address u32, length u32, data), a checksum
 // byte (0xEF xor every data byte) closing the next 16-byte block, and the 32-byte SHA-256. A merged "full" image
 // (the one for USB) has the bootloader at 0, the partition table at 0x8000 and the app at 0x10000: its app is used.
-function otaImage(buf) {
+function otaImage(buf, laser = otaForLaser()) {
+  const want = otaKind(laser);
   if (buf.length > 0x10020 && buf[0x8000] === 0xAA && buf[0x8001] === 0x50 && buf[0x10000] === 0xE9) buf = buf.subarray(0x10000);
   if (buf.length < 64 || buf[0] !== 0xE9) return { err: 'magic' };
-  if ((buf[12] | buf[13] << 8) !== 9) return { err: 'chip' };
+  if ((buf[12] | buf[13] << 8) !== want.chip) return { err: 'chip' };
   const segs = buf[1]; if (!segs || segs > 16) return { err: 'damaged' };
   let pos = 24, sum = 0xEF;
   for (let s = 0; s < segs; s++) {
@@ -63,12 +68,13 @@ function otaImage(buf) {
   const end = (pos | 15) + 1, sha = buf[23] === 1, total = end + (sha ? 32 : 0);
   if (total > buf.length || buf[end - 1] !== sum) return { err: 'damaged' };
   if (total > OTA_APP_MAX) return { err: 'big' };
-  const app = buf.subarray(0, total), version = otaVersionIn(app);
+  const app = buf.subarray(0, total), version = otaVersionIn(app, want.tag);
   return version ? { app, version, sha } : { err: 'notours' };
 }
-// the firmware's name tag (FW_ID in firmware/src/main.cpp), "ZKLEDFW:1.1.0": proves it's ours and gives the version
-function otaVersionIn(b) {
-  const tag = [90, 75, 76, 69, 68, 70, 87, 58];
+// the firmware's name tag (FW_ID in firmware/src/main.cpp, "ZKLEDFW:1.1.0", or laser/src/main.cpp, "ZKLASER:2.0.0"):
+// proves it's ours and gives the version
+function otaVersionIn(b, name = 'ZKLEDFW:') {
+  const tag = Array.from(name, ch => ch.charCodeAt(0));
   next: for (let i = b.indexOf(90); i >= 0 && i + 9 < b.length; i = b.indexOf(90, i + 1)) {
     for (let k = 1; k < tag.length; k++) if (b[i + k] !== tag[k]) continue next;
     let v = ''; for (let j = i + tag.length; j < i + 30 && j < b.length && (b[j] === 46 || (b[j] >= 48 && b[j] <= 57)); j++) v += String.fromCharCode(b[j]);
@@ -77,8 +83,8 @@ function otaVersionIn(b) {
   return null;
 }
 // otaImage plus the SHA-256 at the end, where the browser can work it out (Web Crypto needs https or the phone app)
-async function otaCheck(buf) {
-  const r = otaImage(buf); if (r.err || !r.sha) return r;
+async function otaCheck(buf, laser = otaForLaser()) {
+  const r = otaImage(buf, laser); if (r.err || !r.sha) return r;
   const subtle = typeof crypto !== 'undefined' && crypto.subtle; if (!subtle) return r;
   const n = r.app.length - 32, got = new Uint8Array(await subtle.digest('SHA-256', r.app.slice(0, n)));
   return got.every((x, i) => x === r.app[n + i]) ? r : { err: 'damaged' };
@@ -159,9 +165,10 @@ const otaSleep = ms => new Promise(r => setTimeout(r, ms));
 const OTA_WAIT = { down: 10000, boot: 3000, retry: 3000, tries: 6, info: 3000 };   // the restart, in ms (check.mjs shortens them)
 
 function otaFileError(code) {
-  return { magic: t('That isn’t a firmware file for the controller.'), chip: t('That firmware is for a different chip. The controller is an ESP32-S3.'),
+  const laser = otaForLaser();
+  return { magic: t('That isn’t a firmware file for the controller.'), chip: laser ? t('That firmware is for a different controller. The laser controller is an ESP32; zekreet-leds files are for the LED controller.') : t('That firmware is for a different chip. The controller is an ESP32-S3.'),
     damaged: t('That file is damaged or cut short. Copy it again and try once more.'), big: t('That file is too big for the controller.'),
-    notours: t('That firmware isn’t for the Zekreet board lights, or is older than 1.1.'), read: t('Couldn’t read that file') }[code] || t('Couldn’t read that file');
+    notours: laser ? t('That firmware isn’t for the Zekreet laser.') : t('That firmware isn’t for the Zekreet board lights, or is older than 1.1.'), read: t('Couldn’t read that file') }[code] || t('Couldn’t read that file');
 }
 function otaFailText(code) {
   return { gone: t('The Bluetooth connection dropped.'), noreply: t('The controller stopped answering.'), timeout: t('The controller stopped answering.'),
@@ -192,19 +199,24 @@ function sheetOta() {
     const c = otaCmp(p.version, cur), mins = Math.max(1, Math.ceil(p.app.length / OTA_RATE / 60));
     body = `<p><b>${t('Send firmware {v} to the controller?', { v: p.version })}</b></p><p class="small">${t('The controller runs firmware {v}.', { v: cur })}
       ${c === 0 ? t('The controller already has this version.') : c < 0 ? t('This is older than the firmware on the controller.') : ''}</p>${keep}
-    <p class="small muted">${t('It takes about {time}. The board shows a blue bar while it updates, then the controller restarts.', { time: tp('{n} minute|{n} minutes', mins) })}</p>
+    <p class="small muted">${otaForLaser() ? t('It takes about {time}. The laser stays off while it updates, then the controller restarts.', { time: tp('{n} minute|{n} minutes', mins) }) : t('It takes about {time}. The board shows a blue bar while it updates, then the controller restarts.', { time: tp('{n} minute|{n} minutes', mins) })}</p>
     <p class="small muted">${t('If anything goes wrong, the controller keeps its old firmware.')}</p>`;
     foot = `<button class="btn" data-act="otaBack">${t('Cancel')}</button><button class="btn primary" data-act="otaGo" ${lightsOn() ? '' : 'disabled'}>${t('Start the update')}</button>`;
   } else {   // choose the firmware
-    const B = typeof FW_BUNDLED !== 'undefined' ? FW_BUNDLED : null;
+    const B = otaBundledFw();
     body = `<p class="small">${t('The controller runs firmware {v}.', { v: cur })}</p>
     ${B ? `<div class="card" style="margin:10px 0"><p class="small">${t('Firmware {v} comes with the app.', { v: B.version })}${otaCmp(B.version, cur) === 0 ? ' ' + t('The controller already has this version.') : ''}</p>
       <button class="btn block" data-act="otaBundled">${t('Use firmware {v}', { v: B.version })}</button></div>` : ''}
     <label class="btn block filebtn">${ICON.down}${t('Choose a firmware file (.bin)')}<input type="file" id="otaFile" accept="${NATIVE ? '.bin,application/octet-stream' : '.bin'}"></label>
-    <p class="small muted" style="margin-top:8px">${t('Use the .bin file built for the controller, such as zekreet-leds-1.1.0.bin.')}</p>
+    <p class="small muted" style="margin-top:8px">${otaForLaser() ? t('Use the .bin file built for the laser controller, such as zekreet-laser-2.0.0.bin.') : t('Use the .bin file built for the controller, such as zekreet-leds-1.1.0.bin.')}</p>
     ${OTA.err ? `<p class="warn" role="alert">${otaFileError(OTA.err)}</p>` : ''}`;
   }
   openSheet(`<h2>${t('Update the controller')}</h2>${body}<div class="foot">${foot}</div>`, { ota: true, onClose: otaClosed });
+}
+// the firmware that comes with the phone app for the connected controller (build.mjs), or null
+function otaBundledFw() {
+  if (otaForLaser()) return typeof FW_BUNDLED_LASER !== 'undefined' ? FW_BUNDLED_LASER : null;
+  return typeof FW_BUNDLED !== 'undefined' ? FW_BUNDLED : null;
 }
 function otaLeftText() {
   if (OTA.st !== 'send' || !OTA.done) return '';
@@ -292,7 +304,7 @@ function otaLinkGone() {
 const OTA_ACTIONS = {
   otaOpen() { if (!otaBusy()) { OTA.st = 'idle'; OTA.err = null; OTA.pick = null; } sheetOta(); },
   otaBundled() {
-    const B = FW_BUNDLED; if (!B) return;
+    const B = otaBundledFw(); if (!B) return;
     fetch(B.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => otaCheck(new Uint8Array(b))).then(otaUse)
       .catch(() => otaUse({ err: 'read' }));
   },
