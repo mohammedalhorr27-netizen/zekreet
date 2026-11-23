@@ -1271,5 +1271,7 @@
  "Move up": "Sposta su",
  "Move down": "Sposta giù",
  "Move left": "Sposta a sinistra",
- "Move right": "Sposta a destra"
+ "Move right": "Sposta a destra",
+ "Connect on its own": "Connetti da solo",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "Quando l’app si apre, o c’è un blocco sullo schermo, si collega da sola alla board e mostra la via."
 }

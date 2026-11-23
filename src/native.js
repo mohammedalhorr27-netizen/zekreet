@@ -132,6 +132,24 @@ window.ZK_NATIVE = {
       const d = await BleClient.requestDevice({ services: [service] });
       return { id: d.deviceId, name: d.name || '' };
     },
+    // no list: looks for nearby controllers for a few seconds and returns the best one, or null. A "Zekreet Laser"
+    // beats any other controller, then the strongest signal wins. Stops early once a laser has been heard for 1.5 s.
+    async find(service, ms = 6000) {
+      await this.init();
+      const seen = new Map();
+      let laserAt = 0;
+      await BleClient.requestLEScan({ services: [service], allowDuplicates: false }, r => {
+        if (!r || !r.device) return;
+        const name = r.device.name || r.localName || '';
+        seen.set(r.device.deviceId, { id: r.device.deviceId, name, rssi: typeof r.rssi === 'number' ? r.rssi : -999 });
+        if (!laserAt && /laser/i.test(name)) laserAt = Date.now();
+      });
+      const t0 = Date.now();
+      while (Date.now() - t0 < ms && !(laserAt && Date.now() - laserAt > 1500)) await new Promise(r => setTimeout(r, 200));
+      await BleClient.stopLEScan().catch(() => {});
+      const all = [...seen.values()].sort((a, b) => (/laser/i.test(b.name) - /laser/i.test(a.name)) || (b.rssi - a.rssi));
+      return all[0] ? { id: all[0].id, name: all[0].name } : null;
+    },
     async connect(id, onGone) {
       await this.init();
       if (Capacitor.getPlatform() === 'ios') await BleClient.getDevices([id]).catch(() => {}); // iOS must know the device first

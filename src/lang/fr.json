@@ -1271,5 +1271,7 @@
  "Move up": "Monter",
  "Move down": "Descendre",
  "Move left": "Aller à gauche",
- "Move right": "Aller à droite"
+ "Move right": "Aller à droite",
+ "Connect on its own": "Se connecter tout seul",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "Quand l’app s’ouvre, ou qu’un bloc est à l’écran, elle se connecte toute seule au board et affiche la voie."
 }

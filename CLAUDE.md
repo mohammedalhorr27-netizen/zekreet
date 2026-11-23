@@ -183,6 +183,10 @@ round initials button next to it switches climber.
     `lightsSend(bytes, true)` (the `must` queue: commands that may not be replaced by a newer show), replies are
     collected across notifications (`lightsReply` → `lightsMsg`: 'i', 'k', 'q'), and the Board lights sheet has
     `laserSection()` and the Line up the laser sheet (`sheetLaserCal`, `LASER_ACTIONS`; replies repaint it in place).
+    Connecting on its own (2.5): `ZK_NATIVE.ble.find(service)` scans a few seconds and returns the best controller (a
+    name with "laser" first, then signal), so the bulb needs no list; `lightsAuto()` (called by `lightsUpdate()` while
+    the link is down) reconnects when a route is on screen, every `LIGHTS_RETRY_MS` (20 s) at most, only once a
+    controller has been saved (`S.set.ledDev`) and `S.set.ledAutoConnect` is on; after two failed tries it scans again.
     install.js shows a Laser check instead of the LED check when the laser is connected; ota.js takes a classic-ESP32
     image tagged `ZKLASER:` for the laser (`otaKind`, `otaBundledFw`). `lightsUpdate()` runs after every render; it
     and `lightsSend()` do nothing while a firmware update runs (`otaBusy()`). The info reply `i` from firmware 1.1 has

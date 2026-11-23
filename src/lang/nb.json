@@ -1271,5 +1271,7 @@
  "Move up": "Flytt opp",
  "Move down": "Flytt ned",
  "Move left": "Flytt til venstre",
- "Move right": "Flytt til høyre"
+ "Move right": "Flytt til høyre",
+ "Connect on its own": "Koble til automatisk",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "Når appen åpnes, eller et problem er på skjermen, kobler den seg til brettet selv og viser ruten."
 }

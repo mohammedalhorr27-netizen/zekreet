@@ -1271,5 +1271,7 @@
  "Move up": "Yukarı taşı",
  "Move down": "Aşağı taşı",
  "Move left": "Sola taşı",
- "Move right": "Sağa taşı"
+ "Move right": "Sağa taşı",
+ "Connect on its own": "Kendiliğinden bağlan",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "Uygulama açıldığında ya da ekranda bir problem varken panoya kendiliğinden bağlanır ve rotayı gösterir."
 }

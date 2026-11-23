@@ -79,7 +79,7 @@ const LS = {
 };
 const NATIVE = !!(window.ZK_NATIVE && window.ZK_NATIVE.native);
 const DEFAULTS = { palette: 'maroon', mode: 'auto', cb: false, dim: true, name: '', height: 175, angle: 20, labels: false, climber: 'me', sound: true, lang: 'auto',
-  ledAuto: true, ledBright: 40, ledIdle: 30, ledDev: null, // board lights: follow the app, brightness %, minutes to idle-off, last controller
+  ledAuto: true, ledAutoConnect: true, ledBright: 40, ledIdle: 30, ledDev: null, // board lights: follow the app, brightness %, minutes to idle-off, last controller
   autoBackup: true, // app 1.9: the phone app saves backup files by itself (backup.js)
   remind: false, remindAt: '17:00', remindDays: null }; // app 2.0: training-day reminders (remind.js)
 const S = { set: Object.assign({}, DEFAULTS), mine: new Map(), logs: new Map(), pending: new Set(), db: null, paths: null, uid: null, canWrite: true, cloud: 'local',

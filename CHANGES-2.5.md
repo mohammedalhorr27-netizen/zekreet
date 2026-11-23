@@ -10,6 +10,10 @@ The board lights can now be the **Zekreet Laser**, a projector that draws the pr
   hold search.
 
 ## In the app
+- **Connects on its own:** tap the bulb once and the app finds the nearest Zekreet Laser by itself (no list to pick
+  from). After that it reconnects when the app opens, when it comes back to the front, and whenever a route is on
+  screen, so opening a problem is enough to light the board. "Connect on its own" in Board lights turns it off;
+  Disconnect pauses it for 10 minutes.
 - **Board lights** knows when it's talking to the laser. It shows the laser firmware, which angles are lined up, and
   a warning when the board's angle isn't. The brightness slider is gone (the laser is on or off).
 - **Line up the laser for {angle}:** nine crosses (A1 G1 M1, A10 G10 M10, A19 G19 M19), arrows with small and big

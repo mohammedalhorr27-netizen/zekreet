@@ -155,12 +155,18 @@ static void loadAll() {
 }
 
 // ---- replies ----
+// A frame longer than one packet (the 46-byte calibration reply on a phone that kept the 23-byte MTU) goes out in
+// several notifications; the app collects bytes until the frame is whole (lights.js lightsReply).
 static void sendFrame(const uint8_t *payload, uint8_t len) {
   if (!txChar || !connected) return;
   uint8_t buf[260];
   size_t n = zk::makeFrame(payload, len, buf);
-  txChar->setValue(buf, n);
-  txChar->notify();
+  uint16_t mtu = server ? server->getPeerMTU(connHandle) : 23;
+  size_t part = mtu > 23 ? mtu - 3 : 20;
+  for (size_t i = 0; i < n; i += part) {
+    txChar->setValue(buf + i, n - i < part ? n - i : part);
+    txChar->notify();
+  }
 }
 
 // ---- firmware updates over Bluetooth (ota.h, the same as the LED controller) ----

@@ -135,8 +135,19 @@ function lightsTarget() {
   return null;
 }
 // called after every render and when a rest starts or ends
+// App 2.5: the phone app connects on its own. Once it has connected to a controller (or the owner tapped the bulb),
+// it reconnects at start, on resume and whenever a route is on screen and the link is down, at most every 20 s, so
+// opening a problem is enough to light the board. "Connect on its own" in Board lights turns this off.
+const LIGHTS_RETRY_MS = 20000;
+function lightsAuto() {
+  if (!LB.nat() || !S.set.ledAuto || S.set.ledAutoConnect === false || !S.set.ledDev || otaBusy()) return;
+  if (Lights.st !== 'off' || Date.now() - (Lights.tried || 0) < LIGHTS_RETRY_MS) return;
+  if (!lightsTarget()) return;
+  lightsConnect({ quiet: true, search: Lights.failed >= 2 });   // the id stopped working twice: look for it again
+}
 function lightsUpdate(force) {
-  if (!lightsOn() || otaBusy()) return;   // during a firmware update the board shows its progress
+  if (!lightsOn()) return lightsAuto();
+  if (otaBusy()) return;   // during a firmware update the board shows its progress
   const laser = isLaser();
   if (laser && Lights.angleSent !== S.set.angle) { Lights.angleSent = S.set.angle; lightsSend(ledCmd(0x41, S.set.angle), true); laserAngleNote(); }
   if (!S.set.ledAuto || Lights.cal) return;   // lining up the laser: the crosses stay on the board
@@ -214,19 +225,27 @@ const ledSettingsBytes = () => Uint8Array.from([...ledFrame([0x42, Math.round(S.
 
 async function lightsConnect(opt = {}) {
   if (!LB.available() || Lights.st === 'connecting') return;
-  Lights.st = 'connecting'; Lights.leaving = false; renderLights();
+  Lights.st = 'connecting'; Lights.leaving = false; Lights.tried = Date.now(); renderLights();
   try {
     let dev = S.set.ledDev;
-    // the phone app reconnects by id; Chrome needs its picker, except straight after a firmware update (opt.again)
+    // App 2.5: the phone app finds the nearest controller by itself (a Zekreet Laser first), no list to choose from.
+    // It reconnects by id after that; "Choose a controller" (opt.pick) still shows the list.
+    if (!opt.pick && LB.nat() && LB.nat().find && (!dev || opt.search)) {
+      const found = await LB.nat().find(LED_SVC);
+      if (found) { dev = found; S.set.ledDev = dev; saveSettings(); }
+      else if (opt.quiet) throw new Error('not found');
+      else dev = null;
+    }
+    // Chrome needs its picker, except straight after a firmware update (opt.again)
     if (opt.pick || !dev || (!LB.nat() && !(opt.again && LB.web))) { dev = await LB.pick(); S.set.ledDev = dev; saveSettings(); }
     await LB.connect(dev.id, lightsGone);
     await LB.notify(lightsReply);
-    Lights.st = 'on'; Lights.key = null; Lights.retry = 0; Lights.rx = []; Lights.angleSent = null; Lights.noted = null; Lights.must = [];
+    Lights.st = 'on'; Lights.key = null; Lights.retry = 0; Lights.failed = 0; Lights.rx = []; Lights.angleSent = null; Lights.noted = null; Lights.must = [];
     await LB.write(Uint8Array.from([...ledSettingsBytes(), ...ledCmd(0x49)]));
     if (!opt.quiet) toast(t('Board lights connected: {name}', { name: iso(dev.name || 'Zekreet LEDs') }));
     renderLights(); lightsUpdate(true);
   } catch (e) {
-    Lights.st = 'off'; renderLights();
+    Lights.st = 'off'; Lights.failed = (Lights.failed || 0) + 1; renderLights();
     const msg = String((e && e.message) || e);
     if (opt.quiet || /cancel/i.test(msg)) return;
     toast(e && e.code === 'off' ? t('Bluetooth is off. Turn it on and try again.') : /no device|not found/i.test(msg) ? t('No board lights found. The controller shows up as Zekreet LEDs when it has power.') : t('Couldn’t reach the board lights. Check the controller has power and is close by.'));
@@ -242,7 +261,7 @@ function lightsGone() {
   if (LB.nat() && S.set.ledDev && Lights.retry < 3) { const wait = [2000, 5000, 10000][Lights.retry++]; setTimeout(() => { if (Lights.st === 'off') lightsConnect({ quiet: true }); }, wait); }
 }
 async function lightsDisconnect() {
-  Lights.leaving = true;
+  Lights.leaving = true; Lights.tried = Date.now() + 10 * 60000;   // tapped Disconnect: no reconnecting on its own for 10 minutes
   if (lightsOn()) { try { await LB.write(ledCmd(0x43)); } catch (e) { /* already gone */ } }
   await LB.disconnect(); Lights.st = 'off'; renderLights();
 }
@@ -263,6 +282,7 @@ function sheetLights() {
     : Lights.st === 'connecting' ? t('Connecting…') : dev ? t('Not connected. Last used: {name}.', { name: bdi(dev.name || 'Zekreet LEDs') }) : t('Not connected yet.');
   const idle = [15, 30, 60, 0].map(m => `<option value="${m}"${s.ledIdle === m ? ' selected' : ''}>${m ? tp('{n} minute|{n} minutes', m) : t('Never')}</option>`).join('');
   openSheet(`<h2>${t('Board lights')}</h2><p class="small muted">${status}</p>
+  ${LB.nat() ? `<label class="toggle"><span><b>${t('Connect on its own')}</b><p>${t('When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.')}</p></span><span class="switch"><input type="checkbox" id="ledAutoConnect" ${s.ledAutoConnect !== false ? 'checked' : ''}><i></i></span></label>` : ''}
   <label class="toggle"><span><b>${t('Change the lights with the app')}</b><p>${t('The board shows what’s on screen: the problem you open (mirrored too), wall view and sessions, the Set tab and hold search.')}</p></span><span class="switch"><input type="checkbox" id="ledAuto" ${s.ledAuto ? 'checked' : ''}><i></i></span></label>
   ${laser ? laserSection() : `<label class="field"><span>${t('Brightness')} · <output id="ledBrightOut">${s.ledBright}%</output></span><input type="range" id="ledBright" min="5" max="100" step="5" value="${s.ledBright}"></label>`}
   <label class="field"><span>${t('Turn off after')}</span><select id="ledIdle">${idle}</select></label>
@@ -282,6 +302,7 @@ function initLights() {
   document.addEventListener('change', e => {
     const el = e.target;
     if (el.id === 'ledAuto') { S.set.ledAuto = el.checked; saveSettings(); if (el.checked) lightsUpdate(true); }
+    if (el.id === 'ledAutoConnect') { S.set.ledAutoConnect = el.checked; saveSettings(); if (el.checked) { Lights.tried = 0; lightsUpdate(true); } }
     if (el.id === 'ledIdle') { S.set.ledIdle = +el.value; saveSettings(); if (lightsOn()) lightsSend(ledSettingsBytes()); }
     if (el.id === 'otaFile') otaPickFile(el.files && el.files[0]);   // ota.js
   });
@@ -291,9 +312,9 @@ function initLights() {
     saveSettings(); if (lightsOn()) lightsSend(ledSettingsBytes());
   });
   // the phone app reconnects to the last controller on its own, at start and when it comes back to the front
-  if (LB.nat() && S.set.ledDev) {
+  if (LB.nat() && S.set.ledDev && S.set.ledAutoConnect !== false) {
     setTimeout(() => lightsConnect({ quiet: true }), 600);
-    window.ZK_NATIVE.onResume(() => { if (Lights.st === 'off' && S.set.ledDev) lightsConnect({ quiet: true }); });
+    window.ZK_NATIVE.onResume(() => { if (Lights.st === 'off' && S.set.ledDev && S.set.ledAutoConnect !== false) lightsConnect({ quiet: true }); else if (lightsOn()) lightsUpdate(true); });
   }
   document.addEventListener('change', e => {
     const el = e.target; if (!el.classList || !el.classList.contains('lztune') || !lightsOn()) return;

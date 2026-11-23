@@ -1271,5 +1271,7 @@
  "Move up": "Nach oben",
  "Move down": "Nach unten",
  "Move left": "Nach links",
- "Move right": "Nach rechts"
+ "Move right": "Nach rechts",
+ "Connect on its own": "Automatisch verbinden",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "Wenn die App öffnet oder ein Boulder auf dem Bildschirm ist, verbindet sie sich selbst mit dem Board und zeigt die Route."
 }

@@ -399,6 +399,51 @@ const PAGE = {
       Lights.st = 'off'; Lights.info = null; Lights.cal = null; S.set.ledDev = null; if (sheetOpen()) closeSheet(); V.route = 'list'; V.tab = 'climb'; render(true);
     }
     return bad.length ? bad.join('\\n') : null;`,
+  // app 2.5: the phone app finds the laser by itself (no list), and reconnects when a route is on screen
+  'board lights: connects on its own': `
+    const bad = [], sleep = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (f, ms = 3000) => { for (let w = 0; w < ms && !f(); w += 20) await sleep(20); return f(); };
+    const fake = { finds: 0, picks: 0, connects: 0, here: true };
+    const saved = Object.assign({}, LB);
+    Object.assign(LB, {
+      available: () => true, web: { d: {} },
+      nat: () => ({ find: async () => { fake.finds++; return fake.here ? { id: 'laser-1', name: 'Zekreet Laser' } : null; } }),
+      pick: async () => { fake.picks++; return { id: 'x', name: 'other' }; },
+      connect: async (id, onGone) => { fake.connects++; fake.id = id; fake.gone = onGone; if (!fake.here) throw new Error('timeout'); },
+      notify: async fn => { fake.note = fn; },
+      write: async b => { if (b.includes(0x49)) setTimeout(() => fake.note(Uint8Array.from(ledFrame([0x69, 2, 0, 207, 1, 102, 15, 0, 0, 3, 1, 0]))), 1); },
+      disconnect: async () => {},
+    });
+    try {
+      S.set.ledDev = null; S.set.ledAuto = true; S.set.ledAutoConnect = true; Lights.tried = 0;
+      // nothing saved yet: no connecting on its own (no Bluetooth prompt for people without a board)
+      V.tab = 'climb'; A.open({ dataset: { id: allProblems()[0].id } }); render();
+      await sleep(50);
+      if (fake.finds || fake.connects) bad.push('connected before the owner ever asked');
+      // tapping the bulb finds the laser by itself, no list
+      A.lights(); await until(() => lightsOn());
+      if (!lightsOn() || fake.picks || fake.finds !== 1 || fake.id !== 'laser-1' || !S.set.ledDev || S.set.ledDev.id !== 'laser-1') bad.push('bulb did not find and connect the laser: ' + JSON.stringify(fake));
+      // the link drops; with a route on screen it comes back by itself (after the retry wait)
+      Lights.retry = 3; fake.gone(); await until(() => Lights.st === 'off');   // the 3 quick retries after a drop are used up
+      Lights.tried = 0; lightsUpdate();
+      await until(() => lightsOn(), 800);
+      if (!lightsOn() || fake.connects !== 2) bad.push('did not reconnect with a route on screen');
+      // not more often than every 20 s
+      Lights.retry = 3; fake.gone(); await until(() => Lights.st === 'off'); fake.here = false; Lights.tried = 0;
+      lightsUpdate(); await until(() => Lights.st === 'off' && fake.connects === 3);
+      const c = fake.connects; lightsUpdate(); lightsUpdate(); await sleep(50);
+      if (fake.connects !== c) bad.push('retried straight away');
+      // switched off in the sheet: no connecting on its own
+      sheetLights(); const box = $('#ledAutoConnect'); if (!box) bad.push('no Connect on its own switch');
+      else { box.checked = false; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      fake.here = true; Lights.tried = 0; lightsUpdate(); await sleep(50);
+      if (fake.connects !== c) bad.push('connected with Connect on its own off');
+      closeSheet();
+    } finally {
+      Object.assign(LB, saved); S.set.ledAutoConnect = true; S.set.ledDev = null;
+      Lights.st = 'off'; Lights.info = null; Lights.tried = 0; if (sheetOpen()) closeSheet(); V.route = 'list'; render(true);
+    }
+    return bad.length ? bad.join('\\n') : null;`,
   'sync between phones: the Settings section': `
     V.tab = 'more'; render(true);
     if (!CLOUD_CFG && !$('#panel').textContent.includes(t('Sync between phones isn’t set up in this version of the app. Backups and Share my problems still move things from one phone to another.'))) return 'no note that sync isn’t set up';

@@ -1271,5 +1271,7 @@
  "Move up": "تحريك لأعلى",
  "Move down": "تحريك لأسفل",
  "Move left": "تحريك لليسار",
- "Move right": "تحريك لليمين"
+ "Move right": "تحريك لليمين",
+ "Connect on its own": "الاتصال تلقائيًا",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "عند فتح التطبيق، أو عند ظهور مسار على الشاشة، يتصل باللوحة تلقائيًا ويعرض المسار."
 }

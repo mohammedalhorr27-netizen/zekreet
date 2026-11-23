@@ -1271,5 +1271,7 @@
  "Move up": "ऊपर ले जाएँ",
  "Move down": "नीचे ले जाएँ",
  "Move left": "बाएँ ले जाएँ",
- "Move right": "दाएँ ले जाएँ"
+ "Move right": "दाएँ ले जाएँ",
+ "Connect on its own": "अपने आप कनेक्ट करें",
+ "When the app opens, or a problem is on screen, it connects to the board by itself and shows the route.": "ऐप खुलने पर, या स्क्रीन पर कोई प्रॉब्लम होने पर, यह अपने आप बोर्ड से जुड़कर रूट दिखाता है।"
 }
