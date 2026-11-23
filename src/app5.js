@@ -122,7 +122,7 @@ function doImport(text) {
     if (/^zk1:/.test(text)) {
       const o = JSON.parse(b64d(text.slice(4).trim()));
       if (!ZK.parse(o.f).length) throw new Error('no holds');
-      if ((o.st || 'S02') !== ZK.SET.id) { toast(t('That code is for a different hold set, so its holds don’t match this board.')); return; }
+      if ((o.st || 'S02') !== ZK.SET.id && !(ZK.SET.compat || []).includes(o.st)) { toast(t('That code is for a different hold set, so its holds don’t match this board.')); return; }
       const p = { id: uid(), name: uniqueName(String(o.n || t('Imported')).slice(0, 60)), grade: Math.max(0, Math.min(17, +o.g || 0)), angle: +o.a >= 0 && +o.a <= 40 && +o.a % 5 === 0 ? +o.a : 20, frames: ZK.encode(ZK.parse(o.f)), feet: o.fe === 'open' ? 'open' : 'follow', notes: String(o.nt || '').slice(0, 2000), setter: String(o.s || t('Imported')).slice(0, 40), setterId: S.uid || null, tags: [], createdAt: Date.now() };
       putProblem(p); closeSheet(); V.tab = 'climb'; V.route = 'problem'; V.pid = p.id; V.mirror = false; render(true); toast(t('Imported {name}', { name: iso(p.name) })); return;
     }
@@ -411,10 +411,13 @@ function init() {
   render(true);
   startFlow(); // app 2.0: the first-run tour on a new install, or What's new after an update (start.js)
   const old = oldSetCount(); // once: say where the problems set on the previous hold set went
-  const stone = [...S.mine.values()].filter(p => !p.deleted && !p.set).length, v6 = old - stone, sayStone = stone > 0 && !S.set.oldSetNoted;
+  const stone = [...S.mine.values()].filter(p => !p.deleted && !p.set).length, v6 = [...S.mine.values()].filter(p => !p.deleted && p.set === 'S01').length, sayStone = stone > 0 && !S.set.oldSetNoted;
   if (sayStone) { S.set.oldSetNoted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 02 Stone holds. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 02 Stone holds. They’re hidden now and kept in your backups.', stone)), 900); }
   // app 2.1: the v8 holds have a new layout, so problems set on the v6 layout point at the wrong holds
   if (v6 > 0 && !S.set.oldV6Noted) { S.set.oldV6Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v6 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v6 layout. They’re hidden now and kept in your backups.', v6)), sayStone ? 4200 : 900); }
+  // app 2.4: Set 01 v10 is a new layout again, so problems set on the v8/v9 layout are hidden too
+  const v9 = [...S.mine.values()].filter(p => !p.deleted && (p.set === 'S01v8' || p.set === 'S01v9')).length;
+  if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

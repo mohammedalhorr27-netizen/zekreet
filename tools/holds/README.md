@@ -1,35 +1,32 @@
-# Hold set pipeline
+# Hold set pipeline (Set 01 v10, app 2.4)
 
-These scripts turn the owner's hold-design file into `src/data.js` (holds + board placement) and
-`src/starters.js` (the 30 built-in problems). Run them only when the owner changes the hold set or
-asks for a new layout. Saved problems depend on the placement, so a new layout needs a new set id
-in `build_data.py` (the app then hides problems from the older set).
+These scripts turn the hold kit into `src/data.js` (holds and board placement), `src/starters.js` (the 500 built-in
+problems) and the LED drill map. Run them only when the owner changes the holds or asks for a new layout. Saved
+problems depend on the placement, so a new layout needs a new set id in `build_data.py` (the app then hides problems
+from the older set).
 
-1. `python3 unpack.py "<path to the hold review .html>"` then `node gen/gen.mjs`
-   Unpacks the Claude Design offline file, runs its own hold generator (three.js, no WebGL) and writes
-   `gen/holds.json`: outline, grip, grade curve (0°, 20°, 40°), fixing and print data for every hold.
-1b. App 2.1: `python3 v8.py` brings in the Set 01 v8 rebuild (`v8/holds-v8.json`, exported by the owner's hold
-   generator): outline radii around the fixing point, grip side, size, volume, fixings, incut and lip radius. The v6
-   file is kept as `gen/holds-v6.json`; v8.py always starts from it, so it can be run again.
-2. `python3 place.py`
-   Places the holds on the 13 × 19 main grid. `tmpl.py` is the layout map, mirrored about column G:
-   J jug, U undercling jug, M mini-jug, E edge, C crimp, S sloper, P pinch, K pocket, X the macro,
-   f/d the foot band. `place.py` picks which hold goes in each cell (pairs of the same type and grade
-   across the mirror line, symmetric holds on G), turns them (about 2/3 downpulls, 1/6 sidepulls,
-   1/6 underclings) and checks that no two holds come within 22 mm. Writes `placement.json`.
-   App 2.1: the board runs 0–40°, so the cost also checks every 600 mm patch of the hand zone at 0°, 10°, 20°, 30° and
-   40° for an easy (≤ V1), a medium (V1–V3) and (up to 20°) a hard hold, using each hold's grade curve, and fewer
-   underclings sit above the start zone.
-3. `python3 build_data.py` writes `src/data.js`.
-4. `node problems.cjs` writes `src/starters.js`: 500 built-in problems, 100 at each of 0°, 10°, 20°, 30° and 40° (app 2.2;
-   see the comment at the top of problems.cjs for how each one is chosen). `starters.cjs` made the 30 of app 2.1, which
-   problems.cjs keeps unchanged (`starters-2.1.json`).
-   `node check.cjs` auto-sets problems at those five angles for V0–V8 and reports how often it hits the grade and whether every hold gets used.
-5. `npm run i18n`: hold names, family names and grip notes are in `src/lang/_extra.json` and need
-   translating in every language file.
+Set 01 v10 is a kit of 25 shapes, each printed several times. The shapes live outside the app, in the owner's hold
+generator (`repo/holdgen10/` in the project folder, or wherever `ZK_HOLDGEN` points to the folder that holds it):
+`shapes10.py` is the table of shapes, their counts and the grade formula; `build10.py` writes the print files and one
+report per shape (`set01-v10/report/<code>.json`: volume, outline, hardware, checks).
 
-## Hold pictures (app 2.2)
-`src/holds/H###.webp` are rendered from the final print files by the owner's hold generator (holdgen `app_pics.py`):
-two views side by side, face-on centred on the T-nut (the app turns it by the hold's rotation, so it matches the board
-drawing) and three-quarters from above the grip, in the family's face colour over its base colour. Re-run it after a
-hold changes; build.mjs copies them to `www/holds/` and puts them inline in the web page.
+1. `python3 place10.py [seed]` lays the shapes out and writes `placement.json` (`{id, shape, c, r, rot}` per hold;
+   half-integer `c` and `r` are offset T-nuts). Mirrored about column G; each grade's holds spread evenly; the same shape
+   never next to itself; finishes on rows 18–19; every V0 or V1 hold has another within reach below it. Every shape
+   stays within 70 mm of its fixing and every LED is 85 mm below its T-nut, so there are no clearance rules.
+   `node layout_eval.cjs` scores a layout by how often the auto-setter hits each grade at each angle with nothing dull
+   or awkward (after steps 2 and 3). Seed 13 scored best of twelve (95 %) and is the default.
+2. `python3 v10.py` writes `gen/holds.json`: one entry per hold with its shape's outline (48 radii from the fixing),
+   grip, grade curve (0°, 20°, 40°, one decimal), fixing, volume and estimated print weight.
+3. `python3 build_data.py` writes `src/data.js` (set id `S01v10`; the family is the hold's colour, one per grade at 0°).
+   `python3 leds.py` checks every LED against every hold and writes `led-drill-map.csv` for the carpenter.
+4. `node problems.cjs` writes `src/starters.js` (about 35 minutes): 500 problems, ids `z10-001`…, and `ZK_RETIRED`, the
+   libraries of apps 2.2 and 2.3 (`starters-v8.json`, `starters-v9.json`), kept only so sends logged on them still show.
+   The comment at the top of problems.cjs says how each problem is chosen.
+   `node check.cjs` auto-sets problems at the five angles for V0–V8 and reports how often it hits the grade.
+   `node review.cjs` reviews the library in `src/starters.js` (or a file you name): whether the grade model agrees with
+   each grade and how close to its centre, for 1.60 m and 1.90 m climbers and mirrored, what `fun()` finds dull or
+   awkward, move statistics, hold use per angle and the worst problems.
+5. Pictures: `python3 <holdgen10>/app_pics10.py <app folder>` renders one picture per shape into `src/holds/<code>.webp`.
+
+Then `npm run build` (or `npm run sync`) and `npm run check`.

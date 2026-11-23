@@ -19,7 +19,7 @@ function diagReport() {
 
 // ---- the first-run tour: a few sheets, then the app (S.set.onboarded) ----
 // A new install gets it once; someone updating from 1.x already has data, so they get "What's new" instead.
-const NEWS_VERSION = '2.2';
+const NEWS_VERSION = '2.4';
 function startFlow() {
   if (S.set.onboarded) { if (S.set.seenNews !== NEWS_VERSION && hasData()) setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
   if (hasData()) { S.set.onboarded = true; saveSettings(); setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
@@ -80,11 +80,11 @@ function sheetNews() {
   const row = (ic, title, line) => `<li><span class="tic">${ICON[ic]}</span><span><b>${t(title)}</b><span class="small muted">${t(line)}</span></span></li>`;
   S.set.seenNews = NEWS_VERSION; saveSettings();
   openSheet(`<p class="eyebrow">${t('Zekreet board {v}', { v: APP_VERSION })}</p><h2>${t('What’s new')}</h2>
-  <ul class="tourtabs">${row('list', N('500 problems'), N('100 at each of 0°, 10°, 20°, 30° and 40°, from V0 to V8, with a benchmark for every grade.'))}
-  ${row('holds', N('Pictures of every hold'), N('Each hold card shows the hold as it sits on the board and from above the grip. The Board tab has all 180 in a gallery.'))}
-  ${groupsOn() ? row('cloud', N('Sync between phones'), N('Start a board group on one phone and join it on the others. Problems, logbooks, lists and sessions then match on all of them.')) : ''}
-  ${row('bulb', N('Board light updates'), N('A controller on firmware 1.1 or newer can be updated from the Board lights sheet, over Bluetooth.'))}
-  ${row('angle', N('Five board angles'), N('0°, 10°, 20°, 30° and 40°, the board’s settings. Problems saved at other angles keep their angle.'))}</ul>
+  <ul class="tourtabs">${row('holds', N('Set 01 v10 holds'), N('A kit of 25 shapes in place of 226 one-off holds: less than half the plastic, one bolt size and one screw size. Every copy of a shape is the same, and the code on its back names it.'))}
+  ${row('wand', N('Grades from dimensions'), N('Each shape’s grade is worked out from its measured grip: lip depth, incut and radius, pinch flare, sloper angle. A hold’s colour is its grade with the board upright.'))}
+  ${row('climb', N('500 new problems'), N('Set on the new layout, 100 at each of 0°, 10°, 20°, 30° and 40°. Problems from the older layout are hidden and kept in your backups.'))}
+  ${row('bulb', N('One rule for the lights'), N('Every LED now sits 85 mm below its T-nut, so holds can be moved later without drilling again.'))}
+  ${groupsOn() ? row('cloud', N('Sync between phones'), N('Start a board group on one phone and join it on the others. Problems, logbooks, lists and sessions then match on all of them.')) : ''}</ul>
   <div class="foot"><button class="btn" data-act="closeSheet">${t('Close')}</button><button class="btn primary" data-act="newsClimb">${ICON.climb}${t('Show me')}</button></div>`);
 }
 

@@ -120,7 +120,10 @@ const isMeDefault = c => c.name === 'Me' && (c.id === 'me' || c.id === S.set.meI
 const cn = c => isMeDefault(c) ? t('Me') : c.name;
 // problem names: built-in ones (place names) are translated, names people typed are left alone
 // built-in names are places, translated; a repeat carries a number ("Dukhan 3"), which stays as digits in every language
-const pname = p => { if (!p.builtin) return p.name; const m = /^(.*\S) (\d+)$/.exec(p.name); return m ? t(m[1]) + ' ' + m[2] : t(p.name); };
+const pname = p => {
+  if (!p.builtin) return p.name; const m = /^(.*\S) (\d+)$/.exec(p.name), n = m ? t(m[1]) + ' ' + m[2] : t(p.name);
+  return p.retired ? t('{name} (earlier holds)', { name: n }) : n;   // the old libraries share names with the new one
+};
 const initials = n => (String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
 
 // ================= problems =================
@@ -128,10 +131,16 @@ const STARTERS = ZK_STARTERS.map(s => ({
   id: s.id, name: s.name, grade: s.grade, angle: s.angle, frames: s.frames, feet: s.feet, notes: '', tags: [s.style], benchmark: !!s.bench,
   setter: 'Zekreet auto-setter', auto: true, builtin: true, createdAt: 0, updatedAt: 0,
 }));
-const STARTER_BY_ID = new Map(STARTERS.map(p => [p.id, p]));
+// app 2.3: the v8 built-in library, kept out of every list; only sends already logged on it still find their problem
+const RETIRED = (typeof ZK_RETIRED === 'undefined' ? [] : ZK_RETIRED).map(s => ({
+  id: s.id, name: s.name, grade: s.grade, angle: s.angle, frames: s.frames, feet: s.feet, notes: '', tags: [s.style],
+  setter: 'Zekreet auto-setter', auto: true, builtin: true, retired: true, createdAt: 0, updatedAt: 0,
+}));
+const STARTER_BY_ID = new Map(RETIRED.concat(STARTERS).map(p => [p.id, p]));
 // Problems remember the hold set they were set on. Ones from an earlier set (Set 02 Stone, before app 1.5) used
-// different holds on the same holes, so they're kept in storage and backups but left out of the app.
-const onThisSet = p => p.builtin || p.set === ZK.SET.id;
+// different holds on the same holes, so they're kept in storage and backups but left out of the app. A set can name
+// earlier sets with the same layout (`compat`: Set 01 v9 keeps v8's problems).
+const onThisSet = p => p.builtin || p.set === ZK.SET.id || (ZK.SET.compat || []).includes(p.set);
 const live = p => p && !p.deleted && onThisSet(p);
 function allProblems() { const a = STARTERS.slice(); for (const p of S.mine.values()) if (live(p)) a.push(p); return a; }
 function getProblem(id) { return STARTER_BY_ID.get(id) || (live(S.mine.get(id)) ? S.mine.get(id) : null); }
