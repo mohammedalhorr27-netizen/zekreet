@@ -1,0 +1,192 @@
+{
+ "id": "Z135",
+ "name": "Lusail 4-Finger Pocket",
+ "type": "pocket",
+ "theme": "skyline",
+ "stem": "Z135_Lusail4FingerPocket",
+ "spec": {
+  "id": "Z135",
+  "type": "pocket",
+  "theme": "skyline",
+  "seed": 7134,
+  "t": 0.95,
+  "p": {
+   "fingers": 4,
+   "pd": 21.423645175035915,
+   "a": 20.511264821027172,
+   "wp": 78.09765074676399,
+   "hp": 28.641171125950518,
+   "P": 36.41911366695798,
+   "w": 110.09765074676399,
+   "d": 0.0,
+   "roof": 15.189000909380077,
+   "r_in": 4.6214801952981555,
+   "r_lip": 3.0850049052051713,
+   "h_up": 0.0,
+   "h_low": 48.0,
+   "kf": 0.09524822087152912,
+   "kb": 0.07951164654574495,
+   "br": 57.842060255017195,
+   "r_top": 5.665850019600157,
+   "r_fil": 4.0,
+   "cb": 0.698206422034069,
+   "r_bot": 6.889846435415183,
+   "r_side": 9.42087589427647,
+   "draft": 19.71802166261278,
+   "bulge": 4.947763849265642,
+   "pillow_w": 21.12696376469482,
+   "pillow_h": 6.062627693543487,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "cheek": 0.0
+  },
+  "q": {
+   "win": [
+    9.051420631842298,
+    9.32310025617272,
+    0,
+    0
+   ],
+   "win_a": 0.6202279798921061
+  },
+  "name": "Lusail 4-Finger Pocket"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2478,
+  "ecc_mm": 54.0,
+  "candidates": 4,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 81.1,
+  "screws": 1,
+  "rot_cap_Nm": 132.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -70.0,
+   "y": 70.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 57474,
+  "verts": 28735,
+  "volume": 353141.84015998145,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 7.945769539219327e-06,
+  "bbox_min": [
+   -80.95496368408203,
+   -37.89849853515625,
+   0.0
+  ],
+  "bbox_max": [
+   77.60125732421875,
+   94.61674499511719,
+   37.43187713623047
+  ],
+  "watertight": true,
+  "raw_tris": 574644,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.87
+ },
+ "geometry": {
+  "size_mm": [
+   158.6,
+   132.5,
+   37.4
+  ],
+  "volume_cm3": 353.1,
+  "mass_g_solid": 377.9,
+  "r_min_contact_mm": 2.13,
+  "r_min_contact_at": [
+   37.4,
+   38.9,
+   32.2
+  ],
+  "r_min_shell_mm": 0.58,
+  "r_min_shell_at": [
+   -69.8,
+   9.6,
+   29.0
+  ],
+  "r_lip_design_mm": 3.09,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11414,
+  "dofs": 61857,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1614,
+    "szz_MPa": 2.48,
+    "szz_at": [
+     4.1,
+     26.9,
+     18.4
+    ],
+    "vm_MPa": 3.96,
+    "vm_at": [
+     -10.8,
+     27.6,
+     37.3
+    ],
+    "szz_p999": 1.92,
+    "vm_p999": 3.57,
+    "bolt_kN": 3.11,
+    "support": "clamped base",
+    "max_disp_mm": 0.055
+   }
+  ],
+  "szz_max": 1.92,
+  "vm_max": 3.57,
+  "szz_peak": 2.48,
+  "vm_peak": 3.96,
+  "ultimate_kN_est": 24.9
+ },
+ "grade": {
+  "0": 1.6,
+  "10": 2.4,
+  "20": 3.2,
+  "30": 4.0,
+  "40": 4.8
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 42.8
+}

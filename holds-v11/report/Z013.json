@@ -1,0 +1,236 @@
+{
+ "id": "Z013",
+ "name": "Nun Jug",
+ "type": "jug",
+ "theme": "calligraphy",
+ "stem": "Z013_NunJug",
+ "spec": {
+  "id": "Z013",
+  "type": "jug",
+  "theme": "calligraphy",
+  "seed": 7012,
+  "t": 0.825,
+  "p": {
+   "d": 37.19813234133654,
+   "a": 39.74554993953926,
+   "P": 55.24370261955328,
+   "w": 122.4352596603321,
+   "cheek": 12.0,
+   "h_up": 27.623719636990714,
+   "r_fil": 7.638300520149437,
+   "r_lip": 4.358384621295201,
+   "h_low": 50.0,
+   "kf": 0.06352093950375398,
+   "kb": 0.24578580935447328,
+   "br": 50.33228310563317,
+   "r_top": 9.279025213850947,
+   "cb": 0.2664172708001725,
+   "r_bot": 7.312145584947166,
+   "r_side": 8.192179061164943,
+   "draft": 16.42239072471179,
+   "lip": [
+    "wave",
+    0.10961257871573371
+   ],
+   "taper": 0.10613791856827082,
+   "bulge": 8.46897457893304,
+   "pillow_w": 18.54230528827204,
+   "pillow_h": 4.5921292458038465
+  },
+  "q": {
+   "groove": 0.973891647622135,
+   "groove_u": 30.462850565004576,
+   "dot": false
+  },
+  "name": "Nun Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3168,
+  "ecc_mm": 83.4,
+  "candidates": 28,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 125.2,
+  "screws": 1,
+  "rot_cap_Nm": 153.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": -92.5,
+   "y": 85.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 67344,
+  "verts": 33670,
+  "volume": 584855.7915440396,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 4.538102075457573e-06,
+  "bbox_min": [
+   -103.03536224365234,
+   -42.644256591796875,
+   0.0
+  ],
+  "bbox_max": [
+   91.41999053955078,
+   103.54421997070312,
+   57.127601623535156
+  ],
+  "watertight": true,
+  "raw_tris": 877378,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.37
+ },
+ "geometry": {
+  "depth_mm": 36.5,
+  "depth_range": [
+   34.5,
+   38.5
+  ],
+  "incut_deg": 39.9,
+  "size_mm": [
+   194.5,
+   146.2,
+   57.1
+  ],
+  "volume_cm3": 584.9,
+  "mass_g_solid": 625.8,
+  "r_min_contact_mm": 1.46,
+  "r_min_contact_at": [
+   -38.0,
+   48.7,
+   53.8
+  ],
+  "r_min_shell_mm": 0.79,
+  "r_lip_design_mm": 4.36,
+  "overhang_mm2": 0.1,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9498,
+  "dofs": 54027,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2025,
+    "szz_MPa": 6.74,
+    "szz_at": [
+     0.9,
+     30.8,
+     22.2
+    ],
+    "vm_MPa": 6.86,
+    "vm_at": [
+     0.9,
+     30.8,
+     22.2
+    ],
+    "szz_p999": 3.13,
+    "vm_p999": 4.17,
+    "bolt_kN": 4.24,
+    "support": "clamped base",
+    "max_disp_mm": 0.189
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 970,
+    "szz_MPa": 7.78,
+    "szz_at": [
+     59.6,
+     49.1,
+     49.2
+    ],
+    "vm_MPa": 16.96,
+    "vm_at": [
+     59.0,
+     48.1,
+     46.8
+    ],
+    "szz_p999": 5.97,
+    "vm_p999": 11.16,
+    "bolt_kN": 3.79,
+    "support": "clamped base",
+    "max_disp_mm": 0.242
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1062,
+    "szz_MPa": 4.76,
+    "szz_at": [
+     -69.2,
+     43.1,
+     39.8
+    ],
+    "vm_MPa": 11.82,
+    "vm_at": [
+     -70.3,
+     47.2,
+     44.6
+    ],
+    "szz_p999": 3.57,
+    "vm_p999": 5.55,
+    "bolt_kN": 3.96,
+    "support": "clamped base",
+    "max_disp_mm": 0.172
+   }
+  ],
+  "szz_max": 5.97,
+  "vm_max": 11.16,
+  "szz_peak": 7.78,
+  "vm_peak": 16.96,
+  "ultimate_kN_est": 8.0
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 61.4
+}

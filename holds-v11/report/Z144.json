@@ -1,0 +1,242 @@
+{
+ "id": "Z144",
+ "name": "Tornado Foot",
+ "type": "foot",
+ "theme": "skyline",
+ "stem": "Z144_TornadoFoot",
+ "spec": {
+  "id": "Z144",
+  "type": "foot",
+  "theme": "skyline",
+  "seed": 7143,
+  "t": 0.8333333333333334,
+  "p": {
+   "d": 13.410170027518314,
+   "a": 12.480444006623301,
+   "P": 30.0,
+   "w": 55.453589772006005,
+   "cheek": 0.0,
+   "h_up": 10.455964755344347,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.193587601272099,
+   "kb": 0.18954239596221165,
+   "br": 52.975207688187204,
+   "r_top": 10.850284350189552,
+   "cb": 0.6638182974355491,
+   "r_bot": 7.57075613044676,
+   "r_side": 6.553465213879344,
+   "draft": 10.739281117348987,
+   "lip": [
+    "tilt",
+    0.046832303574383075
+   ],
+   "taper": 0.0,
+   "bulge": 4.132793832009696,
+   "pillow_w": 10.92349084040257,
+   "pillow_h": 4.261023814003333,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "win": [
+    8.5746416860857,
+    11.218339676962541,
+    0,
+    0
+   ],
+   "win_a": 0.7738100633021746
+  },
+  "name": "Tornado Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2244,
+  "ecc_mm": 43.7,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 65.6,
+  "screws": 1,
+  "rot_cap_Nm": 68.7,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 30.0,
+   "y": 14.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 36262,
+  "verts": 18129,
+  "volume": 122388.53554071765,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.808726432907861e-05,
+  "bbox_min": [
+   -40.95505142211914,
+   -36.34685516357422,
+   0.0
+  ],
+  "bbox_max": [
+   42.495140075683594,
+   62.7203369140625,
+   30.0
+  ],
+  "watertight": true,
+  "raw_tris": 262842,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 1.81
+ },
+ "geometry": {
+  "depth_mm": 15.0,
+  "depth_range": [
+   15.0,
+   15.0
+  ],
+  "incut_deg": 12.8,
+  "size_mm": [
+   83.5,
+   99.1,
+   30.0
+  ],
+  "volume_cm3": 122.4,
+  "mass_g_solid": 131.0,
+  "r_min_contact_mm": 1.72,
+  "r_min_contact_at": [
+   22.4,
+   28.1,
+   29.3
+  ],
+  "r_min_shell_mm": 1.24,
+  "r_min_shell_at": [
+   -34.4,
+   2.9,
+   24.1
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10024,
+  "dofs": 55830,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 778,
+    "szz_MPa": 6.56,
+    "szz_at": [
+     -18.1,
+     25.1,
+     18.7
+    ],
+    "vm_MPa": 7.65,
+    "vm_at": [
+     -18.1,
+     25.1,
+     18.7
+    ],
+    "szz_p999": 3.95,
+    "vm_p999": 6.07,
+    "bolt_kN": 2.91,
+    "support": "clamped base",
+    "max_disp_mm": 0.088
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 327,
+    "szz_MPa": 9.19,
+    "szz_at": [
+     21.2,
+     24.4,
+     18.9
+    ],
+    "vm_MPa": 16.59,
+    "vm_at": [
+     21.2,
+     24.4,
+     18.9
+    ],
+    "szz_p999": 6.8,
+    "vm_p999": 13.12,
+    "bolt_kN": 2.67,
+    "support": "clamped base",
+    "max_disp_mm": 0.148
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 405,
+    "szz_MPa": 9.13,
+    "szz_at": [
+     -18.1,
+     25.1,
+     18.7
+    ],
+    "vm_MPa": 16.01,
+    "vm_at": [
+     -18.1,
+     25.1,
+     18.7
+    ],
+    "szz_p999": 4.71,
+    "vm_p999": 9.65,
+    "bolt_kN": 2.68,
+    "support": "clamped base",
+    "max_disp_mm": 0.12
+   }
+  ],
+  "szz_max": 6.8,
+  "vm_max": 13.12,
+  "szz_peak": 9.19,
+  "vm_peak": 16.59,
+  "ultimate_kN_est": 6.8
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 43.3
+}

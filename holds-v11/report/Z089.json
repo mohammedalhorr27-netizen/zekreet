@@ -1,0 +1,246 @@
+{
+ "id": "Z089",
+ "name": "Mirage Crimp",
+ "type": "crimp",
+ "theme": "desertrose",
+ "stem": "Z089_MirageCrimp",
+ "spec": {
+  "id": "Z089",
+  "type": "crimp",
+  "theme": "desertrose",
+  "seed": 7088,
+  "t": 0.20833333333333334,
+  "p": {
+   "d": 18.19563390830513,
+   "a": 10.217276680943002,
+   "P": 31.854313777450184,
+   "w": 85.00397823598479,
+   "cheek": 0.0,
+   "h_up": 16.677599598282193,
+   "r_fil": 3.6120662575596145,
+   "r_lip": 2.4,
+   "h_low": 42.0,
+   "kf": 0.118760488211466,
+   "kb": 0.2445044254980442,
+   "br": 54.78865688069319,
+   "r_top": 11.264399320313643,
+   "cb": 0.5486078756119398,
+   "r_bot": 8.140239425743998,
+   "r_side": 7.265936569202546,
+   "draft": 17.523169210711032,
+   "lip": [
+    "frown",
+    0.053301111707536805
+   ],
+   "taper": 0.0,
+   "bulge": 11.835139463726897,
+   "pillow_w": 23.564757925277664,
+   "pillow_h": 4.8320776479416505,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Mirage Crimp"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2022,
+  "ecc_mm": 61.1,
+  "candidates": 1,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 91.7,
+  "screws": 2,
+  "rot_cap_Nm": 114.4,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 48.5,
+   "y": 10.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -39.5,
+   "y": 10.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 53180,
+  "verts": 26586,
+  "volume": 196041.08592598737,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 0.00015909263674984686,
+  "bbox_min": [
+   -57.15308380126953,
+   -47.45381164550781,
+   0.0
+  ],
+  "bbox_max": [
+   66.17218017578125,
+   68.82035064697266,
+   31.77789306640625
+  ],
+  "watertight": true,
+  "raw_tris": 379944,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.66
+ },
+ "geometry": {
+  "depth_mm": 18.8,
+  "depth_range": [
+   18.8,
+   18.8
+  ],
+  "incut_deg": 9.6,
+  "size_mm": [
+   123.3,
+   116.3,
+   31.8
+  ],
+  "volume_cm3": 196.0,
+  "mass_g_solid": 209.8,
+  "r_min_contact_mm": 1.72,
+  "r_min_contact_at": [
+   -36.0,
+   31.1,
+   31.2
+  ],
+  "r_min_shell_mm": 1.79,
+  "r_min_shell_at": [
+   -41.0,
+   30.7,
+   30.8
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 13070,
+  "dofs": 71814,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1428,
+    "szz_MPa": 3.49,
+    "szz_at": [
+     22.9,
+     28.9,
+     19.3
+    ],
+    "vm_MPa": 4.21,
+    "vm_at": [
+     0.4,
+     29.4,
+     18.9
+    ],
+    "szz_p999": 1.92,
+    "vm_p999": 2.67,
+    "bolt_kN": 2.5,
+    "support": "clamped base",
+    "max_disp_mm": 0.052
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 731,
+    "szz_MPa": 5.14,
+    "szz_at": [
+     22.9,
+     28.9,
+     19.3
+    ],
+    "vm_MPa": 7.85,
+    "vm_at": [
+     22.9,
+     28.9,
+     19.3
+    ],
+    "szz_p999": 2.86,
+    "vm_p999": 5.3,
+    "bolt_kN": 2.44,
+    "support": "clamped base",
+    "max_disp_mm": 0.08
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 680,
+    "szz_MPa": 4.24,
+    "szz_at": [
+     -7.8,
+     29.1,
+     19.8
+    ],
+    "vm_MPa": 6.83,
+    "vm_at": [
+     -7.8,
+     29.1,
+     19.8
+    ],
+    "szz_p999": 2.13,
+    "vm_p999": 5.7,
+    "bolt_kN": 2.28,
+    "support": "clamped base",
+    "max_disp_mm": 0.087
+   }
+  ],
+  "szz_max": 2.86,
+  "vm_max": 5.7,
+  "szz_peak": 5.14,
+  "vm_peak": 7.85,
+  "ultimate_kN_est": 15.6
+ },
+ "grade": {
+  "0": 2.6,
+  "10": 3.7,
+  "20": 4.8,
+  "30": 5.8,
+  "40": 6.9
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 51.6
+}

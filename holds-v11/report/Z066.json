@@ -1,0 +1,240 @@
+{
+ "id": "Z066",
+ "name": "Gypsum Edge",
+ "type": "edge",
+ "theme": "desertrose",
+ "stem": "Z066_GypsumEdge",
+ "spec": {
+  "id": "Z066",
+  "type": "edge",
+  "theme": "desertrose",
+  "seed": 7065,
+  "t": 0.05357142857142857,
+  "p": {
+   "d": 29.97811938100659,
+   "a": 12.588606966616657,
+   "P": 40.79198435725145,
+   "w": 70.06541954576412,
+   "cheek": 0.0,
+   "h_up": 15.560801228992323,
+   "r_fil": 4.442569700438315,
+   "r_lip": 3.6851188807452746,
+   "h_low": 40.0,
+   "kf": 0.1682038291349037,
+   "kb": 0.23036161056655735,
+   "br": 52.7410228208695,
+   "r_top": 8.657860726074238,
+   "cb": 0.3233861987306359,
+   "r_bot": 7.268255808524557,
+   "r_side": 10.709042677864907,
+   "draft": 25.464605887558744,
+   "lip": [
+    "flat",
+    0.1211394523414701
+   ],
+   "taper": 0.0,
+   "bulge": 5.759698536881787,
+   "pillow_w": 28.414376712466407,
+   "pillow_h": 7.219023645745918,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Gypsum Edge"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2586,
+  "ecc_mm": 51.4,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 77.0,
+  "screws": 1,
+  "rot_cap_Nm": 80.5,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -33.5,
+   "y": 10.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 48060,
+  "verts": 24028,
+  "volume": 206876.9478159732,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 7.776189138476144e-05,
+  "bbox_min": [
+   -57.3537712097168,
+   -38.367488861083984,
+   0.0
+  ],
+  "bbox_max": [
+   65.97571563720703,
+   60.742759704589844,
+   40.481849670410156
+  ],
+  "watertight": true,
+  "raw_tris": 385156,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.4
+ },
+ "geometry": {
+  "depth_mm": 29.8,
+  "depth_range": [
+   29.8,
+   29.8
+  ],
+  "incut_deg": 13.1,
+  "size_mm": [
+   123.3,
+   99.1,
+   40.5
+  ],
+  "volume_cm3": 206.9,
+  "mass_g_solid": 221.4,
+  "r_min_contact_mm": 23.47,
+  "r_min_contact_at": [
+   16.8,
+   50.2,
+   6.5
+  ],
+  "r_min_shell_mm": 1.56,
+  "r_min_shell_at": [
+   48.1,
+   28.4,
+   36.7
+  ],
+  "r_lip_design_mm": 3.69,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10716,
+  "dofs": 60876,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1761,
+    "szz_MPa": 3.29,
+    "szz_at": [
+     -34.5,
+     25.8,
+     14.1
+    ],
+    "vm_MPa": 4.37,
+    "vm_at": [
+     16.1,
+     7.1,
+     36.7
+    ],
+    "szz_p999": 2.96,
+    "vm_p999": 4.26,
+    "bolt_kN": 3.35,
+    "support": "clamped base",
+    "max_disp_mm": 0.095
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 579,
+    "szz_MPa": 4.55,
+    "szz_at": [
+     38.8,
+     23.7,
+     12.6
+    ],
+    "vm_MPa": 8.86,
+    "vm_at": [
+     29.3,
+     29.8,
+     40.3
+    ],
+    "szz_p999": 3.5,
+    "vm_p999": 7.12,
+    "bolt_kN": 2.65,
+    "support": "clamped base",
+    "max_disp_mm": 0.139
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1252,
+    "szz_MPa": 3.25,
+    "szz_at": [
+     -34.5,
+     25.8,
+     14.1
+    ],
+    "vm_MPa": 4.96,
+    "vm_at": [
+     -29.9,
+     20.8,
+     39.4
+    ],
+    "szz_p999": 3.02,
+    "vm_p999": 4.16,
+    "bolt_kN": 2.64,
+    "support": "clamped base",
+    "max_disp_mm": 0.085
+   }
+  ],
+  "szz_max": 3.5,
+  "vm_max": 7.12,
+  "szz_peak": 4.55,
+  "vm_peak": 8.86,
+  "ultimate_kN_est": 12.5
+ },
+ "grade": {
+  "0": 1.0,
+  "10": 1.9,
+  "20": 2.9,
+  "30": 3.8,
+  "40": 4.8
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 34.6
+}

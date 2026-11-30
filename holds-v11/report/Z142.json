@@ -1,0 +1,244 @@
+{
+ "id": "Z142",
+ "name": "Alif Foot",
+ "type": "foot",
+ "theme": "calligraphy",
+ "stem": "Z142_AlifFoot",
+ "spec": {
+  "id": "Z142",
+  "type": "foot",
+  "theme": "calligraphy",
+  "seed": 7141,
+  "t": 0.9444444444444444,
+  "p": {
+   "d": 10.112460057400638,
+   "a": 17.3831399455138,
+   "P": 30.0,
+   "w": 63.50380712012367,
+   "cheek": 0.0,
+   "h_up": 10.81819323759712,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.14898245721358072,
+   "kb": 0.11975553905947785,
+   "br": 52.5619460751745,
+   "r_top": 9.892628558907159,
+   "cb": 0.62051746448959,
+   "r_bot": 9.643202375964911,
+   "r_side": 5.980309246509299,
+   "draft": 9.298425157105616,
+   "lip": [
+    "smile",
+    0.13003264371774464
+   ],
+   "taper": -0.12264975626779547,
+   "bulge": 6.186017496542446,
+   "pillow_w": 12.591920617295653,
+   "pillow_h": 4.767082539362095,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "groove": 0.9640872778794904,
+   "groove_u": 11.90007453102098,
+   "dot": true
+  },
+  "name": "Alif Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2440,
+  "ecc_mm": 48.9,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 37.3,
+  "rot_need_Nm": 73.3,
+  "screws": 2,
+  "rot_cap_Nm": 87.1,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -29.0,
+   "y": 14.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 15.0,
+   "y": -26.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 44604,
+  "verts": 22298,
+  "volume": 139711.79942584527,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 2.1556661865402056e-05,
+  "bbox_min": [
+   -45.835323333740234,
+   -45.51881790161133,
+   0.0
+  ],
+  "bbox_max": [
+   41.517940521240234,
+   64.31058502197266,
+   34.992855072021484
+  ],
+  "watertight": true,
+  "raw_tris": 289488,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.23
+ },
+ "geometry": {
+  "depth_mm": 11.5,
+  "depth_range": [
+   10.8,
+   12.0
+  ],
+  "incut_deg": 14.9,
+  "size_mm": [
+   87.4,
+   109.8,
+   35.0
+  ],
+  "volume_cm3": 139.7,
+  "mass_g_solid": 149.5,
+  "r_min_contact_mm": 1.49,
+  "r_min_contact_at": [
+   -33.8,
+   32.8,
+   29.5
+  ],
+  "r_min_shell_mm": 1.32,
+  "r_min_shell_at": [
+   -40.2,
+   32.6,
+   27.7
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 13194,
+  "dofs": 72048,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 656,
+    "szz_MPa": 6.6,
+    "szz_at": [
+     -33.0,
+     31.4,
+     19.5
+    ],
+    "vm_MPa": 9.12,
+    "vm_at": [
+     -33.0,
+     31.4,
+     19.5
+    ],
+    "szz_p999": 5.19,
+    "vm_p999": 6.95,
+    "bolt_kN": 2.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.079
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 288,
+    "szz_MPa": 7.98,
+    "szz_at": [
+     13.8,
+     26.5,
+     22.7
+    ],
+    "vm_MPa": 16.29,
+    "vm_at": [
+     15.9,
+     29.1,
+     24.9
+    ],
+    "szz_p999": 5.66,
+    "vm_p999": 13.96,
+    "bolt_kN": 3.13,
+    "support": "clamped base",
+    "max_disp_mm": 0.12
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 323,
+    "szz_MPa": 7.29,
+    "szz_at": [
+     -33.0,
+     31.4,
+     19.5
+    ],
+    "vm_MPa": 16.03,
+    "vm_at": [
+     -9.3,
+     28.8,
+     20.3
+    ],
+    "szz_p999": 6.2,
+    "vm_p999": 13.4,
+    "bolt_kN": 2.61,
+    "support": "clamped base",
+    "max_disp_mm": 0.127
+   }
+  ],
+  "szz_max": 6.2,
+  "vm_max": 13.96,
+  "szz_peak": 7.98,
+  "vm_peak": 16.29,
+  "ultimate_kN_est": 6.4
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 52.5
+}

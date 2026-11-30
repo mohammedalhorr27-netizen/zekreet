@@ -1,0 +1,242 @@
+{
+ "id": "Z147",
+ "name": "Lens Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z147_LensFoot",
+ "spec": {
+  "id": "Z147",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7146,
+  "t": 0.05555555555555555,
+  "p": {
+   "d": 31.318281053259646,
+   "a": 17.14947704089227,
+   "P": 44.0,
+   "w": 55.870136976380905,
+   "cheek": 0.0,
+   "h_up": 11.43205242411016,
+   "r_fil": 3.0,
+   "r_lip": 3.657238522837941,
+   "h_low": 30.0,
+   "kf": 0.1585431037728309,
+   "kb": 0.20214649112343772,
+   "br": 55.56837310567256,
+   "r_top": 8.32298426614973,
+   "cb": 0.3220598692220139,
+   "r_bot": 9.521937738806823,
+   "r_side": 6.5242802412082845,
+   "draft": 9.929184800150159,
+   "lip": [
+    "flat",
+    0.08200481340922644
+   ],
+   "taper": 0.0,
+   "bulge": 5.598676388690665,
+   "pillow_w": 10.40252125415477,
+   "pillow_h": 5.676952099040694,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Lens Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 3114,
+  "ecc_mm": 48.0,
+  "candidates": 4,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 38.8,
+  "rot_need_Nm": 72.0,
+  "screws": 2,
+  "rot_cap_Nm": 95.8,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 35.0,
+   "y": 19.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -29.0,
+   "y": 11.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 44066,
+  "verts": 22029,
+  "volume": 154497.64178724514,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 0.0001879046488064206,
+  "bbox_min": [
+   -45.74258804321289,
+   -34.50581741333008,
+   0.0
+  ],
+  "bbox_max": [
+   47.20085906982422,
+   64.71460723876953,
+   43.66949462890625
+  ],
+  "watertight": true,
+  "raw_tris": 345124,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.2
+ },
+ "geometry": {
+  "depth_mm": 31.5,
+  "depth_range": [
+   31.5,
+   31.5
+  ],
+  "incut_deg": 17.2,
+  "size_mm": [
+   92.9,
+   99.2,
+   43.7
+  ],
+  "volume_cm3": 154.5,
+  "mass_g_solid": 165.3,
+  "r_min_contact_mm": 1.92,
+  "r_min_contact_at": [
+   6.0,
+   33.5,
+   42.8
+  ],
+  "r_min_shell_mm": 1.51,
+  "r_min_shell_at": [
+   41.0,
+   30.3,
+   39.8
+  ],
+  "r_lip_design_mm": 3.66,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11856,
+  "dofs": 66525,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1606,
+    "szz_MPa": 16.5,
+    "szz_at": [
+     38.2,
+     25.7,
+     15.9
+    ],
+    "vm_MPa": 10.93,
+    "vm_at": [
+     38.2,
+     25.7,
+     15.9
+    ],
+    "szz_p999": 5.41,
+    "vm_p999": 6.05,
+    "bolt_kN": 3.97,
+    "support": "clamped base",
+    "max_disp_mm": 0.154
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 808,
+    "szz_MPa": 22.73,
+    "szz_at": [
+     38.2,
+     25.7,
+     15.9
+    ],
+    "vm_MPa": 21.92,
+    "vm_at": [
+     38.2,
+     25.7,
+     15.9
+    ],
+    "szz_p999": 8.08,
+    "vm_p999": 11.18,
+    "bolt_kN": 3.7,
+    "support": "clamped base",
+    "max_disp_mm": 0.164
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 824,
+    "szz_MPa": 7.47,
+    "szz_at": [
+     -26.6,
+     24.7,
+     14.7
+    ],
+    "vm_MPa": 10.72,
+    "vm_at": [
+     -26.6,
+     24.7,
+     14.7
+    ],
+    "szz_p999": 5.12,
+    "vm_p999": 6.56,
+    "bolt_kN": 3.25,
+    "support": "clamped base",
+    "max_disp_mm": 0.161
+   }
+  ],
+  "szz_max": 8.08,
+  "vm_max": 11.18,
+  "szz_peak": 22.73,
+  "vm_peak": 21.92,
+  "ultimate_kN_est": 7.9
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 47.3
+}

@@ -1,0 +1,213 @@
+{
+ "id": "Z131",
+ "name": "Bedding Sloper",
+ "type": "sloper",
+ "theme": "limestone",
+ "stem": "Z131_BeddingSloper",
+ "spec": {
+  "id": "Z131",
+  "type": "sloper",
+  "theme": "limestone",
+  "seed": 7130,
+  "t": 0.4642857142857143,
+  "p": {
+   "b": 20.85669071327889,
+   "P": 53.46733669744431,
+   "w": 125.6279143227294,
+   "R": 23.4513226449962,
+   "h_low": 40.0,
+   "kf": 0.19011590056046007,
+   "cb": 0.5996183677063951,
+   "r_bot": 7.960840841558765,
+   "r_side": 8.077749918008305,
+   "draft": 23.987528830160365,
+   "lip": [
+    "smile",
+    0.05405966004456539
+   ],
+   "bulge": 5.547876387134354,
+   "pillow_w": 19.02127975826301,
+   "pillow_h": 4.648233627963917,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "lam": 11.094710268808274,
+   "strata": 0.7679678966898819,
+   "ph": 4.08732383202937,
+   "erode": 0.6493925762022409,
+   "pit_sp": 16.707079228759735,
+   "pit_r": 5.785272436179914,
+   "pit_a": 1.6826166953832384,
+   "pit_keep": 54
+  },
+  "name": "Bedding Sloper"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3044,
+  "ecc_mm": 77.8,
+  "candidates": 7,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 116.7,
+  "screws": 2,
+  "rot_cap_Nm": 137.0,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": -68.5,
+   "y": 38.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -24.5,
+   "y": -11.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 87008,
+  "verts": 43500,
+  "volume": 344555.6638124611,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.674487246020985e-05,
+  "bbox_min": [
+   -93.07899475097656,
+   -40.863304138183594,
+   0.0
+  ],
+  "bbox_max": [
+   86.96484375,
+   60.9135627746582,
+   50.23966979980469
+  ],
+  "watertight": true,
+  "raw_tris": 519650,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 4.35
+ },
+ "geometry": {
+  "size_mm": [
+   180.0,
+   101.8,
+   50.2
+  ],
+  "volume_cm3": 344.6,
+  "mass_g_solid": 368.7,
+  "r_min_contact_mm": 5.89,
+  "r_min_contact_at": [
+   -56.4,
+   33.4,
+   46.4
+  ],
+  "r_min_shell_mm": 0.94,
+  "r_min_shell_at": [
+   77.2,
+   39.7,
+   28.1
+  ],
+  "r_lip_design_mm": 23.45,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11547,
+  "dofs": 67014,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1773,
+    "szz_MPa": 1.59,
+    "szz_at": [
+     -3.5,
+     43.3,
+     34.5
+    ],
+    "vm_MPa": 2.99,
+    "vm_at": [
+     4.5,
+     15.6,
+     26.3
+    ],
+    "szz_p999": 1.25,
+    "vm_p999": 2.44,
+    "bolt_kN": 3.91,
+    "support": "clamped base",
+    "max_disp_mm": 0.043
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 714,
+    "szz_MPa": 2.36,
+    "szz_at": [
+     56.0,
+     46.2,
+     29.8
+    ],
+    "vm_MPa": 6.14,
+    "vm_at": [
+     60.5,
+     41.6,
+     40.1
+    ],
+    "szz_p999": 1.98,
+    "vm_p999": 5.64,
+    "bolt_kN": 3.68,
+    "support": "clamped base",
+    "max_disp_mm": 0.069
+   }
+  ],
+  "szz_max": 1.98,
+  "vm_max": 5.64,
+  "szz_peak": 2.36,
+  "vm_peak": 6.14,
+  "ultimate_kN_est": 15.7
+ },
+ "grade": {
+  "0": 2.1,
+  "10": 3.1,
+  "20": 4.1,
+  "30": 5.1,
+  "40": null
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 116.1
+}

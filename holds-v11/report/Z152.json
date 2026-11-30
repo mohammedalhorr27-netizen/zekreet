@@ -1,0 +1,242 @@
+{
+ "id": "Z152",
+ "name": "Rayyan Foot",
+ "type": "foot",
+ "theme": "skyline",
+ "stem": "Z152_RayyanFoot",
+ "spec": {
+  "id": "Z152",
+  "type": "foot",
+  "theme": "skyline",
+  "seed": 7151,
+  "t": 0.8703703703703703,
+  "p": {
+   "d": 11.4575946966646,
+   "a": 9.92635126916029,
+   "P": 31.5,
+   "w": 52.77490719283731,
+   "cheek": 0.0,
+   "h_up": 8.174850754596804,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.09502909416814913,
+   "kb": 0.27254514558432175,
+   "br": 52.47334535794527,
+   "r_top": 10.254736157468376,
+   "cb": 0.42809180814888204,
+   "r_bot": 7.2896695357344505,
+   "r_side": 6.333383771851693,
+   "draft": 12.931895500151409,
+   "lip": [
+    "tilt",
+    0.08486903013828546
+   ],
+   "taper": 0.0,
+   "bulge": 6.656757403954933,
+   "pillow_w": 13.75743140379264,
+   "pillow_h": 5.993251071120378,
+   "ub_extra": 12.0
+  },
+  "q": {
+   "win": [
+    9.689301546456853,
+    11.509445556077383,
+    0,
+    0
+   ],
+   "win_a": 0.662736751641011
+  },
+  "name": "Rayyan Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 1917,
+  "ecc_mm": 43.7,
+  "candidates": 7,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 65.5,
+  "screws": 1,
+  "rot_cap_Nm": 70.6,
+  "rot_ok": true,
+  "attempts": 4
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -16.0,
+   "y": -32.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 37700,
+  "verts": 18848,
+  "volume": 152331.27854154742,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.684242185219645e-05,
+  "bbox_min": [
+   -40.94939422607422,
+   -46.99826431274414,
+   0.0
+  ],
+  "bbox_max": [
+   42.46323776245117,
+   66.04496765136719,
+   31.438671112060547
+  ],
+  "watertight": true,
+  "raw_tris": 290874,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 1.89
+ },
+ "geometry": {
+  "depth_mm": 13.2,
+  "depth_range": [
+   13.2,
+   13.2
+  ],
+  "incut_deg": 6.2,
+  "size_mm": [
+   83.4,
+   113.0,
+   31.4
+  ],
+  "volume_cm3": 152.3,
+  "mass_g_solid": 163.0,
+  "r_min_contact_mm": 1.76,
+  "r_min_contact_at": [
+   14.2,
+   28.4,
+   30.8
+  ],
+  "r_min_shell_mm": 1.47,
+  "r_min_shell_at": [
+   -33.7,
+   1.2,
+   25.4
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9658,
+  "dofs": 54549,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 712,
+    "szz_MPa": 7.07,
+    "szz_at": [
+     4.9,
+     25.7,
+     22.7
+    ],
+    "vm_MPa": 9.41,
+    "vm_at": [
+     14.9,
+     28.9,
+     21.4
+    ],
+    "szz_p999": 5.85,
+    "vm_p999": 7.35,
+    "bolt_kN": 2.55,
+    "support": "clamped base",
+    "max_disp_mm": 0.089
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 305,
+    "szz_MPa": 10.18,
+    "szz_at": [
+     22.5,
+     27.4,
+     22.9
+    ],
+    "vm_MPa": 17.75,
+    "vm_at": [
+     14.9,
+     28.9,
+     21.4
+    ],
+    "szz_p999": 6.67,
+    "vm_p999": 14.21,
+    "bolt_kN": 2.43,
+    "support": "clamped base",
+    "max_disp_mm": 0.134
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 387,
+    "szz_MPa": 8.74,
+    "szz_at": [
+     -11.8,
+     26.7,
+     21.3
+    ],
+    "vm_MPa": 16.55,
+    "vm_at": [
+     -19.5,
+     34.9,
+     16.8
+    ],
+    "szz_p999": 5.19,
+    "vm_p999": 11.69,
+    "bolt_kN": 2.48,
+    "support": "clamped base",
+    "max_disp_mm": 0.127
+   }
+  ],
+  "szz_max": 6.67,
+  "vm_max": 14.21,
+  "szz_peak": 10.18,
+  "vm_peak": 17.75,
+  "ultimate_kN_est": 6.2
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 37.5
+}

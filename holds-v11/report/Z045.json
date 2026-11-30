@@ -1,0 +1,240 @@
+{
+ "id": "Z045",
+ "name": "Sabkha Mini Jug",
+ "type": "minijug",
+ "theme": "desertrose",
+ "stem": "Z045_SabkhaMiniJug",
+ "spec": {
+  "id": "Z045",
+  "type": "minijug",
+  "theme": "desertrose",
+  "seed": 7044,
+  "t": 0.6166666666666667,
+  "p": {
+   "d": 28.24296714536576,
+   "a": 27.946073687167864,
+   "P": 41.984522679438236,
+   "w": 81.30373485327783,
+   "cheek": 12.0,
+   "h_up": 21.10443941568336,
+   "r_fil": 5.894662834602435,
+   "r_lip": 3.7127953724041762,
+   "h_low": 44.0,
+   "kf": 0.18993102666528197,
+   "kb": 0.2367579692156606,
+   "br": 50.40474520030355,
+   "r_top": 9.674478660582746,
+   "cb": 0.3346228351296542,
+   "r_bot": 7.086995249385028,
+   "r_side": 9.937450091782832,
+   "draft": 23.800540012503753,
+   "lip": [
+    "flat",
+    0.09047195294303893
+   ],
+   "taper": 0.0,
+   "bulge": 9.055566902818125,
+   "pillow_w": 22.20819682651319,
+   "pillow_h": 7.213327959044944,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "nfacets": 6
+  },
+  "name": "Sabkha Mini Jug"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 3150,
+  "ecc_mm": 64.6,
+  "candidates": 1,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 47.1,
+  "rot_need_Nm": 96.9,
+  "screws": 1,
+  "rot_cap_Nm": 112.8,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 66.5,
+   "y": 48.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 71776,
+  "verts": 35886,
+  "volume": 341403.60445150547,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.306590672564958e-05,
+  "bbox_min": [
+   -71.51447296142578,
+   -32.94935989379883,
+   0.0
+  ],
+  "bbox_max": [
+   91.51346588134766,
+   77.32975769042969,
+   43.671241760253906
+  ],
+  "watertight": true,
+  "raw_tris": 559734,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.59
+ },
+ "geometry": {
+  "depth_mm": 27.8,
+  "depth_range": [
+   27.8,
+   27.8
+  ],
+  "incut_deg": 28.7,
+  "size_mm": [
+   163.0,
+   110.3,
+   43.7
+  ],
+  "volume_cm3": 341.4,
+  "mass_g_solid": 365.3,
+  "r_min_contact_mm": 1.58,
+  "r_min_contact_at": [
+   -29.7,
+   39.4,
+   40.7
+  ],
+  "r_min_shell_mm": 0.73,
+  "r_min_shell_at": [
+   -37.6,
+   -2.9,
+   30.8
+  ],
+  "r_lip_design_mm": 3.71,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9926,
+  "dofs": 57372,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1926,
+    "szz_MPa": 3.66,
+    "szz_at": [
+     -36.1,
+     39.4,
+     37.0
+    ],
+    "vm_MPa": 6.4,
+    "vm_at": [
+     -36.1,
+     39.4,
+     37.0
+    ],
+    "szz_p999": 2.87,
+    "vm_p999": 4.78,
+    "bolt_kN": 4.05,
+    "support": "clamped base",
+    "max_disp_mm": 0.092
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1021,
+    "szz_MPa": 4.71,
+    "szz_at": [
+     53.9,
+     39.8,
+     40.1
+    ],
+    "vm_MPa": 10.78,
+    "vm_at": [
+     53.9,
+     39.8,
+     40.1
+    ],
+    "szz_p999": 3.3,
+    "vm_p999": 7.42,
+    "bolt_kN": 3.07,
+    "support": "clamped base",
+    "max_disp_mm": 0.087
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 914,
+    "szz_MPa": 5.9,
+    "szz_at": [
+     -36.1,
+     39.4,
+     37.0
+    ],
+    "vm_MPa": 12.14,
+    "vm_at": [
+     -36.1,
+     39.4,
+     37.0
+    ],
+    "szz_p999": 4.98,
+    "vm_p999": 8.3,
+    "bolt_kN": 3.1,
+    "support": "clamped base",
+    "max_disp_mm": 0.082
+   }
+  ],
+  "szz_max": 4.98,
+  "vm_max": 8.3,
+  "szz_peak": 5.9,
+  "vm_peak": 12.14,
+  "ultimate_kN_est": 10.7
+ },
+ "grade": {
+  "0": 0.9,
+  "10": 1.7,
+  "20": 2.5,
+  "30": 3.3,
+  "40": 4.1
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 38.9
+}

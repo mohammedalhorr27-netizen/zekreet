@@ -1,0 +1,253 @@
+{
+ "id": "Z064",
+ "name": "Hardpan Edge",
+ "type": "edge",
+ "theme": "limestone",
+ "stem": "Z064_HardpanEdge",
+ "spec": {
+  "id": "Z064",
+  "type": "edge",
+  "theme": "limestone",
+  "seed": 7063,
+  "t": 0.4107142857142857,
+  "p": {
+   "d": 26.450231640335605,
+   "a": 10.8257201735501,
+   "P": 39.42431245744204,
+   "w": 84.22549618019626,
+   "cheek": 0.0,
+   "h_up": 16.499986903049017,
+   "r_fil": 4.520897086769577,
+   "r_lip": 3.3111920963782095,
+   "h_low": 40.0,
+   "kf": 0.10093690583157623,
+   "kb": 0.19753311374366767,
+   "br": 50.19862760503148,
+   "r_top": 11.709822088966149,
+   "cb": 0.4200795477612834,
+   "r_bot": 6.662524394773373,
+   "r_side": 7.82095131534553,
+   "draft": 18.323725255023568,
+   "lip": [
+    "smile",
+    0.09902851939908544
+   ],
+   "taper": 0.010100778711631717,
+   "bulge": 5.067722747562768,
+   "pillow_w": 27.665048429111785,
+   "pillow_h": 8.377968432544588,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "lam": 11.607065843922907,
+   "strata": 0.9233060917783029,
+   "ph": 0.4135316696186362,
+   "erode": 0.6584859407834309,
+   "pit_sp": 19.247434345891484,
+   "pit_r": 4.9234748571116596,
+   "pit_a": 2.2627986825796427,
+   "pit_keep": 59
+  },
+  "name": "Hardpan Edge"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2563,
+  "ecc_mm": 57.8,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 86.7,
+  "screws": 2,
+  "rot_cap_Nm": 100.8,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 27.5,
+   "y": 13.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -26.5,
+   "y": 13.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 73080,
+  "verts": 36536,
+  "volume": 205413.92625660615,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 3.218977971750175e-05,
+  "bbox_min": [
+   -63.213504791259766,
+   -39.78036880493164,
+   0.0
+  ],
+  "bbox_max": [
+   65.65788269042969,
+   65.0989761352539,
+   39.14790725708008
+  ],
+  "watertight": true,
+  "raw_tris": 406596,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 3.65
+ },
+ "geometry": {
+  "depth_mm": 26.8,
+  "depth_range": [
+   26.5,
+   26.8
+  ],
+  "incut_deg": 10.0,
+  "size_mm": [
+   128.9,
+   104.9,
+   39.1
+  ],
+  "volume_cm3": 205.4,
+  "mass_g_solid": 219.8,
+  "r_min_contact_mm": 2.14,
+  "r_min_contact_at": [
+   -41.5,
+   36.9,
+   38.0
+  ],
+  "r_min_shell_mm": 1.13,
+  "r_min_shell_at": [
+   56.2,
+   27.5,
+   29.9
+  ],
+  "r_lip_design_mm": 3.31,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 13051,
+  "dofs": 72861,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1803,
+    "szz_MPa": 5.15,
+    "szz_at": [
+     -14.4,
+     28.8,
+     16.8
+    ],
+    "vm_MPa": 6.01,
+    "vm_at": [
+     -26.6,
+     25.4,
+     16.0
+    ],
+    "szz_p999": 4.1,
+    "vm_p999": 5.32,
+    "bolt_kN": 3.23,
+    "support": "clamped base",
+    "max_disp_mm": 0.08
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 945,
+    "szz_MPa": 5.07,
+    "szz_at": [
+     25.3,
+     30.1,
+     15.7
+    ],
+    "vm_MPa": 6.78,
+    "vm_at": [
+     21.5,
+     12.7,
+     35.5
+    ],
+    "szz_p999": 3.62,
+    "vm_p999": 6.19,
+    "bolt_kN": 3.1,
+    "support": "clamped base",
+    "max_disp_mm": 0.101
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 960,
+    "szz_MPa": 5.54,
+    "szz_at": [
+     -14.4,
+     28.8,
+     16.8
+    ],
+    "vm_MPa": 8.31,
+    "vm_at": [
+     -26.6,
+     25.4,
+     16.0
+    ],
+    "szz_p999": 3.87,
+    "vm_p999": 6.27,
+    "bolt_kN": 2.77,
+    "support": "clamped base",
+    "max_disp_mm": 0.103
+   }
+  ],
+  "szz_max": 4.1,
+  "vm_max": 6.27,
+  "szz_peak": 5.54,
+  "vm_peak": 8.31,
+  "ultimate_kN_est": 14.2
+ },
+ "grade": {
+  "0": 1.4,
+  "10": 2.4,
+  "20": 3.3,
+  "30": 4.3,
+  "40": 5.3
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 98.6
+}

@@ -1,0 +1,245 @@
+{
+ "id": "Z003",
+ "name": "Tornado Jug",
+ "type": "jug",
+ "theme": "skyline",
+ "stem": "Z003_TornadoJug",
+ "spec": {
+  "id": "Z003",
+  "type": "jug",
+  "theme": "skyline",
+  "seed": 7002,
+  "t": 0.625,
+  "p": {
+   "d": 38.691888654150084,
+   "a": 36.49744855457679,
+   "P": 56.77552559944602,
+   "w": 91.61149681055154,
+   "cheek": 0.0,
+   "h_up": 26.23422077575043,
+   "r_fil": 7.103646673920812,
+   "r_lip": 4.6681981668945625,
+   "h_low": 50.0,
+   "kf": 0.11731510226721967,
+   "kb": 0.23196064143993797,
+   "br": 51.71133609603262,
+   "r_top": 8.412507325180865,
+   "cb": 0.3529938560825907,
+   "r_bot": 9.519243367113795,
+   "r_side": 8.447958016141413,
+   "draft": 18.44757828319453,
+   "lip": [
+    "tilt",
+    0.08887974987015224
+   ],
+   "taper": 0.0,
+   "bulge": 7.787307749111915,
+   "pillow_w": 29.00773877022639,
+   "pillow_h": 5.17499898086056
+  },
+  "q": {
+   "win": [
+    9.49901133559948,
+    9.028327192198484,
+    0,
+    0
+   ],
+   "win_a": 0.6300512342603807
+  },
+  "name": "Tornado Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3320,
+  "ecc_mm": 69.6,
+  "candidates": 18,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 104.4,
+  "screws": 1,
+  "rot_cap_Nm": 134.6,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 59.0,
+   "y": 84.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 68790,
+  "verts": 34393,
+  "volume": 416462.9047039189,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.9188084926266556e-05,
+  "bbox_min": [
+   -75.95513916015625,
+   -40.50111770629883,
+   0.0
+  ],
+  "bbox_max": [
+   72.06365966796875,
+   107.04747772216797,
+   56.08354568481445
+  ],
+  "watertight": true,
+  "raw_tris": 670084,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.44
+ },
+ "geometry": {
+  "depth_mm": 37.8,
+  "depth_range": [
+   37.8,
+   37.8
+  ],
+  "incut_deg": 36.5,
+  "size_mm": [
+   148.0,
+   147.5,
+   56.1
+  ],
+  "volume_cm3": 416.5,
+  "mass_g_solid": 445.6,
+  "r_min_contact_mm": 1.56,
+  "r_min_contact_at": [
+   -26.2,
+   48.0,
+   55.1
+  ],
+  "r_min_shell_mm": 0.55,
+  "r_min_shell_at": [
+   -68.8,
+   10.2,
+   18.3
+  ],
+  "r_lip_design_mm": 4.67,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10374,
+  "dofs": 58074,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1707,
+    "szz_MPa": 6.7,
+    "szz_at": [
+     15.6,
+     30.8,
+     25.1
+    ],
+    "vm_MPa": 6.34,
+    "vm_at": [
+     9.9,
+     30.4,
+     25.7
+    ],
+    "szz_p999": 4.89,
+    "vm_p999": 5.71,
+    "bolt_kN": 4.49,
+    "support": "clamped base",
+    "max_disp_mm": 0.246
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1049,
+    "szz_MPa": 5.81,
+    "szz_at": [
+     15.6,
+     30.8,
+     25.1
+    ],
+    "vm_MPa": 8.22,
+    "vm_at": [
+     45.4,
+     28.4,
+     29.7
+    ],
+    "szz_p999": 4.86,
+    "vm_p999": 6.11,
+    "bolt_kN": 3.67,
+    "support": "clamped base",
+    "max_disp_mm": 0.277
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 951,
+    "szz_MPa": 4.88,
+    "szz_at": [
+     -13.0,
+     25.1,
+     24.0
+    ],
+    "vm_MPa": 6.35,
+    "vm_at": [
+     -45.8,
+     15.2,
+     20.9
+    ],
+    "szz_p999": 3.73,
+    "vm_p999": 5.35,
+    "bolt_kN": 4.11,
+    "support": "clamped base",
+    "max_disp_mm": 0.275
+   }
+  ],
+  "szz_max": 4.89,
+  "vm_max": 6.11,
+  "szz_peak": 6.7,
+  "vm_peak": 8.22,
+  "ultimate_kN_est": 14.5
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 38.0
+}

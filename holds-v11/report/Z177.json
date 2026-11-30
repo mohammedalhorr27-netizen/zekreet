@@ -1,0 +1,202 @@
+{
+ "id": "Z177",
+ "name": "Sandrose Smear Pad",
+ "type": "smear",
+ "theme": "desertrose",
+ "stem": "Z177_SandroseSmearPad",
+ "spec": {
+  "id": "Z177",
+  "type": "smear",
+  "theme": "desertrose",
+  "seed": 7176,
+  "t": 0.9583333333333334,
+  "p": {
+   "b": 39.91586303471031,
+   "P": 32.89328271726773,
+   "w": 68.04642762966355,
+   "R": 17.92501945609582,
+   "h_low": 32.0,
+   "kf": 0.08500622358928395,
+   "cb": 0.4887975262275991,
+   "r_bot": 7.335019391005483,
+   "r_side": 10.226368521019536,
+   "draft": 21.66691088090228,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "bulge": 9.003772903250225,
+   "pillow_w": 23.258487245002314,
+   "pillow_h": 4.9283575546842195,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "nfacets": 6
+  },
+  "name": "Sandrose Smear Pad"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2959,
+  "ecc_mm": 64.8,
+  "candidates": 7,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 38.1,
+  "rot_need_Nm": 97.2,
+  "screws": 2,
+  "rot_cap_Nm": 127.6,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -48.5,
+   "y": 40.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 41.5,
+   "y": 26.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 46888,
+  "verts": 23440,
+  "volume": 201265.24986057472,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.895045581798937e-05,
+  "bbox_min": [
+   -63.15754699707031,
+   -33.37030029296875,
+   0.0
+  ],
+  "bbox_max": [
+   56.51504135131836,
+   64.88640594482422,
+   32.154903411865234
+  ],
+  "watertight": true,
+  "raw_tris": 346226,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.34
+ },
+ "geometry": {
+  "size_mm": [
+   119.7,
+   98.3,
+   32.2
+  ],
+  "volume_cm3": 201.3,
+  "mass_g_solid": 215.4,
+  "r_min_contact_mm": 22.8,
+  "r_min_contact_at": [
+   -21.8,
+   52.5,
+   15.5
+  ],
+  "r_min_shell_mm": 1.49,
+  "r_min_shell_at": [
+   -60.8,
+   44.9,
+   9.2
+  ],
+  "r_lip_design_mm": 17.93,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12485,
+  "dofs": 69429,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1506,
+    "szz_MPa": 1.88,
+    "szz_at": [
+     -6.2,
+     49.0,
+     18.1
+    ],
+    "vm_MPa": 3.52,
+    "vm_at": [
+     -3.9,
+     48.2,
+     19.5
+    ],
+    "szz_p999": 1.65,
+    "vm_p999": 3.14,
+    "bolt_kN": 3.55,
+    "support": "clamped base",
+    "max_disp_mm": 0.022
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 719,
+    "szz_MPa": 2.93,
+    "szz_at": [
+     34.8,
+     54.9,
+     9.9
+    ],
+    "vm_MPa": 6.78,
+    "vm_at": [
+     5.1,
+     49.3,
+     18.7
+    ],
+    "szz_p999": 2.35,
+    "vm_p999": 5.92,
+    "bolt_kN": 2.59,
+    "support": "clamped base",
+    "max_disp_mm": 0.037
+   }
+  ],
+  "szz_max": 2.35,
+  "vm_max": 5.92,
+  "szz_peak": 2.93,
+  "vm_peak": 6.78,
+  "ultimate_kN_est": 15.0
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 46.3
+}

@@ -1,0 +1,242 @@
+{
+ "id": "Z163",
+ "name": "Sepal Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z163_SepalFoot",
+ "spec": {
+  "id": "Z163",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7162,
+  "t": 0.9074074074074074,
+  "p": {
+   "d": 10.65016885565632,
+   "a": 9.482034051178784,
+   "P": 30.0,
+   "w": 62.24683020419876,
+   "cheek": 0.0,
+   "h_up": 9.833590875085319,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.07171978703326089,
+   "kb": 0.11165102164159443,
+   "br": 55.80867574520846,
+   "r_top": 10.593925472794844,
+   "cb": 0.40500066824023145,
+   "r_bot": 6.020946771858741,
+   "r_side": 6.322311112604005,
+   "draft": 8.695620871616072,
+   "lip": [
+    "frown",
+    0.08774362973524576
+   ],
+   "taper": 0.0,
+   "bulge": 6.126527819249617,
+   "pillow_w": 11.036321998279428,
+   "pillow_h": 7.488795180279452,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Sepal Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2360,
+  "ecc_mm": 46.4,
+  "candidates": 3,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 39.6,
+  "rot_need_Nm": 69.5,
+  "screws": 2,
+  "rot_cap_Nm": 94.8,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -33.5,
+   "y": 10.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 32.5,
+   "y": 10.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 47894,
+  "verts": 23943,
+  "volume": 140934.1805934544,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 0.000460634219278066,
+  "bbox_min": [
+   -48.25357437133789,
+   -33.44036102294922,
+   0.0
+  ],
+  "bbox_max": [
+   45.46570587158203,
+   61.367347717285156,
+   30.277301788330078
+  ],
+  "watertight": true,
+  "raw_tris": 283290,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.39
+ },
+ "geometry": {
+  "depth_mm": 12.5,
+  "depth_range": [
+   12.5,
+   12.5
+  ],
+  "incut_deg": 10.0,
+  "size_mm": [
+   93.7,
+   94.8,
+   30.3
+  ],
+  "volume_cm3": 140.9,
+  "mass_g_solid": 150.8,
+  "r_min_contact_mm": 1.84,
+  "r_min_contact_at": [
+   -31.5,
+   24.9,
+   29.4
+  ],
+  "r_min_shell_mm": 1.81,
+  "r_min_shell_at": [
+   -41.9,
+   20.9,
+   27.6
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12577,
+  "dofs": 69576,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 727,
+    "szz_MPa": 5.67,
+    "szz_at": [
+     2.2,
+     26.3,
+     22.8
+    ],
+    "vm_MPa": 7.08,
+    "vm_at": [
+     2.2,
+     26.3,
+     22.8
+    ],
+    "szz_p999": 4.21,
+    "vm_p999": 5.48,
+    "bolt_kN": 3.19,
+    "support": "clamped base",
+    "max_disp_mm": 0.068
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 373,
+    "szz_MPa": 7.53,
+    "szz_at": [
+     15.2,
+     24.7,
+     20.3
+    ],
+    "vm_MPa": 12.4,
+    "vm_at": [
+     15.2,
+     24.7,
+     20.3
+    ],
+    "szz_p999": 5.37,
+    "vm_p999": 10.2,
+    "bolt_kN": 2.43,
+    "support": "clamped base",
+    "max_disp_mm": 0.115
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 367,
+    "szz_MPa": 6.76,
+    "szz_at": [
+     -17.9,
+     24.3,
+     20.7
+    ],
+    "vm_MPa": 13.82,
+    "vm_at": [
+     -26.6,
+     25.4,
+     21.6
+    ],
+    "szz_p999": 5.16,
+    "vm_p999": 10.23,
+    "bolt_kN": 2.5,
+    "support": "clamped base",
+    "max_disp_mm": 0.109
+   }
+  ],
+  "szz_max": 5.37,
+  "vm_max": 10.23,
+  "szz_peak": 7.53,
+  "vm_peak": 13.82,
+  "ultimate_kN_est": 8.7
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 51.1
+}

@@ -1,0 +1,240 @@
+{
+ "id": "Z054",
+ "name": "Mica Edge",
+ "type": "edge",
+ "theme": "desertrose",
+ "stem": "Z054_MicaEdge",
+ "spec": {
+  "id": "Z054",
+  "type": "edge",
+  "theme": "desertrose",
+  "seed": 7053,
+  "t": 0.44642857142857145,
+  "p": {
+   "d": 25.764512816219085,
+   "a": 14.727170464698109,
+   "P": 38.71300775560834,
+   "w": 108.18660982311827,
+   "cheek": 0.0,
+   "h_up": 17.88363988637625,
+   "r_fil": 4.142874094274128,
+   "r_lip": 3.2527840154550764,
+   "h_low": 40.0,
+   "kf": 0.18080352138108685,
+   "kb": 0.2244977667771842,
+   "br": 53.990954807309265,
+   "r_top": 9.012241431729738,
+   "cb": 0.4738036892987886,
+   "r_bot": 9.869058303571789,
+   "r_side": 10.664575012091614,
+   "draft": 21.25489600993325,
+   "lip": [
+    "flat",
+    0.10286578275630656
+   ],
+   "taper": 0.0,
+   "bulge": 5.941055259792662,
+   "pillow_w": 27.645774968163185,
+   "pillow_h": 5.9914482758778504,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Mica Edge"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2393,
+  "ecc_mm": 65.5,
+  "candidates": 7,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 98.3,
+  "screws": 1,
+  "rot_cap_Nm": 116.5,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -71.5,
+   "y": 36.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 56816,
+  "verts": 28406,
+  "volume": 274170.6708645189,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.3747425784492057e-05,
+  "bbox_min": [
+   -86.99198913574219,
+   -45.658729553222656,
+   0.0
+  ],
+  "bbox_max": [
+   80.67186737060547,
+   66.55229949951172,
+   38.586639404296875
+  ],
+  "watertight": true,
+  "raw_tris": 484068,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.84
+ },
+ "geometry": {
+  "depth_mm": 25.5,
+  "depth_range": [
+   25.5,
+   25.5
+  ],
+  "incut_deg": 14.3,
+  "size_mm": [
+   167.7,
+   112.2,
+   38.6
+  ],
+  "volume_cm3": 274.2,
+  "mass_g_solid": 293.4,
+  "r_min_contact_mm": 3.65,
+  "r_min_contact_at": [
+   -44.3,
+   32.7,
+   14.3
+  ],
+  "r_min_shell_mm": 1.99,
+  "r_min_shell_at": [
+   -71.2,
+   27.3,
+   34.0
+  ],
+  "r_lip_design_mm": 3.25,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9952,
+  "dofs": 57609,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1877,
+    "szz_MPa": 1.23,
+    "szz_at": [
+     -18.9,
+     26.1,
+     25.0
+    ],
+    "vm_MPa": 4.17,
+    "vm_at": [
+     -6.3,
+     14.8,
+     21.5
+    ],
+    "szz_p999": 1.07,
+    "vm_p999": 3.11,
+    "bolt_kN": 2.83,
+    "support": "clamped base",
+    "max_disp_mm": 0.069
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1026,
+    "szz_MPa": 3.25,
+    "szz_at": [
+     25.9,
+     29.7,
+     29.6
+    ],
+    "vm_MPa": 6.16,
+    "vm_at": [
+     25.9,
+     29.7,
+     29.6
+    ],
+    "szz_p999": 1.9,
+    "vm_p999": 4.79,
+    "bolt_kN": 2.94,
+    "support": "clamped base",
+    "max_disp_mm": 0.083
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1027,
+    "szz_MPa": 2.12,
+    "szz_at": [
+     -61.7,
+     23.1,
+     16.3
+    ],
+    "vm_MPa": 5.13,
+    "vm_at": [
+     -17.4,
+     31.3,
+     36.4
+    ],
+    "szz_p999": 1.64,
+    "vm_p999": 4.19,
+    "bolt_kN": 2.62,
+    "support": "clamped base",
+    "max_disp_mm": 0.078
+   }
+  ],
+  "szz_max": 1.9,
+  "vm_max": 4.79,
+  "szz_peak": 3.25,
+  "vm_peak": 6.16,
+  "ultimate_kN_est": 18.5
+ },
+ "grade": {
+  "0": 1.4,
+  "10": 2.3,
+  "20": 3.3,
+  "30": 4.2,
+  "40": 5.1
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 35.8
+}

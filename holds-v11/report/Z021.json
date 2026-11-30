@@ -1,0 +1,240 @@
+{
+ "id": "Z021",
+ "name": "Chert Mini Jug",
+ "type": "minijug",
+ "theme": "desertrose",
+ "stem": "Z021_ChertMiniJug",
+ "spec": {
+  "id": "Z021",
+  "type": "minijug",
+  "theme": "desertrose",
+  "seed": 7020,
+  "t": 0.31666666666666665,
+  "p": {
+   "d": 31.199356721856912,
+   "a": 20.62070616987242,
+   "P": 49.92398743176781,
+   "w": 75.7943340156792,
+   "cheek": 0.0,
+   "h_up": 22.95419919257894,
+   "r_fil": 6.153944948014356,
+   "r_lip": 3.8222221704054897,
+   "h_low": 44.0,
+   "kf": 0.12262449058938904,
+   "kb": 0.25379372711192916,
+   "br": 55.45048862053061,
+   "r_top": 10.752743063457004,
+   "cb": 0.3982606339691855,
+   "r_bot": 8.1293656396154,
+   "r_side": 9.811571978969663,
+   "draft": 15.674846655433743,
+   "lip": [
+    "tilt",
+    0.05301106491795601
+   ],
+   "taper": 0.0,
+   "bulge": 7.06084694053976,
+   "pillow_w": 23.554215292448532,
+   "pillow_h": 8.22775252552298,
+   "ub_extra": 12.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Chert Mini Jug"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2610,
+  "ecc_mm": 54.8,
+  "candidates": 21,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 82.3,
+  "screws": 1,
+  "rot_cap_Nm": 117.5,
+  "rot_ok": true,
+  "attempts": 4
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 52.5,
+   "y": 62.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 66466,
+  "verts": 33231,
+  "volume": 326257.9119067323,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.0896841711817956e-05,
+  "bbox_min": [
+   -68.04217529296875,
+   -46.90380859375,
+   0.0
+  ],
+  "bbox_max": [
+   65.59974670410156,
+   84.99794006347656,
+   49.43305969238281
+  ],
+  "watertight": true,
+  "raw_tris": 523448,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.32
+ },
+ "geometry": {
+  "depth_mm": 30.8,
+  "depth_range": [
+   30.8,
+   30.8
+  ],
+  "incut_deg": 20.5,
+  "size_mm": [
+   133.6,
+   131.9,
+   49.4
+  ],
+  "volume_cm3": 326.3,
+  "mass_g_solid": 349.1,
+  "r_min_contact_mm": 1.91,
+  "r_min_contact_at": [
+   19.9,
+   36.2,
+   48.6
+  ],
+  "r_min_shell_mm": 1.23,
+  "r_min_shell_at": [
+   52.6,
+   33.1,
+   44.7
+  ],
+  "r_lip_design_mm": 3.82,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10213,
+  "dofs": 58161,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1901,
+    "szz_MPa": 4.63,
+    "szz_at": [
+     -0.3,
+     24.9,
+     23.7
+    ],
+    "vm_MPa": 4.54,
+    "vm_at": [
+     14.4,
+     8.2,
+     44.3
+    ],
+    "szz_p999": 3.83,
+    "vm_p999": 4.32,
+    "bolt_kN": 3.37,
+    "support": "clamped base",
+    "max_disp_mm": 0.118
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 939,
+    "szz_MPa": 4.45,
+    "szz_at": [
+     36.1,
+     27.8,
+     26.2
+    ],
+    "vm_MPa": 9.52,
+    "vm_at": [
+     -1.4,
+     33.2,
+     49.3
+    ],
+    "szz_p999": 3.32,
+    "vm_p999": 6.28,
+    "bolt_kN": 3.03,
+    "support": "clamped base",
+    "max_disp_mm": 0.148
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 962,
+    "szz_MPa": 5.55,
+    "szz_at": [
+     -22.5,
+     31.1,
+     38.0
+    ],
+    "vm_MPa": 8.02,
+    "vm_at": [
+     -22.5,
+     31.1,
+     38.0
+    ],
+    "szz_p999": 3.48,
+    "vm_p999": 5.7,
+    "bolt_kN": 3.19,
+    "support": "clamped base",
+    "max_disp_mm": 0.145
+   }
+  ],
+  "szz_max": 3.83,
+  "vm_max": 6.28,
+  "szz_peak": 5.55,
+  "vm_peak": 9.52,
+  "ultimate_kN_est": 14.1
+ },
+ "grade": {
+  "0": 0.7,
+  "10": 1.6,
+  "20": 2.4,
+  "30": 3.3,
+  "40": 4.1
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 41.2
+}

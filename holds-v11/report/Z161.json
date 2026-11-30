@@ -1,0 +1,248 @@
+{
+ "id": "Z161",
+ "name": "Hoodoo Foot",
+ "type": "foot",
+ "theme": "limestone",
+ "stem": "Z161_HoodooFoot",
+ "spec": {
+  "id": "Z161",
+  "type": "foot",
+  "theme": "limestone",
+  "seed": 7160,
+  "t": 0.3148148148148148,
+  "p": {
+   "d": 24.498033770896733,
+   "a": 15.23400280784243,
+   "P": 39.01769145635112,
+   "w": 50.11235855681648,
+   "cheek": 0.0,
+   "h_up": 11.73172943707476,
+   "r_fil": 3.0,
+   "r_lip": 2.976214739228162,
+   "h_low": 30.0,
+   "kf": 0.16080823332574629,
+   "kb": 0.2367994286644408,
+   "br": 53.99350338369093,
+   "r_top": 10.330230506174313,
+   "cb": 0.5261849589784573,
+   "r_bot": 6.836951306102176,
+   "r_side": 5.364747625216233,
+   "draft": 10.305803237635367,
+   "lip": [
+    "smile",
+    0.060614263083762686
+   ],
+   "taper": 0.059433024363020656,
+   "bulge": 6.557901236365186,
+   "pillow_w": 11.094446067796216,
+   "pillow_h": 7.138857107547867
+  },
+  "q": {
+   "lam": 13.038833729789024,
+   "strata": 1.065007297840938,
+   "ph": 4.110919210233905,
+   "erode": 0.8761660759389837,
+   "pit_sp": 14.520938061105678,
+   "pit_r": 5.838945184185605,
+   "pit_a": 1.8901831463247984,
+   "pit_keep": 45
+  },
+  "name": "Hoodoo Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2918,
+  "ecc_mm": 43.7,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 37.2,
+  "rot_need_Nm": 65.5,
+  "screws": 2,
+  "rot_cap_Nm": 83.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -25.5,
+   "y": 15.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 24.5,
+   "y": 13.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 51678,
+  "verts": 25835,
+  "volume": 118308.61512112728,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 2.2113468730822206e-05,
+  "bbox_min": [
+   -38.1110725402832,
+   -31.72256851196289,
+   0.0
+  ],
+  "bbox_max": [
+   39.4088134765625,
+   68.7411880493164,
+   38.602725982666016
+  ],
+  "watertight": true,
+  "raw_tris": 288378,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.58
+ },
+ "geometry": {
+  "depth_mm": 25.0,
+  "depth_range": [
+   24.2,
+   25.8
+  ],
+  "incut_deg": 15.4,
+  "size_mm": [
+   77.5,
+   100.5,
+   38.6
+  ],
+  "volume_cm3": 118.3,
+  "mass_g_solid": 126.6,
+  "r_min_contact_mm": 1.6,
+  "r_min_contact_at": [
+   24.8,
+   31.9,
+   38.0
+  ],
+  "r_min_shell_mm": 1.49,
+  "r_min_shell_at": [
+   33.0,
+   10.8,
+   30.3
+  ],
+  "r_lip_design_mm": 2.98,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12318,
+  "dofs": 68553,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1172,
+    "szz_MPa": 9.26,
+    "szz_at": [
+     24.4,
+     27.4,
+     17.0
+    ],
+    "vm_MPa": 13.9,
+    "vm_at": [
+     20.1,
+     16.8,
+     31.8
+    ],
+    "szz_p999": 7.3,
+    "vm_p999": 10.09,
+    "bolt_kN": 3.65,
+    "support": "clamped base",
+    "max_disp_mm": 0.175
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 597,
+    "szz_MPa": 12.01,
+    "szz_at": [
+     24.4,
+     27.4,
+     17.0
+    ],
+    "vm_MPa": 18.33,
+    "vm_at": [
+     20.1,
+     16.8,
+     31.8
+    ],
+    "szz_p999": 8.84,
+    "vm_p999": 11.6,
+    "bolt_kN": 3.4,
+    "support": "clamped base",
+    "max_disp_mm": 0.209
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 565,
+    "szz_MPa": 8.15,
+    "szz_at": [
+     -24.2,
+     27.0,
+     17.8
+    ],
+    "vm_MPa": 11.4,
+    "vm_at": [
+     -24.2,
+     27.0,
+     17.8
+    ],
+    "szz_p999": 6.25,
+    "vm_p999": 10.17,
+    "bolt_kN": 3.41,
+    "support": "clamped base",
+    "max_disp_mm": 0.208
+   }
+  ],
+  "szz_max": 8.84,
+  "vm_max": 11.6,
+  "szz_peak": 12.01,
+  "vm_peak": 18.33,
+  "ultimate_kN_est": 7.7
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 74.5
+}

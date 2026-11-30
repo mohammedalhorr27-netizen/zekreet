@@ -315,3 +315,38 @@ now mean `app/`. Start a Claude Code session on the repo and say: *"Read HANDOFF
 For Codemagic, point the build at the `app/` folder (set the working directory in `codemagic.yaml` or the workflow settings).
 
 **Conversation history** can't be moved between accounts. `history/conversation-log.md` is the record of it.
+
+
+## Set 02 (v11) holds, 30 Nov 2026
+
+**Status:** replaces v10 as the current hold set. Nothing has been printed or tested on the wall yet.
+
+**Contents** (all in `holds-v11/`):
+- 180 holds, every one different.
+- Every hold bolts to an M10 T-nut:
+  - the bolt sits on a DIN 9021 30 mm washer, on 15–25 mm of solid ASA;
+  - each hold also gets 1–3 anti-spin screws (5×25).
+- Four themes mixed through every type: Calligraphy, Desert Rose, Doha Skyline and Zekreet Limestone.
+
+**Why a new set:**
+- The rules come from the research report "Zekreet Board v11 Hold Set" (30 Nov 2026).
+- `holds-v11/REVIEW.md` says why v6, v8 and v10 fell short.
+
+**Checks every hold passed** (from the rules in `holds-v11/generator/rules.py`):
+- Geometry: depth, incut and lip radius within the table, and contact radius at least 1.5 mm.
+- Hazards: no finger traps (gaps 8–25 mm) and no points.
+- EN insert force under 5 kN at 1.5 kN, and the EN rotation test met.
+- FEA at 2.4 kN: at most 10 MPa across layers and 15 MPa von Mises.
+- Printable with no supports.
+
+**Results:**
+- Worst von Mises 14.8 MPa, worst stress across layers 9.7 MPa.
+- Estimated breaking load at least 6.0 kN (median 12.6 kN), if printed solid.
+
+**Grades at 0°:** 26 V0, 51 V1, 30 V2, 21 V3, 10 V4, 3 V5 (141 hand holds), plus 39 foot holds and smear pads.
+
+**Cost:** about 52 kg of ASA solid, or about 41 kg with 50 % infill on M/L holds; holds are 91–231 mm across.
+
+**Next:**
+1. Run the physical test in `holds-v11/README.md`.
+2. Put Set 02 into the app: hold data, layout on the 463 T-nuts, problems.

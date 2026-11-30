@@ -1,0 +1,236 @@
+{
+ "id": "Z155",
+ "name": "Bloom Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z155_BloomFoot",
+ "spec": {
+  "id": "Z155",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7154,
+  "t": 0.6851851851851852,
+  "p": {
+   "d": 16.174564052946913,
+   "a": 10.397299174831755,
+   "P": 30.140504264610243,
+   "w": 59.534541908021666,
+   "cheek": 0.0,
+   "h_up": 9.423706522624425,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.18108167374404313,
+   "kb": 0.2598508446703102,
+   "br": 54.686592285959584,
+   "r_top": 11.562131401547857,
+   "cb": 0.524267143540544,
+   "r_bot": 6.532345406767348,
+   "r_side": 5.205037472993007,
+   "draft": 10.122130188643055,
+   "lip": [
+    "frown",
+    0.12365981876606012
+   ],
+   "taper": 0.0,
+   "bulge": 6.330412669289014,
+   "pillow_w": 10.87234176196396,
+   "pillow_h": 7.441827871489057,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Bloom Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2098,
+  "ecc_mm": 45.4,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 68.0,
+  "screws": 1,
+  "rot_cap_Nm": 68.5,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 27.5,
+   "y": -18.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 41576,
+  "verts": 20786,
+  "volume": 123853.59519501915,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 9.110416838673266e-05,
+  "bbox_min": [
+   -43.3122444152832,
+   -39.383338928222656,
+   0.0
+  ],
+  "bbox_max": [
+   44.69833755493164,
+   57.48657989501953,
+   30.160654067993164
+  ],
+  "watertight": true,
+  "raw_tris": 265132,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.08
+ },
+ "geometry": {
+  "depth_mm": 18.2,
+  "depth_range": [
+   18.2,
+   18.2
+  ],
+  "incut_deg": 10.0,
+  "size_mm": [
+   88.0,
+   96.9,
+   30.2
+  ],
+  "volume_cm3": 123.9,
+  "mass_g_solid": 132.5,
+  "r_min_contact_mm": 1.79,
+  "r_min_contact_at": [
+   29.9,
+   24.4,
+   29.6
+  ],
+  "r_min_shell_mm": 1.77,
+  "r_min_shell_at": [
+   -37.7,
+   19.9,
+   28.0
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9382,
+  "dofs": 53661,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1010,
+    "szz_MPa": 4.14,
+    "szz_at": [
+     27.8,
+     24.5,
+     15.2
+    ],
+    "vm_MPa": 6.9,
+    "vm_at": [
+     27.8,
+     24.5,
+     15.2
+    ],
+    "szz_p999": 2.81,
+    "vm_p999": 4.34,
+    "bolt_kN": 2.69,
+    "support": "clamped base",
+    "max_disp_mm": 0.088
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 507,
+    "szz_MPa": 6.4,
+    "szz_at": [
+     27.8,
+     24.5,
+     15.2
+    ],
+    "vm_MPa": 13.98,
+    "vm_at": [
+     27.8,
+     24.5,
+     15.2
+    ],
+    "szz_p999": 3.75,
+    "vm_p999": 8.98,
+    "bolt_kN": 2.43,
+    "support": "clamped base",
+    "max_disp_mm": 0.128
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 506,
+    "szz_MPa": 4.89,
+    "szz_at": [
+     -30.2,
+     19.8,
+     16.6
+    ],
+    "vm_MPa": 9.18,
+    "vm_at": [
+     0.3,
+     28.0,
+     28.8
+    ],
+    "szz_p999": 2.98,
+    "vm_p999": 7.96,
+    "bolt_kN": 2.18,
+    "support": "clamped base",
+    "max_disp_mm": 0.123
+   }
+  ],
+  "szz_max": 3.75,
+  "vm_max": 8.98,
+  "szz_peak": 6.4,
+  "vm_peak": 13.98,
+  "ultimate_kN_est": 9.9
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 26.0
+}

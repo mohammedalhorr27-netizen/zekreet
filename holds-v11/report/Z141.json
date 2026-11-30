@@ -1,0 +1,188 @@
+{
+ "id": "Z141",
+ "name": "Nun 2-Finger Pocket",
+ "type": "pocket",
+ "theme": "calligraphy",
+ "stem": "Z141_Nun2FingerPocket",
+ "spec": {
+  "id": "Z141",
+  "type": "pocket",
+  "theme": "calligraphy",
+  "seed": 7140,
+  "t": 0.35,
+  "p": {
+   "fingers": 2,
+   "pd": 22.04861143743205,
+   "a": 13.401509644167714,
+   "wp": 45.253356735074775,
+   "hp": 30.66562382225372,
+   "P": 36.355026106112454,
+   "w": 77.25335673507477,
+   "d": 0.0,
+   "roof": 14.433100599913566,
+   "r_in": 3.7984183536566496,
+   "r_lip": 3.175000046990215,
+   "h_up": 0.0,
+   "h_low": 48.0,
+   "kf": 0.08898434021730423,
+   "kb": 0.06995249705855765,
+   "br": 59.5091514746911,
+   "r_top": 7.7217550627967935,
+   "r_fil": 4.0,
+   "cb": 0.5571574956959359,
+   "r_bot": 9.441380830482732,
+   "r_side": 8.269014283663282,
+   "draft": 12.169010290311983,
+   "bulge": 7.953957341182357,
+   "pillow_w": 24.852040607795818,
+   "pillow_h": 7.23550582232551,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "cheek": 0.0
+  },
+  "q": {
+   "groove": 0.8165142835019582,
+   "groove_u": 6.0,
+   "dot": true
+  },
+  "name": "Nun 2-Finger Pocket"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2332,
+  "ecc_mm": 48.3,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 72.5,
+  "screws": 1,
+  "rot_cap_Nm": 125.3,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -53.0,
+   "y": 74.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 46166,
+  "verts": 23081,
+  "volume": 272646.26115449663,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.0001645697642212812,
+  "bbox_min": [
+   -65.53700256347656,
+   -42.020538330078125,
+   0.0
+  ],
+  "bbox_max": [
+   49.06833267211914,
+   97.87919616699219,
+   38.68721389770508
+  ],
+  "watertight": true,
+  "raw_tris": 452516,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.31
+ },
+ "geometry": {
+  "size_mm": [
+   114.6,
+   139.9,
+   38.7
+  ],
+  "volume_cm3": 272.6,
+  "mass_g_solid": 291.7,
+  "r_min_contact_mm": 2.07,
+  "r_min_contact_at": [
+   14.6,
+   39.0,
+   31.2
+  ],
+  "r_min_shell_mm": 2.19,
+  "r_min_shell_at": [
+   39.8,
+   25.0,
+   33.5
+  ],
+  "r_lip_design_mm": 3.18,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10592,
+  "dofs": 60447,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 887,
+    "szz_MPa": 3.53,
+    "szz_at": [
+     -17.0,
+     30.3,
+     12.4
+    ],
+    "vm_MPa": 8.51,
+    "vm_at": [
+     -3.7,
+     29.3,
+     36.9
+    ],
+    "szz_p999": 2.53,
+    "vm_p999": 5.8,
+    "bolt_kN": 2.91,
+    "support": "clamped base",
+    "max_disp_mm": 0.063
+   }
+  ],
+  "szz_max": 2.53,
+  "vm_max": 5.8,
+  "szz_peak": 3.53,
+  "vm_peak": 8.51,
+  "ultimate_kN_est": 15.3
+ },
+ "grade": {
+  "0": 3.3,
+  "10": 4.1,
+  "20": 4.9,
+  "30": 5.7,
+  "40": 6.5
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 53.7
+}

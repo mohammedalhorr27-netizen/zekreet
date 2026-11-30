@@ -1,0 +1,251 @@
+{
+ "id": "Z060",
+ "name": "Basin Edge",
+ "type": "edge",
+ "theme": "limestone",
+ "stem": "Z060_BasinEdge",
+ "spec": {
+  "id": "Z060",
+  "type": "edge",
+  "theme": "limestone",
+  "seed": 7059,
+  "t": 0.30357142857142855,
+  "p": {
+   "d": 27.538628240102124,
+   "a": 15.031598405895632,
+   "P": 39.569414533958835,
+   "w": 107.69284178125206,
+   "cheek": 0.0,
+   "h_up": 17.77448540746626,
+   "r_fil": 5.901570190886924,
+   "r_lip": 3.7923409610072083,
+   "h_low": 40.0,
+   "kf": 0.2159834511439774,
+   "kb": 0.15889687365606142,
+   "br": 55.555120382376835,
+   "r_top": 9.653756939739567,
+   "cb": 0.47970786208686367,
+   "r_bot": 7.471252367502936,
+   "r_side": 12.209037559687463,
+   "draft": 20.35924789976478,
+   "lip": [
+    "flat",
+    0.0854176083226235
+   ],
+   "taper": 0.024019853777516587,
+   "bulge": 8.445515535962617,
+   "pillow_w": 29.99547854496904,
+   "pillow_h": 4.945175377845882,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "lam": 12.467083383277842,
+   "strata": 0.8576376266230176,
+   "ph": 0.028278514522334833,
+   "erode": 0.5655884266586019,
+   "pit_sp": 19.63111647954581,
+   "pit_r": 4.699897846268533,
+   "pit_a": 2.1744733548187734,
+   "pit_keep": 36
+  },
+  "name": "Basin Edge"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2550,
+  "ecc_mm": 66.3,
+  "candidates": 4,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 99.4,
+  "screws": 1,
+  "rot_cap_Nm": 113.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -64.5,
+   "y": 39.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 68982,
+  "verts": 34489,
+  "volume": 233187.25005005227,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.320250942677597e-05,
+  "bbox_min": [
+   -83.15502166748047,
+   -39.297794342041016,
+   0.0
+  ],
+  "bbox_max": [
+   84.07969665527344,
+   66.00929260253906,
+   39.23477554321289
+  ],
+  "watertight": true,
+  "raw_tris": 448780,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.45
+ },
+ "geometry": {
+  "depth_mm": 27.5,
+  "depth_range": [
+   27.0,
+   27.8
+  ],
+  "incut_deg": 15.5,
+  "size_mm": [
+   167.2,
+   105.3,
+   39.2
+  ],
+  "volume_cm3": 233.2,
+  "mass_g_solid": 249.5,
+  "r_min_contact_mm": 1.63,
+  "r_min_contact_at": [
+   53.3,
+   33.4,
+   38.0
+  ],
+  "r_min_shell_mm": 0.75,
+  "r_min_shell_at": [
+   -64.7,
+   23.5,
+   29.9
+  ],
+  "r_lip_design_mm": 3.79,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9800,
+  "dofs": 56916,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1605,
+    "szz_MPa": 3.66,
+    "szz_at": [
+     4.6,
+     26.0,
+     18.8
+    ],
+    "vm_MPa": 3.92,
+    "vm_at": [
+     4.6,
+     26.0,
+     18.8
+    ],
+    "szz_p999": 1.96,
+    "vm_p999": 3.51,
+    "bolt_kN": 3.21,
+    "support": "clamped base",
+    "max_disp_mm": 0.083
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 786,
+    "szz_MPa": 4.99,
+    "szz_at": [
+     67.1,
+     26.6,
+     16.9
+    ],
+    "vm_MPa": 8.05,
+    "vm_at": [
+     39.6,
+     32.9,
+     38.5
+    ],
+    "szz_p999": 4.14,
+    "vm_p999": 5.94,
+    "bolt_kN": 3.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.124
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 910,
+    "szz_MPa": 3.75,
+    "szz_at": [
+     -57.7,
+     29.8,
+     17.1
+    ],
+    "vm_MPa": 6.21,
+    "vm_at": [
+     -57.7,
+     29.8,
+     17.1
+    ],
+    "szz_p999": 2.99,
+    "vm_p999": 5.02,
+    "bolt_kN": 2.79,
+    "support": "clamped base",
+    "max_disp_mm": 0.103
+   }
+  ],
+  "szz_max": 4.14,
+  "vm_max": 5.94,
+  "szz_peak": 4.99,
+  "vm_peak": 8.05,
+  "ultimate_kN_est": 14.9
+ },
+ "grade": {
+  "0": 1.2,
+  "10": 2.1,
+  "20": 3.1,
+  "30": 4.0,
+  "40": 4.9
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "contact radius 1.33 < 1.5"
+  ]
+ ],
+ "secs": 190.7
+}

@@ -1,0 +1,205 @@
+{
+ "id": "Z122",
+ "name": "Katara Sloper",
+ "type": "sloper",
+ "theme": "skyline",
+ "stem": "Z122_KataraSloper",
+ "spec": {
+  "id": "Z122",
+  "type": "sloper",
+  "theme": "skyline",
+  "seed": 7121,
+  "t": 0.9642857142857143,
+  "p": {
+   "b": 33.73191180857319,
+   "P": 48.049437372348905,
+   "w": 156.906342379354,
+   "R": 21.606716771953792,
+   "h_low": 40.0,
+   "kf": 0.14250486877498678,
+   "cb": 0.7257084380289481,
+   "r_bot": 8.093105984162007,
+   "r_side": 10.43332774662919,
+   "draft": 17.262318624849158,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "bulge": 7.655400688107141,
+   "pillow_w": 25.449758545677895,
+   "pillow_h": 4.142004804820957
+  },
+  "q": {
+   "win": [
+    9.820000843883129,
+    9.581229482277168,
+    0,
+    0
+   ],
+   "win_a": 0.72612123681072
+  },
+  "name": "Katara Sloper"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 3226,
+  "ecc_mm": 88.1,
+  "candidates": 8,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 132.2,
+  "screws": 1,
+  "rot_cap_Nm": 137.7,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -98.5,
+   "y": 40.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 65716,
+  "verts": 32856,
+  "volume": 467063.9549655688,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.8263696117729544e-05,
+  "bbox_min": [
+   -113.45594787597656,
+   -38.002140045166016,
+   0.0
+  ],
+  "bbox_max": [
+   97.68868255615234,
+   67.40496063232422,
+   44.875823974609375
+  ],
+  "watertight": true,
+  "raw_tris": 619338,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.29
+ },
+ "geometry": {
+  "size_mm": [
+   211.1,
+   105.4,
+   44.9
+  ],
+  "volume_cm3": 467.1,
+  "mass_g_solid": 499.8,
+  "r_min_contact_mm": 3.69,
+  "r_min_contact_at": [
+   59.3,
+   63.7,
+   6.2
+  ],
+  "r_min_shell_mm": 0.56,
+  "r_min_shell_at": [
+   91.0,
+   3.8,
+   17.4
+  ],
+  "r_lip_design_mm": 21.61,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9872,
+  "dofs": 57435,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1855,
+    "szz_MPa": 2.61,
+    "szz_at": [
+     4.5,
+     52.7,
+     22.0
+    ],
+    "vm_MPa": 3.71,
+    "vm_at": [
+     21.5,
+     50.4,
+     24.9
+    ],
+    "szz_p999": 1.9,
+    "vm_p999": 2.8,
+    "bolt_kN": 3.94,
+    "support": "clamped base",
+    "max_disp_mm": 0.029
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 953,
+    "szz_MPa": 2.5,
+    "szz_at": [
+     42.9,
+     52.7,
+     21.9
+    ],
+    "vm_MPa": 4.97,
+    "vm_at": [
+     51.3,
+     51.7,
+     23.6
+    ],
+    "szz_p999": 2.02,
+    "vm_p999": 4.72,
+    "bolt_kN": 3.37,
+    "support": "clamped base",
+    "max_disp_mm": 0.041
+   }
+  ],
+  "szz_max": 2.02,
+  "vm_max": 4.72,
+  "szz_peak": 2.61,
+  "vm_peak": 4.97,
+  "ultimate_kN_est": 18.8
+ },
+ "grade": {
+  "0": 3.7,
+  "10": 4.7,
+  "20": 5.7,
+  "30": null,
+  "40": null
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 39.3
+}

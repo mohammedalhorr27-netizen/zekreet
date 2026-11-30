@@ -1,0 +1,252 @@
+{
+ "id": "Z063",
+ "name": "Wakra Edge",
+ "type": "edge",
+ "theme": "skyline",
+ "stem": "Z063_WakraEdge",
+ "spec": {
+  "id": "Z063",
+  "type": "edge",
+  "theme": "skyline",
+  "seed": 7062,
+  "t": 0.9821428571428571,
+  "p": {
+   "d": 20.34479473423897,
+   "a": 17.483670866764225,
+   "P": 32.0,
+   "w": 118.64698007049482,
+   "cheek": 0.0,
+   "h_up": 18.877673030140944,
+   "r_fil": 4.8525588268657645,
+   "r_lip": 2.4883228142015654,
+   "h_low": 40.0,
+   "kf": 0.08671815973818392,
+   "kb": 0.16799586812985706,
+   "br": 53.80387882459073,
+   "r_top": 9.862252930194487,
+   "cb": 0.5019140022328105,
+   "r_bot": 8.523498797052348,
+   "r_side": 10.470493534585223,
+   "draft": 23.728479084350493,
+   "lip": [
+    "flat",
+    0.04942502504827329
+   ],
+   "taper": 0.0,
+   "bulge": 6.8617569415932556,
+   "pillow_w": 25.93537306107534,
+   "pillow_h": 7.062109628584341,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "win": [
+    8.796201273492619,
+    9.27680345337858,
+    0,
+    0
+   ],
+   "win_a": 0.7200919230289353
+  },
+  "name": "Wakra Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2237,
+  "ecc_mm": 71.5,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 107.2,
+  "screws": 2,
+  "rot_cap_Nm": 155.1,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 69.5,
+   "y": 19.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -68.5,
+   "y": 9.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 60278,
+  "verts": 30135,
+  "volume": 237363.7501645513,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 4.3089208886309854e-05,
+  "bbox_min": [
+   -83.45611572265625,
+   -39.5180778503418,
+   0.0
+  ],
+  "bbox_max": [
+   87.77247619628906,
+   68.8839340209961,
+   31.89868927001953
+  ],
+  "watertight": true,
+  "raw_tris": 495276,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 3.01
+ },
+ "geometry": {
+  "depth_mm": 20.2,
+  "depth_range": [
+   20.2,
+   20.2
+  ],
+  "incut_deg": 18.7,
+  "size_mm": [
+   171.2,
+   108.4,
+   31.9
+  ],
+  "volume_cm3": 237.4,
+  "mass_g_solid": 254.0,
+  "r_min_contact_mm": 1.55,
+  "r_min_contact_at": [
+   -6.9,
+   32.6,
+   31.3
+  ],
+  "r_min_shell_mm": 0.72,
+  "r_min_shell_at": [
+   -76.5,
+   -1.7,
+   12.8
+  ],
+  "r_lip_design_mm": 2.49,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11714,
+  "dofs": 66231,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1947,
+    "szz_MPa": 2.61,
+    "szz_at": [
+     3.6,
+     25.7,
+     16.1
+    ],
+    "vm_MPa": 3.12,
+    "vm_at": [
+     -19.4,
+     27.2,
+     20.6
+    ],
+    "szz_p999": 1.94,
+    "vm_p999": 2.55,
+    "bolt_kN": 2.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.045
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1162,
+    "szz_MPa": 3.77,
+    "szz_at": [
+     35.1,
+     26.2,
+     18.5
+    ],
+    "vm_MPa": 7.99,
+    "vm_at": [
+     2.6,
+     37.7,
+     11.9
+    ],
+    "szz_p999": 2.84,
+    "vm_p999": 4.72,
+    "bolt_kN": 2.55,
+    "support": "clamped base",
+    "max_disp_mm": 0.06
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 803,
+    "szz_MPa": 4.94,
+    "szz_at": [
+     -69.5,
+     28.8,
+     16.3
+    ],
+    "vm_MPa": 7.59,
+    "vm_at": [
+     -69.5,
+     28.8,
+     16.3
+    ],
+    "szz_p999": 3.25,
+    "vm_p999": 5.62,
+    "bolt_kN": 2.42,
+    "support": "clamped base",
+    "max_disp_mm": 0.084
+   }
+  ],
+  "szz_max": 3.25,
+  "vm_max": 5.62,
+  "szz_peak": 4.94,
+  "vm_peak": 7.99,
+  "ultimate_kN_est": 15.8
+ },
+ "grade": {
+  "0": 2.1,
+  "10": 3.0,
+  "20": 4.0,
+  "30": 4.9,
+  "40": 5.9
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 41.7
+}

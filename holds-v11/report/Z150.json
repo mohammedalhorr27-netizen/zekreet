@@ -1,0 +1,243 @@
+{
+ "id": "Z150",
+ "name": "Sad Foot",
+ "type": "foot",
+ "theme": "calligraphy",
+ "stem": "Z150_SadFoot",
+ "spec": {
+  "id": "Z150",
+  "type": "foot",
+  "theme": "calligraphy",
+  "seed": 7149,
+  "t": 0.16666666666666666,
+  "p": {
+   "d": 28.067156300211142,
+   "a": 13.453939114759173,
+   "P": 42.433395515925945,
+   "w": 58.79003898160039,
+   "cheek": 0.0,
+   "h_up": 8.212704239413117,
+   "r_fil": 3.0,
+   "r_lip": 3.2692291285075092,
+   "h_low": 30.0,
+   "kf": 0.16803953045236597,
+   "kb": 0.1719820713180899,
+   "br": 50.570053033296794,
+   "r_top": 9.471226090996744,
+   "cb": 0.6314541883674984,
+   "r_bot": 7.908619542948134,
+   "r_side": 6.9503048676276755,
+   "draft": 10.648659514488594,
+   "lip": [
+    "tilt",
+    0.11340389698636254
+   ],
+   "taper": -0.10160035228590646,
+   "bulge": 3.0222218774290344,
+   "pillow_w": 10.036521618748464,
+   "pillow_h": 6.793002529444394
+  },
+  "q": {
+   "groove": 0.8260988034444355,
+   "groove_u": 10.36121918068077,
+   "dot": true
+  },
+  "name": "Sad Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2950,
+  "ecc_mm": 53.4,
+  "candidates": 9,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 37.3,
+  "rot_need_Nm": 80.0,
+  "screws": 2,
+  "rot_cap_Nm": 90.5,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 34.5,
+   "y": 18.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -13.5,
+   "y": -24.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 40216,
+  "verts": 20104,
+  "volume": 141816.3001473636,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 6.076605062498488e-05,
+  "bbox_min": [
+   -38.03572463989258,
+   -45.600101470947266,
+   0.0
+  ],
+  "bbox_max": [
+   52.67505645751953,
+   60.077213287353516,
+   41.90046310424805
+  ],
+  "watertight": true,
+  "raw_tris": 318608,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.01
+ },
+ "geometry": {
+  "depth_mm": 29.5,
+  "depth_range": [
+   28.0,
+   30.8
+  ],
+  "incut_deg": 12.9,
+  "size_mm": [
+   90.7,
+   105.7,
+   41.9
+  ],
+  "volume_cm3": 141.8,
+  "mass_g_solid": 151.7,
+  "r_min_contact_mm": 1.82,
+  "r_min_contact_at": [
+   0.2,
+   31.4,
+   41.3
+  ],
+  "r_min_shell_mm": 1.25,
+  "r_min_shell_at": [
+   45.6,
+   33.6,
+   38.5
+  ],
+  "r_lip_design_mm": 3.27,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11941,
+  "dofs": 67011,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1506,
+    "szz_MPa": 11.91,
+    "szz_at": [
+     6.2,
+     27.7,
+     17.3
+    ],
+    "vm_MPa": 10.77,
+    "vm_at": [
+     6.2,
+     27.7,
+     17.3
+    ],
+    "szz_p999": 8.24,
+    "vm_p999": 7.94,
+    "bolt_kN": 3.35,
+    "support": "clamped base",
+    "max_disp_mm": 0.16
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 740,
+    "szz_MPa": 7.76,
+    "szz_at": [
+     6.2,
+     27.7,
+     17.3
+    ],
+    "vm_MPa": 10.74,
+    "vm_at": [
+     41.5,
+     32.3,
+     21.0
+    ],
+    "szz_p999": 6.53,
+    "vm_p999": 9.67,
+    "bolt_kN": 3.38,
+    "support": "clamped base",
+    "max_disp_mm": 0.156
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 857,
+    "szz_MPa": 10.89,
+    "szz_at": [
+     2.7,
+     26.6,
+     16.6
+    ],
+    "vm_MPa": 10.58,
+    "vm_at": [
+     6.2,
+     27.7,
+     17.3
+    ],
+    "szz_p999": 7.54,
+    "vm_p999": 8.77,
+    "bolt_kN": 3.6,
+    "support": "clamped base",
+    "max_disp_mm": 0.2
+   }
+  ],
+  "szz_max": 8.24,
+  "vm_max": 9.67,
+  "szz_peak": 11.91,
+  "vm_peak": 10.77,
+  "ultimate_kN_est": 9.0
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 59.8
+}

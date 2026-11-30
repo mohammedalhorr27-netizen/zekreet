@@ -1,0 +1,252 @@
+{
+ "id": "Z055",
+ "name": "Souq Edge",
+ "type": "edge",
+ "theme": "skyline",
+ "stem": "Z055_SouqEdge",
+ "spec": {
+  "id": "Z055",
+  "type": "edge",
+  "theme": "skyline",
+  "seed": 7054,
+  "t": 0.625,
+  "p": {
+   "d": 23.81798002185732,
+   "a": 13.141045340651967,
+   "P": 34.80988139970823,
+   "w": 88.03885579786919,
+   "cheek": 0.0,
+   "h_up": 16.175151407587723,
+   "r_fil": 4.333940138260761,
+   "r_lip": 2.732695021663751,
+   "h_low": 40.0,
+   "kf": 0.1936665404593528,
+   "kb": 0.14311653412972844,
+   "br": 53.03115087778916,
+   "r_top": 10.796230908947685,
+   "cb": 0.4923839141332445,
+   "r_bot": 9.897237320578833,
+   "r_side": 7.435930824933156,
+   "draft": 25.921674875899157,
+   "lip": [
+    "flat",
+    0.05975739075909017
+   ],
+   "taper": 0.0,
+   "bulge": 9.394557940319618,
+   "pillow_w": 19.05916652510619,
+   "pillow_h": 5.925658237223652,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "win": [
+    9.960803302347001,
+    9.576555581752723,
+    0,
+    0
+   ],
+   "win_a": 0.6818831822230597
+  },
+  "name": "Souq Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2207,
+  "ecc_mm": 58.7,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 88.1,
+  "screws": 2,
+  "rot_cap_Nm": 131.7,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -52.0,
+   "y": 21.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 52.0,
+   "y": 21.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 52674,
+  "verts": 26333,
+  "volume": 203513.49959411623,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.569309097249061e-05,
+  "bbox_min": [
+   -70.95612335205078,
+   -42.599876403808594,
+   0.0
+  ],
+  "bbox_max": [
+   69.3042221069336,
+   65.203125,
+   34.564697265625
+  ],
+  "watertight": true,
+  "raw_tris": 432842,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.63
+ },
+ "geometry": {
+  "depth_mm": 24.0,
+  "depth_range": [
+   24.0,
+   24.0
+  ],
+  "incut_deg": 12.7,
+  "size_mm": [
+   140.3,
+   107.8,
+   34.6
+  ],
+  "volume_cm3": 203.5,
+  "mass_g_solid": 217.8,
+  "r_min_contact_mm": 6.89,
+  "r_min_contact_at": [
+   -38.1,
+   31.4,
+   34.6
+  ],
+  "r_min_shell_mm": 0.66,
+  "r_min_shell_at": [
+   -63.3,
+   -0.1,
+   13.8
+  ],
+  "r_lip_design_mm": 2.73,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11792,
+  "dofs": 68361,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2194,
+    "szz_MPa": 3.65,
+    "szz_at": [
+     6.6,
+     27.9,
+     14.1
+    ],
+    "vm_MPa": 3.67,
+    "vm_at": [
+     9.6,
+     27.9,
+     14.0
+    ],
+    "szz_p999": 2.89,
+    "vm_p999": 2.95,
+    "bolt_kN": 2.8,
+    "support": "clamped base",
+    "max_disp_mm": 0.054
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 823,
+    "szz_MPa": 5.28,
+    "szz_at": [
+     40.8,
+     28.8,
+     12.9
+    ],
+    "vm_MPa": 6.77,
+    "vm_at": [
+     48.3,
+     29.3,
+     12.2
+    ],
+    "szz_p999": 3.89,
+    "vm_p999": 5.44,
+    "bolt_kN": 2.45,
+    "support": "clamped base",
+    "max_disp_mm": 0.091
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1386,
+    "szz_MPa": 2.53,
+    "szz_at": [
+     6.6,
+     27.9,
+     14.1
+    ],
+    "vm_MPa": 4.33,
+    "vm_at": [
+     -32.4,
+     29.1,
+     20.9
+    ],
+    "szz_p999": 1.91,
+    "vm_p999": 3.22,
+    "bolt_kN": 2.52,
+    "support": "clamped base",
+    "max_disp_mm": 0.061
+   }
+  ],
+  "szz_max": 3.89,
+  "vm_max": 5.44,
+  "szz_peak": 5.28,
+  "vm_peak": 6.77,
+  "ultimate_kN_est": 16.3
+ },
+ "grade": {
+  "0": 1.6,
+  "10": 2.6,
+  "20": 3.6,
+  "30": 4.5,
+  "40": 5.5
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 42.7
+}

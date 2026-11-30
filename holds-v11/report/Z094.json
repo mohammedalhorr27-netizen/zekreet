@@ -1,0 +1,247 @@
+{
+ "id": "Z094",
+ "name": "Notch Micro Crimp",
+ "type": "smallcrimp",
+ "theme": "limestone",
+ "stem": "Z094_NotchMicroCrimp",
+ "spec": {
+  "id": "Z094",
+  "type": "smallcrimp",
+  "theme": "limestone",
+  "seed": 7093,
+  "t": 0.5,
+  "p": {
+   "d": 12.310454482211922,
+   "a": 5.034776923129018,
+   "P": 31.781711853642605,
+   "w": 63.661085728030784,
+   "cheek": 0.0,
+   "h_up": 14.0927533529062,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 42.0,
+   "kf": 0.02447625899869261,
+   "kb": 0.24122656350640764,
+   "br": 53.156270514254565,
+   "r_top": 8.17232265986243,
+   "cb": 0.5008255243714682,
+   "r_bot": 8.526849841120052,
+   "r_side": 9.52049745485007,
+   "draft": 21.118025904558376,
+   "lip": [
+    "flat",
+    0.07788637646862798
+   ],
+   "taper": 0.009536322839688957,
+   "bulge": 6.272555335716673,
+   "pillow_w": 26.208836634944966,
+   "pillow_h": 5.996547161095105,
+   "ub_extra": 12.0
+  },
+  "q": {
+   "lam": 11.189360629545813,
+   "strata": 0.806283324426522,
+   "ph": 2.599686528093995,
+   "erode": 0.5694924223125818,
+   "pit_sp": 15.914991277749165,
+   "pit_r": 4.819825295230884,
+   "pit_a": 1.4981351261128775,
+   "pit_keep": 35
+  },
+  "name": "Notch Micro Crimp"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 1943,
+  "ecc_mm": 51.1,
+  "candidates": 16,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 76.6,
+  "screws": 1,
+  "rot_cap_Nm": 96.0,
+  "rot_ok": true,
+  "attempts": 4
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 43.0,
+   "y": 52.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 62872,
+  "verts": 31434,
+  "volume": 206708.0008490094,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.3285382837402124e-05,
+  "bbox_min": [
+   -55.609920501708984,
+   -47.817970275878906,
+   0.0
+  ],
+  "bbox_max": [
+   55.95326614379883,
+   71.11522674560547,
+   31.936452865600586
+  ],
+  "watertight": true,
+  "raw_tris": 358152,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.14
+ },
+ "geometry": {
+  "depth_mm": 12.5,
+  "depth_range": [
+   12.2,
+   12.5
+  ],
+  "incut_deg": 3.4,
+  "size_mm": [
+   111.6,
+   118.9,
+   31.9
+  ],
+  "volume_cm3": 206.7,
+  "mass_g_solid": 221.2,
+  "r_min_contact_mm": 1.95,
+  "r_min_contact_at": [
+   32.2,
+   33.5,
+   30.8
+  ],
+  "r_min_shell_mm": 0.85,
+  "r_min_shell_at": [
+   43.9,
+   29.1,
+   27.0
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9594,
+  "dofs": 54453,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 766,
+    "szz_MPa": 3.9,
+    "szz_at": [
+     -9.6,
+     32.8,
+     25.4
+    ],
+    "vm_MPa": 5.55,
+    "vm_at": [
+     7.3,
+     32.7,
+     26.0
+    ],
+    "szz_p999": 2.39,
+    "vm_p999": 4.47,
+    "bolt_kN": 2.66,
+    "support": "clamped base",
+    "max_disp_mm": 0.052
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 339,
+    "szz_MPa": 3.76,
+    "szz_at": [
+     23.1,
+     30.2,
+     24.4
+    ],
+    "vm_MPa": 11.48,
+    "vm_at": [
+     32.7,
+     32.5,
+     29.2
+    ],
+    "szz_p999": 2.71,
+    "vm_p999": 10.71,
+    "bolt_kN": 2.33,
+    "support": "clamped base",
+    "max_disp_mm": 0.082
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 463,
+    "szz_MPa": 3.74,
+    "szz_at": [
+     -9.6,
+     32.8,
+     25.4
+    ],
+    "vm_MPa": 8.23,
+    "vm_at": [
+     -9.6,
+     32.8,
+     25.4
+    ],
+    "szz_p999": 1.89,
+    "vm_p999": 7.71,
+    "bolt_kN": 2.37,
+    "support": "clamped base",
+    "max_disp_mm": 0.063
+   }
+  ],
+  "szz_max": 2.71,
+  "vm_max": 10.71,
+  "szz_peak": 3.9,
+  "vm_peak": 11.48,
+  "ultimate_kN_est": 8.3
+ },
+ "grade": {
+  "0": 4.4,
+  "10": 5.7,
+  "20": 6.9,
+  "30": 8.1,
+  "40": 9.3
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 104.0
+}

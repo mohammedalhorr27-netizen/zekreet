@@ -1,0 +1,240 @@
+{
+ "id": "Z010",
+ "name": "Fan Jug",
+ "type": "jug",
+ "theme": "desertrose",
+ "stem": "Z010_FanJug",
+ "spec": {
+  "id": "Z010",
+  "type": "jug",
+  "theme": "desertrose",
+  "seed": 7009,
+  "t": 0.525,
+  "p": {
+   "d": 39.442401374614846,
+   "a": 35.08509390431037,
+   "P": 62.43712561663427,
+   "w": 114.21383659697943,
+   "cheek": 0.0,
+   "h_up": 24.967797100651016,
+   "r_fil": 7.5036119282914635,
+   "r_lip": 5.103343747904959,
+   "h_low": 50.0,
+   "kf": 0.03348023341731431,
+   "kb": 0.14897123429110246,
+   "br": 55.548453644599576,
+   "r_top": 9.094111704548112,
+   "cb": 0.2355560585519338,
+   "r_bot": 6.923523110909123,
+   "r_side": 7.345089843246658,
+   "draft": 17.624934781161194,
+   "lip": [
+    "flat",
+    0.09585060580895445
+   ],
+   "taper": 0.0,
+   "bulge": 10.155399463022245,
+   "pillow_w": 22.615857185782808,
+   "pillow_h": 8.891159260280615,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "nfacets": 6
+  },
+  "name": "Fan Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3793,
+  "ecc_mm": 78.6,
+  "candidates": 10,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 117.9,
+  "screws": 1,
+  "rot_cap_Nm": 141.5,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": -64.0,
+   "y": 91.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 77902,
+  "verts": 38949,
+  "volume": 557261.773634418,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.415892122889887e-05,
+  "bbox_min": [
+   -85.05242156982422,
+   -36.330604553222656,
+   0.0
+  ],
+  "bbox_max": [
+   87.53057861328125,
+   110.69220733642578,
+   62.37775802612305
+  ],
+  "watertight": true,
+  "raw_tris": 772540,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.9
+ },
+ "geometry": {
+  "depth_mm": 38.8,
+  "depth_range": [
+   38.8,
+   38.8
+  ],
+  "incut_deg": 34.6,
+  "size_mm": [
+   172.6,
+   147.0,
+   62.4
+  ],
+  "volume_cm3": 557.3,
+  "mass_g_solid": 596.3,
+  "r_min_contact_mm": 2.31,
+  "r_min_contact_at": [
+   -17.7,
+   49.9,
+   61.0
+  ],
+  "r_min_shell_mm": 1.78,
+  "r_lip_design_mm": 5.1,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9971,
+  "dofs": 56682,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2324,
+    "szz_MPa": 3.05,
+    "szz_at": [
+     36.1,
+     25.5,
+     30.6
+    ],
+    "vm_MPa": 3.52,
+    "vm_at": [
+     14.7,
+     -6.4,
+     26.2
+    ],
+    "szz_p999": 2.71,
+    "vm_p999": 2.96,
+    "bolt_kN": 5.21,
+    "support": "clamped base",
+    "max_disp_mm": 0.156
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1342,
+    "szz_MPa": 7.25,
+    "szz_at": [
+     62.7,
+     28.4,
+     28.1
+    ],
+    "vm_MPa": 7.98,
+    "vm_at": [
+     62.7,
+     28.4,
+     28.1
+    ],
+    "szz_p999": 4.6,
+    "vm_p999": 5.32,
+    "bolt_kN": 4.64,
+    "support": "clamped base",
+    "max_disp_mm": 0.187
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1371,
+    "szz_MPa": 5.52,
+    "szz_at": [
+     -66.0,
+     29.4,
+     28.1
+    ],
+    "vm_MPa": 6.37,
+    "vm_at": [
+     -66.0,
+     29.4,
+     28.1
+    ],
+    "szz_p999": 3.85,
+    "vm_p999": 4.97,
+    "bolt_kN": 4.43,
+    "support": "clamped base",
+    "max_disp_mm": 0.159
+   }
+  ],
+  "szz_max": 4.6,
+  "vm_max": 5.32,
+  "szz_peak": 7.25,
+  "vm_peak": 7.98,
+  "ultimate_kN_est": 16.2
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 19.94 MPa > 10.0",
+   "von Mises 159.29 MPa > 15.0"
+  ]
+ ],
+ "secs": 129.9
+}

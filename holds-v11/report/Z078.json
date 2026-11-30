@@ -1,0 +1,240 @@
+{
+ "id": "Z078",
+ "name": "Crystal Edge",
+ "type": "edge",
+ "theme": "desertrose",
+ "stem": "Z078_CrystalEdge",
+ "spec": {
+  "id": "Z078",
+  "type": "edge",
+  "theme": "desertrose",
+  "seed": 7077,
+  "t": 0.875,
+  "p": {
+   "d": 21.6599596225946,
+   "a": 11.204579538253457,
+   "P": 32.0,
+   "w": 98.7084357134033,
+   "cheek": 10.0,
+   "h_up": 16.571588071276526,
+   "r_fil": 4.541517950978944,
+   "r_lip": 2.6436074632569335,
+   "h_low": 40.0,
+   "kf": 0.18200156482404883,
+   "kb": 0.21743000300640697,
+   "br": 54.92715321791343,
+   "r_top": 10.483083760408643,
+   "cb": 0.5199771304343425,
+   "r_bot": 6.228155024264948,
+   "r_side": 10.190593574805629,
+   "draft": 14.123422381142868,
+   "lip": [
+    "tilt",
+    0.06420843663528875
+   ],
+   "taper": 0.0,
+   "bulge": 11.28868017588264,
+   "pillow_w": 23.649938713755347,
+   "pillow_h": 4.880179484958604,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Crystal Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2129,
+  "ecc_mm": 63.4,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 95.0,
+  "screws": 1,
+  "rot_cap_Nm": 100.0,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -66.5,
+   "y": 29.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 61026,
+  "verts": 30511,
+  "volume": 239608.13196882166,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.2414499494228645e-05,
+  "bbox_min": [
+   -83.31731414794922,
+   -45.07711410522461,
+   0.0
+  ],
+  "bbox_max": [
+   78.09497833251953,
+   65.64643859863281,
+   33.29947280883789
+  ],
+  "watertight": true,
+  "raw_tris": 459576,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.05
+ },
+ "geometry": {
+  "depth_mm": 22.0,
+  "depth_range": [
+   22.0,
+   22.0
+  ],
+  "incut_deg": 11.0,
+  "size_mm": [
+   161.4,
+   110.7,
+   33.3
+  ],
+  "volume_cm3": 239.6,
+  "mass_g_solid": 256.4,
+  "r_min_contact_mm": 1.86,
+  "r_min_contact_at": [
+   -29.1,
+   30.4,
+   31.3
+  ],
+  "r_min_shell_mm": 0.82,
+  "r_min_shell_at": [
+   -54.7,
+   4.8,
+   30.3
+  ],
+  "r_lip_design_mm": 2.64,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9692,
+  "dofs": 54684,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1693,
+    "szz_MPa": 3.19,
+    "szz_at": [
+     4.4,
+     28.3,
+     16.7
+    ],
+    "vm_MPa": 14.46,
+    "vm_at": [
+     -35.9,
+     29.5,
+     25.0
+    ],
+    "szz_p999": 2.97,
+    "vm_p999": 3.74,
+    "bolt_kN": 2.53,
+    "support": "clamped base",
+    "max_disp_mm": 0.055
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 874,
+    "szz_MPa": 3.81,
+    "szz_at": [
+     22.7,
+     31.7,
+     14.5
+    ],
+    "vm_MPa": 7.54,
+    "vm_at": [
+     36.5,
+     30.0,
+     17.4
+    ],
+    "szz_p999": 2.59,
+    "vm_p999": 5.27,
+    "bolt_kN": 2.4,
+    "support": "clamped base",
+    "max_disp_mm": 0.065
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 834,
+    "szz_MPa": 3.92,
+    "szz_at": [
+     -19.2,
+     26.7,
+     17.0
+    ],
+    "vm_MPa": 8.76,
+    "vm_at": [
+     -35.3,
+     29.5,
+     24.8
+    ],
+    "szz_p999": 2.47,
+    "vm_p999": 6.0,
+    "bolt_kN": 2.4,
+    "support": "clamped base",
+    "max_disp_mm": 0.076
+   }
+  ],
+  "szz_max": 2.97,
+  "vm_max": 6.0,
+  "szz_peak": 3.92,
+  "vm_peak": 14.46,
+  "ultimate_kN_est": 14.8
+ },
+ "grade": {
+  "0": 2.0,
+  "10": 3.0,
+  "20": 4.0,
+  "30": 5.0,
+  "40": 6.0
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 31.6
+}

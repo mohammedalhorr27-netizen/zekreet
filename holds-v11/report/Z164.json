@@ -1,0 +1,242 @@
+{
+ "id": "Z164",
+ "name": "Salwa Foot",
+ "type": "foot",
+ "theme": "skyline",
+ "stem": "Z164_SalwaFoot",
+ "spec": {
+  "id": "Z164",
+  "type": "foot",
+  "theme": "skyline",
+  "seed": 7163,
+  "t": 0.3888888888888889,
+  "p": {
+   "d": 22.83735078089946,
+   "a": 10.892521813532323,
+   "P": 37.56977787993871,
+   "w": 55.05744058336181,
+   "cheek": 0.0,
+   "h_up": 11.583917474979165,
+   "r_fil": 3.0,
+   "r_lip": 2.8631827993905774,
+   "h_low": 30.0,
+   "kf": 0.20184173425158378,
+   "kb": 0.11888508351236954,
+   "br": 52.30918405598308,
+   "r_top": 10.024825206907089,
+   "cb": 0.5068990397197857,
+   "r_bot": 6.751322806202584,
+   "r_side": 5.633705983052808,
+   "draft": 12.021208451949313,
+   "lip": [
+    "flat",
+    0.08638850460080448
+   ],
+   "taper": 0.0,
+   "bulge": 6.223124197837052,
+   "pillow_w": 10.118325915111802,
+   "pillow_h": 8.996718427214384,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "win": [
+    8.355616950958103,
+    10.011758777576919,
+    0,
+    0
+   ],
+   "win_a": 0.6402466064545246
+  },
+  "name": "Salwa Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2583,
+  "ecc_mm": 43.5,
+  "candidates": 6,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 41.4,
+  "rot_need_Nm": 65.2,
+  "screws": 1,
+  "rot_cap_Nm": 66.5,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -28.5,
+   "y": 13.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 35002,
+  "verts": 17499,
+  "volume": 130104.86251553013,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.599183703100009e-05,
+  "bbox_min": [
+   -43.454856872558594,
+   -35.610233306884766,
+   0.0
+  ],
+  "bbox_max": [
+   42.380828857421875,
+   60.71630096435547,
+   37.140220642089844
+  ],
+  "watertight": true,
+  "raw_tris": 284682,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 1.75
+ },
+ "geometry": {
+  "depth_mm": 23.8,
+  "depth_range": [
+   23.8,
+   23.8
+  ],
+  "incut_deg": 11.4,
+  "size_mm": [
+   85.8,
+   96.3,
+   37.1
+  ],
+  "volume_cm3": 130.1,
+  "mass_g_solid": 139.2,
+  "r_min_contact_mm": 2.43,
+  "r_min_contact_at": [
+   -6.8,
+   27.0,
+   37.1
+  ],
+  "r_min_shell_mm": 0.89,
+  "r_min_shell_at": [
+   -36.8,
+   4.5,
+   26.3
+  ],
+  "r_lip_design_mm": 2.86,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9856,
+  "dofs": 55476,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1508,
+    "szz_MPa": 4.34,
+    "szz_at": [
+     28.3,
+     23.6,
+     17.6
+    ],
+    "vm_MPa": 8.16,
+    "vm_at": [
+     -22.8,
+     9.2,
+     32.5
+    ],
+    "szz_p999": 3.19,
+    "vm_p999": 6.82,
+    "bolt_kN": 3.27,
+    "support": "clamped base",
+    "max_disp_mm": 0.116
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 593,
+    "szz_MPa": 7.77,
+    "szz_at": [
+     37.1,
+     24.9,
+     17.3
+    ],
+    "vm_MPa": 14.06,
+    "vm_at": [
+     -8.0,
+     27.3,
+     36.6
+    ],
+    "szz_p999": 6.73,
+    "vm_p999": 9.85,
+    "bolt_kN": 2.93,
+    "support": "clamped base",
+    "max_disp_mm": 0.15
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 915,
+    "szz_MPa": 5.44,
+    "szz_at": [
+     -38.5,
+     25.1,
+     19.3
+    ],
+    "vm_MPa": 7.53,
+    "vm_at": [
+     -22.8,
+     9.2,
+     32.5
+    ],
+    "szz_p999": 4.4,
+    "vm_p999": 7.13,
+    "bolt_kN": 3.01,
+    "support": "clamped base",
+    "max_disp_mm": 0.125
+   }
+  ],
+  "szz_max": 6.73,
+  "vm_max": 9.85,
+  "szz_peak": 7.77,
+  "vm_peak": 14.06,
+  "ultimate_kN_est": 9.0
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 36.0
+}

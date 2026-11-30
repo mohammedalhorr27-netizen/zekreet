@@ -1,0 +1,246 @@
+{
+ "id": "Z074",
+ "name": "Saltpan Edge",
+ "type": "edge",
+ "theme": "desertrose",
+ "stem": "Z074_SaltpanEdge",
+ "spec": {
+  "id": "Z074",
+  "type": "edge",
+  "theme": "desertrose",
+  "seed": 7073,
+  "t": 0.9464285714285714,
+  "p": {
+   "d": 20.304985360381266,
+   "a": 11.126459397807531,
+   "P": 32.0,
+   "w": 83.05828467771312,
+   "cheek": 0.0,
+   "h_up": 19.143372350453607,
+   "r_fil": 4.748566194250866,
+   "r_lip": 2.4,
+   "h_low": 40.0,
+   "kf": 0.06768206870141646,
+   "kb": 0.14838952456556773,
+   "br": 54.38189272331199,
+   "r_top": 11.174488241262038,
+   "cb": 0.5930846876125513,
+   "r_bot": 6.371215799963306,
+   "r_side": 10.140279662713578,
+   "draft": 17.055257995322943,
+   "lip": [
+    "tilt",
+    0.12096545174934985
+   ],
+   "taper": 0.0,
+   "bulge": 7.7900238707256735,
+   "pillow_w": 24.49440682224221,
+   "pillow_h": 4.685165777118066,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "nfacets": 6
+  },
+  "name": "Saltpan Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2337,
+  "ecc_mm": 56.5,
+  "candidates": 3,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 84.7,
+  "screws": 2,
+  "rot_cap_Nm": 105.1,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -41.0,
+   "y": 5.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 35.0,
+   "y": 13.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 54370,
+  "verts": 27181,
+  "volume": 183415.66168310473,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 3.321298018859738e-05,
+  "bbox_min": [
+   -65.74787902832031,
+   -47.845947265625,
+   0.0
+  ],
+  "bbox_max": [
+   60.20887756347656,
+   68.01624298095703,
+   31.912492752075195
+  ],
+  "watertight": true,
+  "raw_tris": 384834,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.72
+ },
+ "geometry": {
+  "depth_mm": 20.5,
+  "depth_range": [
+   20.5,
+   20.5
+  ],
+  "incut_deg": 10.3,
+  "size_mm": [
+   126.0,
+   115.9,
+   31.9
+  ],
+  "volume_cm3": 183.4,
+  "mass_g_solid": 196.3,
+  "r_min_contact_mm": 1.66,
+  "r_min_contact_at": [
+   -14.2,
+   30.1,
+   31.3
+  ],
+  "r_min_shell_mm": 1.51,
+  "r_min_shell_at": [
+   -53.2,
+   23.4,
+   29.5
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12440,
+  "dofs": 69090,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1684,
+    "szz_MPa": 4.57,
+    "szz_at": [
+     7.2,
+     31.3,
+     14.6
+    ],
+    "vm_MPa": 5.07,
+    "vm_at": [
+     7.2,
+     31.3,
+     14.6
+    ],
+    "szz_p999": 2.8,
+    "vm_p999": 3.22,
+    "bolt_kN": 2.42,
+    "support": "clamped base",
+    "max_disp_mm": 0.053
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 785,
+    "szz_MPa": 5.62,
+    "szz_at": [
+     24.8,
+     33.4,
+     14.5
+    ],
+    "vm_MPa": 10.27,
+    "vm_at": [
+     24.8,
+     33.4,
+     14.5
+    ],
+    "szz_p999": 3.78,
+    "vm_p999": 6.54,
+    "bolt_kN": 2.19,
+    "support": "clamped base",
+    "max_disp_mm": 0.084
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 829,
+    "szz_MPa": 3.68,
+    "szz_at": [
+     -20.7,
+     24.5,
+     17.5
+    ],
+    "vm_MPa": 6.22,
+    "vm_at": [
+     -47.1,
+     24.8,
+     14.8
+    ],
+    "szz_p999": 2.77,
+    "vm_p999": 5.22,
+    "bolt_kN": 2.69,
+    "support": "clamped base",
+    "max_disp_mm": 0.081
+   }
+  ],
+  "szz_max": 3.78,
+  "vm_max": 6.54,
+  "szz_peak": 5.62,
+  "vm_peak": 10.27,
+  "ultimate_kN_est": 13.6
+ },
+ "grade": {
+  "0": 2.3,
+  "10": 3.3,
+  "20": 4.3,
+  "30": 5.4,
+  "40": 6.4
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 43.6
+}

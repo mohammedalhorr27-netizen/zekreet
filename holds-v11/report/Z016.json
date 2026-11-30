@@ -1,0 +1,241 @@
+{
+ "id": "Z016",
+ "name": "Scarp Jug",
+ "type": "jug",
+ "theme": "limestone",
+ "stem": "Z016_ScarpJug",
+ "spec": {
+  "id": "Z016",
+  "type": "jug",
+  "theme": "limestone",
+  "seed": 7015,
+  "t": 0.875,
+  "p": {
+   "d": 36.01993249047732,
+   "a": 25.48594678056629,
+   "P": 53.91122919643668,
+   "w": 121.2330749278511,
+   "cheek": 0.0,
+   "h_up": 30.241417034425098,
+   "r_fil": 8.870444868775325,
+   "r_lip": 4.440411617594568,
+   "h_low": 50.0,
+   "kf": 0.10085069161933473,
+   "kb": 0.15758580303515807,
+   "br": 51.72930692829985,
+   "r_top": 8.29879764140177,
+   "cb": 0.3736997128925442,
+   "r_bot": 9.854338917559629,
+   "r_side": 8.680636317723733,
+   "draft": 21.52698198308132,
+   "lip": [
+    "frown",
+    0.057166764332845996
+   ],
+   "taper": -0.0417582770744242,
+   "bulge": 9.132436772623905,
+   "pillow_w": 29.91413108280792,
+   "pillow_h": 8.679892114440186
+  },
+  "q": {
+   "lam": 10.771488596928496,
+   "strata": 0.8866949784911593,
+   "ph": 3.64108266517272,
+   "erode": 0.7442398691836885,
+   "pit_sp": 16.807058209223065,
+   "pit_r": 5.518728768122152,
+   "pit_a": 1.904347647510833,
+   "pit_keep": 50
+  },
+  "name": "Scarp Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3140,
+  "ecc_mm": 74.9,
+  "candidates": 19,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 112.4,
+  "screws": 1,
+  "rot_cap_Nm": 131.8,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 74.0,
+   "y": 66.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 97532,
+  "verts": 48764,
+  "volume": 397156.8918949527,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.9683002100895846e-05,
+  "bbox_min": [
+   -90.54529571533203,
+   -39.114620208740234,
+   0.0
+  ],
+  "bbox_max": [
+   86.5962905883789,
+   92.39098358154297,
+   53.41925811767578
+  ],
+  "watertight": true,
+  "raw_tris": 652772,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 4.88
+ },
+ "geometry": {
+  "depth_mm": 35.5,
+  "depth_range": [
+   34.8,
+   36.2
+  ],
+  "incut_deg": 25.7,
+  "size_mm": [
+   177.1,
+   131.5,
+   53.4
+  ],
+  "volume_cm3": 397.2,
+  "mass_g_solid": 425.0,
+  "r_min_contact_mm": 1.83,
+  "r_min_contact_at": [
+   -61.8,
+   36.8,
+   52.4
+  ],
+  "r_min_shell_mm": 1.04,
+  "r_lip_design_mm": 4.44,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10133,
+  "dofs": 56964,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2158,
+    "szz_MPa": 3.49,
+    "szz_at": [
+     -36.3,
+     24.8,
+     24.8
+    ],
+    "vm_MPa": 9.4,
+    "vm_at": [
+     -6.0,
+     14.9,
+     26.0
+    ],
+    "szz_p999": 2.56,
+    "vm_p999": 4.47,
+    "bolt_kN": 4.19,
+    "support": "clamped base",
+    "max_disp_mm": 0.131
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1091,
+    "szz_MPa": 5.85,
+    "szz_at": [
+     68.4,
+     24.2,
+     25.9
+    ],
+    "vm_MPa": 7.73,
+    "vm_at": [
+     68.4,
+     24.2,
+     25.9
+    ],
+    "szz_p999": 5.05,
+    "vm_p999": 5.78,
+    "bolt_kN": 3.79,
+    "support": "clamped base",
+    "max_disp_mm": 0.213
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1211,
+    "szz_MPa": 8.22,
+    "szz_at": [
+     -63.5,
+     24.4,
+     23.8
+    ],
+    "vm_MPa": 9.45,
+    "vm_at": [
+     -6.0,
+     14.9,
+     26.0
+    ],
+    "szz_p999": 6.13,
+    "vm_p999": 6.5,
+    "bolt_kN": 3.77,
+    "support": "clamped base",
+    "max_disp_mm": 0.236
+   }
+  ],
+  "szz_max": 6.13,
+  "vm_max": 6.5,
+  "szz_peak": 8.22,
+  "vm_peak": 9.45,
+  "ultimate_kN_est": 12.1
+ },
+ "grade": {
+  "0": 0.1,
+  "10": 0.9,
+  "20": 1.7,
+  "30": 2.5,
+  "40": 3.3
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 139.5
+}

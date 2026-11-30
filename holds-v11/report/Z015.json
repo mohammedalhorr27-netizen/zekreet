@@ -1,0 +1,252 @@
+{
+ "id": "Z015",
+ "name": "Old Port Jug",
+ "type": "jug",
+ "theme": "skyline",
+ "stem": "Z015_OldPortJug",
+ "spec": {
+  "id": "Z015",
+  "type": "jug",
+  "theme": "skyline",
+  "seed": 9014,
+  "t": 0.125,
+  "p": {
+   "d": 43.89921395977214,
+   "a": 36.5477670923236,
+   "P": 65.11486090598979,
+   "w": 106.63469743489671,
+   "cheek": 13.0,
+   "h_up": 31.01073997999659,
+   "r_fil": 9.727939613275513,
+   "r_lip": 6.0,
+   "h_low": 50.0,
+   "kf": 0.2002131211795841,
+   "kb": 0.27467930317691036,
+   "br": 55.0654579867089,
+   "r_top": 9.759031636410352,
+   "cb": 0.3236647306686802,
+   "r_bot": 9.905538855444654,
+   "r_side": 11.891170834800194,
+   "draft": 15.436991132875619,
+   "lip": [
+    "tilt",
+    0.0838009816520977
+   ],
+   "taper": 0.0,
+   "bulge": 10.709803178146302,
+   "pillow_w": 29.919677834810514,
+   "pillow_h": 8.361640131423112
+  },
+  "q": {
+   "win": [
+    8.028721982177817,
+    9.129030650348758,
+    0,
+    0
+   ],
+   "win_a": 0.6737556714695755
+  },
+  "name": "Old Port Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3823,
+  "ecc_mm": 79.4,
+  "candidates": 19,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 119.1,
+  "screws": 1,
+  "rot_cap_Nm": 153.1,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 79.5,
+   "y": 97.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 89166,
+  "verts": 44581,
+  "volume": 680700.3767557325,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.077742801172715e-05,
+  "bbox_min": [
+   -103.70228576660156,
+   -39.40592956542969,
+   0.0
+  ],
+  "bbox_max": [
+   90.8817138671875,
+   123.72089385986328,
+   66.74784088134766
+  ],
+  "watertight": true,
+  "raw_tris": 968444,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 4.46
+ },
+ "geometry": {
+  "depth_mm": 41.0,
+  "depth_range": [
+   41.0,
+   41.0
+  ],
+  "incut_deg": 36.6,
+  "size_mm": [
+   194.6,
+   163.1,
+   66.7
+  ],
+  "volume_cm3": 680.7,
+  "mass_g_solid": 728.3,
+  "r_min_contact_mm": 1.37,
+  "r_min_contact_at": [
+   -59.4,
+   15.8,
+   52.7
+  ],
+  "r_min_shell_mm": 0.5,
+  "r_min_shell_at": [
+   -80.6,
+   13.5,
+   34.9
+  ],
+  "r_lip_design_mm": 6.0,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10468,
+  "dofs": 58467,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1537,
+    "szz_MPa": 4.45,
+    "szz_at": [
+     0.1,
+     27.6,
+     28.2
+    ],
+    "vm_MPa": 7.95,
+    "vm_at": [
+     39.2,
+     54.5,
+     62.3
+    ],
+    "szz_p999": 3.28,
+    "vm_p999": 6.22,
+    "bolt_kN": 5.18,
+    "support": "clamped base",
+    "max_disp_mm": 0.29
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 726,
+    "szz_MPa": 3.08,
+    "szz_at": [
+     45.3,
+     44.6,
+     37.8
+    ],
+    "vm_MPa": 18.05,
+    "vm_at": [
+     21.5,
+     44.9,
+     46.7
+    ],
+    "szz_p999": 2.48,
+    "vm_p999": 9.75,
+    "bolt_kN": 3.99,
+    "support": "clamped base",
+    "max_disp_mm": 0.233
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 941,
+    "szz_MPa": 2.89,
+    "szz_at": [
+     -24.9,
+     25.2,
+     27.8
+    ],
+    "vm_MPa": 10.26,
+    "vm_at": [
+     -52.3,
+     48.7,
+     60.0
+    ],
+    "szz_p999": 2.44,
+    "vm_p999": 6.92,
+    "bolt_kN": 5.05,
+    "support": "clamped base",
+    "max_disp_mm": 0.216
+   }
+  ],
+  "szz_max": 3.28,
+  "vm_max": 9.75,
+  "szz_peak": 4.45,
+  "vm_peak": 18.05,
+  "ultimate_kN_est": 9.1
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "edge radius 0.49 < 0.5"
+  ],
+  [
+   "edge radius 0.49 < 0.5"
+  ]
+ ],
+ "secs": 156.4
+}

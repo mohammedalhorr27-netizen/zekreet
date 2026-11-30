@@ -1,0 +1,235 @@
+{
+ "id": "Z006",
+ "name": "Lens Jug",
+ "type": "jug",
+ "theme": "desertrose",
+ "stem": "Z006_LensJug",
+ "spec": {
+  "id": "Z006",
+  "type": "jug",
+  "theme": "desertrose",
+  "seed": 7005,
+  "t": 0.075,
+  "p": {
+   "d": 43.92247932622745,
+   "a": 32.96803792685896,
+   "P": 61.985871381751465,
+   "w": 128.66750844319265,
+   "cheek": 16.0,
+   "h_up": 28.242737189878174,
+   "r_fil": 7.755765089454453,
+   "r_lip": 5.101850605547659,
+   "h_low": 50.0,
+   "kf": 0.038171410182491074,
+   "kb": 0.22212684523790546,
+   "br": 55.53770065497443,
+   "r_top": 10.65290609967224,
+   "cb": 0.23607702011041637,
+   "r_bot": 8.618132525651623,
+   "r_side": 9.532032092633386,
+   "draft": 25.273763786145086,
+   "lip": [
+    "tilt",
+    0.13268927567190225
+   ],
+   "taper": 0.0,
+   "bulge": 11.742848029769515,
+   "pillow_w": 22.191740027642204,
+   "pillow_h": 8.625021952425847,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Lens Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3589,
+  "ecc_mm": 84.2,
+  "candidates": 11,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 126.3,
+  "screws": 1,
+  "rot_cap_Nm": 165.4,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 100.5,
+   "y": 99.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 91988,
+  "verts": 45992,
+  "volume": 820993.236037182,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 8.001553389722749e-05,
+  "bbox_min": [
+   -118.0536880493164,
+   -40.854583740234375,
+   0.0
+  ],
+  "bbox_max": [
+   112.63040924072266,
+   113.99115753173828,
+   64.4719467163086
+  ],
+  "watertight": true,
+  "raw_tris": 1071504,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 4.6
+ },
+ "geometry": {
+  "depth_mm": 43.2,
+  "depth_range": [
+   43.2,
+   43.2
+  ],
+  "incut_deg": 33.0,
+  "size_mm": [
+   230.7,
+   154.8,
+   64.5
+  ],
+  "volume_cm3": 821.0,
+  "mass_g_solid": 878.5,
+  "r_min_contact_mm": 2.12,
+  "r_min_contact_at": [
+   -14.0,
+   49.2,
+   60.4
+  ],
+  "r_min_shell_mm": 0.74,
+  "r_lip_design_mm": 5.1,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10386,
+  "dofs": 58134,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1811,
+    "szz_MPa": 3.93,
+    "szz_at": [
+     -21.7,
+     24.6,
+     23.8
+    ],
+    "vm_MPa": 18.27,
+    "vm_at": [
+     -35.1,
+     39.3,
+     46.8
+    ],
+    "szz_p999": 3.47,
+    "vm_p999": 3.41,
+    "bolt_kN": 4.88,
+    "support": "clamped base",
+    "max_disp_mm": 0.18
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 918,
+    "szz_MPa": 4.36,
+    "szz_at": [
+     65.3,
+     55.4,
+     49.2
+    ],
+    "vm_MPa": 17.55,
+    "vm_at": [
+     52.3,
+     48.2,
+     42.9
+    ],
+    "szz_p999": 2.87,
+    "vm_p999": 8.2,
+    "bolt_kN": 3.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.159
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1019,
+    "szz_MPa": 4.9,
+    "szz_at": [
+     -73.7,
+     40.2,
+     54.9
+    ],
+    "vm_MPa": 10.33,
+    "vm_at": [
+     -73.7,
+     40.2,
+     54.9
+    ],
+    "szz_p999": 3.44,
+    "vm_p999": 7.51,
+    "bolt_kN": 4.58,
+    "support": "clamped base",
+    "max_disp_mm": 0.174
+   }
+  ],
+  "szz_max": 3.47,
+  "vm_max": 8.2,
+  "szz_peak": 4.9,
+  "vm_peak": 18.27,
+  "ultimate_kN_est": 10.8
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 69.1
+}

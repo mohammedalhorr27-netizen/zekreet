@@ -1,0 +1,242 @@
+{
+ "id": "Z151",
+ "name": "Fan Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z151_FanFoot",
+ "spec": {
+  "id": "Z151",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7150,
+  "t": 0.35185185185185186,
+  "p": {
+   "d": 24.31082962360317,
+   "a": 15.61346899662844,
+   "P": 37.74156820335187,
+   "w": 52.67221853026009,
+   "cheek": 0.0,
+   "h_up": 8.378861463352099,
+   "r_fil": 3.0,
+   "r_lip": 2.859501477814107,
+   "h_low": 30.0,
+   "kf": 0.043168032971017734,
+   "kb": 0.20305742057268383,
+   "br": 53.28383160414699,
+   "r_top": 8.231679935796162,
+   "cb": 0.3451331872056278,
+   "r_bot": 7.528947975984414,
+   "r_side": 6.51775597757354,
+   "draft": 11.178464052084395,
+   "lip": [
+    "frown",
+    0.10881813213917844
+   ],
+   "taper": 0.0,
+   "bulge": 2.74949421149587,
+   "pillow_w": 11.41857888504344,
+   "pillow_h": 8.467468152089193,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Fan Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2556,
+  "ecc_mm": 46.3,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 69.5,
+  "screws": 2,
+  "rot_cap_Nm": 91.4,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 32.0,
+   "y": 10.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -26.0,
+   "y": 10.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 45004,
+  "verts": 22498,
+  "volume": 135776.50479983576,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 3.320142338466529e-05,
+  "bbox_min": [
+   -40.610103607177734,
+   -37.53224563598633,
+   0.0
+  ],
+  "bbox_max": [
+   45.834659576416016,
+   58.85490798950195,
+   37.719520568847656
+  ],
+  "watertight": true,
+  "raw_tris": 307470,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.25
+ },
+ "geometry": {
+  "depth_mm": 25.8,
+  "depth_range": [
+   25.8,
+   25.8
+  ],
+  "incut_deg": 15.4,
+  "size_mm": [
+   86.4,
+   96.4,
+   37.7
+  ],
+  "volume_cm3": 135.8,
+  "mass_g_solid": 145.3,
+  "r_min_contact_mm": 1.79,
+  "r_min_contact_at": [
+   28.8,
+   28.9,
+   37.0
+  ],
+  "r_min_shell_mm": 1.36,
+  "r_min_shell_at": [
+   39.5,
+   23.5,
+   34.9
+  ],
+  "r_lip_design_mm": 2.86,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 13383,
+  "dofs": 72846,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1211,
+    "szz_MPa": 10.61,
+    "szz_at": [
+     15.1,
+     26.2,
+     16.8
+    ],
+    "vm_MPa": 10.47,
+    "vm_at": [
+     17.5,
+     25.9,
+     16.8
+    ],
+    "szz_p999": 7.54,
+    "vm_p999": 7.9,
+    "bolt_kN": 3.22,
+    "support": "clamped base",
+    "max_disp_mm": 0.154
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 605,
+    "szz_MPa": 13.08,
+    "szz_at": [
+     17.5,
+     25.9,
+     16.8
+    ],
+    "vm_MPa": 17.7,
+    "vm_at": [
+     21.7,
+     25.8,
+     16.7
+    ],
+    "szz_p999": 9.23,
+    "vm_p999": 12.62,
+    "bolt_kN": 2.83,
+    "support": "clamped base",
+    "max_disp_mm": 0.182
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 630,
+    "szz_MPa": 10.09,
+    "szz_at": [
+     -18.5,
+     25.7,
+     15.7
+    ],
+    "vm_MPa": 15.12,
+    "vm_at": [
+     -18.5,
+     25.7,
+     15.7
+    ],
+    "szz_p999": 7.21,
+    "vm_p999": 9.02,
+    "bolt_kN": 2.6,
+    "support": "clamped base",
+    "max_disp_mm": 0.189
+   }
+  ],
+  "szz_max": 9.23,
+  "vm_max": 12.62,
+  "szz_peak": 13.08,
+  "vm_peak": 17.7,
+  "ultimate_kN_est": 7.0
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 51.4
+}

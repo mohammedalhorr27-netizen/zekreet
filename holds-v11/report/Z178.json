@@ -1,0 +1,208 @@
+{
+ "id": "Z178",
+ "name": "Bin Mahmoud Smear Pad",
+ "type": "smear",
+ "theme": "skyline",
+ "stem": "Z178_BinMahmoudSmearPad",
+ "spec": {
+  "id": "Z178",
+  "type": "smear",
+  "theme": "skyline",
+  "seed": 7177,
+  "t": 0.375,
+  "p": {
+   "b": 27.22718767404117,
+   "P": 31.392662942708036,
+   "w": 83.01163510041188,
+   "R": 17.279522462891048,
+   "h_low": 32.0,
+   "kf": 0.19493398662225958,
+   "cb": 0.6617056842654903,
+   "r_bot": 7.053814025954139,
+   "r_side": 11.317485557894749,
+   "draft": 20.29072380339976,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "bulge": 6.383514000182863,
+   "pillow_w": 20.585858099987444,
+   "pillow_h": 4.701093494905459,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "win": [
+    8.458836159148547,
+    10.397473593248685,
+    0,
+    0
+   ],
+   "win_a": 0.6247658850963512
+  },
+  "name": "Bin Mahmoud Smear Pad"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2416,
+  "ecc_mm": 65.0,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 97.6,
+  "screws": 2,
+  "rot_cap_Nm": 144.6,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 55.0,
+   "y": 34.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -55.0,
+   "y": 32.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 49050,
+  "verts": 24521,
+  "volume": 183183.12207434876,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.8529129627006566e-05,
+  "bbox_min": [
+   -65.9546890258789,
+   -39.206111907958984,
+   0.0
+  ],
+  "bbox_max": [
+   66.41410827636719,
+   51.73704528808594,
+   30.90471076965332
+  ],
+  "watertight": true,
+  "raw_tris": 331828,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.45
+ },
+ "geometry": {
+  "size_mm": [
+   132.4,
+   90.9,
+   30.9
+  ],
+  "volume_cm3": 183.2,
+  "mass_g_solid": 196.0,
+  "r_min_contact_mm": 2.75,
+  "r_min_contact_at": [
+   -3.9,
+   48.6,
+   6.5
+  ],
+  "r_min_shell_mm": 0.63,
+  "r_min_shell_at": [
+   -57.9,
+   7.8,
+   18.3
+  ],
+  "r_lip_design_mm": 17.28,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11573,
+  "dofs": 66282,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2362,
+    "szz_MPa": 1.93,
+    "szz_at": [
+     19.8,
+     45.4,
+     13.4
+    ],
+    "vm_MPa": 2.64,
+    "vm_at": [
+     -46.3,
+     33.9,
+     25.6
+    ],
+    "szz_p999": 1.57,
+    "vm_p999": 2.21,
+    "bolt_kN": 2.93,
+    "support": "clamped base",
+    "max_disp_mm": 0.022
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1213,
+    "szz_MPa": 2.58,
+    "szz_at": [
+     19.9,
+     44.6,
+     15.0
+    ],
+    "vm_MPa": 4.24,
+    "vm_at": [
+     19.8,
+     45.4,
+     13.4
+    ],
+    "szz_p999": 1.29,
+    "vm_p999": 3.8,
+    "bolt_kN": 2.54,
+    "support": "clamped base",
+    "max_disp_mm": 0.03
+   }
+  ],
+  "szz_max": 1.57,
+  "vm_max": 3.8,
+  "szz_peak": 2.58,
+  "vm_peak": 4.24,
+  "ultimate_kN_est": 23.4
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 28.3
+}

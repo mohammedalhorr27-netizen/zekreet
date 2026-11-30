@@ -1,0 +1,245 @@
+{
+ "id": "Z042",
+ "name": "Bin Mahmoud Mini Jug",
+ "type": "minijug",
+ "theme": "skyline",
+ "stem": "Z042_BinMahmoudMiniJug",
+ "spec": {
+  "id": "Z042",
+  "type": "minijug",
+  "theme": "skyline",
+  "seed": 7041,
+  "t": 0.15,
+  "p": {
+   "d": 32.12487120081389,
+   "a": 22.293836116036033,
+   "P": 48.53062622714612,
+   "w": 60.33527366384982,
+   "cheek": 11.0,
+   "h_up": 21.59405908972549,
+   "r_fil": 5.842685071573796,
+   "r_lip": 4.210905716029962,
+   "h_low": 44.0,
+   "kf": 0.030996994257311884,
+   "kb": 0.14128576101932872,
+   "br": 52.39651646074762,
+   "r_top": 11.190025263475395,
+   "cb": 0.28648218430155076,
+   "r_bot": 9.685491740677966,
+   "r_side": 8.732331808102455,
+   "draft": 25.712029538497106,
+   "lip": [
+    "flat",
+    0.08374707988354388
+   ],
+   "taper": 0.0,
+   "bulge": 5.5782576015966505,
+   "pillow_w": 25.55000352196337,
+   "pillow_h": 5.344834197488888
+  },
+  "q": {
+   "win": [
+    8.853036595576574,
+    10.509313983235948,
+    0,
+    0
+   ],
+   "win_a": 0.6214418607004539
+  },
+  "name": "Bin Mahmoud Mini Jug"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 3458,
+  "ecc_mm": 51.8,
+  "candidates": 7,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 46.5,
+  "rot_need_Nm": 77.7,
+  "screws": 1,
+  "rot_cap_Nm": 111.6,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 56.5,
+   "y": 58.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 71956,
+  "verts": 35976,
+  "volume": 305725.5566662657,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.2772558957174208e-05,
+  "bbox_min": [
+   -68.7032699584961,
+   -32.17301559448242,
+   0.0
+  ],
+  "bbox_max": [
+   69.30286407470703,
+   83.90984344482422,
+   49.485233306884766
+  ],
+  "watertight": true,
+  "raw_tris": 527972,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.6
+ },
+ "geometry": {
+  "depth_mm": 32.0,
+  "depth_range": [
+   32.0,
+   32.0
+  ],
+  "incut_deg": 22.3,
+  "size_mm": [
+   138.0,
+   116.1,
+   49.5
+  ],
+  "volume_cm3": 305.7,
+  "mass_g_solid": 327.1,
+  "r_min_contact_mm": 2.51,
+  "r_min_contact_at": [
+   25.6,
+   38.3,
+   47.0
+  ],
+  "r_min_shell_mm": 0.52,
+  "r_min_shell_at": [
+   47.2,
+   7.4,
+   29.3
+  ],
+  "r_lip_design_mm": 4.21,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11009,
+  "dofs": 61263,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1746,
+    "szz_MPa": 3.86,
+    "szz_at": [
+     8.6,
+     25.9,
+     21.9
+    ],
+    "vm_MPa": 6.03,
+    "vm_at": [
+     30.1,
+     41.5,
+     43.4
+    ],
+    "szz_p999": 2.92,
+    "vm_p999": 4.45,
+    "bolt_kN": 4.57,
+    "support": "clamped base",
+    "max_disp_mm": 0.115
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 782,
+    "szz_MPa": 3.35,
+    "szz_at": [
+     29.7,
+     34.1,
+     29.6
+    ],
+    "vm_MPa": 9.22,
+    "vm_at": [
+     27.1,
+     33.1,
+     29.9
+    ],
+    "szz_p999": 2.8,
+    "vm_p999": 6.54,
+    "bolt_kN": 3.62,
+    "support": "clamped base",
+    "max_disp_mm": 0.099
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 640,
+    "szz_MPa": 3.72,
+    "szz_at": [
+     -28.2,
+     39.5,
+     44.6
+    ],
+    "vm_MPa": 11.08,
+    "vm_at": [
+     -28.2,
+     39.5,
+     44.6
+    ],
+    "szz_p999": 2.93,
+    "vm_p999": 7.31,
+    "bolt_kN": 3.61,
+    "support": "clamped base",
+    "max_disp_mm": 0.115
+   }
+  ],
+  "szz_max": 2.93,
+  "vm_max": 7.31,
+  "szz_peak": 3.86,
+  "vm_peak": 11.08,
+  "ultimate_kN_est": 12.1
+ },
+ "grade": {
+  "0": 0.6,
+  "10": 1.4,
+  "20": 2.2,
+  "30": 3.1,
+  "40": 3.9
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 32.7
+}

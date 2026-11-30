@@ -1,0 +1,251 @@
+{
+ "id": "Z051",
+ "name": "Najma Edge",
+ "type": "edge",
+ "theme": "skyline",
+ "stem": "Z051_NajmaEdge",
+ "spec": {
+  "id": "Z051",
+  "type": "edge",
+  "theme": "skyline",
+  "seed": 7050,
+  "t": 0.9107142857142857,
+  "p": {
+   "d": 20.95934395075341,
+   "a": 13.979773320346181,
+   "P": 32.0,
+   "w": 115.73296084444547,
+   "cheek": 0.0,
+   "h_up": 18.63443654318522,
+   "r_fil": 4.536359007867158,
+   "r_lip": 2.634098917813342,
+   "h_low": 40.0,
+   "kf": 0.07055193324638331,
+   "kb": 0.27108011117171715,
+   "br": 50.81193924183027,
+   "r_top": 11.450242099045328,
+   "cb": 0.3133076668059987,
+   "r_bot": 7.294179097443251,
+   "r_side": 8.675910470510116,
+   "draft": 24.455035912188755,
+   "lip": [
+    "tilt",
+    0.07259682221231065
+   ],
+   "taper": 0.0,
+   "bulge": 13.08422658012904,
+   "pillow_w": 27.14256450434817,
+   "pillow_h": 8.981165571707749
+  },
+  "q": {
+   "win": [
+    8.790563720219357,
+    10.174921304108514,
+    0,
+    0
+   ],
+   "win_a": 0.6464726184330654
+  },
+  "name": "Najma Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2452,
+  "ecc_mm": 69.5,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 41.5,
+  "rot_need_Nm": 104.2,
+  "screws": 2,
+  "rot_cap_Nm": 154.4,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 65.5,
+   "y": 26.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -68.5,
+   "y": 16.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 61016,
+  "verts": 30504,
+  "volume": 214106.63176236322,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 3.209117884601112e-05,
+  "bbox_min": [
+   -83.45552062988281,
+   -35.685272216796875,
+   0.0
+  ],
+  "bbox_max": [
+   82.24079132080078,
+   68.66168212890625,
+   31.895849227905273
+  ],
+  "watertight": true,
+  "raw_tris": 458498,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 3.05
+ },
+ "geometry": {
+  "depth_mm": 21.0,
+  "depth_range": [
+   21.0,
+   21.0
+  ],
+  "incut_deg": 13.2,
+  "size_mm": [
+   165.7,
+   104.3,
+   31.9
+  ],
+  "volume_cm3": 214.1,
+  "mass_g_solid": 229.1,
+  "r_min_contact_mm": 1.73,
+  "r_min_contact_at": [
+   48.8,
+   35.7,
+   31.2
+  ],
+  "r_min_shell_mm": 0.82,
+  "r_min_shell_at": [
+   71.6,
+   34.8,
+   29.0
+  ],
+  "r_lip_design_mm": 2.63,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12214,
+  "dofs": 68190,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1585,
+    "szz_MPa": 4.69,
+    "szz_at": [
+     -21.1,
+     28.0,
+     15.2
+    ],
+    "vm_MPa": 5.21,
+    "vm_at": [
+     -21.1,
+     28.0,
+     15.2
+    ],
+    "szz_p999": 3.13,
+    "vm_p999": 3.4,
+    "bolt_kN": 2.97,
+    "support": "clamped base",
+    "max_disp_mm": 0.063
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 823,
+    "szz_MPa": 4.26,
+    "szz_at": [
+     29.9,
+     28.9,
+     17.5
+    ],
+    "vm_MPa": 8.41,
+    "vm_at": [
+     30.3,
+     43.2,
+     10.1
+    ],
+    "szz_p999": 2.85,
+    "vm_p999": 5.77,
+    "bolt_kN": 2.5,
+    "support": "clamped base",
+    "max_disp_mm": 0.08
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 712,
+    "szz_MPa": 5.09,
+    "szz_at": [
+     -21.1,
+     28.0,
+     15.2
+    ],
+    "vm_MPa": 7.89,
+    "vm_at": [
+     -31.9,
+     40.8,
+     9.4
+    ],
+    "szz_p999": 2.93,
+    "vm_p999": 5.66,
+    "bolt_kN": 2.65,
+    "support": "clamped base",
+    "max_disp_mm": 0.087
+   }
+  ],
+  "szz_max": 3.13,
+  "vm_max": 5.77,
+  "szz_peak": 5.09,
+  "vm_peak": 8.41,
+  "ultimate_kN_est": 15.4
+ },
+ "grade": {
+  "0": 2.1,
+  "10": 3.1,
+  "20": 4.1,
+  "30": 5.1,
+  "40": 6.1
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 29.9
+}

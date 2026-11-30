@@ -1,0 +1,236 @@
+{
+ "id": "Z001",
+ "name": "Alif Jug",
+ "type": "jug",
+ "theme": "calligraphy",
+ "stem": "Z001_AlifJug",
+ "spec": {
+  "id": "Z001",
+  "type": "jug",
+  "theme": "calligraphy",
+  "seed": 7000,
+  "t": 0.575,
+  "p": {
+   "d": 38.71641558262889,
+   "a": 30.332100915772298,
+   "P": 61.14707292209808,
+   "w": 101.0094993415377,
+   "cheek": 0.0,
+   "h_up": 28.02893989575267,
+   "r_fil": 8.131750367188221,
+   "r_lip": 4.472605519945168,
+   "h_low": 50.0,
+   "kf": 0.030787057404755385,
+   "kb": 0.18760094951712172,
+   "br": 54.817837054425986,
+   "r_top": 11.928431100726991,
+   "cb": 0.3539476374513905,
+   "r_bot": 9.28833044481741,
+   "r_side": 8.956671439325826,
+   "draft": 19.517082696247023,
+   "lip": [
+    "tilt",
+    0.15556514339110952
+   ],
+   "taper": -0.14119115884998243,
+   "bulge": 5.669119960792338,
+   "pillow_w": 24.574112322738074,
+   "pillow_h": 7.252857420123505
+  },
+  "q": {
+   "groove": 0.9413232666071261,
+   "groove_u": 26.506153206940013,
+   "dot": false
+  },
+  "name": "Alif Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3053,
+  "ecc_mm": 69.3,
+  "candidates": 33,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 103.9,
+  "screws": 1,
+  "rot_cap_Nm": 142.9,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 59.5,
+   "y": 96.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 64316,
+  "verts": 32156,
+  "volume": 479752.3519793315,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.586612471313131e-05,
+  "bbox_min": [
+   -83.33521270751953,
+   -46.509803771972656,
+   0.0
+  ],
+  "bbox_max": [
+   73.65757751464844,
+   108.28602600097656,
+   60.98961639404297
+  ],
+  "watertight": true,
+  "raw_tris": 728494,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.22
+ },
+ "geometry": {
+  "depth_mm": 38.2,
+  "depth_range": [
+   35.5,
+   41.0
+  ],
+  "incut_deg": 30.3,
+  "size_mm": [
+   157.0,
+   154.8,
+   61.0
+  ],
+  "volume_cm3": 479.8,
+  "mass_g_solid": 513.3,
+  "r_min_contact_mm": 2.01,
+  "r_min_contact_at": [
+   -41.0,
+   38.3,
+   59.8
+  ],
+  "r_min_shell_mm": 1.2,
+  "r_lip_design_mm": 4.47,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10166,
+  "dofs": 58053,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1590,
+    "szz_MPa": 7.59,
+    "szz_at": [
+     1.1,
+     28.4,
+     27.6
+    ],
+    "vm_MPa": 8.48,
+    "vm_at": [
+     -28.7,
+     35.3,
+     49.1
+    ],
+    "szz_p999": 5.9,
+    "vm_p999": 5.7,
+    "bolt_kN": 4.12,
+    "support": "clamped base",
+    "max_disp_mm": 0.191
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1048,
+    "szz_MPa": 7.88,
+    "szz_at": [
+     55.9,
+     39.6,
+     34.2
+    ],
+    "vm_MPa": 10.32,
+    "vm_at": [
+     55.9,
+     39.6,
+     34.2
+    ],
+    "szz_p999": 5.75,
+    "vm_p999": 7.98,
+    "bolt_kN": 3.83,
+    "support": "clamped base",
+    "max_disp_mm": 0.186
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1035,
+    "szz_MPa": 6.68,
+    "szz_at": [
+     -39.6,
+     20.7,
+     26.1
+    ],
+    "vm_MPa": 6.77,
+    "vm_at": [
+     -39.6,
+     20.7,
+     26.1
+    ],
+    "szz_p999": 5.37,
+    "vm_p999": 5.45,
+    "bolt_kN": 4.01,
+    "support": "clamped base",
+    "max_disp_mm": 0.224
+   }
+  ],
+  "szz_max": 5.9,
+  "vm_max": 7.98,
+  "szz_peak": 7.88,
+  "vm_peak": 10.32,
+  "ultimate_kN_est": 11.1
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 55.9
+}

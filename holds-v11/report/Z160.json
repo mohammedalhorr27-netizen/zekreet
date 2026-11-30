@@ -1,0 +1,242 @@
+{
+ "id": "Z160",
+ "name": "Msheireb Foot",
+ "type": "foot",
+ "theme": "skyline",
+ "stem": "Z160_MsheirebFoot",
+ "spec": {
+  "id": "Z160",
+  "type": "foot",
+  "theme": "skyline",
+  "seed": 7159,
+  "t": 0.7222222222222222,
+  "p": {
+   "d": 15.501226187173845,
+   "a": 8.16554097400147,
+   "P": 31.5,
+   "w": 56.50289824840972,
+   "cheek": 0.0,
+   "h_up": 11.114974827239834,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.0313196185126109,
+   "kb": 0.10479851217265392,
+   "br": 55.51598367501948,
+   "r_top": 11.037927544950625,
+   "cb": 0.436323309138895,
+   "r_bot": 8.60719579932,
+   "r_side": 6.65945214126103,
+   "draft": 12.612428387909704,
+   "lip": [
+    "tilt",
+    0.04873256636129157
+   ],
+   "taper": 0.0,
+   "bulge": 5.868786702586309,
+   "pillow_w": 11.954549817692492,
+   "pillow_h": 7.397892347567616,
+   "ub_extra": 12.0
+  },
+  "q": {
+   "win": [
+    9.747772075851458,
+    10.586159891897537,
+    0,
+    0
+   ],
+   "win_a": 0.7774218016188682
+  },
+  "name": "Msheireb Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 1951,
+  "ecc_mm": 44.2,
+  "candidates": 10,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 66.3,
+  "screws": 1,
+  "rot_cap_Nm": 71.2,
+  "rot_ok": true,
+  "attempts": 4
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -32.5,
+   "y": 16.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 39618,
+  "verts": 19807,
+  "volume": 148312.74867471188,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 4.584328303483305e-05,
+  "bbox_min": [
+   -43.456199645996094,
+   -45.79521560668945,
+   0.0
+  ],
+  "bbox_max": [
+   43.972877502441406,
+   64.47280883789062,
+   31.43828010559082
+  ],
+  "watertight": true,
+  "raw_tris": 297886,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 1.98
+ },
+ "geometry": {
+  "depth_mm": 17.2,
+  "depth_range": [
+   17.2,
+   17.2
+  ],
+  "incut_deg": 6.5,
+  "size_mm": [
+   87.4,
+   110.3,
+   31.4
+  ],
+  "volume_cm3": 148.3,
+  "mass_g_solid": 158.7,
+  "r_min_contact_mm": 1.84,
+  "r_min_contact_at": [
+   24.8,
+   28.6,
+   30.8
+  ],
+  "r_min_shell_mm": 1.35,
+  "r_min_shell_at": [
+   -38.3,
+   23.5,
+   29.0
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9591,
+  "dofs": 54477,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1005,
+    "szz_MPa": 6.75,
+    "szz_at": [
+     2.4,
+     25.7,
+     16.9
+    ],
+    "vm_MPa": 7.37,
+    "vm_at": [
+     2.4,
+     25.7,
+     16.9
+    ],
+    "szz_p999": 5.91,
+    "vm_p999": 6.82,
+    "bolt_kN": 2.49,
+    "support": "clamped base",
+    "max_disp_mm": 0.094
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 497,
+    "szz_MPa": 6.81,
+    "szz_at": [
+     11.3,
+     25.3,
+     17.7
+    ],
+    "vm_MPa": 13.16,
+    "vm_at": [
+     18.8,
+     28.3,
+     16.9
+    ],
+    "szz_p999": 6.08,
+    "vm_p999": 10.34,
+    "bolt_kN": 2.35,
+    "support": "clamped base",
+    "max_disp_mm": 0.122
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 542,
+    "szz_MPa": 7.37,
+    "szz_at": [
+     -11.1,
+     26.2,
+     14.5
+    ],
+    "vm_MPa": 10.87,
+    "vm_at": [
+     -11.1,
+     26.2,
+     14.5
+    ],
+    "szz_p999": 5.93,
+    "vm_p999": 9.19,
+    "bolt_kN": 2.41,
+    "support": "clamped base",
+    "max_disp_mm": 0.128
+   }
+  ],
+  "szz_max": 6.08,
+  "vm_max": 10.34,
+  "szz_peak": 7.37,
+  "vm_peak": 13.16,
+  "ultimate_kN_est": 8.6
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 34.9
+}

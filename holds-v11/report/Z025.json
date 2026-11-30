@@ -1,0 +1,243 @@
+{
+ "id": "Z025",
+ "name": "Rime Mini Jug",
+ "type": "minijug",
+ "theme": "desertrose",
+ "stem": "Z025_RimeMiniJug",
+ "spec": {
+  "id": "Z025",
+  "type": "minijug",
+  "theme": "desertrose",
+  "seed": 7024,
+  "t": 0.6833333333333333,
+  "p": {
+   "d": 28.137348351449486,
+   "a": 22.773458132311806,
+   "P": 42.04770507188812,
+   "w": 71.84594800588938,
+   "cheek": 12.0,
+   "h_up": 19.80538387370533,
+   "r_fil": 6.067841874563999,
+   "r_lip": 3.245124399710845,
+   "h_low": 44.0,
+   "kf": 0.03738914206459497,
+   "kb": 0.10471892714011062,
+   "br": 54.8898347962035,
+   "r_top": 10.543850742466311,
+   "cb": 0.2573424902804704,
+   "r_bot": 8.105640739119384,
+   "r_side": 8.159507963672798,
+   "draft": 22.866732411167746,
+   "lip": [
+    "frown",
+    0.10180959336347958
+   ],
+   "taper": 0.0,
+   "bulge": 6.563435394783767,
+   "pillow_w": 31.131527848027087,
+   "pillow_h": 7.928612179906429
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Rime Mini Jug"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2856,
+  "ecc_mm": 53.2,
+  "candidates": 31,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 51.8,
+  "rot_need_Nm": 79.8,
+  "screws": 1,
+  "rot_cap_Nm": 104.1,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 54.0,
+   "y": 37.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 74756,
+  "verts": 37376,
+  "volume": 321844.69276369555,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 1.9937871481571168e-05,
+  "bbox_min": [
+   -75.11557006835938,
+   -35.50800323486328,
+   0.0
+  ],
+  "bbox_max": [
+   80.57626342773438,
+   75.60945129394531,
+   43.956119537353516
+  ],
+  "watertight": true,
+  "raw_tris": 542786,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.74
+ },
+ "geometry": {
+  "depth_mm": 28.2,
+  "depth_range": [
+   28.2,
+   28.2
+  ],
+  "incut_deg": 23.4,
+  "size_mm": [
+   155.7,
+   111.1,
+   44.0
+  ],
+  "volume_cm3": 321.8,
+  "mass_g_solid": 344.4,
+  "r_min_contact_mm": 1.74,
+  "r_min_contact_at": [
+   -34.7,
+   32.6,
+   41.1
+  ],
+  "r_min_shell_mm": 0.62,
+  "r_min_shell_at": [
+   -42.3,
+   53.8,
+   33.5
+  ],
+  "r_lip_design_mm": 3.25,
+  "overhang_mm2": 0.1,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9635,
+  "dofs": 56277,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1706,
+    "szz_MPa": 4.17,
+    "szz_at": [
+     -13.3,
+     25.5,
+     19.0
+    ],
+    "vm_MPa": 4.33,
+    "vm_at": [
+     -38.4,
+     29.1,
+     30.3
+    ],
+    "szz_p999": 3.04,
+    "vm_p999": 3.9,
+    "bolt_kN": 3.71,
+    "support": "clamped base",
+    "max_disp_mm": 0.109
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 907,
+    "szz_MPa": 4.04,
+    "szz_at": [
+     38.8,
+     29.4,
+     31.4
+    ],
+    "vm_MPa": 7.91,
+    "vm_at": [
+     38.8,
+     29.4,
+     31.4
+    ],
+    "szz_p999": 2.73,
+    "vm_p999": 5.76,
+    "bolt_kN": 2.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.133
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 864,
+    "szz_MPa": 5.3,
+    "szz_at": [
+     -38.4,
+     29.1,
+     30.3
+    ],
+    "vm_MPa": 10.33,
+    "vm_at": [
+     -38.4,
+     29.1,
+     30.3
+    ],
+    "szz_p999": 4.17,
+    "vm_p999": 6.47,
+    "bolt_kN": 2.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.136
+   }
+  ],
+  "szz_max": 4.17,
+  "vm_max": 6.47,
+  "szz_peak": 5.3,
+  "vm_peak": 10.33,
+  "ultimate_kN_est": 13.7
+ },
+ "grade": {
+  "0": 0.9,
+  "10": 1.7,
+  "20": 2.5,
+  "30": 3.3,
+  "40": 4.1
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "entrapment gap {'at': [36.0, 31.5, 21.0], 'width': 19.9}"
+  ]
+ ],
+ "secs": 78.6
+}

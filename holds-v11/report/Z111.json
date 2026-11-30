@@ -1,0 +1,292 @@
+{
+ "id": "Z111",
+ "name": "Ruqaa Pinch",
+ "type": "pinch",
+ "theme": "calligraphy",
+ "stem": "Z111_RuqaaPinch",
+ "spec": {
+  "id": "Z111",
+  "type": "pinch",
+  "theme": "calligraphy",
+  "seed": 7110,
+  "t": 0.20454545454545456,
+  "p": {
+   "P": 47.55574214810496,
+   "L": 123.9040297105841,
+   "wb": 55.93610133904332,
+   "w": 70.79851543241357,
+   "aL": 8.775566016036088,
+   "aR": 8.987155089975548,
+   "cap": 13.916502396708182,
+   "tcap": 13.340952059195192,
+   "r_t": 4.165792979434653,
+   "r_e": 15.581236298741675,
+   "r_fil": 4.5,
+   "acap": 17.94078038944818,
+   "ycap": 10.523800185491083,
+   "bow": 10.025851466006225,
+   "arch": 5.068041657618687,
+   "steps": [
+    [
+     -8.74910792436549,
+     4.370604547126902
+    ]
+   ],
+   "wave": 33.05607988283663,
+   "ph": 3.8069435279997332
+  },
+  "q": {
+   "groove": 0.94710993179273,
+   "groove_u": 13.199177625598955,
+   "dot": true
+  },
+  "name": "Ruqaa Pinch"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 3064,
+  "ecc_mm": 61.5,
+  "candidates": 88,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 50.3,
+  "rot_need_Nm": 92.2,
+  "screws": 1,
+  "rot_cap_Nm": 97.4,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": -21.0,
+   "y": -55.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 40830,
+  "verts": 20413,
+  "volume": 325277.6361466316,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.0002279792426178809,
+  "bbox_min": [
+   -48.098567962646484,
+   -65.37265014648438,
+   0.0
+  ],
+  "bbox_max": [
+   41.43251419067383,
+   59.09326171875,
+   47.60554885864258
+  ],
+  "watertight": true,
+  "raw_tris": 422516,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.04
+ },
+ "geometry": {
+  "size_mm": [
+   89.5,
+   124.5,
+   47.6
+  ],
+  "volume_cm3": 325.3,
+  "mass_g_solid": 348.0,
+  "r_min_contact_mm": 1.62,
+  "r_min_contact_at": [
+   41.2,
+   5.6,
+   38.5
+  ],
+  "r_min_shell_mm": 2.68,
+  "r_min_shell_at": [
+   -30.4,
+   11.4,
+   46.5
+  ],
+  "r_lip_design_mm": 4.17,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10233,
+  "dofs": 58971,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 912,
+    "szz_MPa": 2.77,
+    "szz_at": [
+     -41.4,
+     -25.8,
+     7.9
+    ],
+    "vm_MPa": 5.61,
+    "vm_at": [
+     -11.9,
+     10.8,
+     21.0
+    ],
+    "szz_p999": 1.67,
+    "vm_p999": 5.1,
+    "bolt_kN": 3.6,
+    "support": "clamped base",
+    "max_disp_mm": 0.132
+   },
+   {
+    "patch": 0,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 906,
+    "szz_MPa": 1.73,
+    "szz_at": [
+     -41.4,
+     -25.8,
+     7.9
+    ],
+    "vm_MPa": 6.44,
+    "vm_at": [
+     -30.1,
+     16.3,
+     42.1
+    ],
+    "szz_p999": 1.23,
+    "vm_p999": 4.65,
+    "bolt_kN": 2.71,
+    "support": "clamped base",
+    "max_disp_mm": 0.098
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 298,
+    "szz_MPa": 2.75,
+    "szz_at": [
+     -25.1,
+     17.7,
+     17.6
+    ],
+    "vm_MPa": 14.0,
+    "vm_at": [
+     -30.8,
+     11.9,
+     45.7
+    ],
+    "szz_p999": 2.31,
+    "vm_p999": 12.14,
+    "bolt_kN": 3.83,
+    "support": "clamped base",
+    "max_disp_mm": 0.206
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 295,
+    "szz_MPa": 2.49,
+    "szz_at": [
+     -25.1,
+     17.7,
+     17.6
+    ],
+    "vm_MPa": 16.31,
+    "vm_at": [
+     -30.1,
+     16.3,
+     42.1
+    ],
+    "szz_p999": 2.02,
+    "vm_p999": 13.42,
+    "bolt_kN": 2.88,
+    "support": "clamped base",
+    "max_disp_mm": 0.154
+   },
+   {
+    "patch": 2,
+    "dir": [
+     -0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 776,
+    "szz_MPa": 5.74,
+    "szz_at": [
+     40.8,
+     3.6,
+     3.3
+    ],
+    "vm_MPa": 9.12,
+    "vm_at": [
+     16.7,
+     -8.4,
+     21.7
+    ],
+    "szz_p999": 5.34,
+    "vm_p999": 7.01,
+    "bolt_kN": 3.89,
+    "support": "clamped base",
+    "max_disp_mm": 0.146
+   }
+  ],
+  "szz_max": 5.34,
+  "vm_max": 13.42,
+  "szz_peak": 5.74,
+  "vm_peak": 16.31,
+  "ultimate_kN_est": 6.6
+ },
+ "grade": {
+  "0": 1.2,
+  "10": 1.9,
+  "20": 2.6,
+  "30": 3.3,
+  "40": 4.0
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "von Mises 15.44 MPa > 15.0"
+  ],
+  [
+   "von Mises 15.36 MPa > 15.0"
+  ]
+ ],
+ "secs": 103.4
+}

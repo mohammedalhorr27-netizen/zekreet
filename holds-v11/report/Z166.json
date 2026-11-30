@@ -1,0 +1,249 @@
+{
+ "id": "Z166",
+ "name": "Waw Foot",
+ "type": "foot",
+ "theme": "calligraphy",
+ "stem": "Z166_WawFoot",
+ "spec": {
+  "id": "Z166",
+  "type": "foot",
+  "theme": "calligraphy",
+  "seed": 7165,
+  "t": 0.7592592592592593,
+  "p": {
+   "d": 14.611762469589037,
+   "a": 9.71811215361361,
+   "P": 32.0,
+   "w": 67.93813189819406,
+   "cheek": 0.0,
+   "h_up": 8.991350215631602,
+   "r_fil": 4.5,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.0903896538547409,
+   "kb": 0.20441014046718203,
+   "br": 55.277833708838784,
+   "r_top": 8.32215852363824,
+   "cb": 0.48159389775755984,
+   "r_bot": 6.255128327732779,
+   "r_side": 5.3897119304574215,
+   "draft": 12.213047928531603,
+   "lip": [
+    "smile",
+    0.14636013407596243
+   ],
+   "taper": 0.17595597798917345,
+   "bulge": 4.708135669216578,
+   "pillow_w": 10.63766778827873,
+   "pillow_h": 4.2169837258117155,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "groove": 0.8763045355411256,
+   "groove_u": 12.238725982893975,
+   "dot": true
+  },
+  "name": "Waw Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2290,
+  "ecc_mm": 50.3,
+  "candidates": 11,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 40.5,
+  "rot_need_Nm": 75.4,
+  "screws": 2,
+  "rot_cap_Nm": 93.1,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -32.0,
+   "y": 15.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 14.0,
+   "y": -27.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 42800,
+  "verts": 21396,
+  "volume": 142648.35887162035,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.9621619800227154e-05,
+  "bbox_min": [
+   -50.835411071777344,
+   -44.497100830078125,
+   0.0
+  ],
+  "bbox_max": [
+   43.79661178588867,
+   60.05968475341797,
+   34.77070236206055
+  ],
+  "watertight": true,
+  "raw_tris": 302474,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.14
+ },
+ "geometry": {
+  "depth_mm": 15.8,
+  "depth_range": [
+   14.5,
+   17.0
+  ],
+  "incut_deg": 7.3,
+  "size_mm": [
+   94.6,
+   104.6,
+   34.8
+  ],
+  "volume_cm3": 142.6,
+  "mass_g_solid": 152.6,
+  "r_min_contact_mm": 1.71,
+  "r_min_contact_at": [
+   29.5,
+   31.2,
+   31.4
+  ],
+  "r_min_shell_mm": 1.26,
+  "r_min_shell_at": [
+   37.4,
+   32.6,
+   29.9
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12279,
+  "dofs": 68625,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1053,
+    "szz_MPa": 6.34,
+    "szz_at": [
+     4.5,
+     26.8,
+     19.2
+    ],
+    "vm_MPa": 8.26,
+    "vm_at": [
+     4.5,
+     26.8,
+     19.2
+    ],
+    "szz_p999": 4.82,
+    "vm_p999": 6.02,
+    "bolt_kN": 2.6,
+    "support": "clamped base",
+    "max_disp_mm": 0.084
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 555,
+    "szz_MPa": 7.8,
+    "szz_at": [
+     4.5,
+     26.8,
+     19.2
+    ],
+    "vm_MPa": 13.26,
+    "vm_at": [
+     20.3,
+     28.1,
+     19.5
+    ],
+    "szz_p999": 5.65,
+    "vm_p999": 10.35,
+    "bolt_kN": 2.81,
+    "support": "clamped base",
+    "max_disp_mm": 0.117
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 434,
+    "szz_MPa": 6.46,
+    "szz_at": [
+     -17.3,
+     27.3,
+     21.5
+    ],
+    "vm_MPa": 13.39,
+    "vm_at": [
+     -17.3,
+     27.3,
+     21.5
+    ],
+    "szz_p999": 4.69,
+    "vm_p999": 10.26,
+    "bolt_kN": 2.71,
+    "support": "clamped base",
+    "max_disp_mm": 0.114
+   }
+  ],
+  "szz_max": 5.65,
+  "vm_max": 10.35,
+  "szz_peak": 7.8,
+  "vm_peak": 13.39,
+  "ultimate_kN_est": 8.6
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 10.68 MPa > 10.0",
+   "von Mises 15.12 MPa > 15.0"
+  ]
+ ],
+ "secs": 88.5
+}

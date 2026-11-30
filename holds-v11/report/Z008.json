@@ -1,0 +1,241 @@
+{
+ "id": "Z008",
+ "name": "Jebel Jug",
+ "type": "jug",
+ "theme": "limestone",
+ "stem": "Z008_JebelJug",
+ "spec": {
+  "id": "Z008",
+  "type": "jug",
+  "theme": "limestone",
+  "seed": 7007,
+  "t": 0.725,
+  "p": {
+   "d": 38.24962075153368,
+   "a": 25.01162408887365,
+   "P": 55.17638242648745,
+   "w": 127.98975369425645,
+   "cheek": 0.0,
+   "h_up": 24.204748251604066,
+   "r_fil": 8.534768669481227,
+   "r_lip": 4.968460891204439,
+   "h_low": 50.0,
+   "kf": 0.15802293227516254,
+   "kb": 0.20445287208706966,
+   "br": 51.20874016400268,
+   "r_top": 9.629834065559201,
+   "cb": 0.20632660837249528,
+   "r_bot": 9.775662606705412,
+   "r_side": 7.755865679278113,
+   "draft": 16.930670846108203,
+   "lip": [
+    "flat",
+    0.09567247504988796
+   ],
+   "taper": -0.036255928949197616,
+   "bulge": 12.088564511728585,
+   "pillow_w": 27.879705272928966,
+   "pillow_h": 8.858600488262804
+  },
+  "q": {
+   "lam": 12.043284306875421,
+   "strata": 1.076028127608714,
+   "ph": 5.7341254811040585,
+   "erode": 0.8930397775947951,
+   "pit_sp": 19.964098839605963,
+   "pit_r": 5.4451702884701305,
+   "pit_a": 2.288077994926171,
+   "pit_keep": 52
+  },
+  "name": "Jebel Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3708,
+  "ecc_mm": 79.2,
+  "candidates": 8,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 48.0,
+  "rot_need_Nm": 118.8,
+  "screws": 1,
+  "rot_cap_Nm": 130.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 78.5,
+   "y": 66.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 94364,
+  "verts": 47180,
+  "volume": 371124.79704288644,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 3.381472367019526e-05,
+  "bbox_min": [
+   -88.15287780761719,
+   -32.44001388549805,
+   0.0
+  ],
+  "bbox_max": [
+   90.56026458740234,
+   86.27745056152344,
+   54.32094955444336
+  ],
+  "watertight": true,
+  "raw_tris": 627692,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 4.72
+ },
+ "geometry": {
+  "depth_mm": 37.2,
+  "depth_range": [
+   36.8,
+   38.0
+  ],
+  "incut_deg": 25.2,
+  "size_mm": [
+   178.7,
+   118.7,
+   54.3
+  ],
+  "volume_cm3": 371.1,
+  "mass_g_solid": 397.1,
+  "r_min_contact_mm": 2.16,
+  "r_min_contact_at": [
+   -61.5,
+   41.2,
+   53.3
+  ],
+  "r_min_shell_mm": 0.78,
+  "r_lip_design_mm": 4.97,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9843,
+  "dofs": 56193,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2724,
+    "szz_MPa": 2.72,
+    "szz_at": [
+     -12.9,
+     25.9,
+     25.6
+    ],
+    "vm_MPa": 4.65,
+    "vm_at": [
+     -8.1,
+     13.9,
+     26.4
+    ],
+    "szz_p999": 1.74,
+    "vm_p999": 3.62,
+    "bolt_kN": 5.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.117
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1156,
+    "szz_MPa": 10.17,
+    "szz_at": [
+     72.6,
+     29.7,
+     26.1
+    ],
+    "vm_MPa": 10.93,
+    "vm_at": [
+     72.6,
+     29.7,
+     26.1
+    ],
+    "szz_p999": 7.05,
+    "vm_p999": 7.78,
+    "bolt_kN": 4.35,
+    "support": "clamped base",
+    "max_disp_mm": 0.274
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1536,
+    "szz_MPa": 8.87,
+    "szz_at": [
+     -70.7,
+     28.7,
+     23.7
+    ],
+    "vm_MPa": 8.23,
+    "vm_at": [
+     -70.7,
+     28.7,
+     23.7
+    ],
+    "szz_p999": 5.79,
+    "vm_p999": 6.53,
+    "bolt_kN": 4.03,
+    "support": "clamped base",
+    "max_disp_mm": 0.197
+   }
+  ],
+  "szz_max": 7.05,
+  "vm_max": 7.78,
+  "szz_peak": 10.17,
+  "vm_peak": 10.93,
+  "ultimate_kN_est": 10.6
+ },
+ "grade": {
+  "0": 0.1,
+  "10": 0.9,
+  "20": 1.7,
+  "30": 2.5,
+  "40": 3.3
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 128.8
+}

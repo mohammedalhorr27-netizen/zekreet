@@ -1,0 +1,241 @@
+{
+ "id": "Z017",
+ "name": "Maghribi Jug",
+ "type": "jug",
+ "theme": "calligraphy",
+ "stem": "Z017_MaghribiJug",
+ "spec": {
+  "id": "Z017",
+  "type": "jug",
+  "theme": "calligraphy",
+  "seed": 7016,
+  "t": 0.925,
+  "p": {
+   "d": 36.04820109653028,
+   "a": 39.341861790672354,
+   "P": 54.235054165997525,
+   "w": 133.9622887602975,
+   "cheek": 12.0,
+   "h_up": 30.960147436834205,
+   "r_fil": 8.640508835209461,
+   "r_lip": 4.431800772464403,
+   "h_low": 50.0,
+   "kf": 0.08278824962810077,
+   "kb": 0.2101785491875488,
+   "br": 54.52233395056085,
+   "r_top": 9.826007917490903,
+   "cb": 0.27328756280250965,
+   "r_bot": 7.223650100301937,
+   "r_side": 7.814273121251957,
+   "draft": 25.927703443073263,
+   "lip": [
+    "smile",
+    0.1676844781058337
+   ],
+   "taper": -0.07762387612733361,
+   "bulge": 12.23843047416268,
+   "pillow_w": 18.89903191787612,
+   "pillow_h": 8.864993804036603
+  },
+  "q": {
+   "groove": 0.864488658337712,
+   "groove_u": 32.78516240735965,
+   "dot": false
+  },
+  "name": "Maghribi Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3572,
+  "ecc_mm": 90.5,
+  "candidates": 12,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 51.8,
+  "rot_need_Nm": 135.8,
+  "screws": 1,
+  "rot_cap_Nm": 153.6,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": -83.0,
+   "y": 96.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 68984,
+  "verts": 34490,
+  "volume": 591782.2289411844,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.0001263193202607064,
+  "bbox_min": [
+   -105.53532409667969,
+   -35.68265914916992,
+   0.0
+  ],
+  "bbox_max": [
+   103.12596893310547,
+   123.91751861572266,
+   56.79694747924805
+  ],
+  "watertight": true,
+  "raw_tris": 963666,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.45
+ },
+ "geometry": {
+  "depth_mm": 35.5,
+  "depth_range": [
+   34.0,
+   36.8
+  ],
+  "incut_deg": 39.5,
+  "size_mm": [
+   208.7,
+   159.6,
+   56.8
+  ],
+  "volume_cm3": 591.8,
+  "mass_g_solid": 633.2,
+  "r_min_contact_mm": 1.46,
+  "r_min_contact_at": [
+   2.9,
+   53.3,
+   52.7
+  ],
+  "r_min_shell_mm": 0.52,
+  "r_min_shell_at": [
+   -94.3,
+   111.5,
+   38.5
+  ],
+  "r_lip_design_mm": 4.43,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10626,
+  "dofs": 58992,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2127,
+    "szz_MPa": 3.61,
+    "szz_at": [
+     13.1,
+     29.0,
+     24.8
+    ],
+    "vm_MPa": 4.9,
+    "vm_at": [
+     -10.0,
+     12.6,
+     26.0
+    ],
+    "szz_p999": 3.13,
+    "vm_p999": 4.24,
+    "bolt_kN": 4.85,
+    "support": "clamped base",
+    "max_disp_mm": 0.171
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 921,
+    "szz_MPa": 5.18,
+    "szz_at": [
+     66.9,
+     50.6,
+     32.5
+    ],
+    "vm_MPa": 13.24,
+    "vm_at": [
+     69.2,
+     64.3,
+     49.1
+    ],
+    "szz_p999": 4.04,
+    "vm_p999": 8.88,
+    "bolt_kN": 4.67,
+    "support": "clamped base",
+    "max_disp_mm": 0.219
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 890,
+    "szz_MPa": 5.78,
+    "szz_at": [
+     -71.4,
+     55.2,
+     41.4
+    ],
+    "vm_MPa": 12.85,
+    "vm_at": [
+     -70.3,
+     52.9,
+     35.0
+    ],
+    "szz_p999": 3.74,
+    "vm_p999": 7.59,
+    "bolt_kN": 4.13,
+    "support": "clamped base",
+    "max_disp_mm": 0.244
+   }
+  ],
+  "szz_max": 4.04,
+  "vm_max": 8.88,
+  "szz_peak": 5.78,
+  "vm_peak": 13.24,
+  "ultimate_kN_est": 10.0
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 66.2
+}

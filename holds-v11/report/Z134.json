@@ -1,0 +1,187 @@
+{
+ "id": "Z134",
+ "name": "Lens 3-Finger Pocket",
+ "type": "pocket",
+ "theme": "desertrose",
+ "stem": "Z134_Lens3FingerPocket",
+ "spec": {
+  "id": "Z134",
+  "type": "pocket",
+  "theme": "desertrose",
+  "seed": 7133,
+  "t": 0.75,
+  "p": {
+   "fingers": 3,
+   "pd": 17.88092470555354,
+   "a": 24.896797862781433,
+   "wp": 58.308428453660234,
+   "hp": 29.9475858085282,
+   "P": 33.54592598766351,
+   "w": 90.30842845366024,
+   "d": 0.0,
+   "roof": 15.392623744258461,
+   "r_in": 4.387378764944411,
+   "r_lip": 2.57485315759971,
+   "h_up": 0.0,
+   "h_low": 48.0,
+   "kf": 0.054588080709597836,
+   "kb": 0.04987176744264424,
+   "br": 59.22872906647708,
+   "r_top": 5.4164390028156575,
+   "r_fil": 4.0,
+   "cb": 0.6338171831716339,
+   "r_bot": 9.94267652403256,
+   "r_side": 9.481619155235164,
+   "draft": 18.750984235783832,
+   "bulge": 6.343752669360893,
+   "pillow_w": 19.78636683813466,
+   "pillow_h": 7.282419242607759,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "cheek": 0.0,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Lens 3-Finger Pocket"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2516,
+  "ecc_mm": 51.4,
+  "candidates": 1,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 38.5,
+  "rot_need_Nm": 77.1,
+  "screws": 1,
+  "rot_cap_Nm": 113.2,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -68.0,
+   "y": 64.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 61232,
+  "verts": 30614,
+  "volume": 280233.6824384734,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.685813825047707e-05,
+  "bbox_min": [
+   -80.56351470947266,
+   -37.37519073486328,
+   0.0
+  ],
+  "bbox_max": [
+   62.18960189819336,
+   92.60187530517578,
+   34.74677276611328
+  ],
+  "watertight": true,
+  "raw_tris": 483736,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.06
+ },
+ "geometry": {
+  "size_mm": [
+   142.8,
+   130.0,
+   34.7
+  ],
+  "volume_cm3": 280.2,
+  "mass_g_solid": 299.9,
+  "r_min_contact_mm": 1.65,
+  "r_min_contact_at": [
+   -33.3,
+   34.8,
+   33.5
+  ],
+  "r_min_shell_mm": 2.59,
+  "r_min_shell_at": [
+   -31.5,
+   -12.5,
+   32.2
+  ],
+  "r_lip_design_mm": 2.57,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11019,
+  "dofs": 60111,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1080,
+    "szz_MPa": 5.16,
+    "szz_at": [
+     -7.8,
+     29.1,
+     19.3
+    ],
+    "vm_MPa": 6.23,
+    "vm_at": [
+     -46.3,
+     32.3,
+     34.0
+    ],
+    "szz_p999": 3.43,
+    "vm_p999": 5.68,
+    "bolt_kN": 3.14,
+    "support": "clamped base",
+    "max_disp_mm": 0.065
+   }
+  ],
+  "szz_max": 3.43,
+  "vm_max": 5.68,
+  "szz_peak": 5.16,
+  "vm_peak": 6.23,
+  "ultimate_kN_est": 15.6
+ },
+ "grade": {
+  "0": 2.4,
+  "10": 3.2,
+  "20": 4.0,
+  "30": 4.8,
+  "40": 5.6
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 36.5
+}

@@ -1,0 +1,212 @@
+{
+ "id": "Z119",
+ "name": "Pedestal Sloper",
+ "type": "sloper",
+ "theme": "limestone",
+ "stem": "Z119_PedestalSloper",
+ "spec": {
+  "id": "Z119",
+  "type": "sloper",
+  "theme": "limestone",
+  "seed": 7118,
+  "t": 0.17857142857142858,
+  "p": {
+   "b": 14.898438705100304,
+   "P": 50.66260650215611,
+   "w": 148.17829398275072,
+   "R": 19.806886996963126,
+   "h_low": 40.0,
+   "kf": 0.05754347362515212,
+   "cb": 0.4688515845488879,
+   "r_bot": 9.917288159179236,
+   "r_side": 8.66584872751173,
+   "draft": 23.780862105060024,
+   "lip": [
+    "smile",
+    0.04419779432190312
+   ],
+   "bulge": 6.124869809852067,
+   "pillow_w": 18.3216300757265,
+   "pillow_h": 4.521481749261657
+  },
+  "q": {
+   "lam": 13.340805407262959,
+   "strata": 1.0455730186404903,
+   "ph": 4.169866893997364,
+   "erode": 0.6848629032836688,
+   "pit_sp": 19.815319256551184,
+   "pit_r": 4.836325115269894,
+   "pit_a": 2.295268198844502,
+   "pit_keep": 39
+  },
+  "name": "Pedestal Sloper"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3163,
+  "ecc_mm": 88.1,
+  "candidates": 4,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 132.1,
+  "screws": 2,
+  "rot_cap_Nm": 191.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": -80.5,
+   "y": 33.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 79.5,
+   "y": 33.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 89896,
+  "verts": 44944,
+  "volume": 386242.58453200833,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 4.4769372322578446e-05,
+  "bbox_min": [
+   -103.23125457763672,
+   -37.61073684692383,
+   0.0
+  ],
+  "bbox_max": [
+   100.95573425292969,
+   53.1039924621582,
+   49.83811950683594
+  ],
+  "watertight": true,
+  "raw_tris": 569682,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 4.49
+ },
+ "geometry": {
+  "size_mm": [
+   204.2,
+   90.7,
+   49.8
+  ],
+  "volume_cm3": 386.2,
+  "mass_g_solid": 413.3,
+  "r_min_contact_mm": 4.49,
+  "r_min_contact_at": [
+   -55.8,
+   32.5,
+   45.2
+  ],
+  "r_min_shell_mm": 0.6,
+  "r_min_shell_at": [
+   -91.8,
+   12.5,
+   29.9
+  ],
+  "r_lip_design_mm": 19.81,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12584,
+  "dofs": 71217,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1762,
+    "szz_MPa": 2.16,
+    "szz_at": [
+     13.3,
+     38.4,
+     34.0
+    ],
+    "vm_MPa": 4.84,
+    "vm_at": [
+     -11.9,
+     21.9,
+     49.1
+    ],
+    "szz_p999": 1.34,
+    "vm_p999": 2.63,
+    "bolt_kN": 4.03,
+    "support": "clamped base",
+    "max_disp_mm": 0.052
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1087,
+    "szz_MPa": 4.58,
+    "szz_at": [
+     75.4,
+     37.3,
+     36.9
+    ],
+    "vm_MPa": 7.15,
+    "vm_at": [
+     75.1,
+     38.7,
+     36.5
+    ],
+    "szz_p999": 2.71,
+    "vm_p999": 5.11,
+    "bolt_kN": 3.67,
+    "support": "clamped base",
+    "max_disp_mm": 0.075
+   }
+  ],
+  "szz_max": 2.71,
+  "vm_max": 5.11,
+  "szz_peak": 4.58,
+  "vm_peak": 7.15,
+  "ultimate_kN_est": 17.4
+ },
+ "grade": {
+  "0": 1.5,
+  "10": 2.5,
+  "20": 3.5,
+  "30": 4.5,
+  "40": 5.5
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 105.5
+}

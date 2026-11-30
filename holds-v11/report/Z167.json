@@ -1,0 +1,235 @@
+{
+ "id": "Z167",
+ "name": "Quartz Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z167_QuartzFoot",
+ "spec": {
+  "id": "Z167",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7166,
+  "t": 0.2037037037037037,
+  "p": {
+   "d": 27.429185476777846,
+   "a": 17.633593680881702,
+   "P": 42.88847624117068,
+   "w": 56.80453285800047,
+   "cheek": 0.0,
+   "h_up": 8.590352910564743,
+   "r_fil": 3.0,
+   "r_lip": 3.2079773411317416,
+   "h_low": 30.0,
+   "kf": 0.042665412089601465,
+   "kb": 0.14382632388758276,
+   "br": 50.72677625606977,
+   "r_top": 11.756552118117455,
+   "cb": 0.3848789696565491,
+   "r_bot": 7.272390240431614,
+   "r_side": 6.140413605468544,
+   "draft": 13.45577978678289,
+   "lip": [
+    "flat",
+    0.07629657874344262
+   ],
+   "taper": 0.0,
+   "bulge": 4.961367685875279,
+   "pillow_w": 13.755702777711186,
+   "pillow_h": 5.432093183712446
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Quartz Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 3148,
+  "ecc_mm": 50.7,
+  "candidates": 4,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 36.2,
+  "rot_need_Nm": 76.0,
+  "screws": 1,
+  "rot_cap_Nm": 78.1,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -32.5,
+   "y": 41.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 43038,
+  "verts": 21517,
+  "volume": 164452.14856403467,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.0,
+  "bbox_min": [
+   -43.10206604003906,
+   -32.16566848754883,
+   0.0
+  ],
+  "bbox_max": [
+   53.52631378173828,
+   63.93961715698242,
+   42.8278923034668
+  ],
+  "watertight": true,
+  "raw_tris": 320844,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 1,
+  "file_euler": -2,
+  "file_mb": 2.15
+ },
+ "geometry": {
+  "depth_mm": 30.0,
+  "depth_range": [
+   30.0,
+   30.0
+  ],
+  "incut_deg": 17.1,
+  "size_mm": [
+   96.6,
+   96.1,
+   42.8
+  ],
+  "volume_cm3": 164.5,
+  "mass_g_solid": 176.0,
+  "r_min_contact_mm": 8.65,
+  "r_min_contact_at": [
+   -20.4,
+   35.3,
+   15.1
+  ],
+  "r_min_shell_mm": 1.47,
+  "r_min_shell_at": [
+   -34.3,
+   8.5,
+   32.6
+  ],
+  "r_lip_design_mm": 3.21,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9276,
+  "dofs": 53232,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1496,
+    "szz_MPa": 4.7,
+    "szz_at": [
+     39.6,
+     26.6,
+     18.9
+    ],
+    "vm_MPa": 4.6,
+    "vm_at": [
+     42.1,
+     26.6,
+     19.0
+    ],
+    "szz_p999": 3.88,
+    "vm_p999": 4.29,
+    "bolt_kN": 4.01,
+    "support": "clamped base",
+    "max_disp_mm": 0.128
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 710,
+    "szz_MPa": 6.14,
+    "szz_at": [
+     39.6,
+     26.6,
+     18.9
+    ],
+    "vm_MPa": 14.75,
+    "vm_at": [
+     2.3,
+     34.4,
+     40.2
+    ],
+    "szz_p999": 5.76,
+    "vm_p999": 7.89,
+    "bolt_kN": 3.78,
+    "support": "clamped base",
+    "max_disp_mm": 0.153
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 804,
+    "szz_MPa": 4.64,
+    "szz_at": [
+     -37.2,
+     26.3,
+     17.4
+    ],
+    "vm_MPa": 11.72,
+    "vm_at": [
+     17.5,
+     33.2,
+     42.3
+    ],
+    "szz_p999": 3.86,
+    "vm_p999": 6.7,
+    "bolt_kN": 3.76,
+    "support": "clamped base",
+    "max_disp_mm": 0.138
+   }
+  ],
+  "szz_max": 5.76,
+  "vm_max": 7.89,
+  "szz_peak": 6.14,
+  "vm_peak": 14.75,
+  "ultimate_kN_est": 11.3
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 30.1
+}

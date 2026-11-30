@@ -1,0 +1,236 @@
+{
+ "id": "Z143",
+ "name": "Prism Foot",
+ "type": "foot",
+ "theme": "desertrose",
+ "stem": "Z143_PrismFoot",
+ "spec": {
+  "id": "Z143",
+  "type": "foot",
+  "theme": "desertrose",
+  "seed": 7142,
+  "t": 0.6111111111111112,
+  "p": {
+   "d": 18.180584045691386,
+   "a": 11.333790478075208,
+   "P": 35.11835208623003,
+   "w": 48.59135644997987,
+   "cheek": 0.0,
+   "h_up": 10.437225680134908,
+   "r_fil": 3.0,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.07130442968236797,
+   "kb": 0.2540448404054566,
+   "br": 55.67859128629254,
+   "r_top": 10.038179625642952,
+   "cb": 0.533793085151403,
+   "r_bot": 9.973942208996291,
+   "r_side": 5.642149861266696,
+   "draft": 10.935422746325905,
+   "lip": [
+    "flat",
+    0.07918287363814933
+   ],
+   "taper": 0.0,
+   "bulge": 5.6497658144753835,
+   "pillow_w": 10.942516827784521,
+   "pillow_h": 5.166500698373573,
+   "ub_extra": 15.0
+  },
+  "q": {
+   "nfacets": 4
+  },
+  "name": "Prism Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2181,
+  "ecc_mm": 45.0,
+  "candidates": 2,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 41.1,
+  "rot_need_Nm": 67.5,
+  "screws": 1,
+  "rot_cap_Nm": 69.4,
+  "rot_ok": true,
+  "attempts": 5
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -33.0,
+   "y": 12.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 39336,
+  "verts": 19666,
+  "volume": 146603.55317891683,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.9579291687329654e-05,
+  "bbox_min": [
+   -45.820560455322266,
+   -45.98139572143555,
+   0.0
+  ],
+  "bbox_max": [
+   36.57105255126953,
+   65.44475555419922,
+   35.189659118652344
+  ],
+  "watertight": true,
+  "raw_tris": 296418,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 1.97
+ },
+ "geometry": {
+  "depth_mm": 19.5,
+  "depth_range": [
+   19.5,
+   19.5
+  ],
+  "incut_deg": 12.7,
+  "size_mm": [
+   82.4,
+   111.4,
+   35.2
+  ],
+  "volume_cm3": 146.6,
+  "mass_g_solid": 156.9,
+  "r_min_contact_mm": 8.2,
+  "r_min_contact_at": [
+   10.0,
+   30.2,
+   17.8
+  ],
+  "r_min_shell_mm": 1.5,
+  "r_min_shell_at": [
+   -38.8,
+   27.4,
+   32.6
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9924,
+  "dofs": 55473,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 981,
+    "szz_MPa": 4.84,
+    "szz_at": [
+     -7.3,
+     25.0,
+     23.4
+    ],
+    "vm_MPa": 7.06,
+    "vm_at": [
+     -7.3,
+     25.0,
+     23.4
+    ],
+    "szz_p999": 3.55,
+    "vm_p999": 6.27,
+    "bolt_kN": 2.62,
+    "support": "clamped base",
+    "max_disp_mm": 0.1
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 487,
+    "szz_MPa": 4.36,
+    "szz_at": [
+     -2.8,
+     25.4,
+     24.4
+    ],
+    "vm_MPa": 12.76,
+    "vm_at": [
+     21.7,
+     28.3,
+     33.6
+    ],
+    "szz_p999": 4.13,
+    "vm_p999": 9.08,
+    "bolt_kN": 2.25,
+    "support": "clamped base",
+    "max_disp_mm": 0.126
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 458,
+    "szz_MPa": 4.32,
+    "szz_at": [
+     -33.4,
+     28.4,
+     26.5
+    ],
+    "vm_MPa": 12.67,
+    "vm_at": [
+     -33.8,
+     29.2,
+     32.8
+    ],
+    "szz_p999": 3.94,
+    "vm_p999": 9.36,
+    "bolt_kN": 2.66,
+    "support": "clamped base",
+    "max_disp_mm": 0.106
+   }
+  ],
+  "szz_max": 4.13,
+  "vm_max": 9.36,
+  "szz_peak": 4.84,
+  "vm_peak": 12.76,
+  "ultimate_kN_est": 9.5
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 30.5
+}

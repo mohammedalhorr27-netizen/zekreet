@@ -1,0 +1,253 @@
+{
+ "id": "Z156",
+ "name": "Old Port Foot",
+ "type": "foot",
+ "theme": "skyline",
+ "stem": "Z156_OldPortFoot",
+ "spec": {
+  "id": "Z156",
+  "type": "foot",
+  "theme": "skyline",
+  "seed": 7155,
+  "t": 0.5370370370370371,
+  "p": {
+   "d": 19.84609548788108,
+   "a": 17.30726661576201,
+   "P": 34.64238860982462,
+   "w": 52.49060350954443,
+   "cheek": 0.0,
+   "h_up": 9.283211936425417,
+   "r_fil": 4.5,
+   "r_lip": 2.4,
+   "h_low": 30.0,
+   "kf": 0.16293175514534383,
+   "kb": 0.11708534732579041,
+   "br": 54.634845875725404,
+   "r_top": 10.52982671881793,
+   "cb": 0.37985180646948224,
+   "r_bot": 7.705859980449045,
+   "r_side": 6.049987045638249,
+   "draft": 10.346050935746351,
+   "lip": [
+    "flat",
+    0.05477875495624243
+   ],
+   "taper": 0.0,
+   "bulge": 5.952822432497054,
+   "pillow_w": 10.441013206019708,
+   "pillow_h": 7.538571779669839,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "win": [
+    8.771643589714115,
+    9.923613422709838,
+    0,
+    0
+   ],
+   "win_a": 0.7723030959027097
+  },
+  "name": "Old Port Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2503,
+  "ecc_mm": 44.8,
+  "candidates": 5,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 40.9,
+  "rot_need_Nm": 67.2,
+  "screws": 2,
+  "rot_cap_Nm": 91.7,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -28.0,
+   "y": 15.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 28.0,
+   "y": 15.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 35904,
+  "verts": 17948,
+  "volume": 124370.71331803659,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 3.7145704921726816e-05,
+  "bbox_min": [
+   -40.95629119873047,
+   -35.52201461791992,
+   0.0
+  ],
+  "bbox_max": [
+   39.793609619140625,
+   64.13052368164062,
+   34.428436279296875
+  ],
+  "watertight": true,
+  "raw_tris": 283442,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 1.8
+ },
+ "geometry": {
+  "depth_mm": 21.8,
+  "depth_range": [
+   21.8,
+   21.8
+  ],
+  "incut_deg": 17.2,
+  "size_mm": [
+   80.7,
+   99.7,
+   34.4
+  ],
+  "volume_cm3": 124.4,
+  "mass_g_solid": 133.1,
+  "r_min_contact_mm": 1.65,
+  "r_min_contact_at": [
+   11.4,
+   31.5,
+   34.3
+  ],
+  "r_min_shell_mm": 1.37,
+  "r_min_shell_at": [
+   35.1,
+   30.2,
+   32.3
+  ],
+  "r_lip_design_mm": 2.4,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12087,
+  "dofs": 67242,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1214,
+    "szz_MPa": 4.07,
+    "szz_at": [
+     -36.2,
+     28.1,
+     16.7
+    ],
+    "vm_MPa": 7.09,
+    "vm_at": [
+     -22.8,
+     13.7,
+     29.7
+    ],
+    "szz_p999": 3.28,
+    "vm_p999": 6.51,
+    "bolt_kN": 3.15,
+    "support": "clamped base",
+    "max_disp_mm": 0.096
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 763,
+    "szz_MPa": 5.34,
+    "szz_at": [
+     32.6,
+     26.3,
+     15.7
+    ],
+    "vm_MPa": 7.27,
+    "vm_at": [
+     34.0,
+     29.3,
+     14.9
+    ],
+    "szz_p999": 4.23,
+    "vm_p999": 5.98,
+    "bolt_kN": 2.81,
+    "support": "clamped base",
+    "max_disp_mm": 0.105
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 744,
+    "szz_MPa": 5.21,
+    "szz_at": [
+     -36.2,
+     28.1,
+     16.7
+    ],
+    "vm_MPa": 8.84,
+    "vm_at": [
+     -31.2,
+     24.3,
+     24.6
+    ],
+    "szz_p999": 3.64,
+    "vm_p999": 5.99,
+    "bolt_kN": 2.87,
+    "support": "clamped base",
+    "max_disp_mm": 0.105
+   }
+  ],
+  "szz_max": 4.23,
+  "vm_max": 6.51,
+  "szz_peak": 5.34,
+  "vm_peak": 8.84,
+  "ultimate_kN_est": 13.6
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 12.29 MPa > 10.0",
+   "von Mises 17.73 MPa > 15.0"
+  ]
+ ],
+ "secs": 72.8
+}

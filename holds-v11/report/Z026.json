@@ -1,0 +1,246 @@
+{
+ "id": "Z026",
+ "name": "Qetaifan Mini Jug",
+ "type": "minijug",
+ "theme": "skyline",
+ "stem": "Z026_QetaifanMiniJug",
+ "spec": {
+  "id": "Z026",
+  "type": "minijug",
+  "theme": "skyline",
+  "seed": 7025,
+  "t": 0.48333333333333334,
+  "p": {
+   "d": 30.100139932216848,
+   "a": 26.830260921605745,
+   "P": 47.75914662098073,
+   "w": 68.9640547853014,
+   "cheek": 0.0,
+   "h_up": 20.559697480894226,
+   "r_fil": 5.728969288740021,
+   "r_lip": 3.6446782917826646,
+   "h_low": 44.0,
+   "kf": 0.18643292410049012,
+   "kb": 0.10796371995873834,
+   "br": 54.849541210798456,
+   "r_top": 9.710333543390192,
+   "cb": 0.4919469065618337,
+   "r_bot": 9.374435036852699,
+   "r_side": 8.176750662975643,
+   "draft": 23.38692773953349,
+   "lip": [
+    "tilt",
+    0.05551827927480477
+   ],
+   "taper": 0.0,
+   "bulge": 11.53780067481641,
+   "pillow_w": 19.349929392740307,
+   "pillow_h": 5.356585316528825,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "win": [
+    8.568608469672979,
+    10.530758143029587,
+    0,
+    0
+   ],
+   "win_a": 0.7181183297589728
+  },
+  "name": "Qetaifan Mini Jug"
+ },
+ "hardware": {
+  "cls": "M",
+  "floor": 20.0,
+  "zhead": 33.5,
+  "insert_N": 2667,
+  "ecc_mm": 54.1,
+  "candidates": 10,
+  "bolt_len": 35,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 81.1,
+  "screws": 1,
+  "rot_cap_Nm": 117.9,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 20.0
+  },
+  {
+   "t": "screw",
+   "x": 47.5,
+   "y": 66.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 55772,
+  "verts": 27884,
+  "volume": 280137.15232222393,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 2.073944342624469e-05,
+  "bbox_min": [
+   -63.455833435058594,
+   -43.34306716918945,
+   0.0
+  ],
+  "bbox_max": [
+   61.37373352050781,
+   88.94780731201172,
+   47.00415802001953
+  ],
+  "watertight": true,
+  "raw_tris": 491280,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.79
+ },
+ "geometry": {
+  "depth_mm": 29.2,
+  "depth_range": [
+   29.2,
+   29.2
+  ],
+  "incut_deg": 27.2,
+  "size_mm": [
+   124.8,
+   132.3,
+   47.0
+  ],
+  "volume_cm3": 280.1,
+  "mass_g_solid": 299.7,
+  "r_min_contact_mm": 1.42,
+  "r_min_contact_at": [
+   31.7,
+   39.7,
+   46.3
+  ],
+  "r_min_shell_mm": 0.58,
+  "r_min_shell_at": [
+   -55.0,
+   1.5,
+   20.0
+  ],
+  "r_lip_design_mm": 3.64,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 9650,
+  "dofs": 56571,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1846,
+    "szz_MPa": 8.15,
+    "szz_at": [
+     13.1,
+     28.1,
+     21.7
+    ],
+    "vm_MPa": 7.2,
+    "vm_at": [
+     13.1,
+     28.1,
+     21.7
+    ],
+    "szz_p999": 4.82,
+    "vm_p999": 6.49,
+    "bolt_kN": 3.5,
+    "support": "clamped base",
+    "max_disp_mm": 0.168
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 930,
+    "szz_MPa": 8.9,
+    "szz_at": [
+     13.1,
+     28.1,
+     21.7
+    ],
+    "vm_MPa": 9.52,
+    "vm_at": [
+     13.1,
+     28.1,
+     21.7
+    ],
+    "szz_p999": 4.73,
+    "vm_p999": 6.25,
+    "bolt_kN": 3.05,
+    "support": "clamped base",
+    "max_disp_mm": 0.195
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 939,
+    "szz_MPa": 7.57,
+    "szz_at": [
+     -26.5,
+     25.9,
+     21.7
+    ],
+    "vm_MPa": 8.07,
+    "vm_at": [
+     -10.3,
+     37.4,
+     44.1
+    ],
+    "szz_p999": 3.99,
+    "vm_p999": 7.18,
+    "bolt_kN": 3.27,
+    "support": "clamped base",
+    "max_disp_mm": 0.201
+   }
+  ],
+  "szz_max": 4.82,
+  "vm_max": 7.18,
+  "szz_peak": 8.9,
+  "vm_peak": 9.52,
+  "ultimate_kN_est": 12.4
+ },
+ "grade": {
+  "0": 0.7,
+  "10": 1.5,
+  "20": 2.3,
+  "30": 3.1,
+  "40": 3.9
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 33.2
+}

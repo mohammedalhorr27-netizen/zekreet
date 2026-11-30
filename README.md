@@ -12,6 +12,7 @@ Start with `HANDOFF.md`: what exists, what was decided and what is still open.
 | `laser/docs/` | LZRvision build guide and quick start (PDFs), the corrected wiring diagram (`wiring.png`, `diagram.html`) |
 | `laser/firmware/` | Zekreet Laser firmware 2.0.0: `-full.bin` for the first USB flash, the other for updates from the app. Source is in `app/laser/` |
 | `firmware-builds/` | LED controller firmware 1.1.0 (the LED system the laser replaces) |
+| `holds-v11/` | **Set 02 (v11), the current hold set:** 180 different holds, all bolted to T-nuts, every one checked (EN 12572-3 lever and rotation tests, finite-element stress at 2.4 kN, finger traps, edge radii). STL, 3MF, `holds.csv`, pictures, the generator, and `REVIEW.md` on why the earlier sets fell short |
 | `print-set01-v10/` | Current hold set: Set 01 v10 3MF files by colour and grade, `board.csv`, `shapes.csv`, README with print settings |
 | `repo/` | The hold generator (`holdgen/`), Set 01 v8 STL/3MF and catalogue (`print/`), design handoff (`project/`), older app builds (`app-update/`) |
 | `spray-wall/` | Arabic owner's guide and carpenter drawings (PDF) for the 2.80 × 3.95 m wall, plus the generator that draws them |

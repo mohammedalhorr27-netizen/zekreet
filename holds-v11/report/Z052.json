@@ -1,0 +1,253 @@
+{
+ "id": "Z052",
+ "name": "Erosion Edge",
+ "type": "edge",
+ "theme": "limestone",
+ "stem": "Z052_ErosionEdge",
+ "spec": {
+  "id": "Z052",
+  "type": "edge",
+  "theme": "limestone",
+  "seed": 7051,
+  "t": 0.7321428571428571,
+  "p": {
+   "d": 22.360375647591194,
+   "a": 13.676984294094494,
+   "P": 32.0,
+   "w": 70.57043590572447,
+   "cheek": 0.0,
+   "h_up": 15.628079083605275,
+   "r_fil": 4.066900229662178,
+   "r_lip": 2.842790439878729,
+   "h_low": 40.0,
+   "kf": 0.16469237351279425,
+   "kb": 0.11386722423151215,
+   "br": 55.83639333575321,
+   "r_top": 10.994376123179292,
+   "cb": 0.5630829898948047,
+   "r_bot": 9.773536130146649,
+   "r_side": 7.957883593533853,
+   "draft": 18.691126512042203,
+   "lip": [
+    "flat",
+    0.05078308665852689
+   ],
+   "taper": -0.00602315111645,
+   "bulge": 10.512996452114436,
+   "pillow_w": 27.85079646613062,
+   "pillow_h": 6.4220472313936545,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "lam": 12.165058361053967,
+   "strata": 0.9319065122477407,
+   "ph": 2.603069992456757,
+   "erode": 0.5079970743717023,
+   "pit_sp": 16.666718301042117,
+   "pit_r": 4.6575677301293466,
+   "pit_a": 2.0964969808392047,
+   "pit_keep": 52
+  },
+  "name": "Erosion Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2211,
+  "ecc_mm": 53.8,
+  "candidates": 1,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 80.8,
+  "screws": 2,
+  "rot_cap_Nm": 93.2,
+  "rot_ok": true,
+  "attempts": 2
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": -29.5,
+   "y": 13.5,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": 28.5,
+   "y": 13.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 57026,
+  "verts": 28509,
+  "volume": 160852.00908563985,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 1.9709141123635246e-05,
+  "bbox_min": [
+   -58.05898666381836,
+   -41.07654571533203,
+   0.0
+  ],
+  "bbox_max": [
+   56.510353088378906,
+   63.01726531982422,
+   31.892623901367188
+  ],
+  "watertight": true,
+  "raw_tris": 344488,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 2.85
+ },
+ "geometry": {
+  "depth_mm": 23.0,
+  "depth_range": [
+   23.0,
+   23.2
+  ],
+  "incut_deg": 14.7,
+  "size_mm": [
+   114.6,
+   104.1,
+   31.9
+  ],
+  "volume_cm3": 160.9,
+  "mass_g_solid": 172.1,
+  "r_min_contact_mm": 3.16,
+  "r_min_contact_at": [
+   24.1,
+   34.8,
+   31.7
+  ],
+  "r_min_shell_mm": 1.49,
+  "r_min_shell_at": [
+   44.6,
+   33.0,
+   29.0
+  ],
+  "r_lip_design_mm": 2.84,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 12548,
+  "dofs": 69312,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1609,
+    "szz_MPa": 3.06,
+    "szz_at": [
+     12.1,
+     29.9,
+     17.7
+    ],
+    "vm_MPa": 8.95,
+    "vm_at": [
+     -9.0,
+     38.8,
+     9.6
+    ],
+    "szz_p999": 2.68,
+    "vm_p999": 3.99,
+    "bolt_kN": 2.74,
+    "support": "clamped base",
+    "max_disp_mm": 0.065
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 735,
+    "szz_MPa": 4.2,
+    "szz_at": [
+     31.7,
+     29.8,
+     12.1
+    ],
+    "vm_MPa": 8.22,
+    "vm_at": [
+     -9.0,
+     38.8,
+     9.6
+    ],
+    "szz_p999": 3.45,
+    "vm_p999": 6.16,
+    "bolt_kN": 2.36,
+    "support": "clamped base",
+    "max_disp_mm": 0.089
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 874,
+    "szz_MPa": 3.41,
+    "szz_at": [
+     -21.8,
+     29.4,
+     10.6
+    ],
+    "vm_MPa": 13.45,
+    "vm_at": [
+     -9.0,
+     38.8,
+     9.6
+    ],
+    "szz_p999": 2.26,
+    "vm_p999": 4.81,
+    "bolt_kN": 2.46,
+    "support": "clamped base",
+    "max_disp_mm": 0.087
+   }
+  ],
+  "szz_max": 3.45,
+  "vm_max": 6.16,
+  "szz_peak": 4.2,
+  "vm_peak": 13.45,
+  "ultimate_kN_est": 14.4
+ },
+ "grade": {
+  "0": 1.8,
+  "10": 2.7,
+  "20": 3.7,
+  "30": 4.6,
+  "40": 5.6
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "secs": 99.9
+}

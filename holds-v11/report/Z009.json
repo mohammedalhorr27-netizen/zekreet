@@ -1,0 +1,241 @@
+{
+ "id": "Z009",
+ "name": "Sad Jug",
+ "type": "jug",
+ "theme": "calligraphy",
+ "stem": "Z009_SadJug",
+ "spec": {
+  "id": "Z009",
+  "type": "jug",
+  "theme": "calligraphy",
+  "seed": 7008,
+  "t": 0.275,
+  "p": {
+   "d": 42.312386453824345,
+   "a": 27.92558532762045,
+   "P": 66.27338091204498,
+   "w": 133.57682784185312,
+   "cheek": 0.0,
+   "h_up": 26.77625797803898,
+   "r_fil": 10.118229244915064,
+   "r_lip": 5.032569283940995,
+   "h_low": 50.0,
+   "kf": 0.0765231994846412,
+   "kb": 0.1274675810732138,
+   "br": 51.22442419209936,
+   "r_top": 9.438958467229861,
+   "cb": 0.2500265226848325,
+   "r_bot": 8.901976192553601,
+   "r_side": 8.67990275855209,
+   "draft": 15.731301202903254,
+   "lip": [
+    "tilt",
+    0.17033209470989152
+   ],
+   "taper": -0.06034244538896959,
+   "bulge": 11.565732974515509,
+   "pillow_w": 19.3307752170956,
+   "pillow_h": 6.0891554844106714,
+   "ub_extra": 3.0
+  },
+  "q": {
+   "groove": 0.8242868557501815,
+   "groove_u": 21.13878592418603,
+   "dot": false
+  },
+  "name": "Sad Jug"
+ },
+ "hardware": {
+  "cls": "L",
+  "floor": 25.0,
+  "zhead": 38.5,
+  "insert_N": 3554,
+  "ecc_mm": 83.6,
+  "candidates": 36,
+  "bolt_len": 40,
+  "engage": 12.5,
+  "preload_N": 7500,
+  "torque_Nm": 15,
+  "fric_Nm": 52.5,
+  "rot_need_Nm": 125.4,
+  "screws": 1,
+  "rot_cap_Nm": 150.8,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 25.0
+  },
+  {
+   "t": "screw",
+   "x": 76.0,
+   "y": 96.5,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 66384,
+  "verts": 33190,
+  "volume": 581323.4097747793,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.000245064341119488,
+  "bbox_min": [
+   -100.8315658569336,
+   -42.082271575927734,
+   0.0
+  ],
+  "bbox_max": [
+   88.17200469970703,
+   108.9066390991211,
+   65.83875274658203
+  ],
+  "watertight": true,
+  "raw_tris": 835970,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.32
+ },
+ "geometry": {
+  "depth_mm": 41.8,
+  "depth_range": [
+   40.5,
+   43.0
+  ],
+  "incut_deg": 27.7,
+  "size_mm": [
+   189.0,
+   151.0,
+   65.8
+  ],
+  "volume_cm3": 581.3,
+  "mass_g_solid": 622.0,
+  "r_min_contact_mm": 2.25,
+  "r_min_contact_at": [
+   -5.8,
+   45.3,
+   64.7
+  ],
+  "r_min_shell_mm": 1.04,
+  "r_lip_design_mm": 5.03,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11712,
+  "dofs": 63861,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1641,
+    "szz_MPa": 6.78,
+    "szz_at": [
+     -6.0,
+     30.1,
+     30.3
+    ],
+    "vm_MPa": 6.72,
+    "vm_at": [
+     17.2,
+     4.4,
+     58.4
+    ],
+    "szz_p999": 5.63,
+    "vm_p999": 5.41,
+    "bolt_kN": 4.82,
+    "support": "clamped base",
+    "max_disp_mm": 0.22
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 984,
+    "szz_MPa": 12.66,
+    "szz_at": [
+     65.4,
+     41.9,
+     34.7
+    ],
+    "vm_MPa": 12.89,
+    "vm_at": [
+     65.4,
+     41.9,
+     34.7
+    ],
+    "szz_p999": 9.4,
+    "vm_p999": 9.44,
+    "bolt_kN": 4.34,
+    "support": "clamped base",
+    "max_disp_mm": 0.331
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1023,
+    "szz_MPa": 10.83,
+    "szz_at": [
+     -64.8,
+     18.9,
+     28.1
+    ],
+    "vm_MPa": 10.84,
+    "vm_at": [
+     -73.3,
+     16.9,
+     28.1
+    ],
+    "szz_p999": 7.07,
+    "vm_p999": 7.59,
+    "bolt_kN": 4.75,
+    "support": "clamped base",
+    "max_disp_mm": 0.39
+   }
+  ],
+  "szz_max": 9.4,
+  "vm_max": 9.44,
+  "szz_peak": 12.66,
+  "vm_peak": 12.89,
+  "ultimate_kN_est": 7.9
+ },
+ "grade": {
+  "0": 0.0,
+  "10": 0.8,
+  "20": 1.6,
+  "30": 2.4,
+  "40": 3.2
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 10.83 MPa > 10.0"
+  ]
+ ],
+ "secs": 120.4
+}

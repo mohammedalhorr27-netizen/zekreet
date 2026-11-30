@@ -1,0 +1,257 @@
+{
+ "id": "Z065",
+ "name": "Raqq Edge",
+ "type": "edge",
+ "theme": "calligraphy",
+ "stem": "Z065_RaqqEdge",
+ "spec": {
+  "id": "Z065",
+  "type": "edge",
+  "theme": "calligraphy",
+  "seed": 8064,
+  "t": 0.6964285714285714,
+  "p": {
+   "d": 23.387498700359195,
+   "a": 10.376103951894397,
+   "P": 32.45291749155665,
+   "w": 106.77759248376209,
+   "cheek": 0.0,
+   "h_up": 17.488689926071658,
+   "r_fil": 4.262433670132762,
+   "r_lip": 2.9220281159853294,
+   "h_low": 40.0,
+   "kf": 0.10240074096321165,
+   "kb": 0.1327094302779896,
+   "br": 52.79843144713117,
+   "r_top": 10.222344657507708,
+   "cb": 0.5064464417607581,
+   "r_bot": 6.102208531519885,
+   "r_side": 10.482005711732349,
+   "draft": 17.074044334662943,
+   "lip": [
+    "tilt",
+    0.13014258661930928
+   ],
+   "taper": -0.12558526771795936,
+   "bulge": 13.569949918495324,
+   "pillow_w": 22.835113343678003,
+   "pillow_h": 7.109451697488812
+  },
+  "q": {
+   "groove": 0.8443095360889352,
+   "groove_u": 20.371181816155023,
+   "dot": false
+  },
+  "name": "Raqq Edge"
+ },
+ "hardware": {
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2513,
+  "ecc_mm": 71.8,
+  "candidates": 1,
+  "bolt_len": 35,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 41.2,
+  "rot_need_Nm": 107.6,
+  "screws": 3,
+  "rot_cap_Nm": 116.3,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0
+  },
+  {
+   "t": "screw",
+   "x": 34.0,
+   "y": 16.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -28.0,
+   "y": 8.0,
+   "zs": 9.0
+  },
+  {
+   "t": "screw",
+   "x": -16.0,
+   "y": -22.0,
+   "zs": 9.0
+  }
+ ],
+ "mesh": {
+  "tris": 52706,
+  "verts": 26347,
+  "volume": 169550.543391677,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 1.1671993603693819e-05,
+  "bbox_min": [
+   -70.79151916503906,
+   -42.200416564941406,
+   0.0
+  ],
+  "bbox_max": [
+   78.91075897216797,
+   65.8374252319336,
+   32.31619644165039
+  ],
+  "watertight": true,
+  "raw_tris": 396328,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 2.64
+ },
+ "geometry": {
+  "depth_mm": 23.5,
+  "depth_range": [
+   22.0,
+   25.0
+  ],
+  "incut_deg": 10.8,
+  "size_mm": [
+   149.7,
+   108.0,
+   32.3
+  ],
+  "volume_cm3": 169.6,
+  "mass_g_solid": 181.4,
+  "r_min_contact_mm": 2.07,
+  "r_min_contact_at": [
+   28.9,
+   36.7,
+   31.6
+  ],
+  "r_min_shell_mm": 1.08,
+  "r_min_shell_at": [
+   -59.9,
+   22.7,
+   29.5
+  ],
+  "r_lip_design_mm": 2.92,
+  "overhang_mm2": 0.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 16135,
+  "dofs": 87198,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1852,
+    "szz_MPa": 4.38,
+    "szz_at": [
+     -13.8,
+     26.9,
+     11.6
+    ],
+    "vm_MPa": 10.74,
+    "vm_at": [
+     -38.3,
+     26.5,
+     20.4
+    ],
+    "szz_p999": 3.81,
+    "vm_p999": 4.23,
+    "bolt_kN": 2.74,
+    "support": "clamped base",
+    "max_disp_mm": 0.063
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 845,
+    "szz_MPa": 6.13,
+    "szz_at": [
+     47.5,
+     37.5,
+     14.6
+    ],
+    "vm_MPa": 10.41,
+    "vm_at": [
+     47.5,
+     37.5,
+     14.6
+    ],
+    "szz_p999": 4.05,
+    "vm_p999": 6.32,
+    "bolt_kN": 2.68,
+    "support": "clamped base",
+    "max_disp_mm": 0.085
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 902,
+    "szz_MPa": 5.92,
+    "szz_at": [
+     -23.2,
+     25.9,
+     10.4
+    ],
+    "vm_MPa": 8.23,
+    "vm_at": [
+     -43.7,
+     24.0,
+     12.8
+    ],
+    "szz_p999": 5.25,
+    "vm_p999": 6.96,
+    "bolt_kN": 2.93,
+    "support": "clamped base",
+    "max_disp_mm": 0.113
+   }
+  ],
+  "szz_max": 5.25,
+  "vm_max": 6.96,
+  "szz_peak": 6.13,
+  "vm_peak": 10.74,
+  "ultimate_kN_est": 12.8
+ },
+ "grade": {
+  "0": 1.8,
+  "10": 2.8,
+  "20": 3.8,
+  "30": 4.7,
+  "40": 5.7
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "holes 3 != fixings 4"
+  ]
+ ],
+ "secs": 104.3
+}
