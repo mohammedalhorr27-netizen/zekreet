@@ -6,7 +6,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else '..'
 reps = [json.load(open(f)) for f in sorted(glob.glob(f'{out}/report/*.json'))]
 reps = [r for r in reps if 'stem' in r]
 TYPE = {'jug': 'Jug', 'minijug': 'Mini jug', 'edge': 'Edge', 'crimp': 'Crimp', 'smallcrimp': 'Micro crimp', 'sloper': 'Sloper',
-        'pinch': 'Pinch', 'pocket': 'Pocket', 'foot': 'Foot', 'smear': 'Smear pad'}
+        'pinch': 'Pinch', 'pocket': 'Pocket', 'foot': 'Foot', 'smear': 'Smear pad', 'fingeredge': 'Finger edge'}
 rows = []
 for r in reps:
     g, hw, fe, sp = r['geometry'], r['hardware'], r.get('fea') or {}, r['spec']['p']
@@ -15,7 +15,9 @@ for r in reps:
         v = gr.get(k)
         return '' if v is None else f'V{v:.1f}'
     grip = ''
-    if g.get('depth_mm'):
+    if g.get('depth_mm') and r['type'] == 'fingeredge':
+        grip = f"{sp['fingers']} fingers ({sp['w']:.0f} mm between side walls), {g['depth_mm']:.0f} mm deep, {g.get('incut_deg', 0):.0f} deg incut, lip R{sp.get('r_lip', 0):.1f}"
+    elif g.get('depth_mm'):
         grip = f"{g['depth_mm']:.0f} mm deep, {g.get('incut_deg', 0):.0f} deg incut, lip R{sp.get('r_lip', 0):.1f}"
     elif r['type'] == 'pinch':
         grip = f"{sp['w']:.0f} mm wide, faces {sp['aL']:.0f}/{sp['aR']:.0f} deg" + (f", thumb catch {sp['cap']:.0f} mm" if sp.get('cap') else '')
@@ -32,6 +34,7 @@ for r in reps:
         floor_mm=hw['floor'], insert_kN_at_1_5kN=round(hw['insert_N'] / 1000, 2), rotation_capacity_Nm=hw['rot_cap_Nm'],
         rotation_needed_Nm=hw['rot_need_Nm'], stress_across_layers_MPa=fe.get('szz_max'), von_mises_MPa=fe.get('vm_max'),
         est_breaking_load_kN=fe.get('ultimate_kN_est'), min_contact_radius_mm=g.get('r_min_contact_mm'),
+        max_crease_where_fingers_go_deg=g.get('crease_contact_deg'),
         checks='PASS' if r['ok'] else 'FAIL: ' + '; '.join(r['fails']), stl=f"stl/{r['stem']}.stl", file3mf=f"3mf/{r['stem']}.3mf"))
 with open(f'{out}/holds.csv', 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -40,7 +43,7 @@ print('holds.csv', len(rows), 'pass', sum(1 for r in reps if r['ok']))
 # zips by type group, each under 30 MB, each with the README and CSV
 os.makedirs(f'{out}/zip', exist_ok=True)
 groups = [('1-jugs-minijugs', ('jug', 'minijug')), ('2-edges-crimps', ('edge', 'crimp', 'smallcrimp')),
-          ('3-pinches-slopers-pockets', ('pinch', 'sloper', 'pocket')), ('4-feet', ('foot', 'smear'))]
+          ('3-pinches-slopers-fingeredges', ('pinch', 'sloper', 'pocket', 'fingeredge')), ('4-feet', ('foot', 'smear'))]
 for name, types in groups:
     for kind, ext in (('stl', 'stl'), ('3mf', '3mf')):
         part, size, zf = 1, 0, None

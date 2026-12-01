@@ -12,9 +12,9 @@ import rules as R
 
 THEME_COL = {'calligraphy': (0.83, 0.71, 0.50), 'desertrose': (0.80, 0.58, 0.48), 'skyline': (0.56, 0.62, 0.66),
              'limestone': (0.84, 0.78, 0.62)}
-TYPE_ORDER = ['jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'pinch', 'sloper', 'pocket', 'foot', 'smear']
+TYPE_ORDER = ['jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'fingeredge', 'pinch', 'sloper', 'foot', 'smear']
 TYPE_TITLE = {'jug': 'Jugs', 'minijug': 'Mini jugs', 'edge': 'Edges and rails', 'crimp': 'Crimps', 'smallcrimp': 'Micro crimps',
-              'pinch': 'Pinches', 'sloper': 'Slopers', 'pocket': 'Pockets', 'foot': 'Foot holds', 'smear': 'Smear pads'}
+              'pinch': 'Pinches', 'sloper': 'Slopers', 'pocket': 'Pockets', 'fingeredge': '2- and 3-finger edges', 'foot': 'Foot holds', 'smear': 'Smear pads'}
 
 
 def font(s, b=False):
@@ -66,6 +66,8 @@ def main(out):
                 bits.append(f"{sp['b']:.0f}° slope")
             if typ == 'pocket':
                 bits.append(f"{sp['fingers']} fingers, {sp['pd']:.0f} mm deep")
+            if typ == 'fingeredge':
+                bits.insert(0, f"{sp['fingers']} fingers")
             if 'role' not in gr and gr:
                 g40 = gr.get('40')
                 last = max((int(k) for k, v in gr.items() if v is not None), default=0)

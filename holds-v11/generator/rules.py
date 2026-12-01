@@ -63,22 +63,26 @@ TYPES = {
     'sloper':    dict(b=(10, 35), P=(34, 55), w=(90, 160), R=(16, 28),  g=(1.0, 4.0)),
     'pinch':     dict(w=(40, 100), P=(34, 50), L=(90, 135), g=(1.0, 4.5)),
     'pocket':    dict(fingers=(2, 4), d=(16, 24), a=(10, 25), g=(2.0, 4.0)),
+    'fingeredge':dict(fingers=(2, 3), d=(16, 24), a=(10, 25), g=(2.0, 4.0)),
     'foot':      dict(d=(9, 32), a=(8, 18), w=(55, 85), g=(None, None)),
     'smear':     dict(b=(20, 40), w=(60, 85), g=(None, None)),
 }
 POCKET_W = {2: 42.0, 3: 58.0, 4: 78.0}   # opening width (2-finger >= 40, 3 >= 55, 4 >= 75)
 POCKET_H = (28.0, 34.0)                  # opening height > 25 so it is never an entrapment gap
+FINGER_W = {2: (38.0, 44.0), 3: (54.0, 60.0)}   # open edge between two side walls: room for 2 or 3 fingers only
+CREASE_GRIP_DEG = 20.0                   # largest angle between neighbouring triangles where fingers go (mesh check)
 
 
 def lip_radius(d):
-    """Edge radius scales with depth: clamp(0.12 d, 1.5, 6) (report section 2)."""
-    return max(1.5, min(6.0, 0.12 * d))
+    """Lip radius: 0.2 x depth, 3-8 mm (rounder than the report's 0.12 d minimum after hand testing;
+    Lattice uses 0.5 d on its training rungs, Metric 1.5-4 mm)."""
+    return max(3.0, min(8.0, 0.2 * d, d / 2.2))
 
 
 # ---------------------------------------------------------------- set composition (report section 8)
 COMPOSITION = [  # (type, count)
     ('jug', 20), ('minijug', 30), ('edge', 28), ('crimp', 12), ('smallcrimp', 5),
-    ('pinch', 22), ('sloper', 14), ('pocket', 10), ('foot', 27), ('smear', 12),
+    ('pinch', 22), ('sloper', 14), ('fingeredge', 10), ('foot', 27), ('smear', 12),
 ]
 THEMES = ['calligraphy', 'desertrose', 'skyline', 'limestone']
 THEME_NAMES = {'calligraphy': 'Calligraphy', 'desertrose': 'Desert Rose', 'skyline': 'Doha Skyline',

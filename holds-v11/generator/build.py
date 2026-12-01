@@ -47,7 +47,7 @@ def add_theme_extras(H):
             off = h - rng.uniform(6, 12)
             if len(gp) and (gp @ n > off - 2).any():
                 continue
-            H.facets.append(np.array([n[0], n[1], n[2], off, 2.5]))
+            H.facets.append(np.array([n[0], n[1], n[2], off, 4.0]))
         return
     if th == 'desertrose':
         want = H.s['q'].get('nfacets', 4)
@@ -65,7 +65,7 @@ def add_theme_extras(H):
             # do not take more than 12 % of the volume
             if (pts @ n > off).mean() > 0.10:
                 continue
-            H.facets.append(np.array([n[0], n[1], n[2], off, 2.5]))
+            H.facets.append(np.array([n[0], n[1], n[2], off, 4.0]))
     elif th == 'calligraphy' and H.s['q'].get('dot'):
         for _ in range(60):
             x = rng.uniform(-1, 1) * H.half * 0.8
@@ -125,25 +125,48 @@ def cutters(H, top):
     return cuts
 
 
-def mesh_hold(H, res=0.45):
+def mesh_hold(H, res=0.30, budget_scale=1.0):
+    """fine marching cubes (no vertex projection: it folds triangles on tight curves), then MeshLab's
+    quality-preserving quadric decimation, then the exact bolt and screw cuts"""
     lo, hi = H.bounds()
-    x0, x1, u0, u1 = H.body_box()
     area = (hi[0] - lo[0]) * (hi[1] - lo[1])
-    budget = int(np.clip(area * 7.0, 60_000, 200_000))
-    for off in (0.0, 0.11, 0.23, 0.31):          # a rare marching-cubes ambiguity: shift the grid and retry
-        lo2 = lo.copy(); lo2[:2] -= off
-        M, raw, frac = surface(H.sdf, lo2, hi, h=res, target_tris=budget)
+    budget = int(np.clip(area * 4.5, 70_000, 140_000) * budget_scale)
+    M = None
+    for off in (0.0, 0.07, 0.13, 0.19):          # a rare marching-cubes ambiguity: shift the grid and retry
+        lo2 = lo.copy(); lo2 -= off
+        M, raw = surface_quality(H.sdf, lo2, hi, h=res, target_tris=budget)
         if M.status() == m3.Error.NoError and not M.is_empty():
             break
+    if M.status() != m3.Error.NoError or M.is_empty():
+        raise RuntimeError(f'surface mesh failed: {M.status()}')
+    frac = None
     M = M.trim_by_plane((0, 0, 1), 0.0)
     for c in cutters(H, hi[2] + 10):
         M = M - c
     parts = M.decompose()
     M = max(parts, key=lambda p: p.volume())
-    M = clean(M.simplify(0.01).as_original())
+    M = clean(M.as_original())
     info = check(M)
     info.update(raw_tris=raw, genus_m3=M.genus(), expected_genus=len(H.hw), parts=len(parts))
     return M, info
+
+
+def surface_quality(f, lo, hi, h=0.30, target_tris=150_000):
+    import pymeshlab
+    from mesher import sample, to_manifold
+    from skimage.measure import marching_cubes
+    F, lo2, n, frac = sample(f, lo, hi, h)
+    V, T, _, _ = marching_cubes(F, 0.0, spacing=(h, h, h), allow_degenerate=False)
+    V = V + lo2
+    raw = len(T)
+    ms = pymeshlab.MeshSet()
+    ms.add_mesh(pymeshlab.Mesh(V.astype(np.float64), T.astype(np.int32)))
+    if len(T) > target_tris:
+        ms.meshing_decimation_quadric_edge_collapse(targetfacenum=int(target_tris), qualitythr=0.6, preservenormal=True,
+                                                    preservetopology=True, optimalplacement=True, planarquadric=True,
+                                                    autoclean=True)
+    mm = ms.current_mesh()
+    return to_manifold(mm.vertex_matrix(), mm.face_matrix().astype(np.int64)), raw
 
 
 def verify_file(path):
@@ -182,18 +205,19 @@ def file_stem(spec):
 OVERRIDES = {'Z030': dict(flat_tol=8.0)}   # holds that needed a stricter screw-seat rule to keep one through-hole per fixing
 
 
-def build_one(spec, out, res=0.45, do_fea=True, repairs=2):
+def build_one(spec, out, res=0.30, do_fea=True, repairs=2):
     """build, check, and if a check fails make the specific part stronger/rounder and rebuild (up to `repairs` times)"""
     import checks
     t0 = time.time()
     sp = copy.deepcopy(spec)
     hardware.FLAT_TOL = OVERRIDES.get(spec['id'], {}).get('flat_tol', 14.0)
+    bscale = 1.0
     history = []
     for rep_i in range(repairs + 1):
         H, rep, used = make_hold(sp)
         if H is None:
             return dict(id=spec['id'], ok=False, fails=['no bolt position found'], secs=round(time.time() - t0, 1))
-        M, info = mesh_hold(H, res)
+        M, info = mesh_hold(H, res, bscale)
         stem = file_stem(spec)
         tmp = f'{out}/stl/{stem}.stl'
         os.makedirs(f'{out}/stl', exist_ok=True); os.makedirs(f'{out}/3mf', exist_ok=True); os.makedirs(f'{out}/report', exist_ok=True)
@@ -215,14 +239,27 @@ def build_one(spec, out, res=0.45, do_fea=True, repairs=2):
             if 'r_t' in p: p['r_t'] += 0.8
             if 'r_fil' in p: p['r_fil'] += 1.0
             p['r_side'] = p.get('r_side', 6) + 1.5
+            p['pillow_w'] = p.get('pillow_w', 0) + 4
+            p['r_bot'] = p.get('r_bot', 6) + 2
             sp['seed'] = sp['seed'] + 1000          # also a fresh outline and relief
         if 'stress' in fails or 'von Mises' in fails:
             if H.family == 'pinch':
                 p['wb'] += 4.0; p['w'] += 4.0
+            elif spec['type'] == 'fingeredge':
+                # the peak is the finger pressure itself: one finger-width of ledge carries the whole
+                # sideways 2.4 kN. Give that finger more flat ledge to spread it on: a slot as wide as the
+                # finger count allows, a 2 mm deeper ledge (and 2 mm more body so the back stays as thick),
+                # and a tighter concave floor-to-wall corner (concave corners are never sharp to a finger)
+                lo_w, hi_w = R.FINGER_W[int(p['fingers'])]
+                p['w'] = min(p['w'] + 3.0, hi_w)
+                p['d'] = min(p['d'] + 2.0, 24.0); p['P'] = p['P'] + 2.0
+                p['r_cheek'] = 6.0
             else:
                 p['r_fil'] = p.get('r_fil', 3) + 1.5
                 p['ub_extra'] = p.get('ub_extra', 0.0) + 3.0
                 p['P'] = p['P'] + 2.0
+        if 'crease' in fails:
+            bscale *= 1.6                            # keep more triangles on the curves
         if 'mesh' in fails or 'holes' in fails or 'rotation' in fails:
             sp['seed'] = sp['seed'] + 1000
         if 'gap' in fails or 'pointed' in fails:
@@ -239,7 +276,7 @@ if __name__ == '__main__':
     ap.add_argument('--ids', default='')
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--out', default=os.path.join(HERE, '..'))
-    ap.add_argument('--res', type=float, default=0.45)
+    ap.add_argument('--res', type=float, default=0.30)
     ap.add_argument('--nofea', action='store_true')
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()

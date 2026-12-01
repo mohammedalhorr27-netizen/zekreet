@@ -20,7 +20,7 @@ v8 fixed the geometry, but it still fell short in seven ways:
 | Problem in v8 | What it causes | v11 rule |
 | --- | --- | --- |
 | 42 holds were screw-on only, with no T-nut (34 of the 35 advanced crimps, 7 training edges, 1 sloper) | They can't be moved or rotated like board holds. Every screw-in chews the plywood. | Every hold bolts to an M10 T-nut. Anti-spin screws are extra, never the only fixing. |
-| Jug buckets were rectangular slots | Square inside corners pinch skin and concentrate stress | The ledge-to-back-wall corner is a fillet of 3–9 mm. The lip radius is 0.12 × depth (2–6 mm). |
+| Jug buckets were rectangular slots | Square inside corners pinch skin and concentrate stress | The ledge-to-back-wall corner is a fillet of 4–10 mm. The lip radius is 0.2 × depth (3–8 mm). |
 | Washer DIN 125 (20 mm) in a 22 mm counterbore, tightened to only 4 Nm | Low clamp force, so rotation relied on one wood screw. A higher torque would crush the plastic under the small washer. | DIN 9021 washer (30 mm) in a 32 mm counterbore, with 15–25 mm of solid plastic under it, tightened to 12–15 Nm. Rotation is checked against friction plus screws. |
 | The print guide said "15–20 Nm" in one place and "4 Nm" in another | Someone follows the wrong number | One torque per hold, in the CSV |
 | Some edges had 0° incut | They become slopey at 20–40°, harder than their grade | Edges and crimps have 5–20° incut and jugs 25–40°, each from the research table |
@@ -44,6 +44,21 @@ v8 fixed the geometry, but it still fell short in seven ways:
 | No load, lever or rotation check | Unknown margin | Same checks as for v8 above |
 | Grades came only from the shape's dimensions | Uncertain, especially slopers and pinches | Grades are still estimated from the measured shape, now with a stated model. The app's grade votes correct them, and the test protocol says how to calibrate. |
 
+## The first v11 build was too sharp in the hand
+
+The first Set 02 files (30 Nov 2026) had round lips in the design, but they felt sharp. There were three causes:
+- **Too few triangles:** the export cut the triangle count to keep the files small. That left a 2–4 mm lip as 2 or 3 flat faces with creases of up to 160° between them.
+- **Creases on the sides:** the sloping sides were built as fixed offsets of the outline, and that formed vertical creases wherever the outline curved tightly.
+- **Lips too tight:** the lip radius (0.12 × depth, at least 2.4 mm) was at the research minimum.
+
+**Fixed in the current files:**
+- **Lip radius:** now 0.2 × depth, 3–8 mm.
+- **Meshing:** a finer surface (0.3 mm) and curve-preserving triangle reduction.
+- **Sides:** the outline field is smoothed, so the sloping sides stay round.
+- **New check on the exported STL:** where fingers go, neighbouring triangles may differ by at most 20°.
+
+**Pockets replaced:** the pockets were replaced by open 2- and 3-finger edges. A rounded wall at each end of the ledge limits how many fingers fit, so there is no roof and nothing to get stuck in. The side walls have rounded tops, and the corner between ledge and wall is concave, so nothing there is sharp. Because only 2 fingers fit, the 2-finger edges were load-checked with one finger's width of ledge taking the whole 2.4 kN sidepull. One of them (Z135) needed a 3 mm wider, 2 mm deeper slot to pass.
+
 ## What was right and is kept
 
 - Code-generated, watertight, exact-bore solids (v8, v10)
@@ -55,8 +70,9 @@ v8 fixed the geometry, but it still fell short in seven ways:
 ## What v11 costs in return
 
 The 30 mm washer, the 15–25 mm floor under it and the 3:1 lever rule make every hold carry a thick body round its bolt. So Set 02 is no lighter than v8:
-- **Volume and weight:** 48.6 litres in all, about 52 kg of ASA printed solid, or about 41 kg if the medium and large holds use 50 % infill.
-- **Size:** the holds run from 91 to 231 mm across.
+- **Volume and weight:** 48.1 litres in all, about 51 kg of ASA printed solid, or about 42 kg if the medium and large holds use 50 % infill.
+- **Size:** the holds run from 91 to 212 mm across.
+- **Incut on the smallest ledges:** the rounder lips (at least R3) and the round back corner leave only a few millimetres of flat ledge on an 11–14 mm micro crimp. Measured across the middle of the ledge, the micro crimps are rounded channels (−21° to +3°) rather than the 5–10° incut that was designed. Some crimps and 2-finger edges measure a few degrees less incut than designed for the same reason. Their grade estimates use the measured incut and still land at V2–V5. If they feel too slopey on the wall, the fix is a tighter back corner, not a sharper lip.
 
 This is the price of putting every hold on a T-nut with a washer the plastic can take. A smaller set would need a smaller head, for example a steel washer bonded into the hold, and that has to be tested first.
 

@@ -188,7 +188,7 @@ class Hold:
     def setup(self):
         s = self.s
         t = self.t
-        if t in ('jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'foot'):
+        if t in ('jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'foot', 'fingeredge'):
             self.family = 'edge'
         elif t in ('sloper', 'smear'):
             self.family = 'sloper'
@@ -346,6 +346,8 @@ class Hold:
             hstep = np.where(us < ub, np.minimum(hstep, hw + 0 * hstep) if False else hstep * (1 - ss(ub, ub - 8, us)) + hw * ss(ub, ub - 8, us), hstep)
             hwR, hwL = hstep.copy(), hstep.copy()
         pts = np.concatenate([np.stack([xc + hwR, us], 1), np.stack([xc - hwL, us], 1)[::-1]])
+        for _ in range(8):                        # smooth the outline: no corners where its pieces join
+            pts = 0.5 * pts + 0.25 * (np.roll(pts, 1, 0) + np.roll(pts, -1, 0))
         if th == 'desertrose':
             # crystal: the hull of 7-10 jittered outline points, so the outline is a few straight facets
             from scipy.spatial import ConvexHull
@@ -399,6 +401,11 @@ class Hold:
         xa = min(x0, float(pts[:, 0].min())) - pad; xb = max(x1, float(pts[:, 0].max())) + pad
         ua = min(u_bot, u0) - pad; ub_ = u1 + 12 + pad
         self.fp = Grid2D(g, xa, xb, ua, ub_, h=0.3)
+        # The drafted sides and the pillow sit on inner level sets of this field. Inner level sets of an exact
+        # distance keep sharp corners wherever the outline bends tighter than the offset, so blur the field:
+        # its level sets are then smooth all the way in (no vertical creases on the sides).
+        from scipy.ndimage import gaussian_filter
+        self.fp.G = gaussian_filter(self.fp.G, sigma=5.0 / self.fp.h, mode='nearest')
         neg = self.fp.G < 0
         gx = self.fp.x0 + self.fp.h * np.nonzero(neg.any(1))[0]
         gu = self.fp.u0 + self.fp.h * np.nonzero(neg.any(0))[0]
@@ -435,8 +442,8 @@ class Hold:
                     side = np.abs(x - xc) - (cw / 2 + 3)
                     top = u - p['h_up']
                     front = z - (p['P'] - 1.5)
-                    blk = inter_round(inter_round(side, top, 5.0), front, 5.0)
-                    f = union_round(f, blk, max(4.0, p['r_fil']))
+                    blk = inter_round(inter_round(side, top, 9.0), front, 7.0)
+                    f = union_round(f, blk, p.get('r_cheek', max(4.0, p['r_fil'])))   # concave floor-to-wall corner
         elif fam == 'pocket':
             f = self.edge_core(x, u, z, p['P'], 0.0 * x, 1.0 + 0 * x)
         elif fam == 'sloper':
@@ -627,7 +634,10 @@ class Hold:
         return self.body_design(self.to_design(P3))
 
     def sdf(self, P3):
-        Q = self.to_design(P3)
+        zr = P3[:, 2].copy()
+        P3 = P3.copy()
+        P3[:, 2] = np.maximum(zr, 0.15)       # below the bed: a straight prism of the section at z = 0.15,
+        Q = self.to_design(P3)                # so the trim at z = 0 always cuts one clean wall (nothing above changes)
         f = self.body_design(Q)
         gz = self.grip_design(Q)
         f = f + self.relief(Q, gz)
@@ -636,8 +646,8 @@ class Hold:
         for q in self.hw:                     # round the rim of every recess (r 2 mm), exact walls are cut later
             rr = (R.CB_R if q['t'] == 'bolt' else R.SCREW_HEAD_R + 0.2) + 0.25
             cyl = np.maximum(np.hypot(P3[:, 0] - q['x'], P3[:, 1] - q['y']) - rr, q['zs'] + 0.3 - P3[:, 2])
-            f = diff_round(f, cyl, 2.0)
-        return np.maximum(f, -1.0 - P3[:, 2])   # close below the bed (trimmed to z = 0 later)
+            f = diff_round(f, cyl, 3.0 if q['t'] == 'bolt' else 2.5)
+        return np.maximum(f, -0.85 - zr)  # close below the bed (trimmed to z = 0 later); -0.85 is never on a 0.3 grid plane
 
     # ------------------------------------------------------------------ contact patches (design frame)
     def patches(self):

@@ -1,73 +1,70 @@
 {
  "id": "Z135",
- "name": "Lusail 4-Finger Pocket",
- "type": "pocket",
+ "name": "Lusail 2-Finger Edge",
+ "type": "fingeredge",
  "theme": "skyline",
- "stem": "Z135_Lusail4FingerPocket",
+ "stem": "Z135_Lusail2FingerEdge",
  "spec": {
   "id": "Z135",
-  "type": "pocket",
+  "type": "fingeredge",
   "theme": "skyline",
   "seed": 7134,
   "t": 0.95,
   "p": {
-   "fingers": 4,
-   "pd": 21.423645175035915,
+   "d": 21.0,
    "a": 20.511264821027172,
-   "wp": 78.09765074676399,
-   "hp": 28.641171125950518,
-   "P": 36.41911366695798,
-   "w": 110.09765074676399,
-   "d": 0.0,
-   "roof": 15.189000909380077,
-   "r_in": 4.6214801952981555,
-   "r_lip": 3.0850049052051713,
-   "h_up": 0.0,
-   "h_low": 48.0,
-   "kf": 0.09524822087152912,
-   "kb": 0.07951164654574495,
-   "br": 57.842060255017195,
-   "r_top": 5.665850019600157,
-   "r_fil": 4.0,
-   "cb": 0.698206422034069,
-   "r_bot": 6.889846435415183,
-   "r_side": 9.42087589427647,
-   "draft": 19.71802166261278,
-   "bulge": 4.947763849265642,
-   "pillow_w": 21.12696376469482,
-   "pillow_h": 6.062627693543487,
+   "P": 34.0,
+   "w": 41.64117112595052,
+   "cheek": 12.74660136894155,
+   "h_up": 24.378001818760154,
+   "r_fil": 7.495306927064208,
+   "r_lip": 3.5179086773273878,
+   "h_low": 40.0,
+   "kf": 0.07217050124134328,
+   "kb": 0.27907758847466413,
+   "br": 51.33476965312278,
+   "r_top": 11.227834525701962,
+   "cb": 0.4929505415653196,
+   "r_bot": 6.631842566177095,
+   "r_side": 9.250785505877928,
+   "draft": 20.18788308063046,
    "lip": [
-    "flat",
-    0.0
+    "tilt",
+    0.07381545191262895
    ],
-   "cheek": 0.0
+   "taper": 0.0,
+   "bulge": 9.73139284329034,
+   "pillow_w": 19.292401024690886,
+   "pillow_h": 4.505699497302653,
+   "fingers": 2,
+   "r_cheek": 6.0
   },
   "q": {
    "win": [
-    9.051420631842298,
-    9.32310025617272,
+    8.935982139812534,
+    9.989915101552835,
     0,
     0
    ],
-   "win_a": 0.6202279798921061
+   "win_a": 0.6248515762050723
   },
-  "name": "Lusail 4-Finger Pocket"
+  "name": "Lusail 2-Finger Edge"
  },
  "hardware": {
-  "cls": "M",
-  "floor": 20.0,
-  "zhead": 33.5,
-  "insert_N": 2478,
-  "ecc_mm": 54.0,
-  "candidates": 4,
+  "cls": "S",
+  "floor": 15.0,
+  "zhead": 28.5,
+  "insert_N": 2384,
+  "ecc_mm": 41.9,
+  "candidates": 2,
   "bolt_len": 35,
-  "engage": 12.5,
-  "preload_N": 7500,
-  "torque_Nm": 15,
-  "fric_Nm": 52.5,
-  "rot_need_Nm": 81.1,
+  "engage": 17.5,
+  "preload_N": 6000,
+  "torque_Nm": 12,
+  "fric_Nm": 42.0,
+  "rot_need_Nm": 62.8,
   "screws": 1,
-  "rot_cap_Nm": 132.0,
+  "rot_cap_Nm": 88.7,
   "rot_ok": true,
   "attempts": 0
  },
@@ -76,36 +73,36 @@
    "t": "bolt",
    "x": 0.0,
    "y": 0.0,
-   "zs": 20.0
+   "zs": 15.0
   },
   {
    "t": "screw",
-   "x": -70.0,
-   "y": 70.5,
+   "x": 31.0,
+   "y": 49.5,
    "zs": 9.0
   }
  ],
  "mesh": {
-  "tris": 57474,
-  "verts": 28735,
-  "volume": 353141.84015998145,
+  "tris": 69844,
+  "verts": 34920,
+  "volume": 184974.07738239752,
   "dup_edges": 0,
   "open_edges": 0,
   "euler": -2,
   "genus": 2,
-  "min_area": 7.945769539219327e-06,
+  "min_area": 4.0868251202231036e-05,
   "bbox_min": [
-   -80.95496368408203,
-   -37.89849853515625,
+   -55.8792724609375,
+   -37.507503509521484,
    0.0
   ],
   "bbox_max": [
-   77.60125732421875,
-   94.61674499511719,
-   37.43187713623047
+   57.51811981201172,
+   73.52926635742188,
+   34.940765380859375
   ],
   "watertight": true,
-  "raw_tris": 574644,
+  "raw_tris": 840382,
   "genus_m3": 2,
   "expected_genus": 2,
   "parts": 1,
@@ -114,36 +111,44 @@
   "file_bodies": 1,
   "file_degenerate": 0,
   "file_euler": -2,
-  "file_mb": 2.87
+  "file_mb": 3.49
  },
  "geometry": {
+  "depth_mm": 20.8,
+  "depth_range": [
+   20.5,
+   20.8
+  ],
+  "incut_deg": 15.0,
   "size_mm": [
-   158.6,
-   132.5,
-   37.4
+   113.4,
+   111.0,
+   34.9
   ],
-  "volume_cm3": 353.1,
-  "mass_g_solid": 377.9,
-  "r_min_contact_mm": 2.13,
+  "volume_cm3": 185.0,
+  "mass_g_solid": 197.9,
+  "r_min_contact_mm": 1.89,
   "r_min_contact_at": [
-   37.4,
-   38.9,
-   32.2
+   17.3,
+   32.5,
+   32.9
   ],
-  "r_min_shell_mm": 0.58,
+  "r_min_shell_mm": 1.19,
   "r_min_shell_at": [
-   -69.8,
-   9.6,
-   29.0
+   -45.7,
+   24.0,
+   29.9
   ],
-  "r_lip_design_mm": 3.09,
+  "r_lip_design_mm": 3.52,
+  "crease_contact_deg": 13.7,
+  "crease_shell_p999_deg": 20.4,
   "overhang_mm2": 0.0,
   "gap": null,
   "pointed": false
  },
  "fea": {
-  "tets": 11414,
-  "dofs": 61857,
+  "tets": 10359,
+  "dofs": 58584,
   "cases": [
    {
     "patch": 0,
@@ -152,41 +157,97 @@
      -0.94,
      0.34
     ],
-    "area_mm2": 1614,
-    "szz_MPa": 2.48,
+    "area_mm2": 890,
+    "szz_MPa": 5.09,
     "szz_at": [
-     4.1,
-     26.9,
-     18.4
+     4.8,
+     25.5,
+     19.3
     ],
-    "vm_MPa": 3.96,
+    "vm_MPa": 8.09,
     "vm_at": [
-     -10.8,
-     27.6,
-     37.3
+     21.8,
+     35.6,
+     29.8
     ],
-    "szz_p999": 1.92,
-    "vm_p999": 3.57,
-    "bolt_kN": 3.11,
+    "szz_p999": 3.59,
+    "vm_p999": 6.96,
+    "bolt_kN": 2.99,
     "support": "clamped base",
-    "max_disp_mm": 0.055
+    "max_disp_mm": 0.109
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 349,
+    "szz_MPa": 5.2,
+    "szz_at": [
+     15.9,
+     26.9,
+     19.6
+    ],
+    "vm_MPa": 18.04,
+    "vm_at": [
+     18.1,
+     32.9,
+     31.5
+    ],
+    "szz_p999": 4.59,
+    "vm_p999": 14.28,
+    "bolt_kN": 2.48,
+    "support": "clamped base",
+    "max_disp_mm": 0.136
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 383,
+    "szz_MPa": 6.87,
+    "szz_at": [
+     -18.3,
+     30.4,
+     25.9
+    ],
+    "vm_MPa": 15.98,
+    "vm_at": [
+     -17.9,
+     30.3,
+     32.3
+    ],
+    "szz_p999": 4.54,
+    "vm_p999": 12.88,
+    "bolt_kN": 2.52,
+    "support": "clamped base",
+    "max_disp_mm": 0.124
    }
   ],
-  "szz_max": 1.92,
-  "vm_max": 3.57,
-  "szz_peak": 2.48,
-  "vm_peak": 3.96,
-  "ultimate_kN_est": 24.9
+  "szz_max": 4.59,
+  "vm_max": 14.28,
+  "szz_peak": 6.87,
+  "vm_peak": 18.04,
+  "ultimate_kN_est": 6.2
  },
  "grade": {
-  "0": 1.6,
-  "10": 2.4,
-  "20": 3.2,
-  "30": 4.0,
-  "40": 4.8
+  "0": 3.4,
+  "10": 4.4,
+  "20": 5.4,
+  "30": 6.4,
+  "40": 7.3
  },
  "ok": true,
  "fails": [],
- "repairs": [],
- "secs": 42.8
+ "repairs": [
+  [
+   "von Mises 17.63 MPa > 15.0"
+  ]
+ ],
+ "secs": 116.7
 }

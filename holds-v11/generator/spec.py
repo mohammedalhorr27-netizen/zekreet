@@ -31,17 +31,18 @@ NAMES = {
                   'Rim', 'Lip', 'Shoulder', 'Saddle', 'Notch', 'Cove', 'Hollow', 'Basin'],
 }
 TYPE_NAME = {'jug': 'Jug', 'minijug': 'Mini Jug', 'edge': 'Edge', 'crimp': 'Crimp', 'smallcrimp': 'Micro Crimp',
-             'sloper': 'Sloper', 'pinch': 'Pinch', 'pocket': 'Pocket', 'foot': 'Foot', 'smear': 'Smear Pad'}
+             'sloper': 'Sloper', 'pinch': 'Pinch', 'pocket': 'Pocket', 'foot': 'Foot', 'smear': 'Smear Pad',
+             'fingeredge': 'Finger Edge'}
 
 
 def lerp(a, b, t):
     return a + (b - a) * t
 
 
-CB = {'jug': (0.2, 0.4), 'minijug': (0.25, 0.5), 'edge': (0.3, 0.6), 'crimp': (0.3, 0.6), 'smallcrimp': (0.3, 0.6), 'foot': (0.3, 0.7)}
+CB = {'fingeredge': (0.3, 0.55), 'jug': (0.2, 0.4), 'minijug': (0.25, 0.5), 'edge': (0.3, 0.6), 'crimp': (0.3, 0.6), 'smallcrimp': (0.3, 0.6), 'foot': (0.3, 0.7)}
 
 
-def edge_params(typ, th, t, rng):
+def edge_params(typ, th, t, rng, fingers=0):
     T = R.TYPES[typ]
     d0, d1 = T['d']
     d = lerp(d1, d0, t) + rng.uniform(-0.6, 0.6)          # stratified: easy (deep) to hard (shallow)
@@ -49,29 +50,35 @@ def edge_params(typ, th, t, rng):
     a = float(rng.uniform(*T['a']))
     if typ == 'jug':
         P = float(np.clip(d + rng.uniform(16, 24), *T['P'])); w = float(rng.uniform(85, 125))
-        cheek = float(rng.choice([0, 10, 13], p=[0.4, 0.3, 0.3])); h_up = rng.uniform(24, 32); r_fil = rng.uniform(6, 9)
+        cheek = float(rng.choice([0, 10, 13], p=[0.4, 0.3, 0.3])); h_up = rng.uniform(24, 32); r_fil = rng.uniform(8, 10)
         h_low = 50
     elif typ == 'minijug':
         P = float(np.clip(d + rng.uniform(12, 18), *T['P'])); w = float(rng.uniform(55, 80))
-        cheek = float(rng.choice([0, 9, 11], p=[0.5, 0.25, 0.25])); h_up = rng.uniform(18, 24); r_fil = rng.uniform(5, 7)
+        cheek = float(rng.choice([0, 9, 11], p=[0.5, 0.25, 0.25])); h_up = rng.uniform(18, 24); r_fil = rng.uniform(6, 8)
         h_low = 44
     elif typ == 'edge':
         P = float(np.clip(d + rng.uniform(9, 13), 32, 42)); w = float(rng.uniform(70, 120))
-        cheek = float(rng.choice([0, 10], p=[0.8, 0.2])); h_up = rng.uniform(15, 20); r_fil = rng.uniform(4, 5)
+        cheek = float(rng.choice([0, 10], p=[0.8, 0.2])); h_up = rng.uniform(15, 20); r_fil = rng.uniform(5, 6)
         h_low = 40
     elif typ == 'crimp':
         P = float(np.clip(d + rng.uniform(12, 16), 30, 36)); w = float(rng.uniform(*T['w']))
-        cheek = 0.0; h_up = rng.uniform(13, 17); r_fil = rng.uniform(3, 4)
+        cheek = 0.0; h_up = rng.uniform(13, 17); r_fil = rng.uniform(4.5, 5.5)
         h_low = 42
     elif typ == 'smallcrimp':
         P = float(np.clip(d + rng.uniform(17, 21), 30, 34)); w = float(rng.uniform(*T['w']))
-        cheek = 0.0; h_up = rng.uniform(12, 15); r_fil = 3.0
+        cheek = 0.0; h_up = rng.uniform(12, 15); r_fil = 4.5
         h_low = 42
+    elif typ == 'fingeredge':
+        P = float(np.clip(d + rng.uniform(14, 18), 32, 44)); w = float(rng.uniform(*R.FINGER_W[fingers]))
+        cheek = float(rng.uniform(12, 15)); h_up = rng.uniform(20, 26); r_fil = rng.uniform(6, 8)
+        h_low = 40
     else:  # foot
         P = float(np.clip(d + rng.uniform(12, 16), 30, 44)); w = float(rng.uniform(48, 70))
-        cheek = 0.0; h_up = rng.uniform(8, 12); r_fil = 3.0
+        cheek = 0.0; h_up = rng.uniform(8, 12); r_fil = 4.0
         h_low = 30
-    r_lip = float(np.clip(R.lip_radius(d) * rng.uniform(0.95, 1.1), 2.4, min(6.0, d / 3)))
+    r_lip = float(np.clip(R.lip_radius(d) * rng.uniform(0.95, 1.1), 3.0, min(8.0, d / 2.2)))
+    wedge = math.radians(90 - a) / 2
+    r_lip = float(max(3.0, min(r_lip, 0.4 * d * math.tan(wedge))))
     if th == 'calligraphy':
         lip = (str(rng.choice(['wave', 'smile', 'tilt'])), float(rng.uniform(0.10, 0.18)))
         taper = float(rng.uniform(0.10, 0.18) * rng.choice([-1, 1]))
@@ -92,7 +99,7 @@ def edge_params(typ, th, t, rng):
     p = dict(d=d, a=a, P=P, w=w, cheek=cheek, h_up=float(h_up), r_fil=float(r_fil), r_lip=r_lip, h_low=float(h_low),
              kf=float(rng.uniform(0.03, 0.22)), kb=float(rng.uniform(0.10, 0.28)), br=float(rng.uniform(50, 56)),
              r_top=float(rng.uniform(8, 12)), cb=float(rng.uniform(*CB[typ])), r_bot=float(rng.uniform(6, 10)),
-             r_side=float(rng.uniform(5, 7) if typ == 'foot' else rng.uniform(7, 11)),
+             r_side=float(rng.uniform(6, 8) if typ == 'foot' else rng.uniform(8, 12)),
              draft=float(rng.uniform(8, 14) if typ == 'foot' else rng.uniform(14, 26)), lip=lip, taper=taper,
              bulge=float(rng.uniform(5, 14)) * (0.5 if typ == 'foot' else 1.0),
              pillow_w=float(rng.uniform(10, 14) if typ == 'foot' else rng.uniform(18, 30)), pillow_h=float(rng.uniform(4, 9)))
@@ -137,7 +144,7 @@ def pinch_params(typ, th, t, rng):
         aL = math.degrees(math.atan(tl * k)); aR = math.degrees(math.atan(tr_ * k))
         wb = 47.0
     return dict(P=P, L=L, wb=float(wb), w=float(w_top), aL=float(aL), aR=float(aR), cap=cap, tcap=tcap,
-                r_t=float(rng.uniform(4.0, 5.5)), r_e=float(rng.uniform(14, 22)), r_fil=4.5,
+                r_t=float(rng.uniform(5.0, 7.0)), r_e=float(rng.uniform(14, 22)), r_fil=5.5,
                 acap=float(rng.uniform(10, 18)), ycap=float(rng.uniform(-0.15, 0.15) * L),
                 bow=float(rng.uniform(7, 11) if th == 'calligraphy' else rng.uniform(0, 2)),
                 arch=float(rng.uniform(3, 9)),
@@ -177,6 +184,7 @@ def make_specs():
     specs = []
     idx = 0
     pocket_fingers = [3, 2, 3, 4, 3, 2, 3, 4, 3, 2]
+    finger_count = [3, 2, 3, 2, 3, 2, 3, 3, 2, 3]
     for ti, (typ, n) in enumerate(R.COMPOSITION):
         rng = np.random.default_rng(20261130 + ti)
         order = rng.permutation(n)
@@ -187,6 +195,12 @@ def make_specs():
             hrng = np.random.default_rng(5000 + idx)
             if typ in ('jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'foot'):
                 p = edge_params(typ, th, t, hrng)
+            elif typ == 'fingeredge':
+                fz = finger_count[i]
+                p = edge_params(typ, th, t, hrng, fingers=fz)
+                p['fingers'] = fz
+                if fz == 2:                     # two fingers: the hold is harder, keep it deeper and more incut
+                    p['d'] = max(p['d'], 19.0); p['a'] = max(p['a'], 15.0)
             elif typ in ('sloper', 'smear'):
                 p = sloper_params(typ, th, t, hrng)
             elif typ == 'pinch':
@@ -202,6 +216,8 @@ def make_specs():
             name = f"{words[k]} {TYPE_NAME[typ]}"
             if typ == 'pocket':
                 name = f"{words[k]} {p['fingers']}-Finger Pocket"
+            if typ == 'fingeredge':
+                name = f"{words[k]} {p['fingers']}-Finger Edge"
             specs.append(dict(id=f'Z{idx + 1:03d}', type=typ, theme=th, seed=7000 + idx, t=float(t), p=p, q=q, name=name))
             idx += 1
     return specs

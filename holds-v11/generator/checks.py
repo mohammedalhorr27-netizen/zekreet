@@ -38,8 +38,10 @@ def measure_edge(H):
         yl = float(H.lip_y(np.array([xd]))[0]) - H.shift[1]
         top = p['P'] + 8
         # lip front: scan down the wall (-y) at heights just under the lip, find the front surface z
+        # lip crest: a big lip radius moves the highest point of the lip down and back, so scan for it
         zfront = None
-        for dy in (-2.0, -4.0):
+        rl = p.get('r_lip', 3.0)
+        for dy in np.arange(-1.0, -(1.6 * rl + 6), -1.0):
             t = _first_inside(f, np.array([x, yl + dy, top]), np.array([0, 0, -1.0]), top)
             if t is not None:
                 zfront = top - t if zfront is None else max(zfront, top - t)
@@ -162,6 +164,18 @@ def geometry(H, M):
     kk = np.argmin(np.where(~gzone, rad, 1e9))
     out['r_min_shell_at'] = Vs[kk].round(1).tolist()
     out['r_lip_design_mm'] = round(p.get('r_lip', p.get('r_t', p.get('R', 0))), 2)
+    # creases on the real (exported) mesh: angle between neighbouring triangles, contact zone and shell
+    import trimesh
+    tm = trimesh.Trimesh(V, T, process=False)
+    ang = np.degrees(tm.face_adjacency_angles)
+    mid = V[tm.face_adjacency_edges].mean(1)
+    km = mid[:, 2] > 1.5
+    for q in H.hw:
+        rr = np.hypot(mid[:, 0] - q['x'], mid[:, 1] - q['y'])
+        km &= rr > ((R.CB_R + 3.5) if q['t'] == 'bolt' else (R.SCREW_HEAD_R + 3.5))
+    gm = H.grip(mid[km])
+    out['crease_contact_deg'] = round(float(ang[km][gm < 0].max()), 1) if (gm < 0).any() else 0.0
+    out['crease_shell_p999_deg'] = round(float(np.percentile(ang[km][gm >= 0], 99.9)), 1)
     # print overhangs (> 45 deg beyond vertical) away from the bed
     a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
     nrm = np.cross(b - a, c - a)
@@ -379,6 +393,8 @@ def grade(H, geo):
         a = float(np.clip(a, 0, 45))
         base = float(np.interp(d, [10, 12, 14, 17, 20, 25, 30, 35, 40, 45], [5.0, 4.4, 3.7, 3.0, 2.3, 1.5, 0.9, 0.3, 0.0, 0.0]))
         base += -0.025 * (a - 12) + 0.15 * max(0.0, p['r_lip'] - 3.0) + 0.4 * max(0.0, (60 - p['w']) / 20)
+        if t == 'fingeredge':                     # only 2 or 3 fingers fit
+            base += {2: 0.9, 3: 0.4}[p.get('fingers', 3)]
         g0 = max(0.0, base)
         k = 0.08 + 0.03 * float(np.clip((25 - a) / 25, 0, 1)) + 0.02 * float(np.clip((25 - d) / 15, 0, 1))
         for th in angles:
@@ -421,6 +437,8 @@ def verdict(r):
         fails.append(f"contact radius {g['r_min_contact_mm']} < 1.5")
     if g.get('r_min_shell_mm') is not None and g['r_min_shell_mm'] < R.R_MIN_ANY:
         fails.append(f"edge radius {g['r_min_shell_mm']} < 0.5")
+    if g.get('crease_contact_deg', 0) > R.CREASE_GRIP_DEG:
+        fails.append(f"crease {g['crease_contact_deg']} deg where fingers go")
     if g.get('gap'):
         fails.append(f"entrapment gap {g['gap']}")
     if g.get('pointed'):
@@ -428,7 +446,7 @@ def verdict(r):
     if g.get('overhang_mm2', 0) > 100:
         fails.append(f"print overhang {g['overhang_mm2']} mm2")
     t = r['type']
-    if t in ('jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'foot') and g.get('depth_mm'):
+    if t in ('jug', 'minijug', 'edge', 'crimp', 'smallcrimp', 'foot', 'fingeredge') and g.get('depth_mm'):
         lo, hi = R.TYPES[t]['d']
         if not (lo - 1.5 <= g['depth_mm'] <= hi + 2.5):
             fails.append(f"depth {g['depth_mm']} outside {lo}-{hi}")

@@ -317,35 +317,40 @@ For Codemagic, point the build at the `app/` folder (set the working directory i
 **Conversation history** can't be moved between accounts. `history/conversation-log.md` is the record of it.
 
 
-## Set 02 (v11) holds, 30 Nov 2026
+## Set 02 (v11) holds, 30 Nov 2026 (rebuilt 1 Dec 2026)
 
 **Status:** replaces v10 as the current hold set. Nothing has been printed or tested on the wall yet.
+
+**Rebuilt on 1 Dec 2026** after the owner found some lips sharp and disliked the pockets:
+- Rounder lips (0.2 × depth, 3–8 mm), a finer surface mesh, smoothed sloping sides, and a new crease check on the exported STL.
+- The 10 pockets were replaced by open 2- and 3-finger edges with rounded side walls.
 
 **Contents** (all in `holds-v11/`):
 - 180 holds, every one different.
 - Every hold bolts to an M10 T-nut:
   - the bolt sits on a DIN 9021 30 mm washer, on 15–25 mm of solid ASA;
-  - each hold also gets 1–3 anti-spin screws (5×25).
+  - each hold also gets 1–2 anti-spin screws (5×25).
 - Four themes mixed through every type: Calligraphy, Desert Rose, Doha Skyline and Zekreet Limestone.
 
 **Why a new set:**
 - The rules come from the research report "Zekreet Board v11 Hold Set" (30 Nov 2026).
-- `holds-v11/REVIEW.md` says why v6, v8 and v10 fell short.
+- `holds-v11/REVIEW.md` says why v6, v8 and v10 fell short, and why the first v11 files felt sharp.
 
 **Checks every hold passed** (from the rules in `holds-v11/generator/rules.py`):
-- Geometry: depth, incut and lip radius within the table, and contact radius at least 1.5 mm.
+- Geometry: depth within the table, and contact radius at least 1.5 mm (10 % measurement allowance).
+- Smoothness: no crease over 20° between neighbouring triangles where fingers go, checked on the STL file.
 - Hazards: no finger traps (gaps 8–25 mm) and no points.
 - EN insert force under 5 kN at 1.5 kN, and the EN rotation test met.
 - FEA at 2.4 kN: at most 10 MPa across layers and 15 MPa von Mises.
 - Printable with no supports.
 
 **Results:**
-- Worst von Mises 14.8 MPa, worst stress across layers 9.7 MPa.
-- Estimated breaking load at least 6.0 kN (median 12.6 kN), if printed solid.
+- Worst von Mises 15.0 MPa, worst stress across layers 9.6 MPa, worst crease where fingers go 17°.
+- Estimated breaking load at least 5.9 kN (median 12.9 kN), if printed solid.
 
-**Grades at 0°:** 26 V0, 51 V1, 30 V2, 21 V3, 10 V4, 3 V5 (141 hand holds), plus 39 foot holds and smear pads.
+**Grades at 0°:** 26 V0, 57 V1, 30 V2, 20 V3, 7 V4, 1 V5 (141 hand holds), plus 39 foot holds and smear pads. The micro crimps measure as rounded channels rather than incut (see `REVIEW.md`).
 
-**Cost:** about 52 kg of ASA solid, or about 41 kg with 50 % infill on M/L holds; holds are 91–231 mm across.
+**Cost:** about 51 kg of ASA solid, or about 42 kg with 50 % infill on M/L holds; holds are 91–212 mm across.
 
 **Next:**
 1. Run the physical test in `holds-v11/README.md`.
