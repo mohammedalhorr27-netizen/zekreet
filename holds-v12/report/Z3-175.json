@@ -1,0 +1,244 @@
+{
+ "id": "Z3-175",
+ "name": "Nun Smear Pad",
+ "type": "smear",
+ "theme": "calligraphy",
+ "stem": "Z3-175_NunSmearPad",
+ "spec": {
+  "id": "Z3-175",
+  "type": "smear",
+  "theme": "calligraphy",
+  "seed": 9174,
+  "t": 0.4583333333333333,
+  "p": {
+   "b": 72.83974190431115,
+   "P": 21.0,
+   "w": 70.56654950954498,
+   "R": 6.500523912700052,
+   "h_low": 30.0,
+   "kf": 0.0,
+   "cb": 0.44798350795798003,
+   "r_bot": 8.592368557314305,
+   "r_side": 7.594992566233793,
+   "draft": 9.208965053419172,
+   "lip": [
+    "wave",
+    0.05987739313632484
+   ],
+   "bulge": 3.891535448072389,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "mainline",
+   "cls": "XS",
+   "tier": null,
+   "g_target": null,
+   "ub_extra": 12.0
+  },
+  "q": {
+   "groove": 0.834778492858906,
+   "groove_u": 14.416513090045896,
+   "dot": true
+  },
+  "name": "Nun Smear Pad"
+ },
+ "hardware": {
+  "cls": "XS",
+  "captive": true,
+  "floor": 10.0,
+  "zhead": 19.0,
+  "pause_z": 12.8,
+  "insert_N": 0,
+  "ecc_mm": 85.2,
+  "env_r_mm": 82.9,
+  "candidates": 5,
+  "bolt_len": 35,
+  "past_ply": 4.5,
+  "bore": "20 mm head bore",
+  "preload_N": 4000,
+  "torque_Nm": 8,
+  "fric_Nm": 28.0,
+  "rot_en_Nm": 127.8,
+  "rot_need_Nm": 255.6,
+  "screws": 4,
+  "screw_lengths": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "rot_cap_Nm": 278.1,
+  "rot_ok": true,
+  "attempts": 4
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 10.0,
+   "captive": true,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": 34.0,
+   "y": 48.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -36.0,
+   "y": 46.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -30.0,
+   "y": -46.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -52.0,
+   "y": -8.0,
+   "zs": 15.0,
+   "L": 30
+  }
+ ],
+ "mesh": {
+  "tris": 92226,
+  "verts": 46105,
+  "volume": 240625.25637421335,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -8,
+  "genus": 5,
+  "min_area": 2.4166307638089294e-05,
+  "bbox_min": [
+   -64.17929077148438,
+   -64.73892211914062,
+   0.0
+  ],
+  "bbox_max": [
+   63.148895263671875,
+   82.340576171875,
+   21.377941131591797
+  ],
+  "watertight": true,
+  "raw_tris": 881686,
+  "genus_m3": 5,
+  "expected_genus": 5,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -8,
+  "file_mb": 4.61
+ },
+ "geometry": {
+  "size_mm": [
+   127.3,
+   147.1,
+   21.4
+  ],
+  "volume_cm3": 240.6,
+  "mass_g_solid": 257.5,
+  "r_min_contact_mm": 10.28,
+  "r_min_contact_at": [
+   24.4,
+   69.5,
+   12.8
+  ],
+  "r_min_shell_mm": 4.72,
+  "r_min_shell_at": [
+   19.3,
+   80.3,
+   2.9
+  ],
+  "r_lip_design_mm": 6.5,
+  "crease_contact_deg": 3.0,
+  "crease_shell_p999_deg": 4.2,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 83.0,
+  "height_mm": 21.4,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 16218,
+  "dofs": 84780,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.68,
+     -0.73
+    ],
+    "area_mm2": 1751,
+    "szz_MPa": 0.62,
+    "szz_at": [
+     -26.8,
+     51.8,
+     14.6
+    ],
+    "vm_MPa": 2.96,
+    "vm_at": [
+     -26.8,
+     51.8,
+     14.6
+    ],
+    "szz_p999": 0.2,
+    "szz_reg_max": 0.17,
+    "szz_reg_at": [
+     -32.8,
+     73.8,
+     3.3
+    ],
+    "vm_p999": 1.19,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.011
+   }
+  ],
+  "szz_max": 0.2,
+  "vm_max": 1.19,
+  "szz_reg_max": 0.17,
+  "szz_peak": 0.62,
+  "vm_peak": 2.96,
+  "sustained": {
+   "preload_N": 4000,
+   "seat_mm2": 249,
+   "tension_p999": 0.79,
+   "tension_max": 1.34,
+   "at": [
+    -14.0,
+    15.9,
+    8.6
+   ],
+   "seat_MPa": 16.1,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 74.6
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 27,
+   "mesh": 48,
+   "geometry": 1,
+   "fea": 131
+  }
+ ],
+ "secs": 207.4
+}

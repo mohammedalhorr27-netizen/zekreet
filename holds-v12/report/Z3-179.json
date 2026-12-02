@@ -1,0 +1,244 @@
+{
+ "id": "Z3-179",
+ "name": "Maghribi Smear Pad",
+ "type": "smear",
+ "theme": "calligraphy",
+ "stem": "Z3-179_MaghribiSmearPad",
+ "spec": {
+  "id": "Z3-179",
+  "type": "smear",
+  "theme": "calligraphy",
+  "seed": 9178,
+  "t": 0.7083333333333334,
+  "p": {
+   "b": 70.00651686435047,
+   "P": 21.0,
+   "w": 60.14006629285791,
+   "R": 5.526197510324638,
+   "h_low": 30.0,
+   "kf": 0.0,
+   "cb": 0.6465392753973853,
+   "r_bot": 8.611573075430439,
+   "r_side": 6.240332086498366,
+   "draft": 10.227842871250514,
+   "lip": [
+    "wave",
+    0.07718905656166045
+   ],
+   "bulge": 4.319698979146033,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "mainline",
+   "cls": "XS",
+   "tier": null,
+   "g_target": null,
+   "ub_extra": 9.0
+  },
+  "q": {
+   "groove": 0.8011208620445672,
+   "groove_u": 14.896792986470937,
+   "dot": false
+  },
+  "name": "Maghribi Smear Pad"
+ },
+ "hardware": {
+  "cls": "XS",
+  "captive": true,
+  "floor": 10.0,
+  "zhead": 19.0,
+  "pause_z": 12.8,
+  "insert_N": 0,
+  "ecc_mm": 83.8,
+  "env_r_mm": 83.9,
+  "candidates": 3,
+  "bolt_len": 35,
+  "past_ply": 4.5,
+  "bore": "20 mm head bore",
+  "preload_N": 4000,
+  "torque_Nm": 8,
+  "fric_Nm": 28.0,
+  "rot_en_Nm": 125.8,
+  "rot_need_Nm": 251.5,
+  "screws": 4,
+  "screw_lengths": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "rot_cap_Nm": 267.0,
+  "rot_ok": true,
+  "attempts": 3
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 10.0,
+   "captive": true,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": 32.0,
+   "y": -46.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -32.0,
+   "y": 44.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": 30.0,
+   "y": 44.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -52.0,
+   "y": -2.0,
+   "zs": 15.0,
+   "L": 30
+  }
+ ],
+ "mesh": {
+  "tris": 88318,
+  "verts": 44151,
+  "volume": 225933.25954992083,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -8,
+  "genus": 5,
+  "min_area": 2.4210598526378023e-05,
+  "bbox_min": [
+   -64.07499694824219,
+   -65.43257141113281,
+   0.0
+  ],
+  "bbox_max": [
+   62.21731185913086,
+   83.5537338256836,
+   21.33200454711914
+  ],
+  "watertight": true,
+  "raw_tris": 858108,
+  "genus_m3": 5,
+  "expected_genus": 5,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -8,
+  "file_mb": 4.42
+ },
+ "geometry": {
+  "size_mm": [
+   126.3,
+   149.0,
+   21.3
+  ],
+  "volume_cm3": 225.9,
+  "mass_g_solid": 241.7,
+  "r_min_contact_mm": 9.39,
+  "r_min_contact_at": [
+   18.8,
+   74.2,
+   9.2
+  ],
+  "r_min_shell_mm": 4.56,
+  "r_min_shell_at": [
+   -41.0,
+   40.9,
+   15.8
+  ],
+  "r_lip_design_mm": 5.53,
+  "crease_contact_deg": 3.8,
+  "crease_shell_p999_deg": 4.4,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 84.1,
+  "height_mm": 21.3,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 18324,
+  "dofs": 92973,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.71,
+     -0.71
+    ],
+    "area_mm2": 1811,
+    "szz_MPa": 0.53,
+    "szz_at": [
+     0.9,
+     81.9,
+     2.7
+    ],
+    "vm_MPa": 1.32,
+    "vm_at": [
+     21.3,
+     48.4,
+     17.1
+    ],
+    "szz_p999": 0.22,
+    "szz_reg_max": 0.37,
+    "szz_reg_at": [
+     2.2,
+     82.0,
+     3.0
+    ],
+    "vm_p999": 1.16,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.01
+   }
+  ],
+  "szz_max": 0.22,
+  "vm_max": 1.16,
+  "szz_reg_max": 0.37,
+  "szz_peak": 0.53,
+  "vm_peak": 1.32,
+  "sustained": {
+   "preload_N": 4000,
+   "seat_mm2": 249,
+   "tension_p999": 0.9,
+   "tension_max": 4.62,
+   "at": [
+    -8.9,
+    1.4,
+    4.4
+   ],
+   "seat_MPa": 16.1,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 76.6
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 21,
+   "mesh": 47,
+   "geometry": 1,
+   "fea": 208
+  }
+ ],
+ "secs": 276.6
+}

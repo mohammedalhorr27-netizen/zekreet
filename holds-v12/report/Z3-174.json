@@ -1,0 +1,260 @@
+{
+ "id": "Z3-174",
+ "name": "Shoulder Smear Pad",
+ "type": "smear",
+ "theme": "limestone",
+ "stem": "Z3-174_ShoulderSmearPad",
+ "spec": {
+  "id": "Z3-174",
+  "type": "smear",
+  "theme": "limestone",
+  "seed": 9173,
+  "t": 0.2916666666666667,
+  "p": {
+   "b": 75.06248880433128,
+   "P": 20.7,
+   "w": 71.66220430736018,
+   "R": 5.771315409966901,
+   "h_low": 30.0,
+   "kf": 0.0,
+   "cb": 0.5711031565921177,
+   "r_bot": 8.709751243726373,
+   "r_side": 7.149556239725188,
+   "draft": 8.053945275940041,
+   "lip": [
+    "smile",
+    0.04810606439345119
+   ],
+   "bulge": 5.4048834963622685,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "mainline",
+   "cls": "XS",
+   "tier": null,
+   "g_target": null,
+   "ub_extra": 6.0
+  },
+  "q": {
+   "lam": 13.917088322742309,
+   "strata": 0.7946283847668024,
+   "ph": 2.1980270417033574,
+   "erode": 0.801863821273308,
+   "pit_sp": 15.524276841343855,
+   "pit_r": 4.681507138925017,
+   "pit_a": 2.173395683129389,
+   "pit_keep": 39,
+   "dot": false
+  },
+  "name": "Shoulder Smear Pad"
+ },
+ "hardware": {
+  "cls": "XS",
+  "captive": true,
+  "floor": 10.0,
+  "zhead": 19.0,
+  "pause_z": 12.8,
+  "insert_N": 0,
+  "ecc_mm": 87.9,
+  "env_r_mm": 83.7,
+  "candidates": 2,
+  "bolt_len": 35,
+  "past_ply": 4.5,
+  "bore": "20 mm head bore",
+  "preload_N": 4000,
+  "torque_Nm": 8,
+  "fric_Nm": 28.0,
+  "rot_en_Nm": 131.8,
+  "rot_need_Nm": 263.6,
+  "screws": 4,
+  "screw_lengths": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "rot_cap_Nm": 286.2,
+  "rot_ok": true,
+  "attempts": 1
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 10.0,
+   "captive": true,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": -36.0,
+   "y": 50.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": 38.0,
+   "y": 48.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": 54.0,
+   "y": 12.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -50.0,
+   "y": 18.0,
+   "zs": 15.0,
+   "L": 30
+  }
+ ],
+ "mesh": {
+  "tris": 97448,
+  "verts": 48716,
+  "volume": 226342.6947563206,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -8,
+  "genus": 5,
+  "min_area": 1.8861733938175166e-05,
+  "bbox_min": [
+   -62.11574935913086,
+   -50.16990280151367,
+   0.0
+  ],
+  "bbox_max": [
+   65.29277038574219,
+   83.26007843017578,
+   21.814769744873047
+  ],
+  "watertight": true,
+  "raw_tris": 859956,
+  "genus_m3": 5,
+  "expected_genus": 5,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -8,
+  "file_mb": 4.87
+ },
+ "geometry": {
+  "size_mm": [
+   127.4,
+   133.4,
+   21.8
+  ],
+  "volume_cm3": 226.3,
+  "mass_g_solid": 242.2,
+  "r_min_contact_mm": 9.37,
+  "r_min_contact_at": [
+   4.1,
+   74.9,
+   12.7
+  ],
+  "r_min_shell_mm": 1.59,
+  "r_min_shell_at": [
+   23.6,
+   -44.6,
+   4.4
+  ],
+  "r_lip_design_mm": 5.77,
+  "crease_contact_deg": 3.7,
+  "crease_shell_p999_deg": 14.0,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 83.9,
+  "height_mm": 21.8,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 25275,
+  "dofs": 128106,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.66,
+     -0.75
+    ],
+    "area_mm2": 1734,
+    "szz_MPa": 0.77,
+    "szz_at": [
+     31.3,
+     72.0,
+     12.1
+    ],
+    "vm_MPa": 2.07,
+    "vm_at": [
+     14.4,
+     68.3,
+     14.6
+    ],
+    "szz_p999": 0.16,
+    "szz_reg_max": 0.24,
+    "szz_reg_at": [
+     -38.9,
+     73.6,
+     3.9
+    ],
+    "vm_p999": 1.08,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.012
+   }
+  ],
+  "szz_max": 0.16,
+  "vm_max": 1.08,
+  "szz_reg_max": 0.24,
+  "szz_peak": 0.77,
+  "vm_peak": 2.07,
+  "sustained": {
+   "preload_N": 4000,
+   "seat_mm2": 248,
+   "tension_p999": 1.02,
+   "tension_max": 2.83,
+   "at": [
+    5.7,
+    3.0,
+    1.6
+   ],
+   "seat_MPa": 16.1,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 82.2
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "height 22.6 mm > 22"
+  ]
+ ],
+ "timing": [
+  {
+   "hold": 14,
+   "mesh": 139,
+   "geometry": 3,
+   "fea": 0
+  },
+  {
+   "hold": 12,
+   "mesh": 127,
+   "geometry": 3,
+   "fea": 175
+  }
+ ],
+ "secs": 473.1
+}

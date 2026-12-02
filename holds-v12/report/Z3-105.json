@@ -1,0 +1,388 @@
+{
+ "id": "Z3-105",
+ "name": "Salwa Pinch",
+ "type": "pinch",
+ "theme": "skyline",
+ "stem": "Z3-105_SalwaPinch",
+ "spec": {
+  "id": "Z3-105",
+  "type": "pinch",
+  "theme": "skyline",
+  "seed": 9104,
+  "t": 0.46,
+  "p": {
+   "P": 48.41021126094252,
+   "L": 99.87814772249226,
+   "wb": 59.39764567178284,
+   "w": 64.76562500000364,
+   "aL": 0.0,
+   "aR": 6.327409467227449,
+   "cap": 10.42123620761935,
+   "tcap": 15.626849127759135,
+   "r_t": 5.8433962790371625,
+   "r_e": 15.304816681741258,
+   "r_fil": 5.0,
+   "acap": 12.07509686421735,
+   "ycap": 0.39545883596859654,
+   "bow": 1.41354070690815,
+   "arch": 4.2229132808989585,
+   "steps": [
+    [
+     6.427555172092009,
+     5.699996686344534
+    ],
+    [
+     31.28261229394235,
+     3.827412888810647
+    ]
+   ],
+   "wave": 44.54808873164925,
+   "ph": 3.8250612605855685,
+   "env": "mainline",
+   "cls": "M",
+   "inc_faces": 1,
+   "tier": "int",
+   "g_target": 2.28
+  },
+  "q": {
+   "win": [
+    9.791883971117988,
+    10.707372951353118,
+    0,
+    0
+   ],
+   "win_a": 0.7250556480424549
+  },
+  "name": "Salwa Pinch"
+ },
+ "hardware": {
+  "cls": "M",
+  "captive": true,
+  "floor": 12.0,
+  "zhead": 21.0,
+  "pause_z": 14.8,
+  "insert_N": 3122,
+  "ecc_mm": 53.3,
+  "env_r_mm": 54.6,
+  "candidates": 287,
+  "bolt_len": 35,
+  "past_ply": 2.5,
+  "bore": "20 mm head bore, 26 mm above the head",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 32.0,
+  "rot_en_Nm": 80.0,
+  "rot_need_Nm": 159.9,
+  "screws": 3,
+  "screw_lengths": [
+   40,
+   40,
+   40
+  ],
+  "rot_cap_Nm": 200.5,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 12.0,
+   "captive": true,
+   "wide_top": true
+  },
+  {
+   "t": "screw",
+   "x": -22.0,
+   "y": -40.0,
+   "zs": 25.0,
+   "L": 40
+  },
+  {
+   "t": "screw",
+   "x": -22.0,
+   "y": 40.0,
+   "zs": 25.0,
+   "L": 40
+  },
+  {
+   "t": "screw",
+   "x": 14.0,
+   "y": -40.0,
+   "zs": 25.0,
+   "L": 40
+  }
+ ],
+ "mesh": {
+  "tris": 117524,
+  "verts": 58756,
+  "volume": 235743.1364884725,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 1.7608486814424396e-05,
+  "bbox_min": [
+   -33.489803314208984,
+   -50.000267028808594,
+   0.0
+  ],
+  "bbox_max": [
+   37.003692626953125,
+   49.87839889526367,
+   48.408790588378906
+  ],
+  "watertight": true,
+  "raw_tris": 743710,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 5.88
+ },
+ "geometry": {
+  "size_mm": [
+   70.5,
+   99.9,
+   48.4
+  ],
+  "volume_cm3": 235.7,
+  "mass_g_solid": 252.2,
+  "r_min_contact_mm": 2.22,
+  "r_min_contact_at": [
+   27.7,
+   3.6,
+   48.1
+  ],
+  "r_min_shell_mm": 1.76,
+  "r_min_shell_at": [
+   -19.1,
+   3.9,
+   48.2
+  ],
+  "r_lip_design_mm": 5.84,
+  "crease_contact_deg": 13.8,
+  "crease_shell_p999_deg": 12.6,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 54.8,
+  "height_mm": 48.4,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 15109,
+  "dofs": 79686,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 1183,
+    "szz_MPa": 2.62,
+    "szz_at": [
+     -27.0,
+     37.8,
+     25.2
+    ],
+    "vm_MPa": 5.1,
+    "vm_at": [
+     -18.3,
+     -49.8,
+     21.8
+    ],
+    "szz_p999": 2.01,
+    "szz_reg_max": 2.33,
+    "szz_reg_at": [
+     -26.0,
+     47.4,
+     2.5
+    ],
+    "vm_p999": 3.83,
+    "strip": false,
+    "bolt_kN": 2.64,
+    "support": "clamped base",
+    "max_disp_mm": 0.085
+   },
+   {
+    "patch": 0,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 1311,
+    "szz_MPa": 9.71,
+    "szz_at": [
+     11.0,
+     41.0,
+     0.1
+    ],
+    "vm_MPa": 25.02,
+    "vm_at": [
+     -11.7,
+     17.7,
+     0.0
+    ],
+    "szz_p999": 2.66,
+    "szz_reg_max": 2.29,
+    "szz_reg_at": [
+     -14.4,
+     4.8,
+     16.8
+    ],
+    "vm_p999": 7.57,
+    "strip": false,
+    "bolt_kN": 3.93,
+    "support": "pivot edge 10",
+    "max_disp_mm": 0.296
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 600,
+    "szz_MPa": 4.33,
+    "szz_at": [
+     -27.0,
+     37.8,
+     25.2
+    ],
+    "vm_MPa": 6.34,
+    "vm_at": [
+     -11.6,
+     -6.3,
+     19.9
+    ],
+    "szz_p999": 2.99,
+    "szz_reg_max": 3.28,
+    "szz_reg_at": [
+     -26.0,
+     47.4,
+     2.5
+    ],
+    "vm_p999": 5.24,
+    "strip": false,
+    "bolt_kN": 2.74,
+    "support": "clamped base",
+    "max_disp_mm": 0.102
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 639,
+    "szz_MPa": 17.46,
+    "szz_at": [
+     11.0,
+     41.0,
+     0.1
+    ],
+    "vm_MPa": 30.47,
+    "vm_at": [
+     -11.7,
+     17.7,
+     0.0
+    ],
+    "szz_p999": 2.88,
+    "szz_reg_max": 2.51,
+    "szz_reg_at": [
+     5.1,
+     48.3,
+     1.1
+    ],
+    "vm_p999": 8.0,
+    "strip": false,
+    "bolt_kN": 3.84,
+    "support": "pivot edge 10",
+    "max_disp_mm": 0.325
+   },
+   {
+    "patch": 2,
+    "dir": [
+     -0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 1463,
+    "szz_MPa": 19.21,
+    "szz_at": [
+     7.3,
+     8.4,
+     0.0
+    ],
+    "vm_MPa": 27.3,
+    "vm_at": [
+     11.8,
+     -0.2,
+     0.0
+    ],
+    "szz_p999": 3.01,
+    "szz_reg_max": 2.61,
+    "szz_reg_at": [
+     7.3,
+     8.4,
+     0.0
+    ],
+    "vm_p999": 6.79,
+    "strip": false,
+    "bolt_kN": 4.14,
+    "support": "pivot edge 0",
+    "max_disp_mm": 0.214
+   }
+  ],
+  "szz_max": 3.01,
+  "vm_max": 8.0,
+  "szz_reg_max": 3.28,
+  "szz_peak": 19.21,
+  "vm_peak": 30.47,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 251,
+   "tension_p999": 1.51,
+   "tension_max": 2.78,
+   "at": [
+    12.6,
+    -10.2,
+    14.0
+   ],
+   "seat_MPa": 19.9,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 11.1
+ },
+ "grade": {
+  "0": 2.3,
+  "10": 3.0,
+  "20": 3.7,
+  "30": 4.4,
+  "40": 5.1,
+  "tier": "int",
+  "tier_target": "int"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 17,
+   "mesh": 28,
+   "geometry": 1,
+   "fea": 164
+  }
+ ],
+ "secs": 210.3
+}

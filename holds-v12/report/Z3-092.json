@@ -1,0 +1,327 @@
+{
+ "id": "Z3-092",
+ "name": "Gharrafa Micro Crimp",
+ "type": "smallcrimp",
+ "theme": "skyline",
+ "stem": "Z3-092_GharrafaMicroCrimp",
+ "spec": {
+  "id": "Z3-092",
+  "type": "smallcrimp",
+  "theme": "skyline",
+  "seed": 9091,
+  "t": 0.25,
+  "p": {
+   "d": 10.74651751008605,
+   "a": 8.474712946102738,
+   "P": 25.701126222389586,
+   "w": 44.81458573463881,
+   "cheek": 0.0,
+   "h_up": 10.304399192025507,
+   "r_fil": 2.2242640862113,
+   "lip_a": 2.0743429178231203,
+   "lip_b": 2.3904991892905203,
+   "r_lip": 2.3904991892905203,
+   "h_low": 40.0,
+   "kf": 0.12173478287674054,
+   "kb": 0.12315442396206576,
+   "br": 44.07302343842824,
+   "r_top": 7.6368698901736005,
+   "cb": 0.1996189911869797,
+   "r_bot": 8.947067508541608,
+   "r_side": 7.136897776352775,
+   "draft": 10.945105722688872,
+   "lip": [
+    "flat",
+    0.04742994754959179
+   ],
+   "taper": 0.0,
+   "bulge": 4.4724703826219265,
+   "pillow_w": 10.305281086482053,
+   "pillow_h": 7.090432118578562,
+   "env": "dense",
+   "cls": "S",
+   "tier": "hard",
+   "g_target": 4.27
+  },
+  "q": {
+   "win": [
+    9.801995782476324,
+    10.27352833626501,
+    0,
+    0
+   ],
+   "win_a": 0.6868934017679544
+  },
+  "name": "Gharrafa Micro Crimp"
+ },
+ "hardware": {
+  "cls": "S",
+  "captive": true,
+  "floor": 10.0,
+  "zhead": 19.0,
+  "pause_z": 12.8,
+  "insert_N": 1647,
+  "ecc_mm": 40.8,
+  "env_r_mm": 52.5,
+  "candidates": 5,
+  "bolt_len": 35,
+  "past_ply": 4.5,
+  "bore": "20 mm head bore",
+  "preload_N": 4000,
+  "torque_Nm": 8,
+  "fric_Nm": 28.0,
+  "rot_en_Nm": 61.2,
+  "rot_need_Nm": 122.4,
+  "screws": 3,
+  "screw_lengths": [
+   30,
+   30,
+   30
+  ],
+  "rot_cap_Nm": 130.9,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 10.0,
+   "captive": true,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": 36.0,
+   "y": -4.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -36.0,
+   "y": 2.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": -10.0,
+   "y": -32.0,
+   "zs": 15.0,
+   "L": 30
+  }
+ ],
+ "mesh": {
+  "tris": 68396,
+  "verts": 34192,
+  "volume": 126289.91927980802,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 3.7271070141287055e-05,
+  "bbox_min": [
+   -50.57111358642578,
+   -49.557762145996094,
+   0.0
+  ],
+  "bbox_max": [
+   52.247901916503906,
+   50.273433685302734,
+   25.420299530029297
+  ],
+  "watertight": true,
+  "raw_tris": 552236,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 3.42
+ },
+ "geometry": {
+  "depth_mm": 11.2,
+  "depth_range": [
+   11.2,
+   11.2
+  ],
+  "incut_deg": 8.5,
+  "size_mm": [
+   102.8,
+   99.8,
+   25.4
+  ],
+  "volume_cm3": 126.3,
+  "mass_g_solid": 135.1,
+  "r_min_contact_mm": 1.44,
+  "r_min_contact_at": [
+   -21.3,
+   27.7,
+   24.8
+  ],
+  "r_min_shell_mm": 1.25,
+  "r_min_shell_at": [
+   32.6,
+   25.5,
+   23.3
+  ],
+  "r_lip_design_mm": 2.39,
+  "crease_contact_deg": 14.0,
+  "crease_shell_p999_deg": 16.8,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 52.8,
+  "height_mm": 25.4,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 17399,
+  "dofs": 89460,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 476,
+    "szz_MPa": 10.21,
+    "szz_at": [
+     -22.0,
+     26.9,
+     17.7
+    ],
+    "vm_MPa": 7.51,
+    "vm_at": [
+     -25.1,
+     26.9,
+     18.0
+    ],
+    "szz_p999": 5.6,
+    "szz_reg_max": 3.73,
+    "szz_reg_at": [
+     -25.7,
+     26.9,
+     17.6
+    ],
+    "vm_p999": 5.96,
+    "strip": false,
+    "bolt_kN": 2.2,
+    "support": "clamped base",
+    "max_disp_mm": 0.096
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 413,
+    "szz_MPa": 7.79,
+    "szz_at": [
+     -5.0,
+     25.7,
+     18.0
+    ],
+    "vm_MPa": 9.74,
+    "vm_at": [
+     -19.6,
+     27.9,
+     24.5
+    ],
+    "szz_p999": 4.8,
+    "szz_reg_max": 2.4,
+    "szz_reg_at": [
+     15.8,
+     30.5,
+     15.3
+    ],
+    "vm_p999": 7.43,
+    "strip": false,
+    "bolt_kN": 1.88,
+    "support": "clamped base",
+    "max_disp_mm": 0.097
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 398,
+    "szz_MPa": 8.86,
+    "szz_at": [
+     -22.0,
+     26.9,
+     17.7
+    ],
+    "vm_MPa": 17.19,
+    "vm_at": [
+     21.5,
+     26.4,
+     25.4
+    ],
+    "szz_p999": 4.62,
+    "szz_reg_max": 3.33,
+    "szz_reg_at": [
+     -25.7,
+     26.9,
+     17.6
+    ],
+    "vm_p999": 7.72,
+    "strip": false,
+    "bolt_kN": 1.84,
+    "support": "clamped base",
+    "max_disp_mm": 0.1
+   }
+  ],
+  "szz_max": 5.6,
+  "vm_max": 7.72,
+  "szz_reg_max": 3.73,
+  "szz_peak": 10.21,
+  "vm_peak": 17.19,
+  "sustained": {
+   "preload_N": 4000,
+   "seat_mm2": 351,
+   "tension_p999": 1.15,
+   "tension_max": 2.29,
+   "at": [
+    6.5,
+    -1.0,
+    3.9
+   ],
+   "seat_MPa": 11.4,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 11.5
+ },
+ "grade": {
+  "0": 4.1,
+  "10": 5.3,
+  "20": 6.5,
+  "30": 7.7,
+  "40": 8.9,
+  "tier": "hard",
+  "tier_target": "hard"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 4,
+   "mesh": 18,
+   "geometry": 0,
+   "fea": 67
+  }
+ ],
+ "secs": 90.3
+}

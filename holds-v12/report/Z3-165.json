@@ -1,0 +1,317 @@
+{
+ "id": "Z3-165",
+ "name": "Madda Foot",
+ "type": "foot",
+ "theme": "calligraphy",
+ "stem": "Z3-165_MaddaFoot",
+ "spec": {
+  "id": "Z3-165",
+  "type": "foot",
+  "theme": "calligraphy",
+  "seed": 9164,
+  "t": 0.24074074074074073,
+  "p": {
+   "d": 16.455236870494783,
+   "a": 13.110521450543999,
+   "P": 23.852828998207922,
+   "w": 41.11635585855033,
+   "cheek": 0.0,
+   "h_up": 9.554040074928693,
+   "r_fil": 4.013205102247986,
+   "lip_a": 2.5688896459499277,
+   "lip_b": 3.6662188961493025,
+   "r_lip": 3.6662188961493025,
+   "h_low": 40.0,
+   "kf": 0.07312701239522586,
+   "kb": 0.13326777252328662,
+   "br": 38.83845486393584,
+   "r_top": 6.757984476838166,
+   "cb": 0.20222455457905666,
+   "r_bot": 6.791132384139514,
+   "r_side": 7.4765343542472005,
+   "draft": 8.350999972783818,
+   "lip": [
+    "tilt",
+    0.0846125762508211
+   ],
+   "taper": 0.04828233284675792,
+   "bulge": 3.5865887736424145,
+   "pillow_w": 12.010950843835785,
+   "pillow_h": 5.6675718507508375,
+   "env": "dense",
+   "cls": "XS",
+   "tier": null,
+   "g_target": null
+  },
+  "q": {
+   "groove": 0.9207512906727624,
+   "groove_u": 11.523210073056758,
+   "dot": false
+  },
+  "name": "Madda Foot"
+ },
+ "hardware": {
+  "cls": "XS",
+  "captive": true,
+  "floor": 10.0,
+  "zhead": 19.0,
+  "pause_z": 12.8,
+  "insert_N": 1565,
+  "ecc_mm": 36.0,
+  "env_r_mm": 48.9,
+  "candidates": 42,
+  "bolt_len": 35,
+  "past_ply": 4.5,
+  "bore": "20 mm head bore",
+  "preload_N": 4000,
+  "torque_Nm": 8,
+  "fric_Nm": 28.0,
+  "rot_en_Nm": 54.0,
+  "rot_need_Nm": 108.0,
+  "screws": 3,
+  "screw_lengths": [
+   30,
+   30,
+   30
+  ],
+  "rot_cap_Nm": 138.0,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 10.0,
+   "captive": true,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": -12.0,
+   "y": -36.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": 10.0,
+   "y": -36.0,
+   "zs": 15.0,
+   "L": 30
+  },
+  {
+   "t": "screw",
+   "x": 36.0,
+   "y": -4.0,
+   "zs": 15.0,
+   "L": 30
+  }
+ ],
+ "mesh": {
+  "tris": 70246,
+  "verts": 35117,
+  "volume": 96010.4536767447,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 2.827426271778677e-05,
+  "bbox_min": [
+   -44.575218200683594,
+   -48.574615478515625,
+   0.0
+  ],
+  "bbox_max": [
+   48.43071365356445,
+   40.22642517089844,
+   23.593164443969727
+  ],
+  "watertight": true,
+  "raw_tris": 458714,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 3.51
+ },
+ "geometry": {
+  "depth_mm": 16.8,
+  "depth_range": [
+   16.5,
+   17.2
+  ],
+  "incut_deg": 11.7,
+  "size_mm": [
+   93.0,
+   88.8,
+   23.6
+  ],
+  "volume_cm3": 96.0,
+  "mass_g_solid": 102.7,
+  "r_min_contact_mm": 1.58,
+  "r_min_contact_at": [
+   4.2,
+   23.5,
+   22.2
+  ],
+  "r_min_shell_mm": 1.61,
+  "r_min_shell_at": [
+   -26.4,
+   16.6,
+   20.6
+  ],
+  "r_lip_design_mm": 3.67,
+  "crease_contact_deg": 13.0,
+  "crease_shell_p999_deg": 14.8,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 49.2,
+  "height_mm": 23.6,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 15002,
+  "dofs": 77964,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 688,
+    "szz_MPa": 10.24,
+    "szz_at": [
+     -6.7,
+     20.6,
+     12.1
+    ],
+    "vm_MPa": 8.33,
+    "vm_at": [
+     9.6,
+     4.3,
+     19.9
+    ],
+    "szz_p999": 5.99,
+    "szz_reg_max": 4.19,
+    "szz_reg_at": [
+     26.0,
+     23.0,
+     10.1
+    ],
+    "vm_p999": 7.98,
+    "strip": false,
+    "bolt_kN": 1.92,
+    "support": "clamped base",
+    "max_disp_mm": 0.115
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 644,
+    "szz_MPa": 8.12,
+    "szz_at": [
+     -6.7,
+     20.6,
+     12.1
+    ],
+    "vm_MPa": 8.55,
+    "vm_at": [
+     26.6,
+     23.1,
+     10.3
+    ],
+    "szz_p999": 4.6,
+    "szz_reg_max": 3.54,
+    "szz_reg_at": [
+     28.9,
+     23.0,
+     10.0
+    ],
+    "vm_p999": 7.19,
+    "strip": false,
+    "bolt_kN": 1.63,
+    "support": "clamped base",
+    "max_disp_mm": 0.103
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 635,
+    "szz_MPa": 8.15,
+    "szz_at": [
+     -6.7,
+     20.6,
+     12.1
+    ],
+    "vm_MPa": 7.23,
+    "vm_at": [
+     8.0,
+     7.4,
+     21.0
+    ],
+    "szz_p999": 4.35,
+    "szz_reg_max": 3.28,
+    "szz_reg_at": [
+     -24.5,
+     18.6,
+     12.0
+    ],
+    "vm_p999": 7.0,
+    "strip": false,
+    "bolt_kN": 1.63,
+    "support": "clamped base",
+    "max_disp_mm": 0.102
+   }
+  ],
+  "szz_max": 5.99,
+  "vm_max": 7.98,
+  "szz_reg_max": 4.19,
+  "szz_peak": 10.24,
+  "vm_peak": 8.55,
+  "sustained": {
+   "preload_N": 4000,
+   "seat_mm2": 249,
+   "tension_p999": 0.94,
+   "tension_max": 2.76,
+   "at": [
+    2.8,
+    13.5,
+    5.0
+   ],
+   "seat_MPa": 16.1,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 11.1
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 6,
+   "mesh": 24,
+   "geometry": 1,
+   "fea": 34
+  }
+ ],
+ "secs": 64.8
+}

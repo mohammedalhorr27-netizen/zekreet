@@ -15,7 +15,8 @@ session with this folder and give it this file first, then `history/conversation
 
 Zekreet Board is a standard home and gym climbing board, made in Qatar and named after the mushroom rocks of Zekreet.
 The board is 2.80 × 3.95 m and tilts from 0° to 40°. It has three parts:
-- **Holds:** Set 01 ASA v10 (25 shapes printed 228 times), designed in code and 3D printed in ASA.
+- **Holds:** Set 03 (v12, `holds-v12/`, 2 Dec 2026): 180 one-off bolt-on holds, designed in code and 3D printed in ASA.
+  Earlier sets (Set 01 v8–v10, Set 02 v11) are described in section 3 and at the end of this file.
 - **Route display:** since 2026-11-23 the **Zekreet Laser**, a galvo laser projector that draws each problem on the
   holds (two rings start, ring hand, square finish, triangle foot). It replaces the LED under every hold. The LED
   controller and its docs still exist (app and firmware support both).
@@ -317,9 +318,38 @@ For Codemagic, point the build at the `app/` folder (set the working directory i
 **Conversation history** can't be moved between accounts. `history/conversation-log.md` is the record of it.
 
 
+## Set 03 (v12) holds, 2 Dec 2026
+
+**Status:** replaces Set 02 as the current hold set. Nothing is printed yet. Print and test the 13-hold pilot in `holds-v12/PILOT.md` before the rest.
+
+**Why:** the owner asked for a final set without Set 02's weak points. The rules come from the research report "Zekreet Board Set 03: Fixing the Negatives of Set 02 (v11)" (1 Dec 2026). `holds-v12/REVIEW.md` ranks the weak points, says what changed, and lists 9 places where Set 03 departs from the report.
+
+**What changed from Set 02:**
+- **Bolts:** ISO 7380 M10 button heads. XS/S/M holds have a captive DIN 9021 washer, so each plate pauses once (12.8 or 14.8 mm). Torque is 8 or 10 Nm.
+- **Spinning:** 2–4 anti-spin screws per hold carry twice the EN rotation torque on their own; friction isn't counted.
+- **Envelopes:** each hold stays within 55 mm (dense) or 85 mm (mainline) of its bolt, so neighbouring T-nuts stay usable.
+- **Small edges:** elliptical lips, at least 60 % of every ledge flat, and incut measured on the finished file.
+- **Grades:** each hand hold is built to a target tier. Result: 36 easy / 42 V2 / 38 V3 / 25 V4–V5, plus 39 feet and smear pads.
+- **Strength:** limits of 7 MPa across the layers and 12 MPa von Mises at 2.4 kN, at most 4 MPa under preload alone, and a breaking load of at least 7.2 kN. The solver now meshes the export surface, simplified by curvature.
+
+**Results:**
+- All 180 pass.
+- Worst across-layer stress is 7.0 MPa (p99.9) and worst von Mises 10.1 MPa. Breaking load is at least 8.8 kN (median 14.6).
+- Smallest contact radius is 1.35 mm and the worst crease where fingers go is 20°.
+- Holds are 76–151 mm across. The set is 42 kg of ASA solid, or 30 kg with infill, about 1,150 printer-hours.
+
+**Open:**
+- **Mesh check:** a finer mesh reads 10–25 % more stress at the back corner of small edges (crimp 6.8 → 8.4 MPa). On those, the 7 MPa limit is probably exceeded in reality; the breaking load stays above 7.2 kN. The pilot's break test decides it.
+- **Floor ladder:** the 10/12/15 mm floors under the washer need the coupon test in `PILOT.md`. If they fail, the fallback is 12/15/18 mm, a one-line change in `rules.py`.
+- **Generator:** `holds-v12/run_all.sh` rebuilds the set. Holds with a passing report are skipped. On this 8 GB machine it runs one finite-element solve at a time, and the L holds alone.
+
+**Next:**
+1. Print and test the pilot (`holds-v12/PILOT.md`).
+2. Then put Set 03 into the app: hold data, layout on the 463 T-nuts, and problems.
+
 ## Set 02 (v11) holds, 30 Nov 2026 (rebuilt 1 Dec 2026)
 
-**Status:** replaces v10 as the current hold set. Nothing has been printed or tested on the wall yet.
+**Status:** replaced by Set 03 (v12) on 2 Dec 2026. It replaced v10. Nothing has been printed or tested on the wall yet.
 
 **Rebuilt on 1 Dec 2026** after the owner found some lips sharp and disliked the pockets:
 - Rounder lips (0.2 × depth, 3–8 mm), a finer surface mesh, smoothed sloping sides, and a new crease check on the exported STL.

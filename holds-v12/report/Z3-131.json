@@ -1,0 +1,274 @@
+{
+ "id": "Z3-131",
+ "name": "Thuluth Sloper",
+ "type": "sloper",
+ "theme": "calligraphy",
+ "stem": "Z3-131_ThuluthSloper",
+ "spec": {
+  "id": "Z3-131",
+  "type": "sloper",
+  "theme": "calligraphy",
+  "seed": 9130,
+  "t": 0.17857142857142858,
+  "p": {
+   "b": 28.383778606009855,
+   "P": 43.45769401701403,
+   "w": 84.14045769602893,
+   "R": 25.070238200570948,
+   "h_low": 40.0,
+   "kf": 0.033872846338055373,
+   "cb": 0.7135810408611942,
+   "r_bot": 9.621681130502935,
+   "r_side": 8.318991563374214,
+   "draft": 16.12925663767717,
+   "lip": [
+    "wave",
+    0.05508675602492944
+   ],
+   "bulge": 7.960474775514108,
+   "pillow_w": 19.97236623411163,
+   "pillow_h": 5.582374092687329,
+   "env": "mainline",
+   "cls": "L",
+   "tier": "int",
+   "g_target": 2.7
+  },
+  "q": {
+   "groove": 0.9142267379531565,
+   "groove_u": 14.680019153339302,
+   "dot": true
+  },
+  "name": "Thuluth Sloper"
+ },
+ "hardware": {
+  "cls": "L",
+  "captive": false,
+  "floor": 15.0,
+  "zhead": 24.0,
+  "pause_z": null,
+  "insert_N": 1850,
+  "ecc_mm": 66.8,
+  "env_r_mm": 80.8,
+  "candidates": 18,
+  "bolt_len": 40,
+  "past_ply": 4.5,
+  "bore": "32 mm counterbore",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 35.0,
+  "rot_en_Nm": 100.2,
+  "rot_need_Nm": 200.4,
+  "screws": 3,
+  "screw_lengths": [
+   35,
+   35,
+   40
+  ],
+  "rot_cap_Nm": 268.3,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 15.0,
+   "captive": false,
+   "wide_top": false
+  },
+  {
+   "t": "screw",
+   "x": -52.0,
+   "y": 38.0,
+   "zs": 20.0,
+   "L": 35
+  },
+  {
+   "t": "screw",
+   "x": 46.0,
+   "y": 36.0,
+   "zs": 20.0,
+   "L": 35
+  },
+  {
+   "t": "screw",
+   "x": -56.0,
+   "y": 2.0,
+   "zs": 25.0,
+   "L": 40
+  }
+ ],
+ "mesh": {
+  "tris": 88352,
+  "verts": 44170,
+  "volume": 417556.5020885893,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 3.408051017331658e-05,
+  "bbox_min": [
+   -70.47702026367188,
+   -71.78177642822266,
+   0.0
+  ],
+  "bbox_max": [
+   64.94188690185547,
+   57.75034713745117,
+   43.892799377441406
+  ],
+  "watertight": true,
+  "raw_tris": 1137856,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 4.42
+ },
+ "geometry": {
+  "size_mm": [
+   135.4,
+   129.5,
+   43.9
+  ],
+  "volume_cm3": 417.6,
+  "mass_g_solid": 446.8,
+  "r_min_contact_mm": 24.8,
+  "r_min_contact_at": [
+   28.5,
+   45.6,
+   24.1
+  ],
+  "r_min_shell_mm": 5.01,
+  "r_min_shell_at": [
+   12.9,
+   14.1,
+   42.4
+  ],
+  "r_lip_design_mm": 25.07,
+  "crease_contact_deg": 2.0,
+  "crease_shell_p999_deg": 5.5,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 81.3,
+  "height_mm": 43.9,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 15544,
+  "dofs": 82188,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2371,
+    "szz_MPa": 1.75,
+    "szz_at": [
+     7.4,
+     50.7,
+     13.7
+    ],
+    "vm_MPa": 1.91,
+    "vm_at": [
+     7.4,
+     50.7,
+     13.7
+    ],
+    "szz_p999": 1.52,
+    "szz_reg_max": 1.37,
+    "szz_reg_at": [
+     12.9,
+     50.0,
+     15.2
+    ],
+    "vm_p999": 1.63,
+    "strip": false,
+    "bolt_kN": 2.23,
+    "support": "clamped base",
+    "max_disp_mm": 0.027
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 1024,
+    "szz_MPa": 3.15,
+    "szz_at": [
+     42.7,
+     40.5,
+     20.5
+    ],
+    "vm_MPa": 4.54,
+    "vm_at": [
+     42.3,
+     42.1,
+     26.6
+    ],
+    "szz_p999": 2.29,
+    "szz_reg_max": 1.87,
+    "szz_reg_at": [
+     16.3,
+     49.6,
+     17.0
+    ],
+    "vm_p999": 3.86,
+    "strip": false,
+    "bolt_kN": 2.25,
+    "support": "clamped base",
+    "max_disp_mm": 0.045
+   }
+  ],
+  "szz_max": 2.29,
+  "vm_max": 3.86,
+  "szz_reg_max": 1.87,
+  "szz_peak": 3.15,
+  "vm_peak": 4.54,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 236,
+   "tension_p999": 1.19,
+   "tension_max": 1.83,
+   "at": [
+    31.6,
+    -26.8,
+    6.9
+   ],
+   "seat_MPa": 21.2,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 23.0
+ },
+ "grade": {
+  "0": 2.7,
+  "10": 3.7,
+  "20": 4.7,
+  "30": null,
+  "40": null,
+  "tier": "int",
+  "tier_target": "int"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 6,
+   "mesh": 57,
+   "geometry": 1,
+   "fea": 50
+  }
+ ],
+ "secs": 114.6
+}

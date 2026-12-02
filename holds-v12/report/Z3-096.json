@@ -1,0 +1,389 @@
+{
+ "id": "Z3-096",
+ "name": "Bloom Pinch",
+ "type": "pinch",
+ "theme": "desertrose",
+ "stem": "Z3-096_BloomPinch",
+ "spec": {
+  "id": "Z3-096",
+  "type": "pinch",
+  "theme": "desertrose",
+  "seed": 9095,
+  "t": 0.42,
+  "p": {
+   "P": 44.8770752036049,
+   "L": 91.5964211495589,
+   "wb": 84.0,
+   "w": 80.0,
+   "aL": 0.0,
+   "aR": 0.0,
+   "cap": 0.0,
+   "tcap": 0.0,
+   "r_t": 5.576752536907497,
+   "r_e": 17.102594929890195,
+   "r_fil": 6.5,
+   "acap": 13.088205714971359,
+   "ycap": -7.950540634997243,
+   "bow": 0.8396844770303407,
+   "arch": 6.610910492388472,
+   "steps": [
+    [
+     -3.6058135047444035,
+     6.075964025196923
+    ]
+   ],
+   "wave": 48.764025705401636,
+   "ph": 3.939928639239115,
+   "env": "mainline",
+   "cls": "M",
+   "inc_faces": 0,
+   "tier": "hard",
+   "g_target": 4.95
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Bloom Pinch"
+ },
+ "hardware": {
+  "cls": "M",
+  "captive": true,
+  "floor": 12.0,
+  "zhead": 21.0,
+  "pause_z": 14.8,
+  "insert_N": 2613,
+  "ecc_mm": 57.1,
+  "env_r_mm": 55.0,
+  "candidates": 515,
+  "bolt_len": 35,
+  "past_ply": 2.5,
+  "bore": "20 mm head bore, 26 mm above the head",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 35.0,
+  "rot_en_Nm": 85.7,
+  "rot_need_Nm": 171.4,
+  "screws": 3,
+  "screw_lengths": [
+   40,
+   40,
+   40
+  ],
+  "rot_cap_Nm": 193.8,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 12.0,
+   "captive": true,
+   "wide_top": true
+  },
+  {
+   "t": "screw",
+   "x": 30.0,
+   "y": -34.0,
+   "zs": 25.0,
+   "L": 40
+  },
+  {
+   "t": "screw",
+   "x": 26.0,
+   "y": 34.0,
+   "zs": 25.0,
+   "L": 40
+  },
+  {
+   "t": "screw",
+   "x": -30.0,
+   "y": -28.0,
+   "zs": 25.0,
+   "L": 40
+  }
+ ],
+ "mesh": {
+  "tris": 99186,
+  "verts": 49587,
+  "volume": 274367.42351746076,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -6,
+  "genus": 4,
+  "min_area": 3.7387252615257156e-05,
+  "bbox_min": [
+   -41.49477767944336,
+   -46.3755989074707,
+   0.0
+  ],
+  "bbox_max": [
+   42.83980941772461,
+   46.03402328491211,
+   45.29688262939453
+  ],
+  "watertight": true,
+  "raw_tris": 768480,
+  "genus_m3": 4,
+  "expected_genus": 4,
+  "parts": 1,
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -6,
+  "file_mb": 4.96
+ },
+ "geometry": {
+  "size_mm": [
+   84.3,
+   92.4,
+   45.3
+  ],
+  "volume_cm3": 274.4,
+  "mass_g_solid": 293.6,
+  "r_min_contact_mm": 2.81,
+  "r_min_contact_at": [
+   -41.3,
+   23.5,
+   38.0
+  ],
+  "r_min_shell_mm": 4.59,
+  "r_min_shell_at": [
+   -0.5,
+   -16.1,
+   44.0
+  ],
+  "r_lip_design_mm": 5.58,
+  "crease_contact_deg": 8.9,
+  "crease_shell_p999_deg": 4.2,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 55.4,
+  "height_mm": 45.3,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 16819,
+  "dofs": 86778,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 1253,
+    "szz_MPa": 2.22,
+    "szz_at": [
+     -28.4,
+     43.7,
+     2.6
+    ],
+    "vm_MPa": 9.36,
+    "vm_at": [
+     -32.0,
+     -33.4,
+     33.1
+    ],
+    "szz_p999": 1.82,
+    "szz_reg_max": 2.17,
+    "szz_reg_at": [
+     -27.9,
+     45.2,
+     2.7
+    ],
+    "vm_p999": 6.36,
+    "strip": false,
+    "bolt_kN": 2.23,
+    "support": "clamped base",
+    "max_disp_mm": 0.09
+   },
+   {
+    "patch": 0,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 1358,
+    "szz_MPa": 2.55,
+    "szz_at": [
+     -39.8,
+     -23.5,
+     21.3
+    ],
+    "vm_MPa": 11.29,
+    "vm_at": [
+     -31.7,
+     -33.8,
+     33.2
+    ],
+    "szz_p999": 2.12,
+    "szz_reg_max": 2.0,
+    "szz_reg_at": [
+     -38.8,
+     -27.4,
+     21.1
+    ],
+    "vm_p999": 7.77,
+    "strip": false,
+    "bolt_kN": 3.41,
+    "support": "clamped base",
+    "max_disp_mm": 0.096
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.35,
+     -0.9,
+     0.25
+    ],
+    "area_mm2": 905,
+    "szz_MPa": 2.59,
+    "szz_at": [
+     -31.3,
+     43.1,
+     2.7
+    ],
+    "vm_MPa": 5.29,
+    "vm_at": [
+     -41.2,
+     31.8,
+     20.0
+    ],
+    "szz_p999": 2.23,
+    "szz_reg_max": 2.5,
+    "szz_reg_at": [
+     -27.9,
+     45.2,
+     2.7
+    ],
+    "vm_p999": 3.77,
+    "strip": false,
+    "bolt_kN": 2.34,
+    "support": "clamped base",
+    "max_disp_mm": 0.089
+   },
+   {
+    "patch": 1,
+    "dir": [
+     0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 919,
+    "szz_MPa": 2.8,
+    "szz_at": [
+     -40.5,
+     26.6,
+     19.7
+    ],
+    "vm_MPa": 4.99,
+    "vm_at": [
+     -7.6,
+     10.8,
+     20.0
+    ],
+    "szz_p999": 2.03,
+    "szz_reg_max": 2.51,
+    "szz_reg_at": [
+     -41.5,
+     28.4,
+     15.7
+    ],
+    "vm_p999": 4.06,
+    "strip": false,
+    "bolt_kN": 3.41,
+    "support": "clamped base",
+    "max_disp_mm": 0.104
+   },
+   {
+    "patch": 2,
+    "dir": [
+     -0.94,
+     0.0,
+     0.34
+    ],
+    "area_mm2": 1310,
+    "szz_MPa": 31.92,
+    "szz_at": [
+     29.2,
+     25.6,
+     0.0
+    ],
+    "vm_MPa": 319.55,
+    "vm_at": [
+     24.8,
+     29.5,
+     0.0
+    ],
+    "szz_p999": 3.86,
+    "szz_reg_max": 4.23,
+    "szz_reg_at": [
+     29.4,
+     25.5,
+     0.0
+    ],
+    "vm_p999": 5.59,
+    "strip": false,
+    "bolt_kN": 3.5,
+    "support": "pivot edge 0",
+    "max_disp_mm": 0.163
+   }
+  ],
+  "szz_max": 3.86,
+  "vm_max": 7.77,
+  "szz_reg_max": 4.23,
+  "szz_peak": 31.92,
+  "vm_peak": 319.55,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 249,
+   "tension_p999": 1.2,
+   "tension_max": 1.93,
+   "at": [
+    -10.3,
+    -1.2,
+    6.3
+   ],
+   "seat_MPa": 20.0,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 11.4
+ },
+ "grade": {
+  "0": 4.7,
+  "10": 5.4,
+  "20": 6.1,
+  "30": 6.8,
+  "40": 7.5,
+  "tier": "hard",
+  "tier_target": "hard"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "von Mises 15.4 MPa > 12.0",
+   "stress: breaking load 5.8 kN < 7.2"
+  ]
+ ],
+ "timing": [
+  {
+   "hold": 30,
+   "mesh": 41,
+   "geometry": 1,
+   "fea": 207
+  },
+  {
+   "hold": 34,
+   "mesh": 45,
+   "geometry": 1,
+   "fea": 211
+  }
+ ],
+ "secs": 571.0
+}
