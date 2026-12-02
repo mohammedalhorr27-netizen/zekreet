@@ -1,0 +1,286 @@
+{
+ "id": "Z4-212",
+ "name": "Geode Sloper",
+ "type": "sloper",
+ "theme": "desertrose",
+ "stem": "Z4-212_GeodeSloper",
+ "hand": "R",
+ "twin": "Z4-211",
+ "pair": 102,
+ "mirrored": true,
+ "spec": {
+  "id": "Z4-212",
+  "type": "sloper",
+  "theme": "desertrose",
+  "seed": 9211,
+  "t": 0.2777777777777778,
+  "p": {
+   "b": 39.45534324797018,
+   "P": 39.4543561336027,
+   "w": 79.04147213825294,
+   "R": 15.319779612615854,
+   "h_low": 40.0,
+   "kf": 0.07637420630640171,
+   "cb": 0.41216762428928333,
+   "r_bot": 8.431517255401316,
+   "r_side": 8.500189061667196,
+   "draft": 12.40980597320746,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "bulge": 7.893785837812517,
+   "pillow_w": 15.143953081377132,
+   "pillow_h": 5.320285497177344,
+   "env": "mainline",
+   "cls": "M",
+   "screwon": false,
+   "sym": false,
+   "tier": "hard",
+   "g_target": 4.33
+  },
+  "q": {
+   "nfacets": 5
+  },
+  "name": "Geode Sloper",
+  "hand": "R",
+  "twin": "Z4-211",
+  "mirror": true,
+  "pair": 102
+ },
+ "hardware": {
+  "cls": "M",
+  "fixing": "bolt + pins",
+  "captive": false,
+  "floor": 12.0,
+  "zhead": 21.0,
+  "pause_z": null,
+  "insert_N": 2439,
+  "ecc_mm": 65.5,
+  "env_r_mm": 82.2,
+  "candidates": 6,
+  "bolt_len": 35,
+  "past_ply": 2.5,
+  "bore": "31 mm counterbore, washer pressed in",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 35.0,
+  "rot_en_Nm": 98.3,
+  "rot_need_Nm": 98.3,
+  "screws": 2,
+  "screw_lengths": [
+   40,
+   40
+  ],
+  "rot_cap_Nm": 241.8,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": -0.0,
+   "y": 0.0,
+   "zs": 12.0,
+   "captive": false
+  },
+  {
+   "t": "screw",
+   "x": -48.0,
+   "y": 38.0,
+   "zs": 25.0,
+   "L": 40,
+   "r": 3.25,
+   "rh": 6.0
+  },
+  {
+   "t": "screw",
+   "x": 46.0,
+   "y": 38.0,
+   "zs": 25.0,
+   "L": 40,
+   "r": 3.25,
+   "rh": 6.0
+  }
+ ],
+ "mesh": {
+  "tris": 79662,
+  "verts": 39827,
+  "volume": 338898.3633235395,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 2.397334553040678e-05,
+  "bbox_min": [
+   -62.808921813964844,
+   -51.655174255371094,
+   0.0
+  ],
+  "bbox_max": [
+   62.736385345458984,
+   67.802978515625,
+   38.2994270324707
+  ],
+  "watertight": true,
+  "raw_tris": 1008268,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "label_at": [
+   -11.0,
+   -23.0
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 3.99
+ },
+ "geometry": {
+  "size_mm": [
+   125.5,
+   119.5,
+   38.3
+  ],
+  "volume_cm3": 338.8,
+  "mass_g_solid": 362.6,
+  "r_min_contact_mm": 17.01,
+  "r_min_contact_at": [
+   0.1,
+   36.5,
+   33.9
+  ],
+  "r_min_shell_mm": 4.95,
+  "r_min_shell_at": [
+   -18.6,
+   -0.9,
+   36.5
+  ],
+  "r_lip_design_mm": 15.32,
+  "crease_contact_deg": 3.3,
+  "crease_shell_p999_deg": 4.4,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 82.5,
+  "height_mm": 38.3,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 20426,
+  "dofs": 102675,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1773,
+    "szz_MPa": 2.17,
+    "szz_at": [
+     -9.9,
+     55.1,
+     16.5
+    ],
+    "vm_MPa": 3.11,
+    "vm_at": [
+     -16.5,
+     56.7,
+     13.9
+    ],
+    "szz_p999": 1.5,
+    "szz_reg_max": 1.54,
+    "szz_reg_at": [
+     -9.9,
+     55.1,
+     16.5
+    ],
+    "vm_p999": 2.14,
+    "strip": false,
+    "bolt_kN": 3.01,
+    "support": "clamped base",
+    "max_disp_mm": 0.026
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 634,
+    "szz_MPa": 3.4,
+    "szz_at": [
+     25.9,
+     53.1,
+     18.0
+    ],
+    "vm_MPa": 5.25,
+    "vm_at": [
+     25.9,
+     53.1,
+     18.0
+    ],
+    "szz_p999": 2.47,
+    "szz_reg_max": 1.72,
+    "szz_reg_at": [
+     7.3,
+     54.9,
+     16.9
+    ],
+    "vm_p999": 4.26,
+    "strip": false,
+    "bolt_kN": 2.54,
+    "support": "clamped base",
+    "max_disp_mm": 0.047
+   }
+  ],
+  "szz_max": 2.47,
+  "vm_max": 4.26,
+  "szz_reg_max": 1.72,
+  "szz_peak": 3.4,
+  "vm_peak": 5.25,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 612,
+   "tension_p999": 1.29,
+   "tension_max": 2.26,
+   "at": [
+    33.9,
+    -13.9,
+    6.0
+   ],
+   "seat_MPa": 8.2,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 20.8,
+  "mesh_k": 1.1,
+  "szz_max_corr": 2.72,
+  "szz_reg_max_corr": 1.89,
+  "ultimate_kN_corr": 20.8
+ },
+ "grade": {
+  "0": 4.3,
+  "10": 5.3,
+  "20": null,
+  "30": null,
+  "40": null,
+  "tier": "hard",
+  "tier_target": "hard"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 2,
+   "mesh": 51,
+   "geometry": 1,
+   "fea": 25
+  }
+ ],
+ "secs": 78.8
+}

@@ -1,0 +1,351 @@
+{
+ "id": "Z4-221",
+ "name": "Chalk Foot Chip",
+ "type": "chip",
+ "theme": "limestone",
+ "stem": "Z4-221_ChalkFootChip",
+ "hand": "L",
+ "twin": "Z4-222",
+ "pair": 107,
+ "mirrored": false,
+ "spec": {
+  "id": "Z4-221",
+  "type": "chip",
+  "theme": "limestone",
+  "seed": 9220,
+  "t": 0.625,
+  "p": {
+   "d": 9.931688800634305,
+   "d_eff": 7.452842377038194,
+   "a": 3,
+   "P": 19.0,
+   "w": 42,
+   "cheek": 0.0,
+   "h_up": 5.02291690032632,
+   "r_fil": 4.126421188519097,
+   "lip_a": 2.4788464235961114,
+   "lip_b": 2.659815850459496,
+   "r_lip": 2.659815850459496,
+   "h_low": 40.0,
+   "kf": 0.14777562592466445,
+   "kb": 0.21311626314289872,
+   "br": 43.913001346839955,
+   "r_top": 7.222388517253902,
+   "cb": 0.3448685151149894,
+   "r_bot": 5.850372662110427,
+   "r_side": 5.510293697303817,
+   "draft": 9.659580830451029,
+   "lip": [
+    "flat",
+    0.05915157925280781
+   ],
+   "taper": 0.0026950780969294125,
+   "bulge": 4.203775341843549,
+   "pillow_w": 7.295220022698919,
+   "pillow_h": 5.76089129116077,
+   "env": "free",
+   "cls": "SO",
+   "screwon": true,
+   "sym": false,
+   "tier": null,
+   "g_target": null,
+   "end_margin": 3.0
+  },
+  "q": {
+   "lam": 11.504681681734507,
+   "strata": 1.0852545653305556,
+   "ph": 4.668045630716625,
+   "erode": 0.7691114167924611,
+   "pit_sp": 18.803803372021697,
+   "pit_r": 5.257992071707371,
+   "pit_a": 1.860367622369886,
+   "pit_keep": 52
+  },
+  "name": "Chalk Foot Chip",
+  "hand": "L",
+  "twin": "Z4-222",
+  "mirror": false,
+  "pair": 107
+ },
+ "hardware": {
+  "cls": "SO",
+  "fixing": "screw-on (2 screws)",
+  "captive": false,
+  "floor": null,
+  "zhead": null,
+  "pause_z": null,
+  "insert_N": 1931,
+  "pull_N": 1545,
+  "screw_sep_mm": 46.5,
+  "ecc_mm": 25.5,
+  "env_r_mm": 35.9,
+  "candidates": 140,
+  "bolt_len": null,
+  "past_ply": null,
+  "bore": null,
+  "preload_N": 1600,
+  "torque_Nm": null,
+  "fric_Nm": null,
+  "rot_en_Nm": 38.2,
+  "rot_need_Nm": null,
+  "screws": 2,
+  "screw_lengths": [
+   25,
+   25
+  ],
+  "rot_cap_Nm": null,
+  "rot_ok": true,
+  "embed_mm": [
+   16.0,
+   16.0
+  ],
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "screw",
+   "x": -23.25,
+   "y": 0.0,
+   "zs": 9.0,
+   "L": 25,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  },
+  {
+   "t": "screw",
+   "x": 23.25,
+   "y": 0.0,
+   "zs": 9.0,
+   "L": 25,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  }
+ ],
+ "mesh": {
+  "tris": 69132,
+  "verts": 34564,
+  "volume": 41876.951428608765,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.000160467215499112,
+  "bbox_min": [
+   -33.73899841308594,
+   -32.97620391845703,
+   0.0
+  ],
+  "bbox_max": [
+   34.16786193847656,
+   22.352121353149414,
+   19.83635902404785
+  ],
+  "watertight": true,
+  "raw_tris": 258128,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -11.8,
+   -24.5
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.47
+ },
+ "geometry": {
+  "depth_outer_mm": 12.5,
+  "depth_mm": 10.0,
+  "depth_range": [
+   10.0,
+   10.0
+  ],
+  "incut_deg": 7.4,
+  "size_mm": [
+   67.9,
+   55.3,
+   19.8
+  ],
+  "volume_cm3": 41.8,
+  "mass_g_solid": 44.7,
+  "r_min_contact_mm": 2.26,
+  "r_min_contact_at": [
+   20.4,
+   7.8,
+   18.3
+  ],
+  "r_min_shell_mm": 1.78,
+  "r_min_shell_at": [
+   31.3,
+   5.7,
+   16.4
+  ],
+  "r_lip_design_mm": 2.66,
+  "crease_contact_deg": 9.7,
+  "crease_shell_p999_deg": 9.8,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 36.1,
+  "height_mm": 19.8,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 10798,
+  "dofs": 55917,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 584,
+    "szz_MPa": 7.34,
+    "szz_at": [
+     -21.4,
+     8.5,
+     10.8
+    ],
+    "vm_MPa": 11.57,
+    "vm_at": [
+     -12.3,
+     16.5,
+     4.4
+    ],
+    "szz_p999": 5.49,
+    "szz_reg_max": 4.74,
+    "szz_reg_at": [
+     -21.4,
+     8.8,
+     10.0
+    ],
+    "vm_p999": 8.91,
+    "strip": false,
+    "bolt_kN": 2.01,
+    "support": "pivot edge 0",
+    "max_disp_mm": 0.088
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 539,
+    "szz_MPa": 6.28,
+    "szz_at": [
+     -21.4,
+     8.5,
+     10.8
+    ],
+    "vm_MPa": 11.58,
+    "vm_at": [
+     4.3,
+     17.1,
+     4.1
+    ],
+    "szz_p999": 4.99,
+    "szz_reg_max": 3.92,
+    "szz_reg_at": [
+     -21.4,
+     8.8,
+     10.0
+    ],
+    "vm_p999": 8.92,
+    "strip": false,
+    "bolt_kN": 1.77,
+    "support": "pivot edge 27",
+    "max_disp_mm": 0.085
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 524,
+    "szz_MPa": 4.81,
+    "szz_at": [
+     4.0,
+     7.4,
+     11.6
+    ],
+    "vm_MPa": 16.02,
+    "vm_at": [
+     23.4,
+     8.1,
+     17.9
+    ],
+    "szz_p999": 4.1,
+    "szz_reg_max": 3.25,
+    "szz_reg_at": [
+     -21.4,
+     8.8,
+     10.0
+    ],
+    "vm_p999": 8.16,
+    "strip": false,
+    "bolt_kN": 1.78,
+    "support": "pivot edge 4",
+    "max_disp_mm": 0.077
+   }
+  ],
+  "szz_max": 5.49,
+  "vm_max": 8.92,
+  "szz_reg_max": 4.74,
+  "szz_peak": 7.34,
+  "vm_peak": 16.02,
+  "sustained": {
+   "preload_N": 1600,
+   "seat_mm2": 167,
+   "tension_p999": 2.22,
+   "tension_max": 2.49,
+   "at": [
+    26.3,
+    5.0,
+    11.5
+   ],
+   "seat_MPa": 9.6
+  },
+  "ultimate_kN_est": 10.0,
+  "mesh_k": 1.217,
+  "szz_max_corr": 6.68,
+  "szz_reg_max_corr": 5.77,
+  "ultimate_kN_corr": 10.0
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 7.58 x 1.24 MPa > 7.0",
+   "von Mises 13.99 MPa > 12.0",
+   "stress: breaking load 6.3 kN < 7.2"
+  ]
+ ],
+ "timing": [
+  {
+   "hold": 3,
+   "mesh": 29,
+   "geometry": 1,
+   "fea": 28
+  },
+  {
+   "hold": 4,
+   "mesh": 30,
+   "geometry": 1,
+   "fea": 33
+  }
+ ],
+ "secs": 129.4
+}

@@ -15,7 +15,7 @@ session with this folder and give it this file first, then `history/conversation
 
 Zekreet Board is a standard home and gym climbing board, made in Qatar and named after the mushroom rocks of Zekreet.
 The board is 2.80 × 3.95 m and tilts from 0° to 40°. It has three parts:
-- **Holds:** Set 03 (v12, `holds-v12/`, 2 Dec 2026): 180 one-off bolt-on holds, designed in code and 3D printed in ASA.
+- **Holds:** Set 04 (v13, `holds-v13/`, 2 Dec 2026): 264 holds in one fixed, mirrored layout (96 mirrored pairs, 8 centre holds, 64 screw-on small holds and feet), designed in code and 3D printed in ASA.
   Earlier sets (Set 01 v8–v10, Set 02 v11) are described in section 3 and at the end of this file.
 - **Route display:** since 2026-11-23 the **Zekreet Laser**, a galvo laser projector that draws each problem on the
   holds (two rings start, ring hand, square finish, triangle foot). It replaces the LED under every hold. The LED
@@ -260,7 +260,7 @@ the LED positions.
 1. Build the Zekreet Laser from the build guide: buy the added parts and a 5 mW laser, wire it, run the first
    power-on tests (the cut-off test before anything else), mount it, line it up at each angle.
 2. Put app 2.5 on GitHub (`git am` the patches from `zekreet-app-2.5-laser.zip` onto 2.4). The 2.5 APK is built.
-3. Print the Set 01 v10 holds (`repo/set01-v10/zip/`), proof-loading one of each kind first (README.txt in the zip).
+3. Print and test the Set 04 pilot (`holds-v13/PILOT.md`), then print Set 04 and mount it from `holds-v13/layout.csv`. (Set 01 v10 in `repo/set01-v10/zip/` is the older printable set.)
 4. Build the wall from the spray-wall PDFs (skip the LED holes).
 5. Set up Firebase for sync between phones (`SYNC.md` in the app; about 20 minutes).
 6. Get the iPhone build onto TestFlight (Codemagic or a Mac).
@@ -318,9 +318,47 @@ For Codemagic, point the build at the `app/` folder (set the working directory i
 **Conversation history** can't be moved between accounts. `history/conversation-log.md` is the record of it.
 
 
+## Set 04 (v13) holds, 2 Dec 2026
+
+**Status:** replaces Set 03 as the current hold set. Nothing is printed yet. Print and test the 13-hold pilot in `holds-v13/PILOT.md` before the rest.
+
+**Why:** the owner asked for a new set that learns from MoonBoard, Kilter and Tension, fixes Set 03's weak points and keeps its advantages. The rules come from the research report "Zekreet Board Set 04: Design Rules Learned from MoonBoard, Kilter and Tension" (2 Dec 2026). `holds-v13/REVIEW.md` goes through Set 03's weak points, the 11 advantages kept, and 12 places where Set 04 departs from the report.
+
+**What changed from Set 03:**
+- **A standard board:** every hold has a fixed T-nut (or screw position) and turn in `holds-v13/layout.csv`, mirrored about column G. That is 25 hand holds per m², a foot zone at the bottom 0.45 m and 8 matchable finish jugs on row 19. 244 T-nuts stay free.
+- **Mix:** 264 holds.
+  - Bolt-on: 96 mirrored pairs (same grip, different theme skin) and 8 symmetric centre holds.
+  - Screw-on, no T-nut: 12 micro crimps, 40 foot chips, 12 smear pads.
+- **Fixing:**
+  - Bolt-on holds have one or two 6 mm pins, which carry the EN rotation torque alone.
+  - The DIN 9021 washer presses into an open Ø31 counterbore with crush ribs, so no print pauses.
+  - Screw-on holds use two 5 mm screws, with at most 1.6 kN pull-out per screw at 2.4 kN.
+  - 411 screws in all (Set 03: 532 for 180 holds).
+- **Grips:** lips at least 3.2 mm round (Tension's 1/8-inch rule; Set 03: 1.5 mm), and back corners at least max(3 mm, depth/4). Depth is now *effective* depth, measured from where the lip's round starts.
+- **Stress check:** the across-layer stress is multiplied by a mesh factor of 1.10–1.25 (by corner radius) before the same limits apply.
+- **Labels:** the hold number and an up arrow are engraved in every base.
+
+**Results:**
+- All 264 pass.
+- Worst across-layer stress is 7.0 MPa (factor applied) and worst von Mises 11.8 MPa. Breaking load is at least 7.5 kN (median 13.3).
+- Smallest contact radius is 2.74 mm (3.2 rule with a 15 % measuring allowance) and the worst crease is 18°.
+- Holds are 55–162 mm across, averaging 175 g solid. The set is 46 kg of ASA solid, about 1,700 printer-hours. A light recipe (8 walls, 20 % gyroid, solid core round the bolt) would be about 28 kg if the pilot passes it.
+- Grades at 0°: 52 easy / 60 V2 / 66 V3 / 34 V4–V5, plus 52 feet.
+
+**Open:**
+- **Foot chips** are checked with a foot's load (down along the wall and 30° to each side), not the hand-hold load (down and 20° out). The pilot breaks one chip each way.
+- **Weight:** the report's gram targets for crimps and edges were not reached (crimps 122–155 g, edges 150–193 g). The M10 counterbore, pin reach and the stricter stress check need the body.
+- **Pinches** are all 66–70 mm wide; their difficulty comes from the faces.
+- **Floors:** the floor ladder (10/12/15 mm under the washer) still needs the coupon test in `PILOT.md`.
+- **Generator:** `holds-v13/run_all.sh` rebuilds the set (two shards, then the L holds alone, then a retry pass with 5 repair rounds). On this 8 GB machine a full build takes about 10–12 hours.
+
+**Next:**
+1. Print and test the pilot (`holds-v13/PILOT.md`), including the material bars and the floor-ladder discs.
+2. Then put Set 04 into the app: hold data from `holds.csv`, positions and turns from `layout.csv`, benchmarks per the README.
+
 ## Set 03 (v12) holds, 2 Dec 2026
 
-**Status:** replaces Set 02 as the current hold set. Nothing is printed yet. Print and test the 13-hold pilot in `holds-v12/PILOT.md` before the rest.
+**Status:** replaced by Set 04 (v13) on 2 Dec 2026. Before that it replaced Set 02 as the current hold set. Nothing was printed.
 
 **Why:** the owner asked for a final set without Set 02's weak points. The rules come from the research report "Zekreet Board Set 03: Fixing the Negatives of Set 02 (v11)" (1 Dec 2026). `holds-v12/REVIEW.md` ranks the weak points, says what changed, and lists 9 places where Set 03 departs from the report.
 
@@ -344,8 +382,7 @@ For Codemagic, point the build at the `app/` folder (set the working directory i
 - **Generator:** `holds-v12/run_all.sh` rebuilds the set. Holds with a passing report are skipped. On this 8 GB machine it runs one finite-element solve at a time, and the L holds alone.
 
 **Next:**
-1. Print and test the pilot (`holds-v12/PILOT.md`).
-2. Then put Set 03 into the app: hold data, layout on the 463 T-nuts, and problems.
+Superseded by Set 04's next steps.
 
 ## Set 02 (v11) holds, 30 Nov 2026 (rebuilt 1 Dec 2026)
 

@@ -1,0 +1,293 @@
+{
+ "id": "Z4-205",
+ "name": "Terrace Sloper",
+ "type": "sloper",
+ "theme": "limestone",
+ "stem": "Z4-205_TerraceSloper",
+ "hand": "L",
+ "twin": "Z4-206",
+ "pair": 99,
+ "mirrored": false,
+ "spec": {
+  "id": "Z4-205",
+  "type": "sloper",
+  "theme": "limestone",
+  "seed": 9204,
+  "t": 0.9444444444444444,
+  "p": {
+   "b": 35.50303197052608,
+   "P": 39.6950023644898,
+   "w": 98.29244758731843,
+   "R": 19.41304658365668,
+   "h_low": 40.0,
+   "kf": 0.03316347204430771,
+   "cb": 0.6520481244219096,
+   "r_bot": 6.49340665042638,
+   "r_side": 8.922262326210872,
+   "draft": 12.518055643970953,
+   "lip": [
+    "smile",
+    0.05216358655594321
+   ],
+   "bulge": 7.882495145871513,
+   "pillow_w": 13.280042952604852,
+   "pillow_h": 5.866435883623063,
+   "env": "mainline",
+   "cls": "M",
+   "screwon": false,
+   "sym": false,
+   "tier": "adv",
+   "g_target": 3.59
+  },
+  "q": {
+   "lam": 12.153939134286263,
+   "strata": 1.0124853635324804,
+   "ph": 5.731058174515241,
+   "erode": 0.7150708018104199,
+   "pit_sp": 16.059425485887452,
+   "pit_r": 4.8249891221627905,
+   "pit_a": 1.4072396252483093,
+   "pit_keep": 57
+  },
+  "name": "Terrace Sloper",
+  "hand": "L",
+  "twin": "Z4-206",
+  "mirror": false,
+  "pair": 99
+ },
+ "hardware": {
+  "cls": "M",
+  "fixing": "bolt + pins",
+  "captive": false,
+  "floor": 12.0,
+  "zhead": 21.0,
+  "pause_z": null,
+  "insert_N": 2187,
+  "ecc_mm": 73.2,
+  "env_r_mm": 83.8,
+  "candidates": 1,
+  "bolt_len": 35,
+  "past_ply": 2.5,
+  "bore": "31 mm counterbore, washer pressed in",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 35.0,
+  "rot_en_Nm": 109.8,
+  "rot_need_Nm": 109.8,
+  "screws": 2,
+  "screw_lengths": [
+   40,
+   40
+  ],
+  "rot_cap_Nm": 265.6,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 12.0,
+   "captive": false
+  },
+  {
+   "t": "screw",
+   "x": 54.0,
+   "y": 40.0,
+   "zs": 25.0,
+   "L": 40,
+   "r": 3.25,
+   "rh": 6.0
+  },
+  {
+   "t": "screw",
+   "x": -52.0,
+   "y": 40.0,
+   "zs": 25.0,
+   "L": 40,
+   "r": 3.25,
+   "rh": 6.0
+  }
+ ],
+ "mesh": {
+  "tris": 91402,
+  "verts": 45697,
+  "volume": 366755.26469312963,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -4,
+  "genus": 3,
+  "min_area": 2.4182234483305365e-05,
+  "bbox_min": [
+   -66.79752349853516,
+   -52.92966842651367,
+   0.0
+  ],
+  "bbox_max": [
+   69.63994598388672,
+   64.70970153808594,
+   39.72480773925781
+  ],
+  "watertight": true,
+  "raw_tris": 1058406,
+  "genus_m3": 3,
+  "expected_genus": 3,
+  "parts": 1,
+  "label_at": [
+   -11.0,
+   -23.0
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -4,
+  "file_mb": 4.58
+ },
+ "geometry": {
+  "size_mm": [
+   136.4,
+   117.6,
+   39.7
+  ],
+  "volume_cm3": 366.7,
+  "mass_g_solid": 392.3,
+  "r_min_contact_mm": 30.27,
+  "r_min_contact_at": [
+   -12.5,
+   37.6,
+   32.4
+  ],
+  "r_min_shell_mm": 2.56,
+  "r_min_shell_at": [
+   -40.9,
+   11.8,
+   39.3
+  ],
+  "r_lip_design_mm": 19.41,
+  "crease_contact_deg": 2.0,
+  "crease_shell_p999_deg": 8.8,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 83.8,
+  "height_mm": 39.7,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 19695,
+  "dofs": 100170,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 2187,
+    "szz_MPa": 1.58,
+    "szz_at": [
+     -1.8,
+     55.9,
+     13.8
+    ],
+    "vm_MPa": 3.31,
+    "vm_at": [
+     -0.8,
+     14.8,
+     12.2
+    ],
+    "szz_p999": 1.07,
+    "szz_reg_max": 0.99,
+    "szz_reg_at": [
+     8.7,
+     51.1,
+     18.2
+    ],
+    "vm_p999": 2.03,
+    "strip": false,
+    "bolt_kN": 2.75,
+    "support": "clamped base",
+    "max_disp_mm": 0.023
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 831,
+    "szz_MPa": 5.39,
+    "szz_at": [
+     48.4,
+     42.7,
+     24.9
+    ],
+    "vm_MPa": 4.3,
+    "vm_at": [
+     15.2,
+     43.7,
+     26.6
+    ],
+    "szz_p999": 2.95,
+    "szz_reg_max": 1.5,
+    "szz_reg_at": [
+     44.9,
+     53.7,
+     19.3
+    ],
+    "vm_p999": 3.36,
+    "strip": false,
+    "bolt_kN": 2.56,
+    "support": "clamped base",
+    "max_disp_mm": 0.042
+   }
+  ],
+  "szz_max": 2.95,
+  "vm_max": 3.36,
+  "szz_reg_max": 1.5,
+  "szz_peak": 5.39,
+  "vm_peak": 4.3,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 612,
+   "tension_p999": 1.66,
+   "tension_max": 9.12,
+   "at": [
+    7.2,
+    -5.1,
+    4.5
+   ],
+   "seat_MPa": 8.2,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 25.2,
+  "mesh_k": 1.1,
+  "szz_max_corr": 3.25,
+  "szz_reg_max_corr": 1.65,
+  "ultimate_kN_corr": 22.9
+ },
+ "grade": {
+  "0": 3.6,
+  "10": 4.6,
+  "20": null,
+  "30": null,
+  "40": null,
+  "tier": "adv",
+  "tier_target": "adv"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 7,
+   "mesh": 116,
+   "geometry": 2,
+   "fea": 17
+  }
+ ],
+ "secs": 142.3
+}

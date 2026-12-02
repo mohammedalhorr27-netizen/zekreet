@@ -1,0 +1,360 @@
+{
+ "id": "Z4-227",
+ "name": "Gharrafa Foot Chip",
+ "type": "chip",
+ "theme": "skyline",
+ "stem": "Z4-227_GharrafaFootChip",
+ "hand": "L",
+ "twin": "Z4-228",
+ "pair": 110,
+ "mirrored": false,
+ "spec": {
+  "id": "Z4-227",
+  "type": "chip",
+  "theme": "skyline",
+  "seed": 9226,
+  "t": 0.775,
+  "p": {
+   "d": 9.493282768210454,
+   "d_eff": 7,
+   "a": 3,
+   "P": 19.0,
+   "w": 38.15691146755559,
+   "cheek": 0.0,
+   "h_up": 7.642604145128626,
+   "r_fil": 4.0263822510199905,
+   "lip_a": 2.493282768210454,
+   "lip_b": 2.572368991308169,
+   "r_lip": 2.572368991308169,
+   "h_low": 40.0,
+   "kf": 0.1061542771866918,
+   "kb": 0.15009187488894216,
+   "br": 38.714558887145095,
+   "r_top": 7.2998758283701175,
+   "cb": 0.4486178031819134,
+   "r_bot": 6.6609042400000495,
+   "r_side": 5.167880527552475,
+   "draft": 8.813277272002178,
+   "lip": [
+    "flat",
+    0.05471713146644412
+   ],
+   "taper": 0.0,
+   "bulge": 3.8164369911735867,
+   "pillow_w": 7.659580157088533,
+   "pillow_h": 5.97365182423956,
+   "env": "free",
+   "cls": "SO",
+   "screwon": true,
+   "sym": false,
+   "tier": null,
+   "g_target": null,
+   "end_margin": 6.0
+  },
+  "q": {
+   "win": [
+    9.697567029473145,
+    11.659746189980918,
+    0,
+    0
+   ],
+   "win_a": 0.7862531606189721
+  },
+  "name": "Gharrafa Foot Chip",
+  "hand": "L",
+  "twin": "Z4-228",
+  "mirror": false,
+  "pair": 110
+ },
+ "hardware": {
+  "cls": "SO",
+  "fixing": "screw-on (2 screws)",
+  "captive": false,
+  "floor": null,
+  "zhead": null,
+  "pause_z": null,
+  "insert_N": 1940,
+  "pull_N": 1552,
+  "screw_sep_mm": 49.5,
+  "ecc_mm": 24.5,
+  "env_r_mm": 39.2,
+  "candidates": 140,
+  "bolt_len": null,
+  "past_ply": null,
+  "bore": null,
+  "preload_N": 1600,
+  "torque_Nm": null,
+  "fric_Nm": null,
+  "rot_en_Nm": 36.7,
+  "rot_need_Nm": null,
+  "screws": 2,
+  "screw_lengths": [
+   25,
+   25
+  ],
+  "rot_cap_Nm": null,
+  "rot_ok": true,
+  "embed_mm": [
+   16.0,
+   16.0
+  ],
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "screw",
+   "x": -24.75,
+   "y": -0.75,
+   "zs": 9.0,
+   "L": 25,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  },
+  {
+   "t": "screw",
+   "x": 24.75,
+   "y": 0.75,
+   "zs": 9.0,
+   "L": 25,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  }
+ ],
+ "mesh": {
+  "tris": 65764,
+  "verts": 32880,
+  "volume": 43307.13035492788,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.000156824260776061,
+  "bbox_min": [
+   -35.03630828857422,
+   -33.70417022705078,
+   0.0
+  ],
+  "bbox_max": [
+   34.062828063964844,
+   24.75644302368164,
+   19.00013542175293
+  ],
+  "watertight": true,
+  "raw_tris": 264348,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -11.2,
+   -23.2
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.3
+ },
+ "geometry": {
+  "depth_outer_mm": 11.0,
+  "depth_mm": 8.5,
+  "depth_range": [
+   8.5,
+   8.5
+  ],
+  "incut_deg": 0.0,
+  "size_mm": [
+   69.1,
+   58.5,
+   19.0
+  ],
+  "volume_cm3": 43.2,
+  "mass_g_solid": 46.3,
+  "r_min_contact_mm": 2.29,
+  "r_min_contact_at": [
+   -19.2,
+   8.5,
+   18.0
+  ],
+  "r_min_shell_mm": 2.14,
+  "r_min_shell_at": [
+   31.2,
+   6.8,
+   16.7
+  ],
+  "r_lip_design_mm": 2.57,
+  "crease_contact_deg": 8.0,
+  "crease_shell_p999_deg": 9.5,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 39.5,
+  "height_mm": 19.0,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 13544,
+  "dofs": 69594,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 421,
+    "szz_MPa": 5.57,
+    "szz_at": [
+     17.8,
+     8.8,
+     11.3
+    ],
+    "vm_MPa": 11.76,
+    "vm_at": [
+     9.8,
+     23.1,
+     1.6
+    ],
+    "szz_p999": 4.28,
+    "szz_reg_max": 2.66,
+    "szz_reg_at": [
+     20.1,
+     7.4,
+     10.7
+    ],
+    "vm_p999": 7.01,
+    "strip": false,
+    "bolt_kN": 2.01,
+    "support": "pivot edge 8",
+    "max_disp_mm": 0.106
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 360,
+    "szz_MPa": 5.31,
+    "szz_at": [
+     -9.6,
+     10.1,
+     9.3
+    ],
+    "vm_MPa": 10.7,
+    "vm_at": [
+     9.8,
+     23.1,
+     1.6
+    ],
+    "szz_p999": 4.1,
+    "szz_reg_max": 2.72,
+    "szz_reg_at": [
+     -11.5,
+     10.1,
+     9.3
+    ],
+    "vm_p999": 8.6,
+    "strip": false,
+    "bolt_kN": 1.79,
+    "support": "pivot edge 5",
+    "max_disp_mm": 0.086
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 356,
+    "szz_MPa": 6.4,
+    "szz_at": [
+     14.2,
+     9.1,
+     11.0
+    ],
+    "vm_MPa": 9.8,
+    "vm_at": [
+     22.9,
+     8.1,
+     17.1
+    ],
+    "szz_p999": 4.38,
+    "szz_reg_max": 2.5,
+    "szz_reg_at": [
+     17.8,
+     8.3,
+     12.2
+    ],
+    "vm_p999": 8.55,
+    "strip": false,
+    "bolt_kN": 1.83,
+    "support": "pivot edge 13",
+    "max_disp_mm": 0.091
+   }
+  ],
+  "szz_max": 4.38,
+  "vm_max": 8.6,
+  "szz_reg_max": 2.72,
+  "szz_peak": 6.4,
+  "vm_peak": 11.76,
+  "sustained": {
+   "preload_N": 1600,
+   "seat_mm2": 168,
+   "tension_p999": 2.08,
+   "tension_max": 3.4,
+   "at": [
+    19.4,
+    8.1,
+    4.6
+   ],
+   "seat_MPa": 9.5
+  },
+  "ultimate_kN_est": 10.3,
+  "mesh_k": 1.219,
+  "szz_max_corr": 5.34,
+  "szz_reg_max_corr": 3.32,
+  "ultimate_kN_corr": 10.3
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [
+  [
+   "stress across layers 10.1 x 1.24 MPa > 7.0",
+   "von Mises 16.81 MPa > 12.0",
+   "stress: breaking load 5.3 kN < 7.2"
+  ],
+  [
+   "von Mises 13.06 MPa > 12.0",
+   "stress: breaking load 6.8 kN < 7.2"
+  ]
+ ],
+ "timing": [
+  {
+   "hold": 2,
+   "mesh": 6,
+   "geometry": 0,
+   "fea": 28
+  },
+  {
+   "hold": 2,
+   "mesh": 7,
+   "geometry": 0,
+   "fea": 26
+  },
+  {
+   "hold": 2,
+   "mesh": 6,
+   "geometry": 0,
+   "fea": 25
+  }
+ ],
+ "secs": 105.0
+}

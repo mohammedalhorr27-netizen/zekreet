@@ -1,0 +1,248 @@
+{
+ "id": "Z4-258",
+ "name": "Barchan Smear Pad",
+ "type": "smear",
+ "theme": "desertrose",
+ "stem": "Z4-258_BarchanSmearPad",
+ "hand": "R",
+ "twin": "Z4-257",
+ "pair": 125,
+ "mirrored": true,
+ "spec": {
+  "id": "Z4-258",
+  "type": "smear",
+  "theme": "desertrose",
+  "seed": 9257,
+  "t": 0.4166666666666667,
+  "p": {
+   "b": 73.570245878288,
+   "P": 8.5,
+   "w": 66.3370644852115,
+   "R": 3.0,
+   "h_low": 22.0,
+   "kf": 0.0,
+   "cb": 0.3,
+   "r_bot": 3.0,
+   "r_side": 4.172243895758091,
+   "draft": 16.097798094529402,
+   "lip": [
+    "flat",
+    0.0
+   ],
+   "bulge": 0.0,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "free",
+   "cls": "SO",
+   "screwon": true,
+   "sym": false,
+   "tier": null,
+   "g_target": null
+  },
+  "q": {
+   "nfacets": 6
+  },
+  "name": "Barchan Smear Pad",
+  "hand": "R",
+  "twin": "Z4-257",
+  "mirror": true,
+  "pair": 125
+ },
+ "hardware": {
+  "cls": "SO",
+  "fixing": "screw-on (2 screws)",
+  "captive": false,
+  "floor": null,
+  "zhead": null,
+  "pause_z": null,
+  "insert_N": 350,
+  "pull_N": 280,
+  "screw_sep_mm": 48.9,
+  "ecc_mm": 46.8,
+  "env_r_mm": 49.7,
+  "candidates": 140,
+  "bolt_len": null,
+  "past_ply": null,
+  "bore": null,
+  "preload_N": 1600,
+  "torque_Nm": null,
+  "fric_Nm": null,
+  "rot_en_Nm": 70.2,
+  "rot_need_Nm": null,
+  "screws": 2,
+  "screw_lengths": [
+   20,
+   20
+  ],
+  "rot_cap_Nm": null,
+  "rot_ok": true,
+  "embed_mm": [
+   15.0,
+   15.0
+  ],
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "screw",
+   "x": 23.25,
+   "y": -7.5,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  },
+  {
+   "t": "screw",
+   "x": -23.25,
+   "y": 7.5,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  }
+ ],
+ "mesh": {
+  "tris": 54772,
+  "verts": 27384,
+  "volume": 22114.63270258381,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 7.405636010446573e-05,
+  "bbox_min": [
+   -46.8619270324707,
+   -17.90970230102539,
+   0.0
+  ],
+  "bbox_max": [
+   37.195465087890625,
+   37.61014175415039,
+   8.930303573608398
+  ],
+  "watertight": true,
+  "raw_tris": 222564,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -11.8,
+   -13.5
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.75
+ },
+ "geometry": {
+  "size_mm": [
+   84.1,
+   55.5,
+   8.9
+  ],
+  "volume_cm3": 22.0,
+  "mass_g_solid": 23.6,
+  "r_min_contact_mm": 7.04,
+  "r_min_contact_at": [
+   21.8,
+   -4.2,
+   8.5
+  ],
+  "r_min_shell_mm": 2.87,
+  "r_min_shell_at": [
+   17.6,
+   -12.9,
+   8.5
+  ],
+  "r_lip_design_mm": 3.0,
+  "crease_contact_deg": 3.7,
+  "crease_shell_p999_deg": 6.9,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 50.1,
+  "height_mm": 8.9,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11543,
+  "dofs": 58968,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.68,
+     -0.74
+    ],
+    "area_mm2": 1487,
+    "szz_MPa": 0.26,
+    "szz_at": [
+     26.4,
+     21.6,
+     4.3
+    ],
+    "vm_MPa": 1.79,
+    "vm_at": [
+     3.6,
+     1.3,
+     5.4
+    ],
+    "szz_p999": 0.11,
+    "szz_reg_max": 0.09,
+    "szz_reg_at": [
+     -30.2,
+     25.2,
+     3.5
+    ],
+    "vm_p999": 1.17,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.007
+   }
+  ],
+  "szz_max": 0.11,
+  "vm_max": 1.17,
+  "szz_reg_max": 0.09,
+  "szz_peak": 0.26,
+  "vm_peak": 1.79,
+  "sustained": {
+   "preload_N": 1600,
+   "seat_mm2": 155,
+   "tension_p999": 1.41,
+   "tension_max": 1.64,
+   "at": [
+    22.4,
+    14.6,
+    6.6
+   ],
+   "seat_MPa": 10.3,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 75.9,
+  "mesh_k": 1.24,
+  "szz_max_corr": 0.14,
+  "szz_reg_max_corr": 0.11,
+  "ultimate_kN_corr": 75.9
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 1,
+   "mesh": 8,
+   "geometry": 0,
+   "fea": 11
+  }
+ ],
+ "secs": 20.4
+}

@@ -1,0 +1,255 @@
+{
+ "id": "Z4-259",
+ "name": "Escarp Smear Pad",
+ "type": "smear",
+ "theme": "limestone",
+ "stem": "Z4-259_EscarpSmearPad",
+ "hand": "L",
+ "twin": "Z4-260",
+ "pair": 126,
+ "mirrored": false,
+ "spec": {
+  "id": "Z4-259",
+  "type": "smear",
+  "theme": "limestone",
+  "seed": 9258,
+  "t": 0.9166666666666666,
+  "p": {
+   "b": 66.47452666533003,
+   "P": 8.5,
+   "w": 72.79886667414462,
+   "R": 3.0,
+   "h_low": 22.0,
+   "kf": 0.0,
+   "cb": 0.3,
+   "r_bot": 3.0,
+   "r_side": 3.9999386726401482,
+   "draft": 18.469055443903372,
+   "lip": [
+    "smile",
+    0.05637840622141803
+   ],
+   "bulge": 0.0,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "free",
+   "cls": "SO",
+   "screwon": true,
+   "sym": false,
+   "tier": null,
+   "g_target": null
+  },
+  "q": {
+   "lam": 13.880461342307457,
+   "strata": 1.0874042432372317,
+   "ph": 1.8629154693153402,
+   "erode": 0.6513784108410245,
+   "pit_sp": 18.347850363588044,
+   "pit_r": 4.891140632111457,
+   "pit_a": 2.027377212347068,
+   "pit_keep": 54
+  },
+  "name": "Escarp Smear Pad",
+  "hand": "L",
+  "twin": "Z4-260",
+  "mirror": false,
+  "pair": 126
+ },
+ "hardware": {
+  "cls": "SO",
+  "fixing": "screw-on (2 screws)",
+  "captive": false,
+  "floor": null,
+  "zhead": null,
+  "pause_z": null,
+  "insert_N": 400,
+  "pull_N": 320,
+  "screw_sep_mm": 72.0,
+  "ecc_mm": 41.2,
+  "env_r_mm": 49.8,
+  "candidates": 15,
+  "bolt_len": null,
+  "past_ply": null,
+  "bore": null,
+  "preload_N": 1600,
+  "torque_Nm": null,
+  "fric_Nm": null,
+  "rot_en_Nm": 61.8,
+  "rot_need_Nm": null,
+  "screws": 2,
+  "screw_lengths": [
+   20,
+   20
+  ],
+  "rot_cap_Nm": null,
+  "rot_ok": true,
+  "embed_mm": [
+   15.0,
+   15.0
+  ],
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "screw",
+   "x": -36.0,
+   "y": -0.75,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  },
+  {
+   "t": "screw",
+   "x": 36.0,
+   "y": 0.75,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  }
+ ],
+ "mesh": {
+  "tris": 53698,
+  "verts": 26847,
+  "volume": 22247.419789561187,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 5.516616511158645e-05,
+  "bbox_min": [
+   -45.98605728149414,
+   -18.588808059692383,
+   0.0
+  ],
+  "bbox_max": [
+   47.03171920776367,
+   26.840482711791992,
+   8.910648345947266
+  ],
+  "watertight": true,
+  "raw_tris": 224164,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -11.0,
+   -15.8
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.7
+ },
+ "geometry": {
+  "size_mm": [
+   93.0,
+   45.4,
+   8.9
+  ],
+  "volume_cm3": 22.2,
+  "mass_g_solid": 23.7,
+  "r_min_contact_mm": 22.55,
+  "r_min_contact_at": [
+   -24.8,
+   1.6,
+   8.5
+  ],
+  "r_min_shell_mm": 2.16,
+  "r_min_shell_at": [
+   9.9,
+   -14.9,
+   8.6
+  ],
+  "r_lip_design_mm": 3.0,
+  "crease_contact_deg": 1.5,
+  "crease_shell_p999_deg": 9.4,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 50.0,
+  "height_mm": 8.9,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11250,
+  "dofs": 57888,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.74,
+     -0.68
+    ],
+    "area_mm2": 1408,
+    "szz_MPa": 0.09,
+    "szz_at": [
+     27.8,
+     11.7,
+     6.5
+    ],
+    "vm_MPa": 1.74,
+    "vm_at": [
+     5.0,
+     13.6,
+     2.7
+    ],
+    "szz_p999": 0.07,
+    "szz_reg_max": 0.03,
+    "szz_reg_at": [
+     30.9,
+     16.3,
+     5.2
+    ],
+    "vm_p999": 1.67,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.009
+   }
+  ],
+  "szz_max": 0.07,
+  "vm_max": 1.67,
+  "szz_reg_max": 0.03,
+  "szz_peak": 0.09,
+  "vm_peak": 1.74,
+  "sustained": {
+   "preload_N": 1600,
+   "seat_mm2": 155,
+   "tension_p999": 1.28,
+   "tension_max": 1.48,
+   "at": [
+    -31.8,
+    -5.1,
+    7.1
+   ],
+   "seat_MPa": 10.3,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 53.2,
+  "mesh_k": 1.24,
+  "szz_max_corr": 0.09,
+  "szz_reg_max_corr": 0.04,
+  "ultimate_kN_corr": 53.2
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 3,
+   "mesh": 21,
+   "geometry": 1,
+   "fea": 10
+  }
+ ],
+ "secs": 34.7
+}

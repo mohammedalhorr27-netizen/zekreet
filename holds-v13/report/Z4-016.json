@@ -1,0 +1,334 @@
+{
+ "id": "Z4-016",
+ "name": "Hoodoo Mini Jug",
+ "type": "minijug",
+ "theme": "limestone",
+ "stem": "Z4-016_HoodooMiniJug",
+ "hand": "C",
+ "twin": null,
+ "pair": null,
+ "mirrored": false,
+ "spec": {
+  "id": "Z4-016",
+  "type": "minijug",
+  "theme": "limestone",
+  "seed": 9015,
+  "t": 0.75,
+  "p": {
+   "d": 27.11461253089361,
+   "d_eff": 20.86934697201628,
+   "a": 18.926847023057277,
+   "P": 36.00449425010174,
+   "w": 56.169082824413266,
+   "cheek": 0.0,
+   "h_up": 12.4608581232776,
+   "r_fil": 5.326205348180301,
+   "lip_a": 6.24526555887733,
+   "lip_b": 6.533141651324283,
+   "r_lip": 6.533141651324283,
+   "h_low": 40.0,
+   "kf": 0.09044923977188321,
+   "kb": 0.12799750980731622,
+   "br": 44.20180968203985,
+   "r_top": 7.392963587998159,
+   "cb": 0.23213364363411879,
+   "r_bot": 6.872688176301138,
+   "r_side": 6.508725160972677,
+   "draft": 9.58343218831775,
+   "lip": [
+    "flat",
+    0.03194072551958455
+   ],
+   "taper": 0.0,
+   "bulge": 3.6944190184716685,
+   "pillow_w": 10.459648488730103,
+   "pillow_h": 4.177987374371763,
+   "env": "dense",
+   "cls": "M",
+   "screwon": false,
+   "sym": true,
+   "tier": "easy",
+   "g_target": null
+  },
+  "q": {
+   "lam": 11.355507100003777,
+   "strata": 0.746009373065225,
+   "ph": 3.0393276824218143,
+   "erode": 0.8561229684717211,
+   "pit_sp": 14.540081995632912,
+   "pit_r": 4.896801875905398,
+   "pit_a": 2.311907767098205,
+   "pit_keep": 35
+  },
+  "name": "Hoodoo Mini Jug",
+  "hand": "C",
+  "twin": null,
+  "mirror": false,
+  "pair": null
+ },
+ "hardware": {
+  "cls": "M",
+  "fixing": "bolt + pins",
+  "captive": false,
+  "floor": 12.0,
+  "zhead": 21.0,
+  "pause_z": null,
+  "insert_N": 2132,
+  "ecc_mm": 46.6,
+  "env_r_mm": 52.0,
+  "candidates": 2,
+  "bolt_len": 35,
+  "past_ply": 2.5,
+  "bore": "31 mm counterbore, washer pressed in",
+  "preload_N": 5000,
+  "torque_Nm": 10,
+  "fric_Nm": 35.0,
+  "rot_en_Nm": 69.8,
+  "rot_need_Nm": 69.8,
+  "screws": 1,
+  "screw_lengths": [
+   40
+  ],
+  "rot_cap_Nm": 73.9,
+  "rot_ok": true,
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "bolt",
+   "x": 0.0,
+   "y": 0.0,
+   "zs": 12.0,
+   "captive": false
+  },
+  {
+   "t": "screw",
+   "x": 36.06294077771763,
+   "y": -8.0,
+   "zs": 25.0,
+   "L": 40,
+   "r": 3.25,
+   "rh": 6.0
+  }
+ ],
+ "mesh": {
+  "tris": 77004,
+  "verts": 38500,
+  "volume": 173698.36679885926,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 0.00027968498399388864,
+  "bbox_min": [
+   -48.937469482421875,
+   -45.01240921020508,
+   0.0
+  ],
+  "bbox_max": [
+   48.93806076049805,
+   51.532867431640625,
+   35.393157958984375
+  ],
+  "watertight": true,
+  "raw_tris": 656896,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -10.9,
+   -23.0
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 3.86
+ },
+ "geometry": {
+  "depth_outer_mm": 26.8,
+  "depth_mm": 20.5,
+  "depth_range": [
+   20.5,
+   20.5
+  ],
+  "incut_deg": 18.6,
+  "size_mm": [
+   97.9,
+   96.5,
+   35.4
+  ],
+  "volume_cm3": 173.6,
+  "mass_g_solid": 185.8,
+  "r_min_contact_mm": 3.43,
+  "r_min_contact_at": [
+   26.2,
+   31.7,
+   34.1
+  ],
+  "r_min_shell_mm": 2.91,
+  "r_min_shell_at": [
+   40.3,
+   25.3,
+   9.0
+  ],
+  "r_lip_design_mm": 6.53,
+  "crease_contact_deg": 7.3,
+  "crease_shell_p999_deg": 7.5,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 52.0,
+  "height_mm": 35.4,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 19474,
+  "dofs": 97692,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.94,
+     0.34
+    ],
+    "area_mm2": 1321,
+    "szz_MPa": 5.87,
+    "szz_at": [
+     5.1,
+     25.1,
+     13.2
+    ],
+    "vm_MPa": 7.07,
+    "vm_at": [
+     15.1,
+     8.8,
+     32.1
+    ],
+    "szz_p999": 5.2,
+    "szz_reg_max": 4.36,
+    "szz_reg_at": [
+     -30.6,
+     27.1,
+     13.2
+    ],
+    "vm_p999": 6.15,
+    "strip": false,
+    "bolt_kN": 2.73,
+    "support": "clamped base",
+    "max_disp_mm": 0.124
+   },
+   {
+    "patch": 1,
+    "dir": [
+     -0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 930,
+    "szz_MPa": 5.53,
+    "szz_at": [
+     24.4,
+     27.8,
+     8.9
+    ],
+    "vm_MPa": 7.46,
+    "vm_at": [
+     29.2,
+     27.9,
+     10.3
+    ],
+    "szz_p999": 4.39,
+    "szz_reg_max": 3.5,
+    "szz_reg_at": [
+     32.2,
+     27.2,
+     12.6
+    ],
+    "vm_p999": 6.41,
+    "strip": false,
+    "bolt_kN": 2.29,
+    "support": "clamped base",
+    "max_disp_mm": 0.127
+   },
+   {
+    "patch": 2,
+    "dir": [
+     0.7,
+     -0.66,
+     0.27
+    ],
+    "area_mm2": 930,
+    "szz_MPa": 5.64,
+    "szz_at": [
+     -23.6,
+     26.8,
+     13.1
+    ],
+    "vm_MPa": 8.26,
+    "vm_at": [
+     -30.5,
+     27.0,
+     13.5
+    ],
+    "szz_p999": 4.41,
+    "szz_reg_max": 4.38,
+    "szz_reg_at": [
+     -30.6,
+     27.1,
+     13.2
+    ],
+    "vm_p999": 6.86,
+    "strip": false,
+    "bolt_kN": 2.28,
+    "support": "clamped base",
+    "max_disp_mm": 0.128
+   }
+  ],
+  "szz_max": 5.2,
+  "vm_max": 6.86,
+  "szz_reg_max": 4.38,
+  "szz_peak": 5.87,
+  "vm_peak": 8.26,
+  "sustained": {
+   "preload_N": 5000,
+   "seat_mm2": 612,
+   "tension_p999": 1.34,
+   "tension_max": 5.39,
+   "at": [
+    -7.8,
+    -3.3,
+    4.7
+   ],
+   "seat_MPa": 8.2,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 12.9,
+  "mesh_k": 1.193,
+  "szz_max_corr": 6.21,
+  "szz_reg_max_corr": 5.23,
+  "ultimate_kN_corr": 12.0
+ },
+ "grade": {
+  "0": 0.9,
+  "10": 1.8,
+  "20": 2.8,
+  "30": 3.7,
+  "40": 4.6,
+  "tier": "easy",
+  "tier_target": "easy"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 5,
+   "mesh": 147,
+   "geometry": 4,
+   "fea": 212
+  }
+ ],
+ "secs": 369.3
+}

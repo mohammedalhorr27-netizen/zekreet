@@ -1,0 +1,250 @@
+{
+ "id": "Z4-260",
+ "name": "Nuqta Smear Pad",
+ "type": "smear",
+ "theme": "calligraphy",
+ "stem": "Z4-260_NuqtaSmearPad",
+ "hand": "R",
+ "twin": "Z4-259",
+ "pair": 126,
+ "mirrored": true,
+ "spec": {
+  "id": "Z4-260",
+  "type": "smear",
+  "theme": "calligraphy",
+  "seed": 9259,
+  "t": 0.9166666666666666,
+  "p": {
+   "b": 66.47452666533003,
+   "P": 8.5,
+   "w": 72.79886667414462,
+   "R": 3.0,
+   "h_low": 22.0,
+   "kf": 0.0,
+   "cb": 0.3,
+   "r_bot": 3.0,
+   "r_side": 3.9999386726401482,
+   "draft": 18.469055443903372,
+   "lip": [
+    "smile",
+    0.05637840622141803
+   ],
+   "bulge": 0.0,
+   "pillow_w": 0.0,
+   "pillow_h": 0.0,
+   "env": "free",
+   "cls": "SO",
+   "screwon": true,
+   "sym": false,
+   "tier": null,
+   "g_target": null
+  },
+  "q": {
+   "groove": 0.8423380833623758,
+   "groove_u": 12.799567369819968,
+   "dot": true
+  },
+  "name": "Nuqta Smear Pad",
+  "hand": "R",
+  "twin": "Z4-259",
+  "mirror": true,
+  "pair": 126
+ },
+ "hardware": {
+  "cls": "SO",
+  "fixing": "screw-on (2 screws)",
+  "captive": false,
+  "floor": null,
+  "zhead": null,
+  "pause_z": null,
+  "insert_N": 343,
+  "pull_N": 274,
+  "screw_sep_mm": 69.0,
+  "ecc_mm": 44.6,
+  "env_r_mm": 52.1,
+  "candidates": 140,
+  "bolt_len": null,
+  "past_ply": null,
+  "bore": null,
+  "preload_N": 1600,
+  "torque_Nm": null,
+  "fric_Nm": null,
+  "rot_en_Nm": 66.9,
+  "rot_need_Nm": null,
+  "screws": 2,
+  "screw_lengths": [
+   20,
+   20
+  ],
+  "rot_cap_Nm": null,
+  "rot_ok": true,
+  "embed_mm": [
+   15.0,
+   15.0
+  ],
+  "attempts": 0
+ },
+ "hw": [
+  {
+   "t": "screw",
+   "x": 34.5,
+   "y": 0.0,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  },
+  {
+   "t": "screw",
+   "x": -34.5,
+   "y": 0.0,
+   "zs": 5.0,
+   "L": 20,
+   "fixing": true,
+   "r": 2.75,
+   "rh": 5.0
+  }
+ ],
+ "mesh": {
+  "tris": 51252,
+  "verts": 25624,
+  "volume": 23682.053384093917,
+  "dup_edges": 0,
+  "open_edges": 0,
+  "euler": -2,
+  "genus": 2,
+  "min_area": 5.537399556487799e-05,
+  "bbox_min": [
+   -44.51482009887695,
+   -16.199506759643555,
+   0.0
+  ],
+  "bbox_max": [
+   46.963844299316406,
+   30.700958251953125,
+   8.695917129516602
+  ],
+  "watertight": true,
+  "raw_tris": 231848,
+  "genus_m3": 2,
+  "expected_genus": 2,
+  "parts": 1,
+  "label_at": [
+   -11.5,
+   -13.0
+  ],
+  "file_watertight": true,
+  "file_winding": true,
+  "file_bodies": 1,
+  "file_degenerate": 0,
+  "file_euler": -2,
+  "file_mb": 2.57
+ },
+ "geometry": {
+  "size_mm": [
+   91.5,
+   46.9,
+   8.7
+  ],
+  "volume_cm3": 23.6,
+  "mass_g_solid": 25.3,
+  "r_min_contact_mm": 22.57,
+  "r_min_contact_at": [
+   26.4,
+   1.9,
+   8.5
+  ],
+  "r_min_shell_mm": 2.92,
+  "r_min_shell_at": [
+   21.3,
+   -10.5,
+   8.6
+  ],
+  "r_lip_design_mm": 3.0,
+  "crease_contact_deg": 1.4,
+  "crease_shell_p999_deg": 7.2,
+  "overhang_mm2": 0.0,
+  "env_r_mm": 52.3,
+  "height_mm": 8.7,
+  "gap": null,
+  "pointed": false
+ },
+ "fea": {
+  "tets": 11348,
+  "dofs": 58149,
+  "cases": [
+   {
+    "patch": 0,
+    "dir": [
+     0.0,
+     -0.74,
+     -0.68
+    ],
+    "area_mm2": 1401,
+    "szz_MPa": 0.09,
+    "szz_at": [
+     30.8,
+     20.3,
+     4.5
+    ],
+    "vm_MPa": 1.5,
+    "vm_at": [
+     2.5,
+     8.7,
+     5.3
+    ],
+    "szz_p999": 0.06,
+    "szz_reg_max": 0.02,
+    "szz_reg_at": [
+     32.3,
+     20.2,
+     4.6
+    ],
+    "vm_p999": 1.35,
+    "strip": false,
+    "bolt_kN": 0.0,
+    "support": "clamped base",
+    "max_disp_mm": 0.009
+   }
+  ],
+  "szz_max": 0.06,
+  "vm_max": 1.35,
+  "szz_reg_max": 0.02,
+  "szz_peak": 0.09,
+  "vm_peak": 1.5,
+  "sustained": {
+   "preload_N": 1600,
+   "seat_mm2": 155,
+   "tension_p999": 1.2,
+   "tension_max": 1.32,
+   "at": [
+    28.6,
+    1.8,
+    7.0
+   ],
+   "seat_MPa": 10.3,
+   "model": "washer pushed down, base on the wall"
+  },
+  "ultimate_kN_est": 65.8,
+  "mesh_k": 1.24,
+  "szz_max_corr": 0.07,
+  "szz_reg_max_corr": 0.02,
+  "ultimate_kN_corr": 65.8
+ },
+ "grade": {
+  "role": "foot"
+ },
+ "ok": true,
+ "fails": [],
+ "repairs": [],
+ "timing": [
+  {
+   "hold": 3,
+   "mesh": 10,
+   "geometry": 0,
+   "fea": 11
+  }
+ ],
+ "secs": 23.9
+}
