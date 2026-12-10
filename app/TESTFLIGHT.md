@@ -105,7 +105,7 @@ developer.apple.com → Certificates.
 
 **11. Start the build.**
 - In Codemagic, open the app → **Start new build**.
-- Choose the workflow **iOS to TestFlight** and the branch **master**, then **Start new build**.
+- Choose the workflow **iOS to TestFlight** and the branch **main** (or the branch Claude names), then **Start new build**.
 - It takes about 10–15 minutes. Each build gets a new build number by itself (22.1, 22.2…), so you can run it as often
   as you like.
 
@@ -130,7 +130,7 @@ You don't need to answer export compliance: the app says it uses no special encr
   step 10, or the app not yet created in step 3.
 
 ## What's in this build
-- It's the same app as the Android one: version 2.2, the 500 problems, the hold pictures and the board lights.
+- It's the same app as the Android one: version 2.6, Set 04 with 1000 problems, the hold pictures and the board lights or laser.
 - Sync between phones is off until you add `cloud-config.json` (SYNC.md). If you do, add the file to the repository
   before building.
 - Controller updates work once the controller has firmware 1.1 (firmware/README.md).
