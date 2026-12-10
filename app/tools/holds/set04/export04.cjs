@@ -1,7 +1,7 @@
 // problems04.json -> problems04.md (a list to climb from) and page04.json (for the board viewer page)
 const fs = require('fs'), path = require('path');
 const { ZK } = require('./load04.cjs');
-const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'problems04.json'), 'utf8'));
+const P = JSON.parse(fs.readFileSync(path.join(__dirname, process.env.IN || 'problems04.json'), 'utf8'));
 const R = { 12: 'start', 13: 'hand', 14: 'finish', 15: 'foot' };
 const KIND = { jug: 'jug', finish: 'finish jug', minijug: 'mini jug', edge: 'edge', rail: 'rail', undercling: 'undercling', crimp: 'crimp', micro: 'micro crimp', fingeredge: 'finger edge', pinch: 'pinch', sloper: 'sloper', chip: 'foot chip', smear: 'smear pad' };
 const STY = { mixed: 'mixed', crimps: 'crimps', moves: 'big moves', pinches: 'pinches and slopers' };
@@ -24,8 +24,8 @@ for (const a of [0, 10, 20, 30, 40]) {
     md += '\n';
   }
 }
-fs.writeFileSync(path.join(__dirname, 'problems04.md'), md);
+fs.writeFileSync(path.join(__dirname, (process.env.IN || 'problems04.json').replace('.json', '.md')), md);
 const holds = ZK.placed.map(h => ({ id: h.hold.id, name: h.hold.name, kind: h.hold.kind, tier: h.hold.fam, pos: h.label, x: h.x, y: h.y, rot: h.hold.rot,
   g: h.hold.gc ? h.hold.gc.map(v => v == null ? null : +v.toFixed(1)) : null }));
-fs.writeFileSync(path.join(__dirname, 'page04.json'), JSON.stringify({ holds, problems: page }));
+fs.writeFileSync(path.join(__dirname, process.env.IN ? 'page1000.json' : 'page04.json'), JSON.stringify({ holds, problems: page }));
 console.log('ok', page.length);

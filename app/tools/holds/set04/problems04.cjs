@@ -8,11 +8,11 @@
 //   - with every hold on the board allowed as a foot, it gets no more than half a grade easier (no hidden soft feet).
 const fs = require('fs'), path = require('path');
 const { ZK } = require('./load04.cjs');
-const ANGLES = [0, 10, 20, 30, 40], GRADES = [0, 1, 2, 3, 4, 5];
+const ANGLES = (process.env.ANGLES || '0,10,20,30,40').split(',').map(Number), GRADES = [0, 1, 2, 3, 4, 5];
 // 30 per angle. A grade below what the holds allow at that angle (check04.cjs: the easiest honest grade is V0 at 0°,
 // V1 at 10-20°, V2 at 30-40°) isn't set: its slots go to the easiest grades that angle has, rather than calling a
 // harder problem V0.
-const QUOTA = { 0: { 0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5 }, 10: { 1: 8, 2: 7, 3: 5, 4: 5, 5: 5 }, 20: { 1: 8, 2: 7, 3: 5, 4: 5, 5: 5 },
+const QUOTA = process.env.QUOTA ? JSON.parse(fs.readFileSync(path.join(__dirname, process.env.QUOTA), 'utf8')) : { 0: { 0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5 }, 10: { 1: 8, 2: 7, 3: 5, 4: 5, 5: 5 }, 20: { 1: 8, 2: 7, 3: 5, 4: 5, 5: 5 },
   30: { 2: 10, 3: 10, 4: 5, 5: 5 }, 40: { 2: 10, 3: 10, 4: 5, 5: 5 } };
 const STYLES = ['mixed', 'crimps', 'moves', 'pinches', 'mixed'];
 const CAT = { crimp: 'crimp', edge: 'crimp', pinch: 'pinch', sloper: 'pinch', jug: 'jug', minijug: 'jug' };
@@ -42,7 +42,7 @@ const misses = [];
 let slot = 0;
 // FILL=1: keep problems04.json and set only the slots it is missing, with looser limits on shared holds; a slot still
 // empty then goes to the next grade up at that angle (never to an easier one: no soft grades)
-if (process.env.FILL) for (const p of JSON.parse(fs.readFileSync(path.join(__dirname, 'problems04.json'), 'utf8'))) {
+if (process.env.FILL) for (const p of JSON.parse(fs.readFileSync(path.join(__dirname, process.env.OUT || 'problems04.json'), 'utf8'))) {
   delete p.id; delete p.name; delete p.bench; out.push(p);
   sets[p.angle].push(handSet(p.frames)); msets[p.angle].push(moveSet(p.frames, p.angle, p.feet)); sides[p.angle][side(p.frames)]++; addUse(p.frames);
 }
@@ -55,7 +55,7 @@ for (const a of ANGLES) for (const g of GRADES) {
     for (const [nSeeds, maxOver, maxMove, sty, maxErr, maxFun] of [[30, 0.5, 0.4, st, 0.3, 0.45], [80, 0.55, 0.45, st, 0.35, 0.8], [160, 0.65, 0.45, 'mixed', 0.35, 1.2], [200, 0.75, 0.6, 'mixed', floor ? 0.45 : 0.35, 1.6], ...(floor ? [[400, 0.8, 0.65, 'mixed', 0.49, 1.6]] : []), ...(process.env.FILL ? [[400, 0.88, 0.7, 'mixed', floor ? 0.49 : 0.35, 1.6]] : [])]) {
       if (best) break;
       for (let s = 0; s < nSeeds; s++) {
-        const r = ZK.generate({ grade: g, angle: a, height: 1750, style: sty, seed: 90000 + slot * 1009 + s * 31, tries: 200, prefer: novelty(a) });
+        const r = ZK.generate({ grade: g, angle: a, height: 1750, style: sty, seed: 90000 + (process.env.SEED ? +process.env.SEED : 0) + ANGLES[0] * 100003 + slot * 1009 + s * 31, tries: 200, prefer: novelty(a) });
         if (!r || r.grade !== g) continue;
         const err = g === 0 ? Math.max(0, r.raw) : Math.abs(r.raw - g);   // V0 is the floor: anything easier is still V0
         if (err > maxErr || r.fun > maxFun) continue;

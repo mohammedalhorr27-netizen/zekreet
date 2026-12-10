@@ -28,20 +28,34 @@ const ZK = (function (DATA) {
 
   // ---- holds ----
   const holds = DATA.holds.map(a => {
-    const [id, fam, g, num, cls, grip, incut, fingers, note, dims, fix, vol, spec, mass, ol, lip, gc, name, shape, copies] = a;
+    const [id, fam, g, num, cls, grip, incut, fingers, note, dims, fix, vol, spec, mass, ol, lip, gc, name, shape, copies, kind, theme] = a;
     const pts = ol.split(';').map(s => s.split(',').map(Number));
     // v10: `shape` is the print file's code (J1, E19 ...); `copies` of it are on the board, all alike
-    return { id, fam, g, num, cls, grip, incut, fingers, note, dims, vol, spec, mass, pts, gc, name, shape, copies,
-      bolt: fix[0], screwOn: fix[1], screwLen: fix[2], screw: fix[3], washer: fix[0] ? fix[4] || 20 : 0,
+    // Set 04 (app 2.6): every hold is its own print file (shape = its id, 1 copy); `kind` is its type (jug, rail,
+    // undercling, micro ...), fix adds the torque and the 6 mm anti-spin pins: [bolt, screws, screw length, anti-spin,
+    // washer, Nm, pins, pin length]
+    return { id, fam, g, num, cls, grip, incut, fingers, note, dims, vol, spec, mass, pts, gc, name, shape, copies, kind, theme,
+      bolt: fix[0], screwOn: fix[1], screwLen: fix[2], screw: fix[3], washer: fix[0] ? fix[4] || 20 : 0, torque: fix[5] || 0, pins: fix[6] || 0, pinLen: fix[7] || 0,
       lip: lip.split('').map(Number), type: TYPE[cls], foot: cls === 'foot' };   // v9: foot chips are feet only
   });
   const holdById = new Map(holds.map(h => [h.id, h]));
+  // Set 04: screw-on foot chips and smear pads sit off the T-nut grid. Each gets a hole of its own (ids from 2000), with
+  // the light of the nearest grid hole (it has no LED or laser spot of its own) and its mirror found by position.
+  const offGrid = (c, r) => !(Number.isInteger(c * 2) && Number.isInteger(r * 2) && Number.isInteger(c) === Number.isInteger(r));
+  let extraId = 2000;
   for (const [id, c, r, rot, drop] of DATA.place) {
-    const hole = holeById.get(holeIdAt(c, r)), h = holdById.get(id);
+    let hole = offGrid(c, r) ? null : holeById.get(holeIdAt(c, r));
+    if (!hole) {
+      const x = 200 + 200 * c, y = 200 + 200 * (r - 1), near = holes.reduce((b, o) => o.id < 2000 && Math.hypot(o.x - x, o.y - y) < Math.hypot(b.x - x, b.y - y) ? o : b, holes[0]);
+      hole = { id: extraId++, i: null, j: null, x, y, main: false, free: true, label: COLS[Math.max(0, Math.min(12, Math.round(c)))] + +r.toFixed(2), mirror: null, hold: null, led: near.led, ledX: near.ledX, ledY: near.ledY };
+      holes.push(hole); holeById.set(hole.id, hole);
+    }
+    const h = holdById.get(id);
     hole.hold = h; h.hole = hole; h.rot = rot; h.c = c; h.r = r; h.low = hole.y <= FOOT_BAND;
     if (drop) hole.ledY = hole.y - drop;   // sets before v10 moved the LED under a hold; v10 leaves it at LED_DROP
   }
-  const holeByLed = []; for (const h of holes) holeByLed[h.led] = h;
+  for (const h of holes) if (h.free) { const m = holes.find(o => o.free && o.hold && Math.abs(o.x - (2800 - h.x)) < 2 && Math.abs(o.y - h.y) < 2); h.mirror = m ? m.id : h.id; }
+  const holeByLed = []; for (const h of holes) if (!h.free) holeByLed[h.led] = h;
   const placed = holes.filter(h => h.hold);
 
   // ---- grade model ----
@@ -51,9 +65,13 @@ const ZK = (function (DATA) {
   // Foot chips (v9) have no hand grade: they are feet only.
   const handLoad = deg => 0.25 + 0.45 * Math.sin(deg * Math.PI / 180);
   function handGrade(h, deg) {
-    if (h.foot) return 99;
-    const [a, b, c] = h.gc, d = Math.max(0, Math.min(40, deg));
-    return d <= 20 ? a + (b - a) * d / 20 : b + (c - b) * (d - 20) / 20;
+    if (h.foot || !h.gc) return 99;
+    const d = Math.max(0, Math.min(40, deg));
+    if (h.gc.length === 3) { const [a, b, c] = h.gc; return d <= 20 ? a + (b - a) * d / 20 : b + (c - b) * (d - 20) / 20; }
+    // Set 04: grades at 0, 10, 20, 30 and 40°; null where the hold can't be used as a hand hold (steep slopers)
+    const k = Math.min(3, Math.floor(d / 10)), t = (d - 10 * k) / 10, a = h.gc[k], b = h.gc[k + 1];
+    if (a == null || (t > 0 && b == null)) return 99;
+    return t > 0 ? a + (b - a) * t : a;
   }
   const FEET = [18, 15, 12, 10, 8, 7, 6, 5.5, 5];
   function footGrade(h, deg) {

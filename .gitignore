@@ -4,3 +4,5 @@ __pycache__/
 node_modules/
 *.jks
 *.keystore
+app/tools/holds/set04/run1000/
+app/tools/holds/set04/pics.log

@@ -139,5 +139,17 @@
  "{0} mm training edge · {1}° incut · R{2} · screw-on",
  "{0} mm {1}-finger pocket",
  "{0} moves have no marked foot below them",
- "{0} o'clock"
+ "{0} o'clock",
+ "{0} mm edge · {1}° incut · R{2}",
+ "{0} mm rail · {1}° incut · R{2}",
+ "{0} mm undercling · {1}° incut · R{2}",
+ "{0} mm crimp · {1}° incut · R{2}",
+ "{0} mm {1}-finger edge · {2}° incut",
+ "{0}° sloper · R{1} roll",
+ "Smear pad · face {0}° off the wall",
+ "Easy with the board upright (V0–V1): jugs, mini jugs and finish jugs. Print them in sand.",
+ "V2 with the board upright: 17 to 22 mm edges, rails, underclings and the first pinches. Print them in olive brown.",
+ "V3 with the board upright: crimps, harder pinches and the first slopers. Print them in stone gray.",
+ "V4–V5 with the board upright: micro crimps, finger edges and the hardest slopers. Print them in maroon.",
+ "Feet only: foot chips and smear pads screwed on in the bottom 0.45 m. Print them in black."
 ]

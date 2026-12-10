@@ -11,7 +11,7 @@ const TRAIN_W = {
   pinch: { pinch: 10, sloper: 9, jug: 0.5, minijug: 0.6, crimp: 0.4, edge: 0.4, pocket: 0.4 },
   pocket: { pocket: 25, jug: 0.5, minijug: 0.6, crimp: 0.3, edge: 0.3, pinch: 0.3, sloper: 0.3 },
 };
-const TRAIN_STYLES = ['crimp', 'pinch', 'pocket'];
+const TRAIN_STYLES = ['crimp', 'pinch', 'pocket'].filter(k => ZK.holds.some(h => !h.foot && STYLE_CAT[h.cls] === k)); // Set 04 has no pockets
 
 // trainable hold styles, weakest first: untried ones, then ones with little data, then by hardest send and send rate
 function weakStyles(angle = S.set.angle, L = myLevel()) {
@@ -232,6 +232,7 @@ const LADDERS = {
   pocket: { name: N('Pocket ladder'), line: N('The hardest moves are in pockets.'), x: { weights: TRAIN_W.pocket, cat: 'pocket' } },
   moves: { name: N('Big-move ladder'), line: N('Long moves between jugs and bigger holds.'), x: { style: 'moves' } },
 };
+for (const k of ['crimp', 'pinch', 'pocket']) if (!TRAIN_STYLES.includes(k)) delete LADDERS[k];   // no ladder for a hold style the set doesn't have
 const ladLo = (k, a, L) => Math.max(0, L - 1, k === 'moves' ? 0 : styleFloor(k, a)); // the first rung: a grade below you, or the style's easiest
 const ladderIndex = memo(() => { // saved ladder problems by style, grade and angle
   const m = new Map();
