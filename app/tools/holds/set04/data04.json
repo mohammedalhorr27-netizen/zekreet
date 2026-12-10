@@ -1,0 +1,6826 @@
+{
+"set": {
+"id": "S04v13",
+"name": "Set 04 (v13)"
+},
+"holds": [
+{
+"id": "Z4-001",
+"name": "West Bay Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 29.0,
+"inc": 24,
+"gc": [
+-1.03,
+-0.73,
+-0.43,
+-0.13,
+0.67
+],
+"note": "29 mm deep, 24 deg incut, lip 7.9 x 7.9 mm (ellipse), 79 mm wide",
+"theme": "Doha Skyline",
+"twin": null
+},
+{
+"id": "Z4-002",
+"name": "Mesa Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 27.0,
+"inc": 27,
+"gc": [
+-1.09,
+-0.79,
+-0.49,
+-0.19,
+0.61
+],
+"note": "27 mm deep, 27 deg incut, lip 8.2 x 8.9 mm (ellipse), 90 mm wide",
+"theme": "Zekreet Limestone",
+"twin": null
+},
+{
+"id": "Z4-003",
+"name": "Fa Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 22,
+"gc": [
+-0.35,
+-0.05,
+0.25,
+0.55,
+1.35
+],
+"note": "25 mm deep, 22 deg incut, lip 7.7 x 8.0 mm (ellipse), 85 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-004"
+},
+{
+"id": "Z4-004",
+"name": "Spire Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 22,
+"gc": [
+-0.35,
+-0.05,
+0.25,
+0.55,
+1.35
+],
+"note": "25 mm deep, 22 deg incut, lip 7.7 x 8.0 mm (ellipse), 85 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-003"
+},
+{
+"id": "Z4-005",
+"name": "Halo Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 27,
+"gc": [
+-1.45,
+-1.15,
+-0.85,
+-0.55,
+0.25
+],
+"note": "30 mm deep, 27 deg incut, lip 7.8 x 8.1 mm (ellipse), 92 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-006"
+},
+{
+"id": "Z4-006",
+"name": "Oolite Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 27,
+"gc": [
+-1.45,
+-1.15,
+-0.85,
+-0.55,
+0.25
+],
+"note": "30 mm deep, 27 deg incut, lip 7.8 x 8.1 mm (ellipse), 92 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-005"
+},
+{
+"id": "Z4-007",
+"name": "Lusail Plaza Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 23,
+"gc": [
+-1.05,
+-0.75,
+-0.45,
+-0.15,
+0.65
+],
+"note": "30 mm deep, 23 deg incut, lip 8.0 x 8.3 mm (ellipse), 94 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-008"
+},
+{
+"id": "Z4-008",
+"name": "Crystal Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 23,
+"gc": [
+-1.05,
+-0.75,
+-0.45,
+-0.15,
+0.65
+],
+"note": "30 mm deep, 23 deg incut, lip 8.0 x 8.3 mm (ellipse), 94 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-007"
+},
+{
+"id": "Z4-009",
+"name": "Jebel Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 28.0,
+"inc": 23,
+"gc": [
+-0.81,
+-0.51,
+-0.21,
+0.09,
+0.89
+],
+"note": "28 mm deep, 23 deg incut, lip 7.7 x 8.1 mm (ellipse), 81 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-010"
+},
+{
+"id": "Z4-010",
+"name": "Jim Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 28.0,
+"inc": 23,
+"gc": [
+-0.81,
+-0.51,
+-0.21,
+0.09,
+0.89
+],
+"note": "28 mm deep, 23 deg incut, lip 7.7 x 8.1 mm (ellipse), 81 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-009"
+},
+{
+"id": "Z4-011",
+"name": "Tha Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 25,
+"gc": [
+-1.25,
+-0.95,
+-0.65,
+-0.35,
+0.45
+],
+"note": "30 mm deep, 25 deg incut, lip 7.7 x 8.1 mm (ellipse), 70 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-012"
+},
+{
+"id": "Z4-012",
+"name": "Musheireb Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 30.0,
+"inc": 25,
+"gc": [
+-1.25,
+-0.95,
+-0.65,
+-0.35,
+0.45
+],
+"note": "30 mm deep, 25 deg incut, lip 7.7 x 8.1 mm (ellipse), 70 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-011"
+},
+{
+"id": "Z4-013",
+"name": "Thorn Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 28.0,
+"inc": 18,
+"gc": [
+-0.31,
+-0.01,
+0.29,
+0.59,
+1.39
+],
+"note": "28 mm deep, 18 deg incut, lip 7.4 x 7.9 mm (ellipse), 82 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-014"
+},
+{
+"id": "Z4-014",
+"name": "Fatha Jug",
+"type": "jug",
+"cls": "jug",
+"fam": "T0",
+"grip": 28.0,
+"inc": 18,
+"gc": [
+-0.31,
+-0.01,
+0.29,
+0.59,
+1.39
+],
+"note": "28 mm deep, 18 deg incut, lip 7.4 x 7.9 mm (ellipse), 82 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-013"
+},
+{
+"id": "Z4-015",
+"name": "Corniche Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 20,
+"gc": [
+0.1,
+0.4,
+0.7,
+1.0,
+1.8
+],
+"note": "24 mm deep, 20 deg incut, lip 6.5 x 6.8 mm (ellipse), 56 mm wide",
+"theme": "Doha Skyline",
+"twin": null
+},
+{
+"id": "Z4-016",
+"name": "Hoodoo Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 20.0,
+"inc": 19,
+"gc": [
+0.9,
+1.2,
+1.5,
+1.8,
+2.6
+],
+"note": "20 mm deep, 19 deg incut, lip 6.2 x 6.5 mm (ellipse), 56 mm wide",
+"theme": "Zekreet Limestone",
+"twin": null
+},
+{
+"id": "Z4-017",
+"name": "Sandrose Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 26.0,
+"inc": 13,
+"gc": [
+0.5,
+0.8,
+1.1,
+1.4,
+2.2
+],
+"note": "26 mm deep, 13 deg incut, lip 5.9 x 6.3 mm (ellipse), 53 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-018"
+},
+{
+"id": "Z4-018",
+"name": "Al Sadd Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 26.0,
+"inc": 13,
+"gc": [
+0.5,
+0.8,
+1.1,
+1.4,
+2.2
+],
+"note": "26 mm deep, 13 deg incut, lip 5.9 x 6.3 mm (ellipse), 53 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-017"
+},
+{
+"id": "Z4-019",
+"name": "Duhail Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 11,
+"gc": [
+0.9,
+1.2,
+1.5,
+1.8,
+2.6
+],
+"note": "25 mm deep, 11 deg incut, lip 6.0 x 6.1 mm (ellipse), 53 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-020"
+},
+{
+"id": "Z4-020",
+"name": "Raqq Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 11,
+"gc": [
+0.9,
+1.2,
+1.5,
+1.8,
+2.6
+],
+"note": "25 mm deep, 11 deg incut, lip 6.0 x 6.1 mm (ellipse), 53 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-019"
+},
+{
+"id": "Z4-021",
+"name": "Basin Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 21.0,
+"inc": 19,
+"gc": [
+0.8,
+1.1,
+1.4,
+1.7,
+2.5
+],
+"note": "21 mm deep, 19 deg incut, lip 6.3 x 6.4 mm (ellipse), 53 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-022"
+},
+{
+"id": "Z4-022",
+"name": "Souq Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 21.0,
+"inc": 19,
+"gc": [
+0.9,
+1.2,
+1.5,
+1.8,
+2.6
+],
+"note": "21 mm deep, 19 deg incut, lip 6.3 x 6.4 mm (ellipse), 53 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-021"
+},
+{
+"id": "Z4-023",
+"name": "Qaf Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 20.0,
+"inc": 14,
+"gc": [
+1.5,
+1.8,
+2.1,
+2.4,
+3.2
+],
+"note": "20 mm deep, 14 deg incut, lip 6.2 x 6.4 mm (ellipse), 54 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-024"
+},
+{
+"id": "Z4-024",
+"name": "Geode Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 20.0,
+"inc": 14,
+"gc": [
+1.5,
+1.8,
+2.1,
+2.4,
+3.2
+],
+"note": "20 mm deep, 14 deg incut, lip 6.2 x 6.4 mm (ellipse), 54 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-023"
+},
+{
+"id": "Z4-025",
+"name": "Sepal Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 12,
+"gc": [
+1.1,
+1.4,
+1.7,
+2.0,
+2.8
+],
+"note": "24 mm deep, 12 deg incut, lip 6.1 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-026"
+},
+{
+"id": "Z4-026",
+"name": "Coquina Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 12,
+"gc": [
+1.1,
+1.4,
+1.7,
+2.0,
+2.8
+],
+"note": "24 mm deep, 12 deg incut, lip 6.1 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-025"
+},
+{
+"id": "Z4-027",
+"name": "Porto Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 23.0,
+"inc": 18,
+"gc": [
+0.6,
+0.9,
+1.2,
+1.5,
+2.3
+],
+"note": "23 mm deep, 18 deg incut, lip 6.2 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-028"
+},
+{
+"id": "Z4-028",
+"name": "Petal Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 23.0,
+"inc": 18,
+"gc": [
+0.6,
+0.9,
+1.2,
+1.5,
+2.3
+],
+"note": "23 mm deep, 18 deg incut, lip 6.2 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-027"
+},
+{
+"id": "Z4-029",
+"name": "Bir Zekreet Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 16,
+"gc": [
+0.6,
+0.9,
+1.2,
+1.5,
+2.3
+],
+"note": "24 mm deep, 16 deg incut, lip 6.2 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-030"
+},
+{
+"id": "Z4-030",
+"name": "Ta Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 15,
+"gc": [
+0.7,
+1.0,
+1.3,
+1.6,
+2.4
+],
+"note": "24 mm deep, 15 deg incut, lip 6.2 x 6.7 mm (ellipse), 50 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-029"
+},
+{
+"id": "Z4-031",
+"name": "Ghayn Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 15,
+"gc": [
+1.4,
+1.7,
+2.0,
+2.3,
+3.1
+],
+"note": "19 mm deep, 15 deg incut, lip 6.4 x 6.9 mm (ellipse), 61 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-032"
+},
+{
+"id": "Z4-032",
+"name": "Hazm Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 15,
+"gc": [
+1.4,
+1.7,
+2.0,
+2.3,
+3.1
+],
+"note": "19 mm deep, 15 deg incut, lip 6.4 x 6.9 mm (ellipse), 61 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-031"
+},
+{
+"id": "Z4-033",
+"name": "Crest Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 16,
+"gc": [
+0.4,
+0.7,
+1.0,
+1.3,
+2.1
+],
+"note": "25 mm deep, 16 deg incut, lip 6.3 x 6.9 mm (ellipse), 52 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-034"
+},
+{
+"id": "Z4-034",
+"name": "Madda Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 25.0,
+"inc": 16,
+"gc": [
+0.4,
+0.7,
+1.0,
+1.3,
+2.1
+],
+"note": "25 mm deep, 16 deg incut, lip 6.3 x 6.9 mm (ellipse), 52 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-033"
+},
+{
+"id": "Z4-035",
+"name": "Msheireb Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 12,
+"gc": [
+1.9,
+2.2,
+2.5,
+2.8,
+3.6
+],
+"note": "19 mm deep, 12 deg incut, lip 6.0 x 6.5 mm (ellipse), 55 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-036"
+},
+{
+"id": "Z4-036",
+"name": "Khashm Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 12,
+"gc": [
+1.9,
+2.2,
+2.5,
+2.8,
+3.6
+],
+"note": "19 mm deep, 12 deg incut, lip 6.0 x 6.5 mm (ellipse), 55 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-035"
+},
+{
+"id": "Z4-037",
+"name": "Shelf Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 20.0,
+"inc": 16,
+"gc": [
+1.2,
+1.5,
+1.8,
+2.1,
+2.9
+],
+"note": "20 mm deep, 16 deg incut, lip 6.3 x 6.4 mm (ellipse), 55 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-038"
+},
+{
+"id": "Z4-038",
+"name": "Cluster Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 18.0,
+"inc": 16,
+"gc": [
+1.5,
+1.8,
+2.1,
+2.4,
+3.2
+],
+"note": "18 mm deep, 16 deg incut, lip 6.3 x 6.4 mm (ellipse), 55 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-037"
+},
+{
+"id": "Z4-039",
+"name": "Naskh Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 22.0,
+"inc": 14,
+"gc": [
+1.1,
+1.4,
+1.7,
+2.0,
+2.8
+],
+"note": "22 mm deep, 14 deg incut, lip 6.3 x 6.3 mm (ellipse), 53 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-040"
+},
+{
+"id": "Z4-040",
+"name": "Bench Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 22.0,
+"inc": 14,
+"gc": [
+1.1,
+1.4,
+1.7,
+2.0,
+2.8
+],
+"note": "22 mm deep, 14 deg incut, lip 6.3 x 6.3 mm (ellipse), 53 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-039"
+},
+{
+"id": "Z4-041",
+"name": "Mica Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 21.0,
+"inc": 18,
+"gc": [
+0.7,
+1.0,
+1.3,
+1.6,
+2.4
+],
+"note": "21 mm deep, 18 deg incut, lip 6.3 x 6.9 mm (ellipse), 60 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-042"
+},
+{
+"id": "Z4-042",
+"name": "Katara Mini Jug",
+"type": "minijug",
+"cls": "minijug",
+"fam": "T0",
+"grip": 21.0,
+"inc": 18,
+"gc": [
+0.7,
+1.0,
+1.3,
+1.6,
+2.4
+],
+"note": "21 mm deep, 18 deg incut, lip 6.3 x 6.9 mm (ellipse), 60 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-041"
+},
+{
+"id": "Z4-043",
+"name": "Al Bidda Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 22.0,
+"inc": 13,
+"gc": [
+1.0,
+1.3,
+1.6,
+1.9,
+2.7
+],
+"note": "22 mm deep, 13 deg incut, lip 6.1 x 6.4 mm (ellipse), 76 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-044"
+},
+{
+"id": "Z4-044",
+"name": "Bluff Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 22.0,
+"inc": 13,
+"gc": [
+1.0,
+1.3,
+1.6,
+1.9,
+2.7
+],
+"note": "22 mm deep, 13 deg incut, lip 6.1 x 6.4 mm (ellipse), 76 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-043"
+},
+{
+"id": "Z4-045",
+"name": "Scarp Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T2",
+"grip": 17.0,
+"inc": 11,
+"gc": [
+2.2,
+2.5,
+2.8,
+3.1,
+3.9
+],
+"note": "17 mm deep, 11 deg incut, lip 6.3 x 6.3 mm (ellipse), 81 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-046"
+},
+{
+"id": "Z4-046",
+"name": "Plate Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T2",
+"grip": 17.0,
+"inc": 11,
+"gc": [
+2.2,
+2.5,
+2.8,
+3.1,
+3.9
+],
+"note": "17 mm deep, 11 deg incut, lip 6.3 x 6.3 mm (ellipse), 81 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-045"
+},
+{
+"id": "Z4-047",
+"name": "Sukun Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 20,
+"gc": [
+1.0,
+1.3,
+1.6,
+1.9,
+2.7
+],
+"note": "19 mm deep, 20 deg incut, lip 6.3 x 6.7 mm (ellipse), 75 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-048"
+},
+{
+"id": "Z4-048",
+"name": "Zekreet Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 19.0,
+"inc": 20,
+"gc": [
+1.0,
+1.3,
+1.6,
+1.9,
+2.7
+],
+"note": "19 mm deep, 20 deg incut, lip 6.3 x 6.7 mm (ellipse), 75 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-047"
+},
+{
+"id": "Z4-049",
+"name": "Blade Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 26.0,
+"inc": 15,
+"gc": [
+0.3,
+0.6,
+0.9,
+1.2,
+2.0
+],
+"note": "26 mm deep, 15 deg incut, lip 6.0 x 6.4 mm (ellipse), 73 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-050"
+},
+{
+"id": "Z4-050",
+"name": "Fanar Finish",
+"type": "finish",
+"cls": "jug",
+"fam": "T0",
+"grip": 24.0,
+"inc": 14,
+"gc": [
+0.6,
+0.9,
+1.2,
+1.5,
+2.3
+],
+"note": "24 mm deep, 14 deg incut, lip 6.0 x 6.4 mm (ellipse), 73 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-049"
+},
+{
+"id": "Z4-051",
+"name": "Najma Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 7,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "20 mm deep, 7 deg incut, lip 4.7 x 4.8 mm (ellipse), 49 mm wide",
+"theme": "Doha Skyline",
+"twin": null
+},
+{
+"id": "Z4-052",
+"name": "Pedestal Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 5,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "18 mm deep, 5 deg incut, lip 4.7 x 5.1 mm (ellipse), 49 mm wide",
+"theme": "Zekreet Limestone",
+"twin": null
+},
+{
+"id": "Z4-053",
+"name": "Oolite Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 15.0,
+"inc": 11,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "15 mm deep, 11 deg incut, lip 5.1 x 5.5 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-054"
+},
+{
+"id": "Z4-054",
+"name": "Tanwin Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 15.0,
+"inc": 11,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "15 mm deep, 11 deg incut, lip 5.1 x 5.5 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-053"
+},
+{
+"id": "Z4-055",
+"name": "Nun Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 9,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "19 mm deep, 9 deg incut, lip 4.8 x 5.0 mm (ellipse), 49 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-056"
+},
+{
+"id": "Z4-056",
+"name": "Dafna Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 9,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "19 mm deep, 9 deg incut, lip 4.8 x 5.0 mm (ellipse), 49 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-055"
+},
+{
+"id": "Z4-057",
+"name": "Khor Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 14,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "17 mm deep, 14 deg incut, lip 5.0 x 5.2 mm (ellipse), 44 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-058"
+},
+{
+"id": "Z4-058",
+"name": "Tha Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 14,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "17 mm deep, 14 deg incut, lip 5.0 x 5.2 mm (ellipse), 44 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-057"
+},
+{
+"id": "Z4-059",
+"name": "Musheireb Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 18.0,
+"inc": 1,
+"gc": [
+3.3,
+3.8,
+4.3,
+5.3,
+6.3
+],
+"note": "18 mm deep, 1 deg incut, lip 4.6 x 4.6 mm (ellipse), 46 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-060"
+},
+{
+"id": "Z4-060",
+"name": "Dolomite Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 18.0,
+"inc": 1,
+"gc": [
+3.3,
+3.8,
+4.3,
+5.3,
+6.3
+],
+"note": "18 mm deep, 1 deg incut, lip 4.6 x 4.6 mm (ellipse), 46 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-059"
+},
+{
+"id": "Z4-061",
+"name": "Cove Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 6,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "20 mm deep, 6 deg incut, lip 4.9 x 5.3 mm (ellipse), 47 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-062"
+},
+{
+"id": "Z4-062",
+"name": "Selenite Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 5,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "20 mm deep, 5 deg incut, lip 4.9 x 5.3 mm (ellipse), 47 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-061"
+},
+{
+"id": "Z4-063",
+"name": "Dal Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 7,
+"gc": [
+2.9,
+3.4,
+3.9,
+4.9,
+5.9
+],
+"note": "17 mm deep, 7 deg incut, lip 5.0 x 5.2 mm (ellipse), 46 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-064"
+},
+{
+"id": "Z4-064",
+"name": "Terrace Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 8,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "17 mm deep, 8 deg incut, lip 5.0 x 5.2 mm (ellipse), 46 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-063"
+},
+{
+"id": "Z4-065",
+"name": "Fan Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 13.0,
+"inc": 8,
+"gc": [
+3.7,
+4.2,
+4.7,
+5.7,
+6.7
+],
+"note": "13 mm deep, 8 deg incut, lip 5.0 x 5.5 mm (ellipse), 46 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-066"
+},
+{
+"id": "Z4-066",
+"name": "Duhail Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 13.0,
+"inc": 8,
+"gc": [
+3.7,
+4.2,
+4.7,
+5.7,
+6.7
+],
+"note": "13 mm deep, 8 deg incut, lip 5.0 x 5.5 mm (ellipse), 46 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-065"
+},
+{
+"id": "Z4-067",
+"name": "Qetaifan Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 2,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "20 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-068"
+},
+{
+"id": "Z4-068",
+"name": "Damma Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 2,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "20 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 50 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-067"
+},
+{
+"id": "Z4-069",
+"name": "Wadi Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 6,
+"gc": [
+2.9,
+3.4,
+3.9,
+4.9,
+5.9
+],
+"note": "17 mm deep, 6 deg incut, lip 4.7 x 5.0 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-070"
+},
+{
+"id": "Z4-070",
+"name": "Rumeilah Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 6,
+"gc": [
+2.9,
+3.4,
+3.9,
+4.9,
+5.9
+],
+"note": "17 mm deep, 6 deg incut, lip 4.7 x 5.0 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-069"
+},
+{
+"id": "Z4-071",
+"name": "Shin Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 11,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "17 mm deep, 11 deg incut, lip 4.9 x 5.2 mm (ellipse), 45 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-072"
+},
+{
+"id": "Z4-072",
+"name": "Sepal Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 17.0,
+"inc": 11,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "17 mm deep, 11 deg incut, lip 4.9 x 5.2 mm (ellipse), 45 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-071"
+},
+{
+"id": "Z4-073",
+"name": "Wedge Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.4,
+3.9,
+4.4,
+5.4,
+6.4
+],
+"note": "15 mm deep, 6 deg incut, lip 4.6 x 4.9 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-074"
+},
+{
+"id": "Z4-074",
+"name": "Shoulder Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.4,
+3.9,
+4.4,
+5.4,
+6.4
+],
+"note": "15 mm deep, 6 deg incut, lip 4.6 x 4.9 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-073"
+},
+{
+"id": "Z4-075",
+"name": "Lusail Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 7,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "18 mm deep, 7 deg incut, lip 4.9 x 5.4 mm (ellipse), 47 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-076"
+},
+{
+"id": "Z4-076",
+"name": "Prism Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 8,
+"gc": [
+2.6,
+3.1,
+3.6,
+4.6,
+5.6
+],
+"note": "18 mm deep, 8 deg incut, lip 4.9 x 5.4 mm (ellipse), 47 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-075"
+},
+{
+"id": "Z4-077",
+"name": "Tafoni Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 5,
+"gc": [
+3.7,
+4.2,
+4.7,
+5.7,
+6.7
+],
+"note": "14 mm deep, 5 deg incut, lip 4.7 x 5.0 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-078"
+},
+{
+"id": "Z4-078",
+"name": "Ghayn Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 6,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "14 mm deep, 6 deg incut, lip 4.7 x 5.0 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-077"
+},
+{
+"id": "Z4-079",
+"name": "Diwani Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 17.0,
+"inc": 1,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "17 mm deep, 1 deg incut, lip 4.5 x 4.7 mm (ellipse), 46 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-080"
+},
+{
+"id": "Z4-080",
+"name": "Energy City Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 17.0,
+"inc": 1,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "17 mm deep, 1 deg incut, lip 4.5 x 4.7 mm (ellipse), 46 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-079"
+},
+{
+"id": "Z4-081",
+"name": "Sliver Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 16.0,
+"inc": 14,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "16 mm deep, 14 deg incut, lip 5.2 x 5.6 mm (ellipse), 53 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-082"
+},
+{
+"id": "Z4-082",
+"name": "Ra Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T2",
+"grip": 16.0,
+"inc": 14,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "16 mm deep, 14 deg incut, lip 5.2 x 5.6 mm (ellipse), 53 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-081"
+},
+{
+"id": "Z4-083",
+"name": "Marina Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 15.0,
+"inc": 3,
+"gc": [
+3.7,
+4.2,
+4.7,
+5.7,
+6.7
+],
+"note": "15 mm deep, 3 deg incut, lip 4.8 x 5.1 mm (ellipse), 51 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-084"
+},
+{
+"id": "Z4-084",
+"name": "Shelf Edge",
+"type": "edge",
+"cls": "edge",
+"fam": "T3",
+"grip": 15.0,
+"inc": 3,
+"gc": [
+3.7,
+4.2,
+4.7,
+5.7,
+6.7
+],
+"note": "15 mm deep, 3 deg incut, lip 4.8 x 5.1 mm (ellipse), 51 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-083"
+},
+{
+"id": "Z4-085",
+"name": "Dhal Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 10,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "18 mm deep, 10 deg incut, lip 5.0 x 5.4 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-086"
+},
+{
+"id": "Z4-086",
+"name": "Rime Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 10,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "18 mm deep, 10 deg incut, lip 5.0 x 5.4 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-085"
+},
+{
+"id": "Z4-087",
+"name": "Vane Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 13.0,
+"inc": 9,
+"gc": [
+3.6,
+4.1,
+4.6,
+5.6,
+6.6
+],
+"note": "13 mm deep, 9 deg incut, lip 4.9 x 5.1 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-088"
+},
+{
+"id": "Z4-088",
+"name": "Hollow Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 13.0,
+"inc": 11,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "13 mm deep, 11 deg incut, lip 4.9 x 5.1 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-087"
+},
+{
+"id": "Z4-089",
+"name": "Katara Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 12,
+"gc": [
+3.0,
+3.5,
+4.0,
+5.0,
+6.0
+],
+"note": "14 mm deep, 12 deg incut, lip 5.1 x 5.4 mm (ellipse), 49 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-090"
+},
+{
+"id": "Z4-090",
+"name": "Quartz Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 12,
+"gc": [
+3.0,
+3.5,
+4.0,
+5.0,
+6.0
+],
+"note": "14 mm deep, 12 deg incut, lip 5.1 x 5.4 mm (ellipse), 49 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-089"
+},
+{
+"id": "Z4-091",
+"name": "Bluff Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 7,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "14 mm deep, 7 deg incut, lip 4.8 x 5.1 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-092"
+},
+{
+"id": "Z4-092",
+"name": "Hamza Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 14.0,
+"inc": 7,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "14 mm deep, 7 deg incut, lip 4.8 x 5.1 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-091"
+},
+{
+"id": "Z4-093",
+"name": "Ruqaa Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 15.0,
+"inc": 13,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "15 mm deep, 13 deg incut, lip 5.1 x 5.1 mm (ellipse), 45 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-094"
+},
+{
+"id": "Z4-094",
+"name": "Viva Bahriya Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 15.0,
+"inc": 13,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "15 mm deep, 13 deg incut, lip 5.1 x 5.1 mm (ellipse), 45 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-093"
+},
+{
+"id": "Z4-095",
+"name": "Gypsum Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 14.0,
+"inc": 14,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "14 mm deep, 14 deg incut, lip 5.1 x 5.5 mm (ellipse), 49 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-096"
+},
+{
+"id": "Z4-096",
+"name": "Kaf Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 14.0,
+"inc": 14,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "14 mm deep, 14 deg incut, lip 5.1 x 5.5 mm (ellipse), 49 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-095"
+},
+{
+"id": "Z4-097",
+"name": "Fanar Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 12.0,
+"inc": 7,
+"gc": [
+3.9,
+4.4,
+4.9,
+5.9,
+6.9
+],
+"note": "12 mm deep, 7 deg incut, lip 5.0 x 5.0 mm (ellipse), 47 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-098"
+},
+{
+"id": "Z4-098",
+"name": "Cuesta Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T3",
+"grip": 12.0,
+"inc": 7,
+"gc": [
+3.9,
+4.4,
+4.9,
+5.9,
+6.9
+],
+"note": "12 mm deep, 7 deg incut, lip 5.0 x 5.0 mm (ellipse), 47 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-097"
+},
+{
+"id": "Z4-099",
+"name": "Pedestal Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 9,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "18 mm deep, 9 deg incut, lip 5.0 x 5.3 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-100"
+},
+{
+"id": "Z4-100",
+"name": "Arete Undercling",
+"type": "undercling",
+"cls": "edge",
+"fam": "T2",
+"grip": 18.0,
+"inc": 9,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "18 mm deep, 9 deg incut, lip 5.0 x 5.3 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-099"
+},
+{
+"id": "Z4-101",
+"name": "Gleam Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 5,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "19 mm deep, 5 deg incut, lip 4.7 x 5.0 mm (ellipse), 131 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-102"
+},
+{
+"id": "Z4-102",
+"name": "Pearl Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 5,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "19 mm deep, 5 deg incut, lip 4.7 x 5.0 mm (ellipse), 131 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-101"
+},
+{
+"id": "Z4-103",
+"name": "Dafna Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 3,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "20 mm deep, 3 deg incut, lip 4.6 x 4.8 mm (ellipse), 126 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-104"
+},
+{
+"id": "Z4-104",
+"name": "Jim Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 20.0,
+"inc": 3,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "20 mm deep, 3 deg incut, lip 4.6 x 4.8 mm (ellipse), 126 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-103"
+},
+{
+"id": "Z4-105",
+"name": "Pillar Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T0",
+"grip": 19.0,
+"inc": 10,
+"gc": [
+1.9,
+2.4,
+2.9,
+3.9,
+4.9
+],
+"note": "19 mm deep, 10 deg incut, lip 4.8 x 5.2 mm (ellipse), 128 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-106"
+},
+{
+"id": "Z4-106",
+"name": "Musheireb Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T0",
+"grip": 19.0,
+"inc": 10,
+"gc": [
+1.9,
+2.4,
+2.9,
+3.9,
+4.9
+],
+"note": "19 mm deep, 10 deg incut, lip 4.8 x 5.2 mm (ellipse), 128 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-105"
+},
+{
+"id": "Z4-107",
+"name": "Qalam Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T0",
+"grip": 20.0,
+"inc": 10,
+"gc": [
+1.8,
+2.3,
+2.8,
+3.8,
+4.8
+],
+"note": "20 mm deep, 10 deg incut, lip 4.8 x 4.9 mm (ellipse), 122 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-108"
+},
+{
+"id": "Z4-108",
+"name": "Tessera Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T0",
+"grip": 20.0,
+"inc": 10,
+"gc": [
+1.8,
+2.3,
+2.8,
+3.8,
+4.8
+],
+"note": "20 mm deep, 10 deg incut, lip 4.8 x 4.9 mm (ellipse), 122 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-107"
+},
+{
+"id": "Z4-109",
+"name": "Selenite Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 2,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "19 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 116 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-110"
+},
+{
+"id": "Z4-110",
+"name": "Hoodoo Rail",
+"type": "rail",
+"cls": "edge",
+"fam": "T2",
+"grip": 19.0,
+"inc": 2,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "19 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 116 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-109"
+},
+{
+"id": "Z4-111",
+"name": "Old Port Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "15 mm deep, 6 deg incut, lip 4.1 x 4.5 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-112"
+},
+{
+"id": "Z4-112",
+"name": "Knob Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "15 mm deep, 6 deg incut, lip 4.1 x 4.5 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-111"
+},
+{
+"id": "Z4-113",
+"name": "Caliche Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.3,
+3.9,
+4.5,
+5.7,
+6.9
+],
+"note": "15 mm deep, 6 deg incut, lip 4.0 x 4.0 mm (ellipse), 51 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-114"
+},
+{
+"id": "Z4-114",
+"name": "Tablet Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 6,
+"gc": [
+3.3,
+3.9,
+4.5,
+5.7,
+6.9
+],
+"note": "15 mm deep, 6 deg incut, lip 4.0 x 4.0 mm (ellipse), 51 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-113"
+},
+{
+"id": "Z4-115",
+"name": "Damma Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T4",
+"grip": 11.0,
+"inc": 4,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "11 mm deep, 4 deg incut, lip 3.7 x 3.9 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-116"
+},
+{
+"id": "Z4-116",
+"name": "Wadi Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T4",
+"grip": 11.0,
+"inc": 4,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "11 mm deep, 4 deg incut, lip 3.7 x 3.9 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-115"
+},
+{
+"id": "Z4-117",
+"name": "Barchan Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 7,
+"gc": [
+3.3,
+3.9,
+4.5,
+5.7,
+6.9
+],
+"note": "15 mm deep, 7 deg incut, lip 4.2 x 4.2 mm (ellipse), 50 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-118"
+},
+{
+"id": "Z4-118",
+"name": "Onaiza Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 15.0,
+"inc": 7,
+"gc": [
+3.3,
+3.9,
+4.5,
+5.7,
+6.9
+],
+"note": "15 mm deep, 7 deg incut, lip 4.2 x 4.2 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-117"
+},
+{
+"id": "Z4-119",
+"name": "Fereej Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 13.0,
+"inc": 9,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "13 mm deep, 9 deg incut, lip 4.1 x 4.3 mm (ellipse), 51 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-120"
+},
+{
+"id": "Z4-120",
+"name": "Maghribi Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 13.0,
+"inc": 9,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "13 mm deep, 9 deg incut, lip 4.1 x 4.3 mm (ellipse), 51 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-119"
+},
+{
+"id": "Z4-121",
+"name": "Shoulder Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 14.0,
+"inc": 8,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 47 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-122"
+},
+{
+"id": "Z4-122",
+"name": "Lusail Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 14.0,
+"inc": 8,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 47 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-121"
+},
+{
+"id": "Z4-123",
+"name": "Lam Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 10,
+"gc": [
+3.8,
+4.4,
+5.0,
+6.2,
+7.4
+],
+"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 48 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-124"
+},
+{
+"id": "Z4-124",
+"name": "Mirage Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 10,
+"gc": [
+3.8,
+4.4,
+5.0,
+6.2,
+7.4
+],
+"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-123"
+},
+{
+"id": "Z4-125",
+"name": "Lattice Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 14.0,
+"inc": 8,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 49 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-126"
+},
+{
+"id": "Z4-126",
+"name": "Erosion Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 14.0,
+"inc": 8,
+"gc": [
+3.4,
+4.0,
+4.6,
+5.8,
+7.0
+],
+"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 49 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-125"
+},
+{
+"id": "Z4-127",
+"name": "Energy City Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 16.0,
+"inc": 8,
+"gc": [
+2.9,
+3.5,
+4.1,
+5.3,
+6.5
+],
+"note": "16 mm deep, 8 deg incut, lip 4.1 x 4.2 mm (ellipse), 52 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-128"
+},
+{
+"id": "Z4-128",
+"name": "Sliver Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 16.0,
+"inc": 8,
+"gc": [
+2.9,
+3.5,
+4.1,
+5.3,
+6.5
+],
+"note": "16 mm deep, 8 deg incut, lip 4.1 x 4.2 mm (ellipse), 52 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-127"
+},
+{
+"id": "Z4-129",
+"name": "Ras Abrouk Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 13.0,
+"inc": 9,
+"gc": [
+3.6,
+4.2,
+4.8,
+6.0,
+7.2
+],
+"note": "13 mm deep, 9 deg incut, lip 4.1 x 4.4 mm (ellipse), 47 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-130"
+},
+{
+"id": "Z4-130",
+"name": "Ya Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 13.0,
+"inc": 12,
+"gc": [
+3.3,
+3.9,
+4.5,
+5.7,
+6.9
+],
+"note": "13 mm deep, 12 deg incut, lip 4.1 x 4.4 mm (ellipse), 47 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-129"
+},
+{
+"id": "Z4-131",
+"name": "Sad Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 0,
+"gc": [
+3.7,
+4.3,
+4.9,
+6.1,
+7.3
+],
+"note": "16 mm deep, 0 deg incut, lip 3.9 x 4.1 mm (ellipse), 49 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-132"
+},
+{
+"id": "Z4-132",
+"name": "Simaisma Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 0,
+"gc": [
+3.7,
+4.3,
+4.9,
+6.1,
+7.3
+],
+"note": "16 mm deep, 0 deg incut, lip 3.9 x 4.1 mm (ellipse), 49 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-131"
+},
+{
+"id": "Z4-133",
+"name": "Rime Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 7,
+"gc": [
+4.2,
+4.8,
+5.4,
+6.6,
+7.8
+],
+"note": "12 mm deep, 7 deg incut, lip 4.0 x 4.4 mm (ellipse), 46 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-134"
+},
+{
+"id": "Z4-134",
+"name": "Midad Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 7,
+"gc": [
+4.2,
+4.8,
+5.4,
+6.6,
+7.8
+],
+"note": "12 mm deep, 7 deg incut, lip 4.0 x 4.4 mm (ellipse), 46 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-133"
+},
+{
+"id": "Z4-135",
+"name": "Tower 22 Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 10,
+"gc": [
+3.6,
+4.2,
+4.8,
+6.0,
+7.2
+],
+"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 50 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-136"
+},
+{
+"id": "Z4-136",
+"name": "Dukhan Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 10,
+"gc": [
+3.6,
+4.2,
+4.8,
+6.0,
+7.2
+],
+"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-135"
+},
+{
+"id": "Z4-137",
+"name": "Ledge Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 3,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "16 mm deep, 3 deg incut, lip 4.0 x 4.1 mm (ellipse), 48 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-138"
+},
+{
+"id": "Z4-138",
+"name": "Calcite Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 3,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "16 mm deep, 3 deg incut, lip 4.0 x 4.1 mm (ellipse), 48 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-137"
+},
+{
+"id": "Z4-139",
+"name": "Hamza Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 16.0,
+"inc": 10,
+"gc": [
+2.7,
+3.3,
+3.9,
+5.1,
+6.3
+],
+"note": "16 mm deep, 10 deg incut, lip 4.0 x 4.0 mm (ellipse), 50 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-140"
+},
+{
+"id": "Z4-140",
+"name": "Marl Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 16.0,
+"inc": 10,
+"gc": [
+2.7,
+3.3,
+3.9,
+5.1,
+6.3
+],
+"note": "16 mm deep, 10 deg incut, lip 4.0 x 4.0 mm (ellipse), 50 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-139"
+},
+{
+"id": "Z4-141",
+"name": "Lens Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 7,
+"gc": [
+3.1,
+3.7,
+4.3,
+5.5,
+6.7
+],
+"note": "16 mm deep, 7 deg incut, lip 4.0 x 4.4 mm (ellipse), 51 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-142"
+},
+{
+"id": "Z4-142",
+"name": "West Bay Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T3",
+"grip": 16.0,
+"inc": 7,
+"gc": [
+3.1,
+3.7,
+4.3,
+5.5,
+6.7
+],
+"note": "16 mm deep, 7 deg incut, lip 4.0 x 4.4 mm (ellipse), 51 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-141"
+},
+{
+"id": "Z4-143",
+"name": "Aspire Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 17.0,
+"inc": 10,
+"gc": [
+2.7,
+3.3,
+3.9,
+5.1,
+6.3
+],
+"note": "17 mm deep, 10 deg incut, lip 4.0 x 4.3 mm (ellipse), 46 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-144"
+},
+{
+"id": "Z4-144",
+"name": "Fa Crimp",
+"type": "crimp",
+"cls": "crimp",
+"fam": "T2",
+"grip": 17.0,
+"inc": 10,
+"gc": [
+2.7,
+3.3,
+3.9,
+5.1,
+6.3
+],
+"note": "17 mm deep, 10 deg incut, lip 4.0 x 4.3 mm (ellipse), 46 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-143"
+},
+{
+"id": "Z4-145",
+"name": "Cuesta Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 10.0,
+"inc": 4,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "10 mm deep, 4 deg incut, lip 3.8 x 3.8 mm (ellipse), 63 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-146"
+},
+{
+"id": "Z4-146",
+"name": "Kashida Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 10.0,
+"inc": 4,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "10 mm deep, 4 deg incut, lip 3.8 x 3.8 mm (ellipse), 63 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-145"
+},
+{
+"id": "Z4-147",
+"name": "Muhaqqaq Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 3,
+"gc": [
+4.3,
+4.9,
+5.5,
+6.7,
+7.9
+],
+"note": "12 mm deep, 3 deg incut, lip 3.5 x 3.7 mm (ellipse), 66 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-148"
+},
+{
+"id": "Z4-148",
+"name": "Lusail Plaza Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 3,
+"gc": [
+4.3,
+4.9,
+5.5,
+6.7,
+7.9
+],
+"note": "12 mm deep, 3 deg incut, lip 3.5 x 3.7 mm (ellipse), 66 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-147"
+},
+{
+"id": "Z4-149",
+"name": "Crystal Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 5,
+"gc": [
+4.0,
+4.6,
+5.2,
+6.4,
+7.6
+],
+"note": "12 mm deep, 5 deg incut, lip 3.8 x 4.1 mm (ellipse), 70 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-150"
+},
+{
+"id": "Z4-150",
+"name": "Mim Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 5,
+"gc": [
+4.0,
+4.6,
+5.2,
+6.4,
+7.6
+],
+"note": "12 mm deep, 5 deg incut, lip 3.8 x 4.1 mm (ellipse), 70 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-149"
+},
+{
+"id": "Z4-151",
+"name": "Tornado Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 4,
+"gc": [
+4.1,
+4.7,
+5.3,
+6.5,
+7.7
+],
+"note": "12 mm deep, 4 deg incut, lip 3.6 x 3.7 mm (ellipse), 65 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-152"
+},
+{
+"id": "Z4-152",
+"name": "Pillar Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 6,
+"gc": [
+4.0,
+4.6,
+5.2,
+6.4,
+7.6
+],
+"note": "12 mm deep, 6 deg incut, lip 3.6 x 3.7 mm (ellipse), 65 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-151"
+},
+{
+"id": "Z4-153",
+"name": "Bedding Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 0,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "12 mm deep, 0 deg incut, lip 3.7 x 3.9 mm (ellipse), 64 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-154"
+},
+{
+"id": "Z4-154",
+"name": "Thorn Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 12.0,
+"inc": 0,
+"gc": [
+4.5,
+5.1,
+5.7,
+6.9,
+8.1
+],
+"note": "12 mm deep, 0 deg incut, lip 3.7 x 3.9 mm (ellipse), 68 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-153"
+},
+{
+"id": "Z4-155",
+"name": "Fatha Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 11.0,
+"inc": 3,
+"gc": [
+4.6,
+5.2,
+5.8,
+7.0,
+8.2
+],
+"note": "11 mm deep, 3 deg incut, lip 3.7 x 4.0 mm (ellipse), 67 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-156"
+},
+{
+"id": "Z4-156",
+"name": "Film City Micro Crimp",
+"type": "micro",
+"cls": "crimp",
+"fam": "T4",
+"grip": 11.0,
+"inc": 3,
+"gc": [
+4.6,
+5.2,
+5.8,
+7.0,
+8.2
+],
+"note": "11 mm deep, 3 deg incut, lip 3.7 x 4.0 mm (ellipse), 67 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-155"
+},
+{
+"id": "Z4-157",
+"name": "Dal 3-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 8,
+"gc": [
+3.9,
+4.5,
+5.1,
+6.3,
+7.5
+],
+"note": "3 fingers (56 mm between side walls), 12 mm deep, 8 deg incut, lip 5.0 x 5.4 mm (ellipse)",
+"theme": "Calligraphy",
+"twin": "Z4-158"
+},
+{
+"id": "Z4-158",
+"name": "Sandrose 3-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T3",
+"grip": 12.0,
+"inc": 8,
+"gc": [
+3.9,
+4.5,
+5.1,
+6.3,
+7.5
+],
+"note": "3 fingers (56 mm between side walls), 12 mm deep, 8 deg incut, lip 5.0 x 5.4 mm (ellipse)",
+"theme": "Desert Rose",
+"twin": "Z4-157"
+},
+{
+"id": "Z4-159",
+"name": "Fan 2-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T3",
+"grip": 20.0,
+"inc": 1,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "2 fingers (41 mm between side walls), 20 mm deep, 1 deg incut, lip 4.4 x 4.9 mm (ellipse)",
+"theme": "Desert Rose",
+"twin": "Z4-160"
+},
+{
+"id": "Z4-160",
+"name": "Caliche 2-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T3",
+"grip": 20.0,
+"inc": 1,
+"gc": [
+3.5,
+4.1,
+4.7,
+5.9,
+7.1
+],
+"note": "2 fingers (41 mm between side walls), 20 mm deep, 1 deg incut, lip 4.4 x 4.9 mm (ellipse)",
+"theme": "Zekreet Limestone",
+"twin": "Z4-159"
+},
+{
+"id": "Z4-161",
+"name": "Qetaifan 3-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T4",
+"grip": 13.0,
+"inc": -2,
+"gc": [
+4.9,
+5.5,
+6.1,
+7.3,
+8.5
+],
+"note": "3 fingers (56 mm between side walls), 13 mm deep, -2 deg incut, lip 4.5 x 4.8 mm (ellipse)",
+"theme": "Doha Skyline",
+"twin": "Z4-162"
+},
+{
+"id": "Z4-162",
+"name": "Chert 3-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T4",
+"grip": 13.0,
+"inc": -2,
+"gc": [
+4.9,
+5.5,
+6.1,
+7.3,
+8.5
+],
+"note": "3 fingers (56 mm between side walls), 13 mm deep, -2 deg incut, lip 4.5 x 4.8 mm (ellipse)",
+"theme": "Desert Rose",
+"twin": "Z4-161"
+},
+{
+"id": "Z4-163",
+"name": "Wadi 2-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T4",
+"grip": 13.0,
+"inc": 7,
+"gc": [
+4.4,
+5.0,
+5.6,
+6.8,
+8.0
+],
+"note": "2 fingers (41 mm between side walls), 13 mm deep, 7 deg incut, lip 4.7 x 4.8 mm (ellipse)",
+"theme": "Zekreet Limestone",
+"twin": "Z4-164"
+},
+{
+"id": "Z4-164",
+"name": "Qaf 2-Finger Edge",
+"type": "fingeredge",
+"cls": "crimp",
+"fam": "T4",
+"grip": 13.0,
+"inc": 8,
+"gc": [
+4.3,
+4.9,
+5.5,
+6.7,
+7.9
+],
+"note": "2 fingers (41 mm between side walls), 13 mm deep, 8 deg incut, lip 4.7 x 4.8 mm (ellipse)",
+"theme": "Calligraphy",
+"twin": "Z4-163"
+},
+{
+"id": "Z4-165",
+"name": "Onaiza Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.3,
+2.8,
+3.3,
+4.3,
+5.3
+],
+"note": "67 mm wide at the top, faces 8/8 deg",
+"theme": "Doha Skyline",
+"twin": null
+},
+{
+"id": "Z4-166",
+"name": "Overhang Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.7,
+3.2,
+3.7,
+4.7,
+5.7
+],
+"note": "66 mm wide at the top, faces 0/8 deg",
+"theme": "Zekreet Limestone",
+"twin": null
+},
+{
+"id": "Z4-167",
+"name": "Wedge Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.3,
+3.8,
+4.3,
+5.3,
+6.3
+],
+"note": "70 mm wide at the top, faces 0/0 deg, thumb catch 0 mm",
+"theme": "Desert Rose",
+"twin": "Z4-168"
+},
+{
+"id": "Z4-168",
+"name": "Porto Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.3,
+3.8,
+4.3,
+5.3,
+6.3
+],
+"note": "70 mm wide at the top, faces 0/0 deg, thumb catch 0 mm",
+"theme": "Doha Skyline",
+"twin": "Z4-167"
+},
+{
+"id": "Z4-169",
+"name": "Lusail Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.7,
+5.2,
+5.7,
+6.7,
+7.7
+],
+"note": "70 mm wide at the top, faces -14/-14 deg",
+"theme": "Doha Skyline",
+"twin": "Z4-170"
+},
+{
+"id": "Z4-170",
+"name": "Lam Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.7,
+5.2,
+5.7,
+6.7,
+7.7
+],
+"note": "70 mm wide at the top, faces -14/-14 deg",
+"theme": "Calligraphy",
+"twin": "Z4-169"
+},
+{
+"id": "Z4-171",
+"name": "Tafoni Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.5,
+5.0,
+5.5,
+6.5,
+7.5
+],
+"note": "70 mm wide at the top, faces -11/-11 deg",
+"theme": "Zekreet Limestone",
+"twin": "Z4-172"
+},
+{
+"id": "Z4-172",
+"name": "Mushaireb Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.5,
+5.0,
+5.5,
+6.5,
+7.5
+],
+"note": "70 mm wide at the top, faces -11/-11 deg",
+"theme": "Doha Skyline",
+"twin": "Z4-171"
+},
+{
+"id": "Z4-173",
+"name": "Diwani Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.9,
+5.4,
+5.9,
+6.9,
+7.9
+],
+"note": "70 mm wide at the top, faces -16/-16 deg",
+"theme": "Calligraphy",
+"twin": "Z4-174"
+},
+{
+"id": "Z4-174",
+"name": "Crest Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.9,
+5.4,
+5.9,
+6.9,
+7.9
+],
+"note": "70 mm wide at the top, faces -16/-16 deg",
+"theme": "Desert Rose",
+"twin": "Z4-173"
+},
+{
+"id": "Z4-175",
+"name": "Sliver Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "70 mm wide at the top, faces -2/-2 deg, thumb catch 4 mm",
+"theme": "Desert Rose",
+"twin": "Z4-176"
+},
+{
+"id": "Z4-176",
+"name": "Ras Abrouk Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.5,
+4.0,
+4.5,
+5.5,
+6.5
+],
+"note": "70 mm wide at the top, faces -2/-2 deg, thumb catch 4 mm",
+"theme": "Zekreet Limestone",
+"twin": "Z4-175"
+},
+{
+"id": "Z4-177",
+"name": "Marina Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "70 mm wide at the top, faces 0/8 deg, thumb catch 12 mm",
+"theme": "Doha Skyline",
+"twin": "Z4-178"
+},
+{
+"id": "Z4-178",
+"name": "Saltpan Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.8,
+3.3,
+3.8,
+4.8,
+5.8
+],
+"note": "70 mm wide at the top, faces 0/8 deg, thumb catch 12 mm",
+"theme": "Desert Rose",
+"twin": "Z4-177"
+},
+{
+"id": "Z4-179",
+"name": "Nub Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "67 mm wide at the top, faces 0/9 deg, thumb catch 12 mm",
+"theme": "Zekreet Limestone",
+"twin": "Z4-180"
+},
+{
+"id": "Z4-180",
+"name": "Naskh Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.5,
+3.0,
+3.5,
+4.5,
+5.5
+],
+"note": "67 mm wide at the top, faces 0/9 deg, thumb catch 12 mm",
+"theme": "Calligraphy",
+"twin": "Z4-179"
+},
+{
+"id": "Z4-181",
+"name": "Midad Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.6,
+4.1,
+4.6,
+5.6,
+6.6
+],
+"note": "70 mm wide at the top, faces 0/0 deg",
+"theme": "Calligraphy",
+"twin": "Z4-182"
+},
+{
+"id": "Z4-182",
+"name": "Tower 22 Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.6,
+4.1,
+4.6,
+5.6,
+6.6
+],
+"note": "70 mm wide at the top, faces 0/0 deg",
+"theme": "Doha Skyline",
+"twin": "Z4-181"
+},
+{
+"id": "Z4-183",
+"name": "Rosette Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "66 mm wide at the top, faces 0/7 deg, thumb catch 12 mm",
+"theme": "Desert Rose",
+"twin": "Z4-184"
+},
+{
+"id": "Z4-184",
+"name": "Ayn Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.4,
+2.9,
+3.4,
+4.4,
+5.4
+],
+"note": "66 mm wide at the top, faces 0/7 deg, thumb catch 12 mm",
+"theme": "Calligraphy",
+"twin": "Z4-183"
+},
+{
+"id": "Z4-185",
+"name": "Lagoona Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.8,
+4.3,
+4.8,
+5.8,
+6.8
+],
+"note": "70 mm wide at the top, faces -6/-6 deg, thumb catch 2 mm",
+"theme": "Doha Skyline",
+"twin": "Z4-186"
+},
+{
+"id": "Z4-186",
+"name": "Scarp Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.8,
+4.3,
+4.8,
+5.8,
+6.8
+],
+"note": "70 mm wide at the top, faces -6/-6 deg, thumb catch 2 mm",
+"theme": "Zekreet Limestone",
+"twin": "Z4-185"
+},
+{
+"id": "Z4-187",
+"name": "Marl Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.3,
+4.8,
+5.3,
+6.3,
+7.3
+],
+"note": "70 mm wide at the top, faces -9/-9 deg",
+"theme": "Zekreet Limestone",
+"twin": "Z4-188"
+},
+{
+"id": "Z4-188",
+"name": "Lens Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T4",
+"grip": 25,
+"inc": 0,
+"gc": [
+4.3,
+4.8,
+5.3,
+6.3,
+7.3
+],
+"note": "70 mm wide at the top, faces -9/-9 deg",
+"theme": "Desert Rose",
+"twin": "Z4-187"
+},
+{
+"id": "Z4-189",
+"name": "Alif Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.6,
+3.1,
+3.6,
+4.6,
+5.6
+],
+"note": "68 mm wide at the top, faces 0/7 deg, thumb catch 12 mm",
+"theme": "Calligraphy",
+"twin": "Z4-190"
+},
+{
+"id": "Z4-190",
+"name": "Mesa Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.6,
+3.1,
+3.6,
+4.6,
+5.6
+],
+"note": "68 mm wide at the top, faces 0/7 deg, thumb catch 12 mm",
+"theme": "Zekreet Limestone",
+"twin": "Z4-189"
+},
+{
+"id": "Z4-191",
+"name": "Erg Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.4,
+3.9,
+4.4,
+5.4,
+6.4
+],
+"note": "68 mm wide at the top, faces 0/0 deg",
+"theme": "Desert Rose",
+"twin": "Z4-192"
+},
+{
+"id": "Z4-192",
+"name": "Najma Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T3",
+"grip": 25,
+"inc": 0,
+"gc": [
+3.4,
+3.9,
+4.4,
+5.4,
+6.4
+],
+"note": "68 mm wide at the top, faces 0/0 deg",
+"theme": "Doha Skyline",
+"twin": "Z4-191"
+},
+{
+"id": "Z4-193",
+"name": "Najada Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.2,
+2.7,
+3.2,
+4.2,
+5.2
+],
+"note": "69 mm wide at the top, faces 9/7 deg, thumb catch 11 mm",
+"theme": "Doha Skyline",
+"twin": "Z4-194"
+},
+{
+"id": "Z4-194",
+"name": "Muhaqqaq Pinch",
+"type": "pinch",
+"cls": "pinch",
+"fam": "T2",
+"grip": 25,
+"inc": 0,
+"gc": [
+2.2,
+2.7,
+3.2,
+4.2,
+5.2
+],
+"note": "69 mm wide at the top, faces 9/7 deg, thumb catch 11 mm",
+"theme": "Calligraphy",
+"twin": "Z4-193"
+},
+{
+"id": "Z4-195",
+"name": "Lusail Plaza Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.8,
+4.6,
+null,
+null,
+null
+],
+"note": "35 deg slope, roll R12",
+"theme": "Doha Skyline",
+"twin": "Z4-196"
+},
+{
+"id": "Z4-196",
+"name": "Strata Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.8,
+4.6,
+null,
+null,
+null
+],
+"note": "35 deg slope, roll R12",
+"theme": "Zekreet Limestone",
+"twin": "Z4-195"
+},
+{
+"id": "Z4-197",
+"name": "Jebel Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T2",
+"grip": 20,
+"inc": 0,
+"gc": [
+2.3,
+3.1,
+3.9,
+null,
+null
+],
+"note": "27 deg slope, roll R16",
+"theme": "Zekreet Limestone",
+"twin": "Z4-198"
+},
+{
+"id": "Z4-198",
+"name": "Khor Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T2",
+"grip": 20,
+"inc": 0,
+"gc": [
+2.3,
+3.1,
+3.9,
+null,
+null
+],
+"note": "27 deg slope, roll R16",
+"theme": "Desert Rose",
+"twin": "Z4-197"
+},
+{
+"id": "Z4-199",
+"name": "Tha Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.2,
+4.0,
+4.8,
+null,
+null
+],
+"note": "33 deg slope, roll R16",
+"theme": "Calligraphy",
+"twin": "Z4-200"
+},
+{
+"id": "Z4-200",
+"name": "Bedding Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.2,
+4.0,
+4.8,
+null,
+null
+],
+"note": "33 deg slope, roll R16",
+"theme": "Zekreet Limestone",
+"twin": "Z4-199"
+},
+{
+"id": "Z4-201",
+"name": "Thorn Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.4,
+5.2,
+null,
+null,
+null
+],
+"note": "42 deg slope, roll R15",
+"theme": "Desert Rose",
+"twin": "Z4-202"
+},
+{
+"id": "Z4-202",
+"name": "Seef Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.4,
+5.2,
+null,
+null,
+null
+],
+"note": "42 deg slope, roll R15",
+"theme": "Doha Skyline",
+"twin": "Z4-201"
+},
+{
+"id": "Z4-203",
+"name": "Corniche Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.4,
+4.2,
+5.0,
+null,
+null
+],
+"note": "34 deg slope, roll R19",
+"theme": "Doha Skyline",
+"twin": "Z4-204"
+},
+{
+"id": "Z4-204",
+"name": "Dal Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.4,
+4.2,
+5.0,
+null,
+null
+],
+"note": "34 deg slope, roll R19",
+"theme": "Calligraphy",
+"twin": "Z4-203"
+},
+{
+"id": "Z4-205",
+"name": "Terrace Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.6,
+4.4,
+null,
+null,
+null
+],
+"note": "36 deg slope, roll R19",
+"theme": "Zekreet Limestone",
+"twin": "Z4-206"
+},
+{
+"id": "Z4-206",
+"name": "Al Sadd Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T3",
+"grip": 20,
+"inc": 0,
+"gc": [
+3.6,
+4.4,
+null,
+null,
+null
+],
+"note": "36 deg slope, roll R19",
+"theme": "Doha Skyline",
+"twin": "Z4-205"
+},
+{
+"id": "Z4-207",
+"name": "Kufi Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.2,
+5.0,
+null,
+null,
+null
+],
+"note": "42 deg slope, roll R18",
+"theme": "Calligraphy",
+"twin": "Z4-208"
+},
+{
+"id": "Z4-208",
+"name": "Tablet Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.2,
+5.0,
+null,
+null,
+null
+],
+"note": "42 deg slope, roll R18",
+"theme": "Desert Rose",
+"twin": "Z4-207"
+},
+{
+"id": "Z4-209",
+"name": "Chert Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T2",
+"grip": 20,
+"inc": 0,
+"gc": [
+2.7,
+3.5,
+4.3,
+null,
+null
+],
+"note": "28 deg slope, roll R15",
+"theme": "Desert Rose",
+"twin": "Z4-210"
+},
+{
+"id": "Z4-210",
+"name": "Wadi Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T2",
+"grip": 20,
+"inc": 0,
+"gc": [
+2.7,
+3.5,
+4.3,
+null,
+null
+],
+"note": "28 deg slope, roll R15",
+"theme": "Zekreet Limestone",
+"twin": "Z4-209"
+},
+{
+"id": "Z4-211",
+"name": "Rumeilah Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.3,
+5.1,
+null,
+null,
+null
+],
+"note": "39 deg slope, roll R15",
+"theme": "Doha Skyline",
+"twin": "Z4-212"
+},
+{
+"id": "Z4-212",
+"name": "Geode Sloper",
+"type": "sloper",
+"cls": "sloper",
+"fam": "T4",
+"grip": 20,
+"inc": 0,
+"gc": [
+4.3,
+5.1,
+null,
+null,
+null
+],
+"note": "39 deg slope, roll R15",
+"theme": "Desert Rose",
+"twin": "Z4-211"
+},
+{
+"id": "Z4-213",
+"name": "Overhang Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 5,
+"gc": null,
+"note": "11 mm deep, 5 deg incut, lip 2.4 x 2.5 mm (ellipse), 40 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-214"
+},
+{
+"id": "Z4-214",
+"name": "Maghribi Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 5,
+"gc": null,
+"note": "11 mm deep, 5 deg incut, lip 2.4 x 2.5 mm (ellipse), 40 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-213"
+},
+{
+"id": "Z4-215",
+"name": "Shadda Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 6,
+"gc": null,
+"note": "10 mm deep, 6 deg incut, lip 2.4 x 2.5 mm (ellipse), 35 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-216"
+},
+{
+"id": "Z4-216",
+"name": "Lusail Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 0,
+"gc": null,
+"note": "9 mm deep, 0 deg incut, lip 2.4 x 2.5 mm (ellipse), 38 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-215"
+},
+{
+"id": "Z4-217",
+"name": "Prism Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 5,
+"gc": null,
+"note": "11 mm deep, 5 deg incut, lip 2.5 x 2.5 mm (ellipse), 42 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-218"
+},
+{
+"id": "Z4-218",
+"name": "Ta Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 5,
+"gc": null,
+"note": "11 mm deep, 5 deg incut, lip 2.5 x 2.5 mm (ellipse), 42 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-217"
+},
+{
+"id": "Z4-219",
+"name": "Mushaireb Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 0,
+"gc": null,
+"note": "9 mm deep, 0 deg incut, lip 2.6 x 2.9 mm (ellipse), 36 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-220"
+},
+{
+"id": "Z4-220",
+"name": "Erosion Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 0,
+"gc": null,
+"note": "10 mm deep, 0 deg incut, lip 2.6 x 2.9 mm (ellipse), 36 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-219"
+},
+{
+"id": "Z4-221",
+"name": "Chalk Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 7,
+"gc": null,
+"note": "10 mm deep, 7 deg incut, lip 2.5 x 2.7 mm (ellipse), 42 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-222"
+},
+{
+"id": "Z4-222",
+"name": "Sliver Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 7,
+"gc": null,
+"note": "10 mm deep, 7 deg incut, lip 2.5 x 2.7 mm (ellipse), 42 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-221"
+},
+{
+"id": "Z4-223",
+"name": "Ra Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 4,
+"gc": null,
+"note": "11 mm deep, 4 deg incut, lip 2.5 x 2.6 mm (ellipse), 33 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-224"
+},
+{
+"id": "Z4-224",
+"name": "Khashm Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 4,
+"gc": null,
+"note": "11 mm deep, 4 deg incut, lip 2.5 x 2.6 mm (ellipse), 33 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-223"
+},
+{
+"id": "Z4-225",
+"name": "Saltpan Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 8,
+"gc": null,
+"note": "9 mm deep, 8 deg incut, lip 2.5 x 2.5 mm (ellipse), 46 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-226"
+},
+{
+"id": "Z4-226",
+"name": "Simaisma Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 8,
+"gc": null,
+"note": "9 mm deep, 8 deg incut, lip 2.5 x 2.5 mm (ellipse), 46 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-225"
+},
+{
+"id": "Z4-227",
+"name": "Gharrafa Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 8.0,
+"inc": 0,
+"gc": null,
+"note": "8 mm deep, 0 deg incut, lip 2.5 x 2.6 mm (ellipse), 38 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-228"
+},
+{
+"id": "Z4-228",
+"name": "Midad Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 8.0,
+"inc": 0,
+"gc": null,
+"note": "8 mm deep, 0 deg incut, lip 2.5 x 2.6 mm (ellipse), 38 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-227"
+},
+{
+"id": "Z4-229",
+"name": "Hollow Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 6,
+"gc": null,
+"note": "11 mm deep, 6 deg incut, lip 2.6 x 2.7 mm (ellipse), 39 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-230"
+},
+{
+"id": "Z4-230",
+"name": "Katara Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 6,
+"gc": null,
+"note": "11 mm deep, 6 deg incut, lip 2.6 x 2.7 mm (ellipse), 39 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-229"
+},
+{
+"id": "Z4-231",
+"name": "Ayn Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 5,
+"gc": null,
+"note": "9 mm deep, 5 deg incut, lip 2.5 x 2.5 mm (ellipse), 33 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-232"
+},
+{
+"id": "Z4-232",
+"name": "Calcite Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 7,
+"gc": null,
+"note": "9 mm deep, 7 deg incut, lip 2.5 x 2.5 mm (ellipse), 36 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-231"
+},
+{
+"id": "Z4-233",
+"name": "Corolla Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 3,
+"gc": null,
+"note": "12 mm deep, 3 deg incut, lip 2.4 x 2.6 mm (ellipse), 31 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-234"
+},
+{
+"id": "Z4-234",
+"name": "Marl Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 5,
+"gc": null,
+"note": "10 mm deep, 5 deg incut, lip 2.4 x 2.6 mm (ellipse), 34 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-233"
+},
+{
+"id": "Z4-235",
+"name": "Viva Bahriya Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 4,
+"gc": null,
+"note": "11 mm deep, 4 deg incut, lip 2.6 x 2.6 mm (ellipse), 41 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-236"
+},
+{
+"id": "Z4-236",
+"name": "Gypsum Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 4,
+"gc": null,
+"note": "11 mm deep, 4 deg incut, lip 2.6 x 2.6 mm (ellipse), 41 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-235"
+},
+{
+"id": "Z4-237",
+"name": "Mesa Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 4,
+"gc": null,
+"note": "10 mm deep, 4 deg incut, lip 2.5 x 2.8 mm (ellipse), 35 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-238"
+},
+{
+"id": "Z4-238",
+"name": "Fa Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 8,
+"gc": null,
+"note": "9 mm deep, 8 deg incut, lip 2.5 x 2.8 mm (ellipse), 38 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-237"
+},
+{
+"id": "Z4-239",
+"name": "Kha Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 6,
+"gc": null,
+"note": "11 mm deep, 6 deg incut, lip 2.4 x 2.6 mm (ellipse), 38 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-240"
+},
+{
+"id": "Z4-240",
+"name": "Najada Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 6,
+"gc": null,
+"note": "11 mm deep, 6 deg incut, lip 2.4 x 2.6 mm (ellipse), 38 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-239"
+},
+{
+"id": "Z4-241",
+"name": "Arete Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 8,
+"gc": null,
+"note": "12 mm deep, 8 deg incut, lip 2.5 x 2.6 mm (ellipse), 32 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-242"
+},
+{
+"id": "Z4-242",
+"name": "Tanwin Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 8,
+"gc": null,
+"note": "12 mm deep, 8 deg incut, lip 2.5 x 2.6 mm (ellipse), 32 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-241"
+},
+{
+"id": "Z4-243",
+"name": "Pearl Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 4,
+"gc": null,
+"note": "9 mm deep, 4 deg incut, lip 2.5 x 2.6 mm (ellipse), 41 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-244"
+},
+{
+"id": "Z4-244",
+"name": "Jebel Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 9.0,
+"inc": 4,
+"gc": null,
+"note": "9 mm deep, 4 deg incut, lip 2.5 x 2.6 mm (ellipse), 41 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-243"
+},
+{
+"id": "Z4-245",
+"name": "Plinth Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 4,
+"gc": null,
+"note": "10 mm deep, 4 deg incut, lip 2.4 x 2.5 mm (ellipse), 39 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-246"
+},
+{
+"id": "Z4-246",
+"name": "Twin Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 10.0,
+"inc": 4,
+"gc": null,
+"note": "10 mm deep, 4 deg incut, lip 2.4 x 2.5 mm (ellipse), 39 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-245"
+},
+{
+"id": "Z4-247",
+"name": "Thuluth Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 7,
+"gc": null,
+"note": "12 mm deep, 7 deg incut, lip 2.5 x 2.5 mm (ellipse), 31 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-248"
+},
+{
+"id": "Z4-248",
+"name": "Dolomite Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 7,
+"gc": null,
+"note": "12 mm deep, 7 deg incut, lip 2.5 x 2.5 mm (ellipse), 35 mm wide",
+"theme": "Zekreet Limestone",
+"twin": "Z4-247"
+},
+{
+"id": "Z4-249",
+"name": "Tessera Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 9,
+"gc": null,
+"note": "12 mm deep, 9 deg incut, lip 2.5 x 2.7 mm (ellipse), 31 mm wide",
+"theme": "Desert Rose",
+"twin": "Z4-250"
+},
+{
+"id": "Z4-250",
+"name": "Corniche Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 12.0,
+"inc": 9,
+"gc": null,
+"note": "12 mm deep, 9 deg incut, lip 2.5 x 2.7 mm (ellipse), 31 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-249"
+},
+{
+"id": "Z4-251",
+"name": "Doha Tower Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 8,
+"gc": null,
+"note": "11 mm deep, 8 deg incut, lip 2.6 x 2.7 mm (ellipse), 34 mm wide",
+"theme": "Doha Skyline",
+"twin": "Z4-252"
+},
+{
+"id": "Z4-252",
+"name": "Dad Foot Chip",
+"type": "chip",
+"cls": "foot",
+"fam": "TF",
+"grip": 11.0,
+"inc": 8,
+"gc": null,
+"note": "11 mm deep, 8 deg incut, lip 2.6 x 2.7 mm (ellipse), 34 mm wide",
+"theme": "Calligraphy",
+"twin": "Z4-251"
+},
+{
+"id": "Z4-253",
+"name": "Zha Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 22 deg off the wall",
+"theme": "Calligraphy",
+"twin": "Z4-254"
+},
+{
+"id": "Z4-254",
+"name": "Flake Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 22 deg off the wall",
+"theme": "Desert Rose",
+"twin": "Z4-253"
+},
+{
+"id": "Z4-255",
+"name": "Tablet Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 14 deg off the wall",
+"theme": "Desert Rose",
+"twin": "Z4-256"
+},
+{
+"id": "Z4-256",
+"name": "Basin Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 14 deg off the wall",
+"theme": "Zekreet Limestone",
+"twin": "Z4-255"
+},
+{
+"id": "Z4-257",
+"name": "Souq Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 16 deg off the wall",
+"theme": "Doha Skyline",
+"twin": "Z4-258"
+},
+{
+"id": "Z4-258",
+"name": "Barchan Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 16 deg off the wall",
+"theme": "Desert Rose",
+"twin": "Z4-257"
+},
+{
+"id": "Z4-259",
+"name": "Escarp Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 24 deg off the wall",
+"theme": "Zekreet Limestone",
+"twin": "Z4-260"
+},
+{
+"id": "Z4-260",
+"name": "Nuqta Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 24 deg off the wall",
+"theme": "Calligraphy",
+"twin": "Z4-259"
+},
+{
+"id": "Z4-261",
+"name": "Maghribi Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 19 deg off the wall",
+"theme": "Calligraphy",
+"twin": "Z4-262"
+},
+{
+"id": "Z4-262",
+"name": "Porto Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 19 deg off the wall",
+"theme": "Doha Skyline",
+"twin": "Z4-261"
+},
+{
+"id": "Z4-263",
+"name": "Petal Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 12 deg off the wall",
+"theme": "Desert Rose",
+"twin": "Z4-264"
+},
+{
+"id": "Z4-264",
+"name": "Lam Smear Pad",
+"type": "smear",
+"cls": "foot",
+"fam": "TF",
+"grip": 7,
+"inc": 0,
+"gc": null,
+"note": "face 12 deg off the wall",
+"theme": "Calligraphy",
+"twin": "Z4-263"
+}
+],
+"place": [
+{
+"id": "Z4-001",
+"c": 6.0,
+"r": 4.0,
+"rot": 0.0,
+"pos": "G4",
+"grid": "main"
+},
+{
+"id": "Z4-002",
+"c": 6.0,
+"r": 19.0,
+"rot": 0.0,
+"pos": "G19",
+"grid": "main"
+},
+{
+"id": "Z4-003",
+"c": 1.0,
+"r": 16.0,
+"rot": -1.5,
+"pos": "B16",
+"grid": "main"
+},
+{
+"id": "Z4-004",
+"c": 11.0,
+"r": 16.0,
+"rot": 1.5,
+"pos": "L16",
+"grid": "main"
+},
+{
+"id": "Z4-005",
+"c": 3.0,
+"r": 4.0,
+"rot": -9.7,
+"pos": "D4",
+"grid": "main"
+},
+{
+"id": "Z4-006",
+"c": 9.0,
+"r": 4.0,
+"rot": 9.7,
+"pos": "J4",
+"grid": "main"
+},
+{
+"id": "Z4-007",
+"c": 5.0,
+"r": 15.0,
+"rot": -32.9,
+"pos": "F15",
+"grid": "main"
+},
+{
+"id": "Z4-008",
+"c": 7.0,
+"r": 15.0,
+"rot": 32.9,
+"pos": "H15",
+"grid": "main"
+},
+{
+"id": "Z4-009",
+"c": 1.0,
+"r": 5.0,
+"rot": 7.3,
+"pos": "B5",
+"grid": "main"
+},
+{
+"id": "Z4-010",
+"c": 11.0,
+"r": 5.0,
+"rot": -7.3,
+"pos": "L5",
+"grid": "main"
+},
+{
+"id": "Z4-011",
+"c": 1.0,
+"r": 7.0,
+"rot": -2.0,
+"pos": "B7",
+"grid": "main"
+},
+{
+"id": "Z4-012",
+"c": 11.0,
+"r": 7.0,
+"rot": 2.0,
+"pos": "L7",
+"grid": "main"
+},
+{
+"id": "Z4-013",
+"c": 4.0,
+"r": 8.0,
+"rot": -11.3,
+"pos": "E8",
+"grid": "main"
+},
+{
+"id": "Z4-014",
+"c": 8.0,
+"r": 8.0,
+"rot": 11.3,
+"pos": "I8",
+"grid": "main"
+},
+{
+"id": "Z4-015",
+"c": 6.0,
+"r": 7.0,
+"rot": 0.0,
+"pos": "G7",
+"grid": "main"
+},
+{
+"id": "Z4-016",
+"c": 6.0,
+"r": 13.0,
+"rot": 0.0,
+"pos": "G13",
+"grid": "main"
+},
+{
+"id": "Z4-017",
+"c": 0.0,
+"r": 4.0,
+"rot": -7.2,
+"pos": "A4",
+"grid": "main"
+},
+{
+"id": "Z4-018",
+"c": 12.0,
+"r": 4.0,
+"rot": 7.2,
+"pos": "M4",
+"grid": "main"
+},
+{
+"id": "Z4-019",
+"c": 0.0,
+"r": 6.0,
+"rot": -69.7,
+"pos": "A6",
+"grid": "main"
+},
+{
+"id": "Z4-020",
+"c": 12.0,
+"r": 6.0,
+"rot": 69.7,
+"pos": "M6",
+"grid": "main"
+},
+{
+"id": "Z4-021",
+"c": 0.0,
+"r": 18.0,
+"rot": -2.7,
+"pos": "A18",
+"grid": "main"
+},
+{
+"id": "Z4-022",
+"c": 12.0,
+"r": 18.0,
+"rot": 2.7,
+"pos": "M18",
+"grid": "main"
+},
+{
+"id": "Z4-023",
+"c": 4.0,
+"r": 3.0,
+"rot": -36.2,
+"pos": "E3",
+"grid": "main"
+},
+{
+"id": "Z4-024",
+"c": 8.0,
+"r": 3.0,
+"rot": 36.2,
+"pos": "I3",
+"grid": "main"
+},
+{
+"id": "Z4-025",
+"c": 3.0,
+"r": 12.0,
+"rot": 2.5,
+"pos": "D12",
+"grid": "main"
+},
+{
+"id": "Z4-026",
+"c": 9.0,
+"r": 12.0,
+"rot": -2.5,
+"pos": "J12",
+"grid": "main"
+},
+{
+"id": "Z4-027",
+"c": 1.0,
+"r": 13.0,
+"rot": 4.0,
+"pos": "B13",
+"grid": "main"
+},
+{
+"id": "Z4-028",
+"c": 11.0,
+"r": 13.0,
+"rot": -4.0,
+"pos": "L13",
+"grid": "main"
+},
+{
+"id": "Z4-029",
+"c": 2.0,
+"r": 6.0,
+"rot": -4.0,
+"pos": "C6",
+"grid": "main"
+},
+{
+"id": "Z4-030",
+"c": 10.0,
+"r": 6.0,
+"rot": 4.0,
+"pos": "K6",
+"grid": "main"
+},
+{
+"id": "Z4-031",
+"c": 1.0,
+"r": 11.0,
+"rot": 5.8,
+"pos": "B11",
+"grid": "main"
+},
+{
+"id": "Z4-032",
+"c": 11.0,
+"r": 11.0,
+"rot": -5.8,
+"pos": "L11",
+"grid": "main"
+},
+{
+"id": "Z4-033",
+"c": 5.0,
+"r": 11.0,
+"rot": 3.1,
+"pos": "F11",
+"grid": "main"
+},
+{
+"id": "Z4-034",
+"c": 7.0,
+"r": 11.0,
+"rot": -3.1,
+"pos": "H11",
+"grid": "main"
+},
+{
+"id": "Z4-035",
+"c": 3.0,
+"r": 17.0,
+"rot": 4.4,
+"pos": "D17",
+"grid": "main"
+},
+{
+"id": "Z4-036",
+"c": 9.0,
+"r": 17.0,
+"rot": -4.4,
+"pos": "J17",
+"grid": "main"
+},
+{
+"id": "Z4-037",
+"c": 2.0,
+"r": 15.0,
+"rot": 4.6,
+"pos": "C15",
+"grid": "main"
+},
+{
+"id": "Z4-038",
+"c": 10.0,
+"r": 15.0,
+"rot": -4.6,
+"pos": "K15",
+"grid": "main"
+},
+{
+"id": "Z4-039",
+"c": 1.0,
+"r": 3.0,
+"rot": 11.5,
+"pos": "B3",
+"grid": "main"
+},
+{
+"id": "Z4-040",
+"c": 11.0,
+"r": 3.0,
+"rot": -11.5,
+"pos": "L3",
+"grid": "main"
+},
+{
+"id": "Z4-041",
+"c": 5.0,
+"r": 17.0,
+"rot": 10.7,
+"pos": "F17",
+"grid": "main"
+},
+{
+"id": "Z4-042",
+"c": 7.0,
+"r": 17.0,
+"rot": -10.7,
+"pos": "H17",
+"grid": "main"
+},
+{
+"id": "Z4-043",
+"c": 1.0,
+"r": 19.0,
+"rot": 1.7,
+"pos": "B19",
+"grid": "main"
+},
+{
+"id": "Z4-044",
+"c": 11.0,
+"r": 19.0,
+"rot": -1.7,
+"pos": "L19",
+"grid": "main"
+},
+{
+"id": "Z4-045",
+"c": 2.0,
+"r": 19.0,
+"rot": 1.3,
+"pos": "C19",
+"grid": "main"
+},
+{
+"id": "Z4-046",
+"c": 10.0,
+"r": 19.0,
+"rot": -1.3,
+"pos": "K19",
+"grid": "main"
+},
+{
+"id": "Z4-047",
+"c": 4.0,
+"r": 19.0,
+"rot": -1.6,
+"pos": "E19",
+"grid": "main"
+},
+{
+"id": "Z4-048",
+"c": 8.0,
+"r": 19.0,
+"rot": 1.6,
+"pos": "I19",
+"grid": "main"
+},
+{
+"id": "Z4-049",
+"c": 5.0,
+"r": 19.0,
+"rot": 8.0,
+"pos": "F19",
+"grid": "main"
+},
+{
+"id": "Z4-050",
+"c": 7.0,
+"r": 19.0,
+"rot": -8.0,
+"pos": "H19",
+"grid": "main"
+},
+{
+"id": "Z4-051",
+"c": 6.0,
+"r": 11.0,
+"rot": 0.0,
+"pos": "G11",
+"grid": "main"
+},
+{
+"id": "Z4-052",
+"c": 6.0,
+"r": 17.0,
+"rot": 0.0,
+"pos": "G17",
+"grid": "main"
+},
+{
+"id": "Z4-053",
+"c": 0.0,
+"r": 14.0,
+"rot": 11.3,
+"pos": "A14",
+"grid": "main"
+},
+{
+"id": "Z4-054",
+"c": 12.0,
+"r": 14.0,
+"rot": -11.3,
+"pos": "M14",
+"grid": "main"
+},
+{
+"id": "Z4-055",
+"c": 5.0,
+"r": 3.0,
+"rot": -85.2,
+"pos": "F3",
+"grid": "main"
+},
+{
+"id": "Z4-056",
+"c": 7.0,
+"r": 3.0,
+"rot": 85.2,
+"pos": "H3",
+"grid": "main"
+},
+{
+"id": "Z4-057",
+"c": 3.0,
+"r": 14.0,
+"rot": -10.9,
+"pos": "D14",
+"grid": "main"
+},
+{
+"id": "Z4-058",
+"c": 9.0,
+"r": 14.0,
+"rot": 10.9,
+"pos": "J14",
+"grid": "main"
+},
+{
+"id": "Z4-059",
+"c": 0.0,
+"r": 19.0,
+"rot": 61.1,
+"pos": "A19",
+"grid": "main"
+},
+{
+"id": "Z4-060",
+"c": 12.0,
+"r": 19.0,
+"rot": -61.1,
+"pos": "M19",
+"grid": "main"
+},
+{
+"id": "Z4-061",
+"c": 0.0,
+"r": 11.0,
+"rot": -2.4,
+"pos": "A11",
+"grid": "main"
+},
+{
+"id": "Z4-062",
+"c": 12.0,
+"r": 11.0,
+"rot": 2.4,
+"pos": "M11",
+"grid": "main"
+},
+{
+"id": "Z4-063",
+"c": 2.0,
+"r": 3.0,
+"rot": 5.3,
+"pos": "C3",
+"grid": "main"
+},
+{
+"id": "Z4-064",
+"c": 10.0,
+"r": 3.0,
+"rot": -5.3,
+"pos": "K3",
+"grid": "main"
+},
+{
+"id": "Z4-065",
+"c": 4.0,
+"r": 18.0,
+"rot": -11.0,
+"pos": "E18",
+"grid": "main"
+},
+{
+"id": "Z4-066",
+"c": 8.0,
+"r": 18.0,
+"rot": 11.0,
+"pos": "I18",
+"grid": "main"
+},
+{
+"id": "Z4-067",
+"c": 0.0,
+"r": 5.0,
+"rot": 29.0,
+"pos": "A5",
+"grid": "main"
+},
+{
+"id": "Z4-068",
+"c": 12.0,
+"r": 5.0,
+"rot": -29.0,
+"pos": "M5",
+"grid": "main"
+},
+{
+"id": "Z4-069",
+"c": 4.0,
+"r": 15.0,
+"rot": -56.1,
+"pos": "E15",
+"grid": "main"
+},
+{
+"id": "Z4-070",
+"c": 8.0,
+"r": 15.0,
+"rot": 56.1,
+"pos": "I15",
+"grid": "main"
+},
+{
+"id": "Z4-071",
+"c": 3.0,
+"r": 6.0,
+"rot": -79.3,
+"pos": "D6",
+"grid": "main"
+},
+{
+"id": "Z4-072",
+"c": 9.0,
+"r": 6.0,
+"rot": 79.3,
+"pos": "J6",
+"grid": "main"
+},
+{
+"id": "Z4-073",
+"c": 1.0,
+"r": 8.0,
+"rot": -73.8,
+"pos": "B8",
+"grid": "main"
+},
+{
+"id": "Z4-074",
+"c": 11.0,
+"r": 8.0,
+"rot": 73.8,
+"pos": "L8",
+"grid": "main"
+},
+{
+"id": "Z4-075",
+"c": 5.0,
+"r": 7.0,
+"rot": 3.8,
+"pos": "F7",
+"grid": "main"
+},
+{
+"id": "Z4-076",
+"c": 7.0,
+"r": 7.0,
+"rot": -3.8,
+"pos": "H7",
+"grid": "main"
+},
+{
+"id": "Z4-077",
+"c": 2.0,
+"r": 10.0,
+"rot": 2.3,
+"pos": "C10",
+"grid": "main"
+},
+{
+"id": "Z4-078",
+"c": 10.0,
+"r": 10.0,
+"rot": -2.3,
+"pos": "K10",
+"grid": "main"
+},
+{
+"id": "Z4-079",
+"c": 2.0,
+"r": 12.0,
+"rot": -11.8,
+"pos": "C12",
+"grid": "main"
+},
+{
+"id": "Z4-080",
+"c": 10.0,
+"r": 12.0,
+"rot": 11.8,
+"pos": "K12",
+"grid": "main"
+},
+{
+"id": "Z4-081",
+"c": 4.0,
+"r": 9.0,
+"rot": -88.3,
+"pos": "E9",
+"grid": "main"
+},
+{
+"id": "Z4-082",
+"c": 8.0,
+"r": 9.0,
+"rot": 88.3,
+"pos": "I9",
+"grid": "main"
+},
+{
+"id": "Z4-083",
+"c": 2.0,
+"r": 17.0,
+"rot": -5.4,
+"pos": "C17",
+"grid": "main"
+},
+{
+"id": "Z4-084",
+"c": 10.0,
+"r": 17.0,
+"rot": 5.4,
+"pos": "K17",
+"grid": "main"
+},
+{
+"id": "Z4-085",
+"c": 2.0,
+"r": 5.0,
+"rot": 193.0,
+"pos": "C5",
+"grid": "main"
+},
+{
+"id": "Z4-086",
+"c": 10.0,
+"r": 5.0,
+"rot": -193.0,
+"pos": "K5",
+"grid": "main"
+},
+{
+"id": "Z4-087",
+"c": 3.0,
+"r": 13.0,
+"rot": 192.6,
+"pos": "D13",
+"grid": "main"
+},
+{
+"id": "Z4-088",
+"c": 9.0,
+"r": 13.0,
+"rot": -192.6,
+"pos": "J13",
+"grid": "main"
+},
+{
+"id": "Z4-089",
+"c": 5.0,
+"r": 10.0,
+"rot": 178.3,
+"pos": "F10",
+"grid": "main"
+},
+{
+"id": "Z4-090",
+"c": 7.0,
+"r": 10.0,
+"rot": -178.3,
+"pos": "H10",
+"grid": "main"
+},
+{
+"id": "Z4-091",
+"c": 5.0,
+"r": 4.0,
+"rot": 169.9,
+"pos": "F4",
+"grid": "main"
+},
+{
+"id": "Z4-092",
+"c": 7.0,
+"r": 4.0,
+"rot": -169.9,
+"pos": "H4",
+"grid": "main"
+},
+{
+"id": "Z4-093",
+"c": 1.0,
+"r": 9.0,
+"rot": 171.0,
+"pos": "B9",
+"grid": "main"
+},
+{
+"id": "Z4-094",
+"c": 11.0,
+"r": 9.0,
+"rot": -171.0,
+"pos": "L9",
+"grid": "main"
+},
+{
+"id": "Z4-095",
+"c": 3.0,
+"r": 18.0,
+"rot": 165.1,
+"pos": "D18",
+"grid": "main"
+},
+{
+"id": "Z4-096",
+"c": 9.0,
+"r": 18.0,
+"rot": -165.1,
+"pos": "J18",
+"grid": "main"
+},
+{
+"id": "Z4-097",
+"c": 0.0,
+"r": 13.0,
+"rot": 175.3,
+"pos": "A13",
+"grid": "main"
+},
+{
+"id": "Z4-098",
+"c": 12.0,
+"r": 13.0,
+"rot": -175.3,
+"pos": "M13",
+"grid": "main"
+},
+{
+"id": "Z4-099",
+"c": 1.0,
+"r": 17.0,
+"rot": 184.1,
+"pos": "B17",
+"grid": "main"
+},
+{
+"id": "Z4-100",
+"c": 11.0,
+"r": 17.0,
+"rot": -184.1,
+"pos": "L17",
+"grid": "main"
+},
+{
+"id": "Z4-101",
+"c": 4.0,
+"r": 17.0,
+"rot": 7.3,
+"pos": "E17",
+"grid": "main"
+},
+{
+"id": "Z4-102",
+"c": 8.0,
+"r": 17.0,
+"rot": -7.3,
+"pos": "I17",
+"grid": "main"
+},
+{
+"id": "Z4-103",
+"c": 5.0,
+"r": 13.0,
+"rot": -1.5,
+"pos": "F13",
+"grid": "main"
+},
+{
+"id": "Z4-104",
+"c": 7.0,
+"r": 13.0,
+"rot": 1.5,
+"pos": "H13",
+"grid": "main"
+},
+{
+"id": "Z4-105",
+"c": 4.0,
+"r": 6.0,
+"rot": 14.6,
+"pos": "E6",
+"grid": "main"
+},
+{
+"id": "Z4-106",
+"c": 8.0,
+"r": 6.0,
+"rot": -14.6,
+"pos": "I6",
+"grid": "main"
+},
+{
+"id": "Z4-107",
+"c": 3.0,
+"r": 10.0,
+"rot": -70.2,
+"pos": "D10",
+"grid": "main"
+},
+{
+"id": "Z4-108",
+"c": 9.0,
+"r": 10.0,
+"rot": 70.2,
+"pos": "J10",
+"grid": "main"
+},
+{
+"id": "Z4-109",
+"c": 2.0,
+"r": 13.0,
+"rot": 2.4,
+"pos": "C13",
+"grid": "main"
+},
+{
+"id": "Z4-110",
+"c": 10.0,
+"r": 13.0,
+"rot": -2.4,
+"pos": "K13",
+"grid": "main"
+},
+{
+"id": "Z4-111",
+"c": 2.0,
+"r": 14.0,
+"rot": 14.5,
+"pos": "C14",
+"grid": "main"
+},
+{
+"id": "Z4-112",
+"c": 10.0,
+"r": 14.0,
+"rot": -14.5,
+"pos": "K14",
+"grid": "main"
+},
+{
+"id": "Z4-113",
+"c": 3.0,
+"r": 8.0,
+"rot": -79.6,
+"pos": "D8",
+"grid": "main"
+},
+{
+"id": "Z4-114",
+"c": 9.0,
+"r": 8.0,
+"rot": 79.6,
+"pos": "J8",
+"grid": "main"
+},
+{
+"id": "Z4-115",
+"c": 4.0,
+"r": 16.0,
+"rot": -44.9,
+"pos": "E16",
+"grid": "main"
+},
+{
+"id": "Z4-116",
+"c": 8.0,
+"r": 16.0,
+"rot": 44.9,
+"pos": "I16",
+"grid": "main"
+},
+{
+"id": "Z4-117",
+"c": 0.0,
+"r": 15.0,
+"rot": -5.0,
+"pos": "A15",
+"grid": "main"
+},
+{
+"id": "Z4-118",
+"c": 12.0,
+"r": 15.0,
+"rot": 5.0,
+"pos": "M15",
+"grid": "main"
+},
+{
+"id": "Z4-119",
+"c": 0.0,
+"r": 12.0,
+"rot": 5.9,
+"pos": "A12",
+"grid": "main"
+},
+{
+"id": "Z4-120",
+"c": 12.0,
+"r": 12.0,
+"rot": -5.9,
+"pos": "M12",
+"grid": "main"
+},
+{
+"id": "Z4-121",
+"c": 1.0,
+"r": 18.0,
+"rot": 41.6,
+"pos": "B18",
+"grid": "main"
+},
+{
+"id": "Z4-122",
+"c": 11.0,
+"r": 18.0,
+"rot": -41.6,
+"pos": "L18",
+"grid": "main"
+},
+{
+"id": "Z4-123",
+"c": 0.0,
+"r": 17.0,
+"rot": -80.2,
+"pos": "A17",
+"grid": "main"
+},
+{
+"id": "Z4-124",
+"c": 12.0,
+"r": 17.0,
+"rot": 80.2,
+"pos": "M17",
+"grid": "main"
+},
+{
+"id": "Z4-125",
+"c": 0.0,
+"r": 10.0,
+"rot": -23.7,
+"pos": "A10",
+"grid": "main"
+},
+{
+"id": "Z4-126",
+"c": 12.0,
+"r": 10.0,
+"rot": 23.7,
+"pos": "M10",
+"grid": "main"
+},
+{
+"id": "Z4-127",
+"c": 1.0,
+"r": 4.0,
+"rot": 77.4,
+"pos": "B4",
+"grid": "main"
+},
+{
+"id": "Z4-128",
+"c": 11.0,
+"r": 4.0,
+"rot": -77.4,
+"pos": "L4",
+"grid": "main"
+},
+{
+"id": "Z4-129",
+"c": 3.0,
+"r": 3.0,
+"rot": 84.8,
+"pos": "D3",
+"grid": "main"
+},
+{
+"id": "Z4-130",
+"c": 9.0,
+"r": 3.0,
+"rot": -84.8,
+"pos": "J3",
+"grid": "main"
+},
+{
+"id": "Z4-131",
+"c": 3.0,
+"r": 19.0,
+"rot": 12.5,
+"pos": "D19",
+"grid": "main"
+},
+{
+"id": "Z4-132",
+"c": 9.0,
+"r": 19.0,
+"rot": -12.5,
+"pos": "J19",
+"grid": "main"
+},
+{
+"id": "Z4-133",
+"c": 5.0,
+"r": 9.0,
+"rot": -3.6,
+"pos": "F9",
+"grid": "main"
+},
+{
+"id": "Z4-134",
+"c": 7.0,
+"r": 9.0,
+"rot": 3.6,
+"pos": "H9",
+"grid": "main"
+},
+{
+"id": "Z4-135",
+"c": 5.0,
+"r": 12.0,
+"rot": -33.5,
+"pos": "F12",
+"grid": "main"
+},
+{
+"id": "Z4-136",
+"c": 7.0,
+"r": 12.0,
+"rot": 33.5,
+"pos": "H12",
+"grid": "main"
+},
+{
+"id": "Z4-137",
+"c": 3.0,
+"r": 5.0,
+"rot": -74.4,
+"pos": "D5",
+"grid": "main"
+},
+{
+"id": "Z4-138",
+"c": 9.0,
+"r": 5.0,
+"rot": 74.4,
+"pos": "J5",
+"grid": "main"
+},
+{
+"id": "Z4-139",
+"c": 5.0,
+"r": 5.0,
+"rot": -4.8,
+"pos": "F5",
+"grid": "main"
+},
+{
+"id": "Z4-140",
+"c": 7.0,
+"r": 5.0,
+"rot": 4.8,
+"pos": "H5",
+"grid": "main"
+},
+{
+"id": "Z4-141",
+"c": 5.0,
+"r": 14.0,
+"rot": 3.2,
+"pos": "F14",
+"grid": "main"
+},
+{
+"id": "Z4-142",
+"c": 7.0,
+"r": 14.0,
+"rot": -3.2,
+"pos": "H14",
+"grid": "main"
+},
+{
+"id": "Z4-143",
+"c": 2.0,
+"r": 11.0,
+"rot": -43.0,
+"pos": "C11",
+"grid": "main"
+},
+{
+"id": "Z4-144",
+"c": 10.0,
+"r": 11.0,
+"rot": 43.0,
+"pos": "K11",
+"grid": "main"
+},
+{
+"id": "Z4-145",
+"c": 1.5,
+"r": 9.5,
+"rot": -34.1,
+"pos": "BC9.5",
+"grid": "offset"
+},
+{
+"id": "Z4-146",
+"c": 10.5,
+"r": 9.5,
+"rot": 34.1,
+"pos": "KL9.5",
+"grid": "offset"
+},
+{
+"id": "Z4-147",
+"c": 3.5,
+"r": 11.5,
+"rot": 20.4,
+"pos": "DE11.5",
+"grid": "offset"
+},
+{
+"id": "Z4-148",
+"c": 8.5,
+"r": 11.5,
+"rot": -20.4,
+"pos": "IJ11.5",
+"grid": "offset"
+},
+{
+"id": "Z4-149",
+"c": 0.5,
+"r": 6.5,
+"rot": 124.6,
+"pos": "AB6.5",
+"grid": "offset"
+},
+{
+"id": "Z4-150",
+"c": 11.5,
+"r": 6.5,
+"rot": -124.6,
+"pos": "LM6.5",
+"grid": "offset"
+},
+{
+"id": "Z4-151",
+"c": 3.5,
+"r": 13.5,
+"rot": 36.8,
+"pos": "DE13.5",
+"grid": "offset"
+},
+{
+"id": "Z4-152",
+"c": 8.5,
+"r": 13.5,
+"rot": -36.8,
+"pos": "IJ13.5",
+"grid": "offset"
+},
+{
+"id": "Z4-153",
+"c": 1.5,
+"r": 7.5,
+"rot": -58.9,
+"pos": "BC7.5",
+"grid": "offset"
+},
+{
+"id": "Z4-154",
+"c": 10.5,
+"r": 7.5,
+"rot": 58.9,
+"pos": "KL7.5",
+"grid": "offset"
+},
+{
+"id": "Z4-155",
+"c": 5.5,
+"r": 12.5,
+"rot": -6.0,
+"pos": "FG12.5",
+"grid": "offset"
+},
+{
+"id": "Z4-156",
+"c": 6.5,
+"r": 12.5,
+"rot": 6.0,
+"pos": "GH12.5",
+"grid": "offset"
+},
+{
+"id": "Z4-157",
+"c": 3.0,
+"r": 11.0,
+"rot": 9.1,
+"pos": "D11",
+"grid": "main"
+},
+{
+"id": "Z4-158",
+"c": 9.0,
+"r": 11.0,
+"rot": -9.1,
+"pos": "J11",
+"grid": "main"
+},
+{
+"id": "Z4-159",
+"c": 1.0,
+"r": 15.0,
+"rot": 8.3,
+"pos": "B15",
+"grid": "main"
+},
+{
+"id": "Z4-160",
+"c": 11.0,
+"r": 15.0,
+"rot": -8.3,
+"pos": "L15",
+"grid": "main"
+},
+{
+"id": "Z4-161",
+"c": 0.0,
+"r": 8.0,
+"rot": 2.1,
+"pos": "A8",
+"grid": "main"
+},
+{
+"id": "Z4-162",
+"c": 12.0,
+"r": 8.0,
+"rot": -2.1,
+"pos": "M8",
+"grid": "main"
+},
+{
+"id": "Z4-163",
+"c": 2.0,
+"r": 8.0,
+"rot": -83.4,
+"pos": "C8",
+"grid": "main"
+},
+{
+"id": "Z4-164",
+"c": 10.0,
+"r": 8.0,
+"rot": 83.4,
+"pos": "K8",
+"grid": "main"
+},
+{
+"id": "Z4-165",
+"c": 6.0,
+"r": 9.0,
+"rot": 0.0,
+"pos": "G9",
+"grid": "main"
+},
+{
+"id": "Z4-166",
+"c": 6.0,
+"r": 15.0,
+"rot": 0.0,
+"pos": "G15",
+"grid": "main"
+},
+{
+"id": "Z4-167",
+"c": 0.0,
+"r": 9.0,
+"rot": 77.7,
+"pos": "A9",
+"grid": "main"
+},
+{
+"id": "Z4-168",
+"c": 12.0,
+"r": 9.0,
+"rot": -77.7,
+"pos": "M9",
+"grid": "main"
+},
+{
+"id": "Z4-169",
+"c": 4.0,
+"r": 14.0,
+"rot": -68.0,
+"pos": "E14",
+"grid": "main"
+},
+{
+"id": "Z4-170",
+"c": 8.0,
+"r": 14.0,
+"rot": 68.0,
+"pos": "I14",
+"grid": "main"
+},
+{
+"id": "Z4-171",
+"c": 4.0,
+"r": 12.0,
+"rot": -1.7,
+"pos": "E12",
+"grid": "main"
+},
+{
+"id": "Z4-172",
+"c": 8.0,
+"r": 12.0,
+"rot": 1.7,
+"pos": "I12",
+"grid": "main"
+},
+{
+"id": "Z4-173",
+"c": 3.0,
+"r": 9.0,
+"rot": 17.0,
+"pos": "D9",
+"grid": "main"
+},
+{
+"id": "Z4-174",
+"c": 9.0,
+"r": 9.0,
+"rot": -17.0,
+"pos": "J9",
+"grid": "main"
+},
+{
+"id": "Z4-175",
+"c": 1.0,
+"r": 6.0,
+"rot": 14.1,
+"pos": "B6",
+"grid": "main"
+},
+{
+"id": "Z4-176",
+"c": 11.0,
+"r": 6.0,
+"rot": -14.1,
+"pos": "L6",
+"grid": "main"
+},
+{
+"id": "Z4-177",
+"c": 4.0,
+"r": 4.0,
+"rot": -85.8,
+"pos": "E4",
+"grid": "main"
+},
+{
+"id": "Z4-178",
+"c": 8.0,
+"r": 4.0,
+"rot": 85.8,
+"pos": "I4",
+"grid": "main"
+},
+{
+"id": "Z4-179",
+"c": 0.0,
+"r": 16.0,
+"rot": -12.9,
+"pos": "A16",
+"grid": "main"
+},
+{
+"id": "Z4-180",
+"c": 12.0,
+"r": 16.0,
+"rot": 12.9,
+"pos": "M16",
+"grid": "main"
+},
+{
+"id": "Z4-181",
+"c": 5.0,
+"r": 6.0,
+"rot": -17.7,
+"pos": "F6",
+"grid": "main"
+},
+{
+"id": "Z4-182",
+"c": 7.0,
+"r": 6.0,
+"rot": 17.7,
+"pos": "H6",
+"grid": "main"
+},
+{
+"id": "Z4-183",
+"c": 1.0,
+"r": 12.0,
+"rot": 5.7,
+"pos": "B12",
+"grid": "main"
+},
+{
+"id": "Z4-184",
+"c": 11.0,
+"r": 12.0,
+"rot": -5.7,
+"pos": "L12",
+"grid": "main"
+},
+{
+"id": "Z4-185",
+"c": 0.0,
+"r": 3.0,
+"rot": 77.3,
+"pos": "A3",
+"grid": "main"
+},
+{
+"id": "Z4-186",
+"c": 12.0,
+"r": 3.0,
+"rot": -77.3,
+"pos": "M3",
+"grid": "main"
+},
+{
+"id": "Z4-187",
+"c": 2.0,
+"r": 18.0,
+"rot": -18.2,
+"pos": "C18",
+"grid": "main"
+},
+{
+"id": "Z4-188",
+"c": 10.0,
+"r": 18.0,
+"rot": 18.2,
+"pos": "K18",
+"grid": "main"
+},
+{
+"id": "Z4-189",
+"c": 2.0,
+"r": 16.0,
+"rot": -0.1,
+"pos": "C16",
+"grid": "main"
+},
+{
+"id": "Z4-190",
+"c": 10.0,
+"r": 16.0,
+"rot": 0.1,
+"pos": "K16",
+"grid": "main"
+},
+{
+"id": "Z4-191",
+"c": 5.0,
+"r": 18.0,
+"rot": 6.2,
+"pos": "F18",
+"grid": "main"
+},
+{
+"id": "Z4-192",
+"c": 7.0,
+"r": 18.0,
+"rot": -6.2,
+"pos": "H18",
+"grid": "main"
+},
+{
+"id": "Z4-193",
+"c": 2.0,
+"r": 7.0,
+"rot": 9.5,
+"pos": "C7",
+"grid": "main"
+},
+{
+"id": "Z4-194",
+"c": 10.0,
+"r": 7.0,
+"rot": -9.5,
+"pos": "K7",
+"grid": "main"
+},
+{
+"id": "Z4-195",
+"c": 2.0,
+"r": 4.0,
+"rot": 9.0,
+"pos": "C4",
+"grid": "main"
+},
+{
+"id": "Z4-196",
+"c": 10.0,
+"r": 4.0,
+"rot": -9.0,
+"pos": "K4",
+"grid": "main"
+},
+{
+"id": "Z4-197",
+"c": 4.0,
+"r": 11.0,
+"rot": -0.1,
+"pos": "E11",
+"grid": "main"
+},
+{
+"id": "Z4-198",
+"c": 8.0,
+"r": 11.0,
+"rot": 0.1,
+"pos": "I11",
+"grid": "main"
+},
+{
+"id": "Z4-199",
+"c": 5.0,
+"r": 16.0,
+"rot": -2.9,
+"pos": "F16",
+"grid": "main"
+},
+{
+"id": "Z4-200",
+"c": 7.0,
+"r": 16.0,
+"rot": 2.9,
+"pos": "H16",
+"grid": "main"
+},
+{
+"id": "Z4-201",
+"c": 1.0,
+"r": 14.0,
+"rot": -4.7,
+"pos": "B14",
+"grid": "main"
+},
+{
+"id": "Z4-202",
+"c": 11.0,
+"r": 14.0,
+"rot": 4.7,
+"pos": "L14",
+"grid": "main"
+},
+{
+"id": "Z4-203",
+"c": 5.0,
+"r": 8.0,
+"rot": -30.3,
+"pos": "F8",
+"grid": "main"
+},
+{
+"id": "Z4-204",
+"c": 7.0,
+"r": 8.0,
+"rot": 30.3,
+"pos": "H8",
+"grid": "main"
+},
+{
+"id": "Z4-205",
+"c": 3.0,
+"r": 16.0,
+"rot": 11.3,
+"pos": "D16",
+"grid": "main"
+},
+{
+"id": "Z4-206",
+"c": 9.0,
+"r": 16.0,
+"rot": -11.3,
+"pos": "J16",
+"grid": "main"
+},
+{
+"id": "Z4-207",
+"c": 1.0,
+"r": 10.0,
+"rot": -4.5,
+"pos": "B10",
+"grid": "main"
+},
+{
+"id": "Z4-208",
+"c": 11.0,
+"r": 10.0,
+"rot": 4.5,
+"pos": "L10",
+"grid": "main"
+},
+{
+"id": "Z4-209",
+"c": 0.0,
+"r": 7.0,
+"rot": 6.3,
+"pos": "A7",
+"grid": "main"
+},
+{
+"id": "Z4-210",
+"c": 12.0,
+"r": 7.0,
+"rot": -6.3,
+"pos": "M7",
+"grid": "main"
+},
+{
+"id": "Z4-211",
+"c": 4.0,
+"r": 5.0,
+"rot": -38.5,
+"pos": "E5",
+"grid": "main"
+},
+{
+"id": "Z4-212",
+"c": 8.0,
+"r": 5.0,
+"rot": 38.5,
+"pos": "I5",
+"grid": "main"
+},
+{
+"id": "Z4-213",
+"c": 2.83,
+"r": 0.6,
+"rot": 7.4,
+"pos": "D0.6",
+"grid": "free"
+},
+{
+"id": "Z4-214",
+"c": 9.18,
+"r": 0.6,
+"rot": -7.4,
+"pos": "J0.6",
+"grid": "free"
+},
+{
+"id": "Z4-215",
+"c": 0.03,
+"r": 0.6,
+"rot": -0.8,
+"pos": "A0.6",
+"grid": "free"
+},
+{
+"id": "Z4-216",
+"c": 11.97,
+"r": 0.6,
+"rot": 0.8,
+"pos": "M0.6",
+"grid": "free"
+},
+{
+"id": "Z4-217",
+"c": 4.92,
+"r": 1.9,
+"rot": 12.2,
+"pos": "F1.9",
+"grid": "free"
+},
+{
+"id": "Z4-218",
+"c": 7.08,
+"r": 1.9,
+"rot": -12.2,
+"pos": "H1.9",
+"grid": "free"
+},
+{
+"id": "Z4-219",
+"c": 0.72,
+"r": 0.6,
+"rot": 18.8,
+"pos": "B0.6",
+"grid": "free"
+},
+{
+"id": "Z4-220",
+"c": 11.28,
+"r": 0.6,
+"rot": -18.8,
+"pos": "L0.6",
+"grid": "free"
+},
+{
+"id": "Z4-221",
+"c": 4.58,
+"r": 1.25,
+"rot": -9.0,
+"pos": "F1.25",
+"grid": "free"
+},
+{
+"id": "Z4-222",
+"c": 7.42,
+"r": 1.25,
+"rot": 9.0,
+"pos": "H1.25",
+"grid": "free"
+},
+{
+"id": "Z4-223",
+"c": 2.83,
+"r": 1.9,
+"rot": 5.0,
+"pos": "D1.9",
+"grid": "free"
+},
+{
+"id": "Z4-224",
+"c": 9.18,
+"r": 1.9,
+"rot": -5.0,
+"pos": "J1.9",
+"grid": "free"
+},
+{
+"id": "Z4-225",
+"c": 1.42,
+"r": 1.9,
+"rot": 0.3,
+"pos": "B1.9",
+"grid": "free"
+},
+{
+"id": "Z4-226",
+"c": 10.57,
+"r": 1.9,
+"rot": -0.3,
+"pos": "L1.9",
+"grid": "free"
+},
+{
+"id": "Z4-227",
+"c": 0.72,
+"r": 1.9,
+"rot": 16.2,
+"pos": "B1.9",
+"grid": "free"
+},
+{
+"id": "Z4-228",
+"c": 11.28,
+"r": 1.9,
+"rot": -16.2,
+"pos": "L1.9",
+"grid": "free"
+},
+{
+"id": "Z4-229",
+"c": 1.42,
+"r": 0.6,
+"rot": -6.7,
+"pos": "B0.6",
+"grid": "free"
+},
+{
+"id": "Z4-230",
+"c": 10.57,
+"r": 0.6,
+"rot": 6.7,
+"pos": "L0.6",
+"grid": "free"
+},
+{
+"id": "Z4-231",
+"c": 2.12,
+"r": 0.6,
+"rot": -19.8,
+"pos": "C0.6",
+"grid": "free"
+},
+{
+"id": "Z4-232",
+"c": 9.88,
+"r": 0.6,
+"rot": 19.8,
+"pos": "K0.6",
+"grid": "free"
+},
+{
+"id": "Z4-233",
+"c": -0.33,
+"r": 1.25,
+"rot": -3.7,
+"pos": "A1.25",
+"grid": "free"
+},
+{
+"id": "Z4-234",
+"c": 12.32,
+"r": 1.25,
+"rot": 3.7,
+"pos": "M1.25",
+"grid": "free"
+},
+{
+"id": "Z4-235",
+"c": 1.78,
+"r": 1.25,
+"rot": -1.0,
+"pos": "C1.25",
+"grid": "free"
+},
+{
+"id": "Z4-236",
+"c": 10.22,
+"r": 1.25,
+"rot": 1.0,
+"pos": "K1.25",
+"grid": "free"
+},
+{
+"id": "Z4-237",
+"c": 1.08,
+"r": 1.25,
+"rot": 18.0,
+"pos": "B1.25",
+"grid": "free"
+},
+{
+"id": "Z4-238",
+"c": 10.93,
+"r": 1.25,
+"rot": -18.0,
+"pos": "L1.25",
+"grid": "free"
+},
+{
+"id": "Z4-239",
+"c": 2.48,
+"r": 1.25,
+"rot": -16.0,
+"pos": "C1.25",
+"grid": "free"
+},
+{
+"id": "Z4-240",
+"c": 9.53,
+"r": 1.25,
+"rot": 16.0,
+"pos": "K1.25",
+"grid": "free"
+},
+{
+"id": "Z4-241",
+"c": 4.22,
+"r": 1.9,
+"rot": -2.3,
+"pos": "E1.9",
+"grid": "free"
+},
+{
+"id": "Z4-242",
+"c": 7.78,
+"r": 1.9,
+"rot": 2.3,
+"pos": "I1.9",
+"grid": "free"
+},
+{
+"id": "Z4-243",
+"c": 5.62,
+"r": 0.6,
+"rot": -6.6,
+"pos": "G0.6",
+"grid": "free"
+},
+{
+"id": "Z4-244",
+"c": 6.38,
+"r": 0.6,
+"rot": 6.6,
+"pos": "G0.6",
+"grid": "free"
+},
+{
+"id": "Z4-245",
+"c": 5.28,
+"r": 1.25,
+"rot": -1.8,
+"pos": "F1.25",
+"grid": "free"
+},
+{
+"id": "Z4-246",
+"c": 6.72,
+"r": 1.25,
+"rot": 1.8,
+"pos": "H1.25",
+"grid": "free"
+},
+{
+"id": "Z4-247",
+"c": 0.38,
+"r": 1.25,
+"rot": 10.8,
+"pos": "A1.25",
+"grid": "free"
+},
+{
+"id": "Z4-248",
+"c": 11.62,
+"r": 1.25,
+"rot": -10.8,
+"pos": "M1.25",
+"grid": "free"
+},
+{
+"id": "Z4-249",
+"c": 3.52,
+"r": 1.9,
+"rot": 15.9,
+"pos": "E1.9",
+"grid": "free"
+},
+{
+"id": "Z4-250",
+"c": 8.47,
+"r": 1.9,
+"rot": -15.9,
+"pos": "I1.9",
+"grid": "free"
+},
+{
+"id": "Z4-251",
+"c": 3.17,
+"r": 1.25,
+"rot": 13.7,
+"pos": "D1.25",
+"grid": "free"
+},
+{
+"id": "Z4-252",
+"c": 8.82,
+"r": 1.25,
+"rot": -13.7,
+"pos": "J1.25",
+"grid": "free"
+},
+{
+"id": "Z4-253",
+"c": 5.62,
+"r": 1.9,
+"rot": 0.0,
+"pos": "G1.9",
+"grid": "free"
+},
+{
+"id": "Z4-254",
+"c": 6.38,
+"r": 1.9,
+"rot": -0.0,
+"pos": "G1.9",
+"grid": "free"
+},
+{
+"id": "Z4-255",
+"c": 3.52,
+"r": 0.6,
+"rot": 0.0,
+"pos": "E0.6",
+"grid": "free"
+},
+{
+"id": "Z4-256",
+"c": 8.47,
+"r": 0.6,
+"rot": -0.0,
+"pos": "I0.6",
+"grid": "free"
+},
+{
+"id": "Z4-257",
+"c": 4.22,
+"r": 0.6,
+"rot": 0.0,
+"pos": "E0.6",
+"grid": "free"
+},
+{
+"id": "Z4-258",
+"c": 7.78,
+"r": 0.6,
+"rot": -0.0,
+"pos": "I0.6",
+"grid": "free"
+},
+{
+"id": "Z4-259",
+"c": 4.92,
+"r": 0.6,
+"rot": 0.0,
+"pos": "F0.6",
+"grid": "free"
+},
+{
+"id": "Z4-260",
+"c": 7.08,
+"r": 0.6,
+"rot": -0.0,
+"pos": "H0.6",
+"grid": "free"
+},
+{
+"id": "Z4-261",
+"c": 2.12,
+"r": 1.9,
+"rot": 0.0,
+"pos": "C1.9",
+"grid": "free"
+},
+{
+"id": "Z4-262",
+"c": 9.88,
+"r": 1.9,
+"rot": -0.0,
+"pos": "K1.9",
+"grid": "free"
+},
+{
+"id": "Z4-263",
+"c": 3.88,
+"r": 1.25,
+"rot": 0.0,
+"pos": "E1.25",
+"grid": "free"
+},
+{
+"id": "Z4-264",
+"c": 8.12,
+"r": 1.25,
+"rot": -0.0,
+"pos": "I1.25",
+"grid": "free"
+}
+]
+}

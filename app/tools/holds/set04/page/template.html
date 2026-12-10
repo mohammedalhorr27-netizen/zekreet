@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set 04 problem book</title>
+<meta name="claude:search" content="A problem book for a tilting home climbing board: 150 boulder problems graded V0 to V5 across five board angles, on a board map of 264 holds. Pick an angle and grade, tap a problem and its holds light up as start, hand, finish and foot marks. Below the board sits the hold layout plan by zone and the grading rules used at each angle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a setter's problem book, practical and exact, for climbing from.
+   IDEA: the board itself at night, holds marked the way the laser marks them (rings, square, triangle).
+   PICTURE: the full board map, 13 x 19 grid, every Set 04 hold, the chosen problem lit.
+   COLOUR and TYPE: plywood and the hold colours by tier, maroon accent; Barlow Condensed italic numerals, Barlow text.
+   LAYOUT: board left, picker right; stacks below 820px; plan and rules below in calm sections. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#14110d);--ink:light-dark(#1d1a16,#efe8da);--mut:light-dark(#6b6357,#a89e8d);
+--ply:light-dark(#e2cfa9,#2b241a);--line:light-dark(#cdb88f,#3d3426);--card:light-dark(#fffdf8,#1d1914);--acc:#8A1538;--acc2:light-dark(#8A1538,#e0607f);
+--st:#1f9d55;--hd:#2563eb;--fi:#c2185b;--ft:#e0a100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:700;letter-spacing:.2px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:32px;line-height:1.05;margin:0 0 12px}h3{font-size:18px;margin:22px 0 6px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--acc);color:#fff}.top p{margin:0;max-width:70ch;opacity:.92}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--ply);border:1px solid var(--line);border-radius:10px;padding:10px;position:sticky;top:12px}
+@media(max-width:820px){.board{position:static}}
+.board svg{display:block;width:100%;height:auto;max-height:86vh}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs button{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-size:22px;min-width:64px}
+.list{display:grid;gap:6px;max-height:430px;overflow:auto;padding-right:4px}
+.pb{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 12px}
+.pb .num{font-size:24px;color:var(--acc2)}.pb small{color:var(--mut);display:block;font-size:13px}
+.pb[aria-pressed=true] .num,.pb[aria-pressed=true] small,.pb[aria-pressed=true] .note{color:#fff}#tierkey{display:contents}
+.det{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+.det h3{margin:0 0 4px;font-size:20px}.det dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:15px}
+.det dt{color:var(--mut)}.det dd{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mut);font-size:14px}.alt{background:var(--card)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.lit{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:scale(.6)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band top"><div class="wrap">
+<h1>Set 04 problem book: 150 problems from 0° to 40°</h1>
+<p>Every problem uses the Set 04 (v13) holds in their fixed places. 30 per angle, graded V0 to V5 with the app's grade model after an angle recalibration, and each one passed checks on grade, height, mirror image and feet. Grades are provisional until climbers vote.</p>
+</div></header>
+<main class="band"><div class="wrap main">
+<div class="board"><svg id="bd" viewBox="0 0 2800 3950" role="img" aria-label="Board map with the chosen problem's holds marked"></svg>
+<div class="legend"><span><svg width="22" height="22" viewBox="-11 -11 22 22"><circle r="9" fill="none" stroke="var(--st)" stroke-width="2"/><circle r="5" fill="none" stroke="var(--st)" stroke-width="2"/></svg>start</span>
+<span><svg width="22" height="22" viewBox="-11 -11 22 22"><circle r="8" fill="none" stroke="var(--hd)" stroke-width="2.5"/></svg>hand</span>
+<span><svg width="22" height="22" viewBox="-11 -11 22 22"><rect x="-8" y="-8" width="16" height="16" fill="none" stroke="var(--fi)" stroke-width="2.5"/></svg>finish</span>
+<span><svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0-9 9 7H-9Z" fill="none" stroke="var(--ft)" stroke-width="2.5"/></svg>foot</span>
+<span id="tierkey"></span></div></div>
+<div>
+<div class="tabs" id="tabs" role="group" aria-label="Board angle"></div>
+<div class="chips" id="chips" role="group" aria-label="Grade"></div>
+<div class="list" id="list"></div>
+<div class="det" id="det"></div>
+</div></div></main>
+<section class="band alt"><div class="wrap">
+<h2>The layout plan</h2>
+<p style="max-width:70ch">Set 04 is a frozen set: every hold has one T-nut or screw position and one turn, mirrored about column G, so a problem set today climbs the same next year. 200 hand holds bolt to the 200 mm grid (rows 3 to 19), 12 micro crimps screw on at offset positions, and 52 foot chips and smear pads screw on in the bottom 0.45 m. The map above shows every hold coloured by its tier at 0°.</p>
+<div class="grid2">
+<div><h3>Holds by zone</h3><table class="stack"><thead><tr><th>Zone</th><th class="n">Holds</th><th>What is there</th></tr></thead><tbody id="zones"></tbody></table></div>
+<div><h3>Difficulty tiers at 0° by zone</h3><table class="stack"><thead><tr><th>Zone</th><th class="n">Easy</th><th class="n">V2</th><th class="n">V3</th><th class="n">V4–V5</th></tr></thead><tbody id="tiers"></tbody></table>
+<p class="note">Easy holds sit in every zone, so an easy line can go from the start rows to the finish jugs on row 19 anywhere on the board. Finishes: 8 matchable finish jugs on row 19, plus jugs and mini jugs on rows 17 to 19.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap">
+<h2>How the grades were made fair</h2>
+<div class="grid2">
+<div><h3>Problems per angle</h3><table><thead><tr><th>Angle</th><th class="n">V0</th><th class="n">V1</th><th class="n">V2</th><th class="n">V3</th><th class="n">V4</th><th class="n">V5</th></tr></thead><tbody id="quota"></tbody></table>
+<p class="note">A dash means no honest problem of that grade exists on these holds at that angle. The easiest a problem can truly be is V0 at 0°, V1 at 10° and 20°, and V2 at 30° and 40°. Calling a harder problem V0 would make it soft, so those slots went to the easiest grades the angle does have. V0 at 0° has 3 because the board has only 22 big jugs, and two more would repeat the same holds.</p></div>
+<div><h3>Angle calibration (extra grades from 0°)</h3><table><thead><tr><th>Hold type</th><th class="n">10°</th><th class="n">20°</th><th class="n">30°</th><th class="n">40°</th></tr></thead><tbody>
+<tr><td>Jugs, mini jugs, finish jugs</td><td class="n">+0.3</td><td class="n">+0.6</td><td class="n">+0.9</td><td class="n">+1.7</td></tr>
+<tr><td>Edges, rails, underclings, pinches</td><td class="n">+0.5</td><td class="n">+1.0</td><td class="n">+2.0</td><td class="n">+3.0</td></tr>
+<tr><td>Crimps, micro crimps, finger edges</td><td class="n">+0.6</td><td class="n">+1.2</td><td class="n">+2.4</td><td class="n">+3.6</td></tr>
+<tr><td>Slopers (unusable where Set 04 says so)</td><td class="n">+0.8</td><td class="n">+1.6</td><td class="n">+3.0</td><td class="n">+4.4</td></tr></tbody></table>
+<p class="note">Set 04's own curves added 3.2 to 5 grades from 0° to 40° in a straight line, which would make a 0° V0 jug problem about V3 at 40°. Kilter's per-angle community grades show easy jug climbs gaining about one grade over 0° to 40°, and small holds gaining about 1 to 1.5 grades per 10° above 25°. Jugs and crimps are backed by that data; edges, pinches and slopers are reasoned estimates.</p></div>
+</div>
+<h3>Five checks every problem passed</h3>
+<table class="stack"><thead><tr><th>Check</th><th>Rule</th><th>Result over 150 problems</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="note" style="margin-top:14px">The model is a starting point. Climb every problem, vote a grade, and let the app's median vote take over after 5 ascents by 3 climbers. Flag a problem whose votes sit a grade or more from its listed grade, or that is graded easier at a steeper angle. The ★ problem at each grade and angle is the benchmark: the one whose model grade sits closest to the grade's centre.</p>
+</div></section>
+<script>{
+const D=__DATA__;
+const TIER={T0:['Easy (V0–V1)','#d8c08e','#8a7448'],T2:['V2','#5d6b2b','#3a4419'],T3:['V3','#8c8a85','#55534f'],T4:['V4–V5','#8A1538','#5a0d24'],TF:['Foot','#1a1410','#000']};
+const ANG=[0,10,20,30,40],H=new Map(D.holds.map(h=>[h.id,h])),Y=y=>3950-y+25;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ang=0,grade=null,sel=null;
+try{const s=JSON.parse(localStorage.getItem('s04pb')||'{}');if(ANG.includes(s.a))ang=s.a;if(s.p)sel=s.p}catch(e){}
+const save=()=>{try{localStorage.setItem('s04pb',JSON.stringify({a:ang,p:sel}))}catch(e){}};
+const bd=document.getElementById('bd');
+let base='';
+for(let c=0;c<13;c++)base+=`<text x="${200+200*c}" y="3930" text-anchor="middle" font-size="60" fill="var(--mut)">${'ABCDEFGHIJKLM'[c]}</text>`;
+for(let r=1;r<=19;r++)base+=`<text x="60" y="${Y(200+200*(r-1))+20}" text-anchor="middle" font-size="54" fill="var(--mut)">${r}</text>`;
+for(let r=1;r<=19;r++)for(let c=0;c<13;c++)base+=`<circle cx="${200+200*c}" cy="${Y(200+200*(r-1))}" r="9" fill="var(--line)"/>`;
+for(const h of D.holds){const t=TIER[h.tier],foot=h.tier==='TF',r=foot?26:h.kind==='jug'||h.kind==='finish'?56:44;
+base+=`<g transform="translate(${h.x} ${Y(h.y)}) rotate(${h.rot||0})"><ellipse rx="${r}" ry="${r*0.72}" fill="${t[1]}" stroke="${t[2]}" stroke-width="6"><title>${esc(h.pos+' #'+h.id.slice(3)+' '+h.name)}</title></ellipse></g>`}
+document.getElementById('tierkey').innerHTML=Object.values(TIER).map(t=>`<span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="${t[1]}" stroke="${t[2]}"/></svg>${t[0]}</span>`).join('');
+const mark=(h,role)=>{const x=h.x,y=Y(h.y);
+if(role===12)return`<g class="lit"><circle cx="${x}" cy="${y}" r="92" fill="none" stroke="var(--st)" stroke-width="16"/><circle cx="${x}" cy="${y}" r="66" fill="none" stroke="var(--st)" stroke-width="12"/></g>`;
+if(role===13)return`<circle class="lit" cx="${x}" cy="${y}" r="84" fill="none" stroke="var(--hd)" stroke-width="18"/>`;
+if(role===14)return`<rect class="lit" x="${x-84}" y="${y-84}" width="168" height="168" fill="none" stroke="var(--fi)" stroke-width="18"/>`;
+return`<path class="lit" d="M${x} ${y-80}L${x+72} ${y+54}H${x-72}Z" fill="none" stroke="var(--ft)" stroke-width="16"/>`};
+const KIND={jug:'jug',finish:'finish jug',minijug:'mini jug',edge:'edge',rail:'rail',undercling:'undercling',crimp:'crimp',micro:'micro crimp',fingeredge:'finger edge',pinch:'pinch',sloper:'sloper',chip:'foot chip',smear:'smear pad'};
+function draw(){const p=D.problems.find(q=>q.id===sel);bd.innerHTML=base+(p?p.holds.map(([id,r])=>mark(H.get(id),r)).join(''):'')}
+function render(){
+document.getElementById('tabs').innerHTML=ANG.map(a=>`<button aria-pressed="${a===ang}" data-a="${a}">${a}°</button>`).join('');
+const ps=D.problems.filter(p=>p.a===ang),gs=[...new Set(ps.map(p=>p.g))];
+if(grade!==null&&!gs.includes(grade))grade=null;
+document.getElementById('chips').innerHTML=`<button aria-pressed="${grade===null}" data-g="">All ${ps.length}</button>`+gs.map(g=>`<button aria-pressed="${grade===g}" data-g="${g}">V${g} · ${ps.filter(p=>p.g===g).length}</button>`).join('');
+const show=ps.filter(p=>grade===null||p.g===grade);
+if(!ps.some(p=>p.id===sel))sel=show[0]?.id||null;
+document.getElementById('list').innerHTML=show.map(p=>`<button class="pb" aria-pressed="${p.id===sel}" data-p="${p.id}"><span class="num">V${p.g}</span><span>${esc(p.name)}${p.bench?' ★':''}<small>${esc(p.id)} · ${esc(p.style)}</small></span><span class="note">${p.raw.toFixed(1)}</span></button>`).join('');
+const p=D.problems.find(q=>q.id===sel),det=document.getElementById('det');
+if(p){const by=r=>p.holds.filter(h=>h[1]===r).map(h=>H.get(h[0])).sort((a,b)=>a.y-b.y).map(h=>`${esc(h.pos)} <span class="note">#${h.id.slice(3)} ${KIND[h.kind]}</span>`).join(', ')||'–';
+const feet=p.feet==='open'?'Any hold on the board'+(by(15)!=='–'?' (lit: '+by(15)+')':''):by(15)+' <span class="note">and any marked hand hold</span>';
+det.innerHTML=`<h3>${esc(p.name)}${p.bench?' ★ benchmark':''}</h3><div class="note">${esc(p.id)} · V${p.g} at ${p.a}° · ${esc(p.style)}</div><dl>
+<dt>Start</dt><dd>${by(12)}</dd><dt>Hands</dt><dd>${by(13)}</dd><dt>Finish</dt><dd>${by(14)} <span class="note">(match it)</span></dd><dt>Feet</dt><dd>${feet}</dd>
+<dt>Model grade</dt><dd>${p.r160.toFixed(1)} for 1.60 m, ${p.raw.toFixed(1)} for 1.75 m, ${p.r190.toFixed(1)} for 1.90 m; mirrored ${p.mirror.toFixed(1)}</dd></dl>`}else det.innerHTML='<p class="note">Pick a problem.</p>';
+draw();save()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.a!==undefined){ang=+b.dataset.a;grade=null;sel=null;render()}
+else if(b.dataset.g!==undefined){grade=b.dataset.g===''?null:+b.dataset.g;sel=null;render()}
+else if(b.dataset.p){sel=b.dataset.p;render()}});
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input'))return;const ps=D.problems.filter(p=>p.a===ang&&(grade===null||p.g===grade)),i=ps.findIndex(p=>p.id===sel);const n=ps[(i+(e.key==='ArrowRight'?1:-1)+ps.length)%ps.length];if(n){sel=n.id;render()}});
+document.getElementById('zones').innerHTML=D.zones.map(z=>`<tr><td>${esc(z[0])}</td><td class="n">${z[1]}</td><td>${esc(z[2])}</td></tr>`).join('');
+document.getElementById('tiers').innerHTML=D.tiers.map(z=>`<tr><td>${esc(z[0])}</td>${z.slice(1).map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('');
+document.getElementById('quota').innerHTML=ANG.map(a=>`<tr><td>${a}°</td>${[0,1,2,3,4,5].map(g=>{const n=D.problems.filter(p=>p.a===a&&p.g===g).length;return`<td class="n">${n||'–'}</td>`}).join('')}</tr>`).join('');
+document.getElementById('checks').innerHTML=D.checks.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('');
+render();
+}</script></body></html>
