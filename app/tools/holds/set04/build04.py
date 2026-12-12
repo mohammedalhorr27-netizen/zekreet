@@ -24,6 +24,13 @@ def unclamped(d, a, w):   # generator/grading.py edge_g0 without its floor at 0
     inc = -0.1 * (a - 7.5) if a >= 0 else 0.75 + 0.15 * (-a)
     return base + inc + 0.4 * max(0.0, (60.0 - w) / 20.0)
 def g(s): return float(s[1:]) if s.startswith('V') else None
+# A screw-on foot's position name: its height (row) after the column it sits on, or after the two columns it sits
+# between ("FG0.6" between F and G), rounded to the nearest half column. Two feet on a row are 140 mm apart, so every
+# foot gets its own name. Same rule as core.js.
+def free_pos(c, r):
+    k = max(0, min(24, round(c * 2)))
+    col = 'ABCDEFGHIJKLM'[k // 2] if k % 2 == 0 else 'ABCDEFGHIJKLM'[k // 2:k // 2 + 2]
+    return col + format(r, 'g')
 holds, place = [], []
 for p in L:
     h = H[p['id']]; t = p['type']; grip = h['grip']
@@ -39,6 +46,6 @@ for p in L:
     holds.append({'id': p['id'], 'name': h['name'], 'type': t, 'cls': CLS[t], 'fam': 'TF' if h['role'] == 'foot' else TIERFAM[p['tier']],
                   'grip': depth, 'inc': inc, 'gc': gc, 'note': grip, 'theme': h['theme'], 'twin': p['twin'] or None})
     # core coordinates: x = 200 + 200 c, y = 200 + 200 (r - 1) (Set 04's own origin is 25 mm lower; a constant shift)
-    place.append({'id': p['id'], 'c': float(p['c']), 'r': float(p['r']), 'rot': float(p['turn_deg']), 'pos': p['position'] if p['grid'] != 'free' else 'ABCDEFGHIJKLM'[min(12, round(float(p['c'])))] + format(float(p['r']), 'g'), 'grid': p['grid']})
+    place.append({'id': p['id'], 'c': float(p['c']), 'r': float(p['r']), 'rot': float(p['turn_deg']), 'pos': p['position'] if p['grid'] != 'free' else free_pos(float(p['c']), float(p['r'])), 'grid': p['grid']})
 json.dump({'set': {'id': 'S04v13', 'name': 'Set 04 (v13)'}, 'holds': holds, 'place': place}, open(os.path.join(HERE, 'data04.json'), 'w'), indent=0)
 print(len(holds), 'holds')

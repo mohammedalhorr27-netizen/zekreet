@@ -2,7 +2,7 @@
 
 Board viewer: https://claude.ai/artifact/5bEy5Q2zJySXv8cg3YUtE1 (tap a problem to light its holds on the board map).
 
-- **Holds:** Set 04 (v13), 264 holds in their fixed places (`holds-v13/layout.csv`). Positions are T-nut grid labels (column A–M, row 1–19); foot chips are given as column + row height, e.g. K1.25.
+- **Holds:** Set 04 (v13), 264 holds in their fixed places (`holds-v13/layout.csv`). Positions are T-nut grid labels (column A–M, row 1–19); foot chips and smear pads are given as column + row height, e.g. K1.25, or with the two columns they sit between, e.g. FG0.6 between F and G.
 - **30 problems per angle**, graded with the app's grade model (`app/src/core.js`) after an angle recalibration (below). ★ = benchmark for that grade and angle.
 - **Feet:** "any" means any hold on the board may be used as a foot (V0–V1). Otherwise use the lit feet and any marked hand hold.
 - **Model grade** is shown for climbers of 1.60 / 1.75 / 1.90 m. Grades are provisional until 5 ascents by 3 climbers.
@@ -78,15 +78,15 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | z13-017 | Al Wakra | mixed | K6 (#030 mini jug), M7 (#210 sloper) | L11 (#032 mini jug), L12 (#184 pinch), J14 (#058 edge), M16 (#180 pinch) | L19 (#044 finish jug) | J3 (#130 crimp) | 3.0 / 3.0 / 2.8 |
 | z13-018 | Mesaieed | mixed | D6 (#071 edge) | D10 (#107 rail), C13 (#109 rail), D17 (#035 mini jug) | A18 (#021 mini jug) | D3 (#129 crimp) | 3.3 / 3.0 / 2.9 |
 | z13-019 | Umm Salal | crimps | I6 (#106 rail) | G9 (#165 pinch), J10 (#108 rail), J14 (#058 edge) | G19 (#002 jug) | K1.25 (#236 foot chip) | 3.3 / 3.0 / 2.8 |
-| z13-020 | Al Shahaniya | big moves | J5 (#138 crimp) | I8 (#014 jug), K11 (#144 crimp), K15 (#038 mini jug) | I19 (#048 finish jug) | H1.25 (#246 foot chip) | 3.1 / 3.0 / 3.0 |
+| z13-020 | Al Shahaniya | big moves | J5 (#138 crimp) | I8 (#014 jug), K11 (#144 crimp), K15 (#038 mini jug) | I19 (#048 finish jug) | GH1.25 (#246 foot chip) | 3.1 / 3.0 / 3.0 |
 
 ### V4 at 0° (5)
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-021 ★ | Barzan | mixed | A6 (#019 mini jug) | B8 (#073 edge), C12 (#079 edge), F13 (#103 rail), E17 (#101 rail) | H19 (#050 finish jug) | B1.9 (#227 foot chip) | 4.4 / 4.0 / 4.0 |
+| z13-021 ★ | Barzan | mixed | A6 (#019 mini jug) | B8 (#073 edge), C12 (#079 edge), F13 (#103 rail), E17 (#101 rail) | H19 (#050 finish jug) | AB1.9 (#227 foot chip) | 4.4 / 4.0 / 4.0 |
 | z13-022 | Purple Island | mixed | H7 (#076 edge) | E9 (#081 edge), D11 (#157 finger edge), F14 (#141 crimp), E17 (#101 rail) | H18 (#192 pinch) | I1.9 (#242 foot chip), C8 (#163 finger edge) | 4.2 / 4.0 / 3.8 |
-| z13-023 | Al Reem | crimps | F5 (#139 crimp) | E9 (#081 edge), F13 (#103 rail), I15 (#070 edge) | F18 (#191 pinch) | F1.25 (#245 foot chip) | 4.3 / 4.0 / 3.7 |
+| z13-023 | Al Reem | crimps | F5 (#139 crimp) | E9 (#081 edge), F13 (#103 rail), I15 (#070 edge) | F18 (#191 pinch) | FG1.25 (#245 foot chip) | 4.3 / 4.0 / 3.7 |
 | z13-024 | Inland Sea | big moves | F6 (#181 pinch) | I9 (#082 edge), G13 (#016 mini jug), F17 (#041 mini jug) | F19 (#049 finish jug) | H1.9 (#218 foot chip) | 4.3 / 4.0 / 3.8 |
 | z13-025 | Al Ghariya | pinches and slopers | K7 (#194 pinch) | L10 (#208 sloper), L13 (#028 mini jug), K17 (#084 edge) | H18 (#192 pinch) | K4 (#196 sloper) | 4.2 / 4.0 / 3.7 |
 
@@ -94,7 +94,7 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-026 ★ | Lusail | mixed | D6 (#071 edge) | BC9.5 (#145 micro crimp), F12 (#135 crimp), E15 (#069 edge), H16 (#200 sloper) | K19 (#046 finish jug) | B1.9 (#227 foot chip) | 5.2 / 5.0 / 4.8 |
+| z13-026 ★ | Lusail | mixed | D6 (#071 edge) | BC9.5 (#145 micro crimp), F12 (#135 crimp), E15 (#069 edge), H16 (#200 sloper) | K19 (#046 finish jug) | AB1.9 (#227 foot chip) | 5.2 / 5.0 / 4.8 |
 | z13-027 | Al Arish | crimps | M5 (#068 edge) | M8 (#162 finger edge), J11 (#158 finger edge), J14 (#058 edge) | I18 (#066 edge) | L1.25 (#238 foot chip) | 5.3 / 5.0 / 5.3 |
 | z13-028 | Umm Tais | big moves | K5 (#086 undercling) | KL7.5 (#154 micro crimp), H9 (#134 crimp), I12 (#172 pinch), I15 (#070 edge), H17 (#042 mini jug) | L19 (#044 finish jug) | L1.25 (#238 foot chip) | 5.2 / 5.0 / 4.6 |
 | z13-029 | Al Mafjar | pinches and slopers | B6 (#175 pinch), A7 (#209 sloper) | A9 (#167 pinch), B10 (#207 sloper), B14 (#201 sloper) | C18 (#187 pinch) | C4 (#195 sloper) | 5.3 / 5.0 / 4.9 |
@@ -126,7 +126,7 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | z13-042 | Al Wukair | mixed | E6 (#105 rail) | B7 (#011 jug), B11 (#031 mini jug), B13 (#027 mini jug), C15 (#037 mini jug) | A18 (#021 mini jug) | D3 (#129 crimp) | 2.3 / 2.0 / 2.0 |
 | z13-043 | Ras Abu Aboud | crimps | E6 (#105 rail), G7 (#015 mini jug) | H11 (#034 mini jug), G13 (#016 mini jug), H17 (#042 mini jug) | H19 (#050 finish jug) | F3 (#055 edge) | 2.4 / 2.0 / 2.0 |
 | z13-044 | Al Thumama | big moves | L5 (#010 jug) | I8 (#014 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | I19 (#048 finish jug) | K1.25 (#236 foot chip) | 2.4 / 2.1 / 2.2 |
-| z13-045 | Abu Hamour | pinches and slopers | A4 (#017 mini jug) | B7 (#011 jug), E8 (#013 jug), D12 (#025 mini jug), G13 (#016 mini jug), F17 (#041 mini jug) | G19 (#002 jug) | B0.6 (#229 foot chip) | 2.4 / 2.0 / 1.8 |
+| z13-045 | Abu Hamour | pinches and slopers | A4 (#017 mini jug) | B7 (#011 jug), E8 (#013 jug), D12 (#025 mini jug), G13 (#016 mini jug), F17 (#041 mini jug) | G19 (#002 jug) | BC0.6 (#229 foot chip) | 2.4 / 2.0 / 1.8 |
 
 ### V3 at 10° (5)
 
@@ -136,25 +136,25 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | z13-047 | Souq Waqif | mixed | G7 (#015 mini jug) | D10 (#107 rail), B12 (#183 pinch), C15 (#037 mini jug) | C19 (#045 finish jug) | F4 (#091 undercling) | 3.5 / 3.0 / 3.4 |
 | z13-048 | Katara | mixed | H5 (#140 crimp) | E8 (#013 jug), E11 (#197 sloper), G13 (#016 mini jug), D14 (#057 edge), D17 (#035 mini jug) | F19 (#049 finish jug) | I1.9 (#242 foot chip) | 3.2 / 3.0 / 3.1 |
 | z13-049 | Al Bidda | crimps | K6 (#030 mini jug), I6 (#106 rail) | J10 (#108 rail), J12 (#026 mini jug), J14 (#058 edge), I17 (#102 rail) | H19 (#050 finish jug) | L3 (#040 mini jug) | 3.4 / 3.1 / 3.3 |
-| z13-050 | Al Sadd | big moves | J4 (#006 jug) | G7 (#015 mini jug), I9 (#082 edge), G13 (#016 mini jug), I15 (#070 edge) | I19 (#048 finish jug) | L0.6 (#230 foot chip) | 3.4 / 3.1 / 2.9 |
+| z13-050 | Al Sadd | big moves | J4 (#006 jug) | G7 (#015 mini jug), I9 (#082 edge), G13 (#016 mini jug), I15 (#070 edge) | I19 (#048 finish jug) | KL0.6 (#230 foot chip) | 3.4 / 3.1 / 2.9 |
 
 ### V4 at 10° (5)
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
 | z13-051 ★ | Al Rayyan | mixed | H7 (#076 edge) | E9 (#081 edge), D12 (#025 mini jug), B15 (#159 finger edge) | C19 (#045 finish jug) | I1.9 (#242 foot chip) | 4.4 / 4.0 / 3.8 |
-| z13-052 | Al Wajbah | mixed | C5 (#085 undercling), F6 (#181 pinch) | G9 (#165 pinch), E11 (#197 sloper), H13 (#104 rail), G15 (#166 pinch), J17 (#036 mini jug) | H18 (#192 pinch) | E1.9 (#249 foot chip) | 4.3 / 4.0 / 4.1 |
-| z13-053 | Al Khuraib | crimps | F7 (#075 edge) | E9 (#081 edge), F13 (#103 rail), E17 (#101 rail) | B19 (#043 finish jug) | H1.25 (#222 foot chip) | 4.3 / 4.0 / 3.8 |
-| z13-054 | Ras Rakan | big moves | A6 (#019 mini jug) | B11 (#031 mini jug), C14 (#111 crimp), D17 (#035 mini jug) | D19 (#131 crimp) | B1.9 (#227 foot chip) | 4.3 / 4.0 / 3.8 |
+| z13-052 | Al Wajbah | mixed | C5 (#085 undercling), F6 (#181 pinch) | G9 (#165 pinch), E11 (#197 sloper), H13 (#104 rail), G15 (#166 pinch), J17 (#036 mini jug) | H18 (#192 pinch) | DE1.9 (#249 foot chip) | 4.3 / 4.0 / 4.1 |
+| z13-053 | Al Khuraib | crimps | F7 (#075 edge) | E9 (#081 edge), F13 (#103 rail), E17 (#101 rail) | B19 (#043 finish jug) | HI1.25 (#222 foot chip) | 4.3 / 4.0 / 3.8 |
+| z13-054 | Ras Rakan | big moves | A6 (#019 mini jug) | B11 (#031 mini jug), C14 (#111 crimp), D17 (#035 mini jug) | D19 (#131 crimp) | AB1.9 (#227 foot chip) | 4.3 / 4.0 / 3.8 |
 | z13-055 | Halul | pinches and slopers | H5 (#140 crimp), K6 (#030 mini jug) | M9 (#168 pinch), L12 (#184 pinch), M16 (#180 pinch) | M18 (#022 mini jug) | K1.25 (#236 foot chip) | 4.3 / 4.0 / 3.7 |
 
 ### V5 at 10° (5)
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-056 ★ | Al Aaliya | mixed | B4 (#127 crimp) | A7 (#209 sloper), A9 (#167 pinch), D11 (#157 finger edge), D14 (#057 edge), E15 (#069 edge) | E18 (#065 edge) | E0.6 (#255 smear pad) | 5.3 / 5.0 / 5.0 |
+| z13-056 ★ | Al Aaliya | mixed | B4 (#127 crimp) | A7 (#209 sloper), A9 (#167 pinch), D11 (#157 finger edge), D14 (#057 edge), E15 (#069 edge) | E18 (#065 edge) | DE0.6 (#255 smear pad) | 5.3 / 5.0 / 5.0 |
 | z13-057 | Umm Al Houl | crimps | C5 (#085 undercling) | BC7.5 (#153 micro crimp), C11 (#143 crimp), D14 (#057 edge), A17 (#123 crimp) | B18 (#121 crimp) | F1.9 (#217 foot chip) | 5.4 / 5.0 / 5.0 |
-| z13-058 | Al Daayen | big moves | A7 (#209 sloper) | C10 (#077 edge), F13 (#103 rail), D17 (#035 mini jug) | E19 (#047 finish jug) | E1.9 (#249 foot chip) | 5.2 / 5.0 / 4.7 |
+| z13-058 | Al Daayen | big moves | A7 (#209 sloper) | C10 (#077 edge), F13 (#103 rail), D17 (#035 mini jug) | E19 (#047 finish jug) | DE1.9 (#249 foot chip) | 5.2 / 5.0 / 4.7 |
 | z13-059 | Jebel Dukhan | pinches and slopers | E4 (#177 pinch), C4 (#195 sloper) | D5 (#137 crimp), F8 (#203 sloper), C11 (#143 crimp), F12 (#135 crimp), G15 (#166 pinch) | F18 (#191 pinch) | F1.9 (#217 foot chip) | 5.3 / 5.0 / 5.0 |
 | z13-060 | Al Jemail | mixed | L6 (#176 pinch) | M9 (#168 pinch), K12 (#080 edge), M14 (#054 edge), K17 (#084 edge) | J19 (#132 crimp) | K4 (#196 sloper) | 5.1 / 5.0 / 4.9 |
 
@@ -204,16 +204,16 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | z13-082 | Ras Abrouq 2 | mixed | H7 (#076 edge) | G9 (#165 pinch), J10 (#108 rail), K13 (#110 rail), K15 (#038 mini jug), K16 (#190 pinch) | K19 (#046 finish jug) | H1.9 (#218 foot chip) | 4.2 / 4.0 / 4.0 |
 | z13-083 | Fuwairit 2 | crimps | H7 (#076 edge), J8 (#114 crimp) | J10 (#108 rail), L12 (#184 pinch), J14 (#058 edge), I17 (#102 rail) | K19 (#046 finish jug) | I3 (#024 mini jug) | 4.2 / 4.0 / 4.0 |
 | z13-084 | Al Zubarah 2 | big moves | A6 (#019 mini jug) | B11 (#031 mini jug), D14 (#057 edge), A16 (#179 pinch) | A18 (#021 mini jug) | C3 (#063 edge) | 4.5 / 4.1 / 3.8 |
-| z13-085 | Umm Bab 2 | pinches and slopers | M4 (#018 mini jug) | K7 (#194 pinch), M9 (#168 pinch), L13 (#028 mini jug), M16 (#180 pinch) | L19 (#044 finish jug) | L0.6 (#220 foot chip) | 4.2 / 4.0 / 4.0 |
+| z13-085 | Umm Bab 2 | pinches and slopers | M4 (#018 mini jug) | K7 (#194 pinch), M9 (#168 pinch), L13 (#028 mini jug), M16 (#180 pinch) | L19 (#044 finish jug) | LM0.6 (#220 foot chip) | 4.2 / 4.0 / 4.0 |
 
 ### V5 at 20° (5)
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-086 ★ | Dukhan 2 | mixed | H5 (#140 crimp), F6 (#181 pinch) | F7 (#075 edge), F9 (#133 crimp), D12 (#025 mini jug), E15 (#069 edge) | F18 (#191 pinch) | E1.9 (#249 foot chip) | 5.0 / 5.0 / 5.0 |
-| z13-087 | Khor Al Adaid 2 | crimps | C5 (#085 undercling) | B8 (#073 edge), C11 (#143 crimp), D14 (#057 edge), A15 (#117 crimp) | B18 (#121 crimp) | A1.25 (#247 foot chip) | 5.3 / 5.0 / 4.7 |
-| z13-088 | Simaisma 2 | big moves | A5 (#067 edge) | C7 (#193 pinch), A11 (#061 edge), A15 (#117 crimp), D17 (#035 mini jug) | C19 (#045 finish jug) | B1.9 (#225 foot chip) | 5.5 / 5.1 / 4.8 |
-| z13-089 | Al Jassasiya 2 | pinches and slopers | H6 (#182 pinch) | I9 (#082 edge), I11 (#198 sloper), H12 (#136 crimp), G15 (#166 pinch) | F18 (#191 pinch) | I1.9 (#250 foot chip) | 5.2 / 5.0 / 4.7 |
+| z13-086 ★ | Dukhan 2 | mixed | H5 (#140 crimp), F6 (#181 pinch) | F7 (#075 edge), F9 (#133 crimp), D12 (#025 mini jug), E15 (#069 edge) | F18 (#191 pinch) | DE1.9 (#249 foot chip) | 5.0 / 5.0 / 5.0 |
+| z13-087 | Khor Al Adaid 2 | crimps | C5 (#085 undercling) | B8 (#073 edge), C11 (#143 crimp), D14 (#057 edge), A15 (#117 crimp) | B18 (#121 crimp) | AB1.25 (#247 foot chip) | 5.3 / 5.0 / 4.7 |
+| z13-088 | Simaisma 2 | big moves | A5 (#067 edge) | C7 (#193 pinch), A11 (#061 edge), A15 (#117 crimp), D17 (#035 mini jug) | C19 (#045 finish jug) | BC1.9 (#225 foot chip) | 5.5 / 5.1 / 4.8 |
+| z13-089 | Al Jassasiya 2 | pinches and slopers | H6 (#182 pinch) | I9 (#082 edge), I11 (#198 sloper), H12 (#136 crimp), G15 (#166 pinch) | F18 (#191 pinch) | IJ1.9 (#250 foot chip) | 5.2 / 5.0 / 4.7 |
 | z13-090 | Al Thakhira 2 | mixed | J6 (#072 edge) | L8 (#074 edge), L12 (#184 pinch), K14 (#112 crimp) | M18 (#022 mini jug) | K4 (#196 sloper) | 5.2 / 5.0 / 4.7 |
 
 
@@ -225,13 +225,13 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 |---|---|---|---|---|---|---|---|
 | z13-091 ★ | Ras Laffan 2 | big moves | K6 (#030 mini jug) | I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug) | H19 (#050 finish jug) | H3 (#056 edge) | 2.5 / 2.0 / 1.9 |
 | z13-092 | Al Ruwais 2 | pinches and slopers | G7 (#015 mini jug), E8 (#013 jug) | F11 (#033 mini jug), D12 (#025 mini jug), B13 (#027 mini jug), B16 (#003 jug) | B19 (#043 finish jug) | A3 (#185 pinch) | 2.4 / 2.1 / 2.0 |
-| z13-093 | Bir Zekreet 2 | mixed | L5 (#010 jug) | L7 (#012 jug), I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), H17 (#042 mini jug) | I19 (#048 finish jug) | M1.25 (#248 foot chip) | 2.1 / 1.8 / 1.8 |
+| z13-093 | Bir Zekreet 2 | mixed | L5 (#010 jug) | L7 (#012 jug), I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), H17 (#042 mini jug) | I19 (#048 finish jug) | LM1.25 (#248 foot chip) | 2.1 / 1.8 / 1.8 |
 | z13-094 | Film City 2 | mixed | C6 (#029 mini jug), A6 (#019 mini jug) | B7 (#011 jug), B11 (#031 mini jug), B13 (#027 mini jug), B16 (#003 jug) | A18 (#021 mini jug) | B3 (#039 mini jug) | 2.8 / 2.3 / 2.1 |
 | z13-095 | Sealine 2 | crimps | G7 (#015 mini jug), E8 (#013 jug) | F11 (#033 mini jug), G13 (#016 mini jug), H15 (#008 jug) | H19 (#050 finish jug) | E3 (#023 mini jug) | 2.3 / 2.0 / 1.8 |
 | z13-096 | Al Khor 2 | big moves | B7 (#011 jug), E8 (#013 jug) | F11 (#033 mini jug), H15 (#008 jug), H17 (#042 mini jug) | H19 (#050 finish jug) | A3 (#185 pinch) | 2.6 / 2.0 / 1.7 |
-| z13-097 | Al Wakra 2 | pinches and slopers | G4 (#001 jug), J4 (#006 jug) | G7 (#015 mini jug), I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), F17 (#041 mini jug) | G19 (#002 jug) | I1.9 (#250 foot chip) | 2.3 / 2.0 / 1.9 |
+| z13-097 | Al Wakra 2 | pinches and slopers | G4 (#001 jug), J4 (#006 jug) | G7 (#015 mini jug), I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), F17 (#041 mini jug) | G19 (#002 jug) | IJ1.9 (#250 foot chip) | 2.3 / 2.0 / 1.9 |
 | z13-098 | Mesaieed 2 | mixed | K6 (#030 mini jug) | L7 (#012 jug), I8 (#014 jug), F11 (#033 mini jug), G13 (#016 mini jug), F15 (#007 jug), H17 (#042 mini jug) | H19 (#050 finish jug) | I3 (#024 mini jug) | 2.8 / 2.3 / 2.1 |
-| z13-099 | Umm Salal 2 | mixed | B5 (#009 jug) | E8 (#013 jug), F11 (#033 mini jug), F15 (#007 jug) | G19 (#002 jug) | A1.25 (#247 foot chip) | 2.7 / 2.2 / 2.1 |
+| z13-099 | Umm Salal 2 | mixed | B5 (#009 jug) | E8 (#013 jug), F11 (#033 mini jug), F15 (#007 jug) | G19 (#002 jug) | AB1.25 (#247 foot chip) | 2.7 / 2.2 / 2.1 |
 | z13-100 | Al Shahaniya 2 | crimps | C6 (#029 mini jug), A6 (#019 mini jug) | B7 (#011 jug), E8 (#013 jug), F11 (#033 mini jug), F15 (#007 jug), H17 (#042 mini jug) | I19 (#048 finish jug) | E3 (#023 mini jug) | 2.3 / 1.9 / 1.9 |
 
 ### V3 at 30° (10)
@@ -239,13 +239,13 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
 | z13-101 ★ | Barzan 2 | pinches and slopers | L5 (#010 jug), M6 (#020 mini jug) | L7 (#012 jug), L11 (#032 mini jug), J12 (#026 mini jug), K15 (#038 mini jug), J17 (#036 mini jug) | H19 (#050 finish jug) | H3 (#056 edge) | 3.3 / 3.0 / 2.9 |
-| z13-102 | Purple Island 2 | mixed | M4 (#018 mini jug), L5 (#010 jug) | K6 (#030 mini jug), I8 (#014 jug), J12 (#026 mini jug), K15 (#038 mini jug), J17 (#036 mini jug) | M18 (#022 mini jug) | M1.25 (#248 foot chip) | 3.3 / 3.0 / 2.6 |
+| z13-102 | Purple Island 2 | mixed | M4 (#018 mini jug), L5 (#010 jug) | K6 (#030 mini jug), I8 (#014 jug), J12 (#026 mini jug), K15 (#038 mini jug), J17 (#036 mini jug) | M18 (#022 mini jug) | LM1.25 (#248 foot chip) | 3.3 / 3.0 / 2.6 |
 | z13-103 | Al Reem 2 | mixed | A4 (#017 mini jug) | B7 (#011 jug), B11 (#031 mini jug), D12 (#025 mini jug), G13 (#016 mini jug), F17 (#041 mini jug) | I19 (#048 finish jug) | D1.9 (#223 foot chip), G7 (#015 mini jug) | 3.5 / 3.0 / 2.8 |
-| z13-104 | Inland Sea 2 | crimps | L5 (#010 jug) | I8 (#014 jug), J12 (#026 mini jug), G13 (#016 mini jug), F17 (#041 mini jug) | H19 (#050 finish jug) | M1.25 (#248 foot chip) | 3.5 / 3.0 / 2.9 |
-| z13-105 | Al Ghariya 2 | big moves | L5 (#010 jug) | I8 (#014 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | K19 (#046 finish jug) | M1.25 (#248 foot chip) | 3.5 / 3.0 / 3.1 |
+| z13-104 | Inland Sea 2 | crimps | L5 (#010 jug) | I8 (#014 jug), J12 (#026 mini jug), G13 (#016 mini jug), F17 (#041 mini jug) | H19 (#050 finish jug) | LM1.25 (#248 foot chip) | 3.5 / 3.0 / 2.9 |
+| z13-105 | Al Ghariya 2 | big moves | L5 (#010 jug) | I8 (#014 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | K19 (#046 finish jug) | LM1.25 (#248 foot chip) | 3.5 / 3.0 / 3.1 |
 | z13-106 | Lusail 2 | pinches and slopers | A4 (#017 mini jug) | B7 (#011 jug), B11 (#031 mini jug), B13 (#027 mini jug), C15 (#037 mini jug) | B19 (#043 finish jug) | A0.6 (#215 foot chip) | 3.6 / 3.1 / 2.9 |
 | z13-107 | Al Arish 2 | mixed | A6 (#019 mini jug), C6 (#029 mini jug) | B7 (#011 jug), E8 (#013 jug), D12 (#025 mini jug), C15 (#037 mini jug), F17 (#041 mini jug) | G19 (#002 jug) | C3 (#063 edge) | 3.3 / 3.0 / 2.7 |
-| z13-108 | Umm Tais 2 | mixed | D4 (#005 jug), A4 (#017 mini jug) | C6 (#029 mini jug), E8 (#013 jug), H11 (#034 mini jug), G13 (#016 mini jug), H17 (#042 mini jug) | E19 (#047 finish jug) | B0.6 (#229 foot chip) | 3.5 / 3.0 / 2.6 |
+| z13-108 | Umm Tais 2 | mixed | D4 (#005 jug), A4 (#017 mini jug) | C6 (#029 mini jug), E8 (#013 jug), H11 (#034 mini jug), G13 (#016 mini jug), H17 (#042 mini jug) | E19 (#047 finish jug) | BC0.6 (#229 foot chip) | 3.5 / 3.0 / 2.6 |
 | z13-109 | Al Mafjar 2 | crimps | M6 (#020 mini jug), K6 (#030 mini jug) | L7 (#012 jug), L11 (#032 mini jug), L13 (#028 mini jug), K15 (#038 mini jug), J17 (#036 mini jug) | K19 (#046 finish jug) | L3 (#040 mini jug) | 3.1 / 3.0 / 3.0 |
 | z13-110 | Zubara Fort 2 | big moves | J4 (#006 jug) | I8 (#014 jug), J12 (#026 mini jug), L16 (#004 jug) | I19 (#048 finish jug) | I1.9 (#242 foot chip) | 3.5 / 3.0 / 2.8 |
 
@@ -253,9 +253,9 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-111 ★ | Al Kharsaah 2 | mixed | M4 (#018 mini jug) | M6 (#020 mini jug), K7 (#194 pinch), L11 (#032 mini jug), L12 (#184 pinch), K15 (#038 mini jug) | M18 (#022 mini jug) | L0.6 (#220 foot chip) | 4.5 / 4.1 / 3.9 |
+| z13-111 ★ | Al Kharsaah 2 | mixed | M4 (#018 mini jug) | M6 (#020 mini jug), K7 (#194 pinch), L11 (#032 mini jug), L12 (#184 pinch), K15 (#038 mini jug) | M18 (#022 mini jug) | LM0.6 (#220 foot chip) | 4.5 / 4.1 / 3.9 |
 | z13-112 | Umm Qarn 2 | mixed | D6 (#071 edge), G7 (#015 mini jug) | H11 (#034 mini jug), H13 (#104 rail), K15 (#038 mini jug) | K19 (#046 finish jug) | J0.6 (#214 foot chip) | 4.7 / 4.1 / 4.1 |
-| z13-113 | Rawdat Rashed 2 | crimps | I6 (#106 rail), H7 (#076 edge) | H11 (#034 mini jug), J14 (#058 edge), J17 (#036 mini jug) | L19 (#044 finish jug) | E1.9 (#249 foot chip) | 4.8 / 4.2 / 4.2 |
+| z13-113 | Rawdat Rashed 2 | crimps | I6 (#106 rail), H7 (#076 edge) | H11 (#034 mini jug), J14 (#058 edge), J17 (#036 mini jug) | L19 (#044 finish jug) | DE1.9 (#249 foot chip) | 4.8 / 4.2 / 4.2 |
 | z13-114 | Al Karaana 2 | big moves | G7 (#015 mini jug) | I9 (#082 edge), G11 (#051 edge), G13 (#016 mini jug), H17 (#042 mini jug) | G19 (#002 jug) | I3 (#024 mini jug) | 4.3 / 4.0 / 3.8 |
 | z13-115 | Abu Samra 2 | pinches and slopers | D6 (#071 edge), C7 (#193 pinch) | E8 (#013 jug), D12 (#025 mini jug), B13 (#027 mini jug), C16 (#189 pinch) | A18 (#021 mini jug) | D3 (#129 crimp) | 4.2 / 4.1 / 4.0 |
 
@@ -265,7 +265,7 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 |---|---|---|---|---|---|---|---|
 | z13-116 ★ | Sawda Natheel 2 | mixed | F7 (#075 edge) | G9 (#165 pinch), D10 (#107 rail), C13 (#109 rail), C16 (#189 pinch) | C19 (#045 finish jug) | E1.9 (#241 foot chip) | 5.2 / 5.1 / 5.1 |
 | z13-117 | Al Utouriya 2 | crimps | B4 (#127 crimp), A5 (#067 edge) | A6 (#019 mini jug), B8 (#073 edge), D12 (#025 mini jug), D14 (#057 edge), E17 (#101 rail) | E19 (#047 finish jug) | A0.6 (#215 foot chip) | 5.6 / 5.1 / 5.0 |
-| z13-118 | Al Ghuwairiya 2 | big moves | M6 (#020 mini jug) | L8 (#074 edge), M11 (#062 edge), K15 (#038 mini jug) | I19 (#048 finish jug) | M1.25 (#248 foot chip) | 5.3 / 5.0 / 4.7 |
+| z13-118 | Al Ghuwairiya 2 | big moves | M6 (#020 mini jug) | L8 (#074 edge), M11 (#062 edge), K15 (#038 mini jug) | I19 (#048 finish jug) | LM1.25 (#248 foot chip) | 5.3 / 5.0 / 4.7 |
 | z13-119 | Madinat Al Shamal 2 | pinches and slopers | A6 (#019 mini jug) | A9 (#167 pinch), B12 (#183 pinch), A14 (#053 edge), C16 (#189 pinch) | B19 (#043 finish jug) | C1.25 (#235 foot chip) | 5.4 / 5.1 / 5.0 |
 | z13-120 | Al Kharrara 2 | mixed | K7 (#194 pinch), L8 (#074 edge) | L11 (#032 mini jug), K13 (#110 rail), I15 (#070 edge), I17 (#102 rail) | F19 (#049 finish jug) | J3 (#130 crimp) | 5.3 / 5.0 / 5.2 |
 
@@ -297,8 +297,8 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | z13-134 | Ras Rakan 2 | mixed | M4 (#018 mini jug), L5 (#010 jug) | K6 (#030 mini jug), I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), F17 (#041 mini jug) | F19 (#049 finish jug) | J0.6 (#214 foot chip) | 3.2 / 2.9 / 2.8 |
 | z13-135 | Halul 2 | crimps | A6 (#019 mini jug) | B7 (#011 jug), B11 (#031 mini jug), D12 (#025 mini jug), F15 (#007 jug), F17 (#041 mini jug) | H19 (#050 finish jug) | B3 (#039 mini jug) | 3.8 / 3.3 / 3.1 |
 | z13-136 | Al Aaliya 2 | big moves | G7 (#015 mini jug), E8 (#013 jug) | F11 (#033 mini jug), F15 (#007 jug), D17 (#035 mini jug) | E19 (#047 finish jug) | H1.9 (#218 foot chip) | 3.3 / 3.0 / 2.9 |
-| z13-137 | Umm Al Houl 2 | pinches and slopers | G4 (#001 jug), D4 (#005 jug) | G7 (#015 mini jug), I8 (#014 jug), H11 (#034 mini jug), G13 (#016 mini jug), F15 (#007 jug) | F19 (#049 finish jug) | C1.25 (#239 foot chip) | 3.3 / 3.0 / 2.9 |
-| z13-138 | Al Daayen 2 | mixed | A4 (#017 mini jug) | B7 (#011 jug), B11 (#031 mini jug), D12 (#025 mini jug), F15 (#007 jug), D17 (#035 mini jug) | F19 (#049 finish jug) | A1.25 (#247 foot chip) | 3.8 / 3.3 / 3.5 |
+| z13-137 | Umm Al Houl 2 | pinches and slopers | G4 (#001 jug), D4 (#005 jug) | G7 (#015 mini jug), I8 (#014 jug), H11 (#034 mini jug), G13 (#016 mini jug), F15 (#007 jug) | F19 (#049 finish jug) | CD1.25 (#239 foot chip) | 3.3 / 3.0 / 2.9 |
+| z13-138 | Al Daayen 2 | mixed | A4 (#017 mini jug) | B7 (#011 jug), B11 (#031 mini jug), D12 (#025 mini jug), F15 (#007 jug), D17 (#035 mini jug) | F19 (#049 finish jug) | AB1.25 (#247 foot chip) | 3.8 / 3.3 / 3.5 |
 | z13-139 | Jebel Dukhan 2 | mixed | J4 (#006 jug), M4 (#018 mini jug) | L7 (#012 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | L19 (#044 finish jug) | J0.6 (#214 foot chip) | 3.8 / 3.3 / 3.6 |
 | z13-140 | Al Jemail 2 | crimps | K6 (#030 mini jug), M6 (#020 mini jug) | I8 (#014 jug), H11 (#034 mini jug), H15 (#008 jug), H17 (#042 mini jug) | I19 (#048 finish jug) | J3 (#130 crimp) | 3.3 / 3.0 / 3.5 |
 
@@ -307,18 +307,18 @@ Set 04's own curves (holds.csv grade_10…grade_40) add 3.2–5 grades in a stra
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
 | z13-141 ★ | Al Mashaf 2 | mixed | A6 (#019 mini jug) | B7 (#011 jug), B11 (#031 mini jug), B13 (#027 mini jug), C15 (#037 mini jug), D17 (#035 mini jug) | B19 (#043 finish jug) | C1.25 (#235 foot chip) | 4.5 / 4.0 / 3.7 |
-| z13-142 | Al Hilal 2 | mixed | L7 (#012 jug) | L11 (#032 mini jug), J12 (#026 mini jug), K15 (#038 mini jug) | M18 (#022 mini jug) | I1.9 (#250 foot chip) | 4.5 / 4.0 / 3.8 |
-| z13-143 | Fereej Bin Mahmoud 2 | crimps | A4 (#017 mini jug), B5 (#009 jug) | C6 (#029 mini jug), E8 (#013 jug), D12 (#025 mini jug), C15 (#037 mini jug), D17 (#035 mini jug) | C19 (#045 finish jug) | A1.25 (#247 foot chip) | 4.3 / 4.0 / 3.7 |
+| z13-142 | Al Hilal 2 | mixed | L7 (#012 jug) | L11 (#032 mini jug), J12 (#026 mini jug), K15 (#038 mini jug) | M18 (#022 mini jug) | IJ1.9 (#250 foot chip) | 4.5 / 4.0 / 3.8 |
+| z13-143 | Fereej Bin Mahmoud 2 | crimps | A4 (#017 mini jug), B5 (#009 jug) | C6 (#029 mini jug), E8 (#013 jug), D12 (#025 mini jug), C15 (#037 mini jug), D17 (#035 mini jug) | C19 (#045 finish jug) | AB1.25 (#247 foot chip) | 4.3 / 4.0 / 3.7 |
 | z13-144 | Al Mansoura 2 | big moves | L5 (#010 jug) | I8 (#014 jug), J12 (#026 mini jug), L16 (#004 jug) | I19 (#048 finish jug) | M0.6 (#216 foot chip) | 4.6 / 4.0 / 4.4 |
-| z13-145 | Umm Lekhba 2 | pinches and slopers | G4 (#001 jug), D4 (#005 jug) | G7 (#015 mini jug), I8 (#014 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | K19 (#046 finish jug) | G0.6 (#244 foot chip) | 4.5 / 4.0 / 3.5 |
+| z13-145 | Umm Lekhba 2 | pinches and slopers | G4 (#001 jug), D4 (#005 jug) | G7 (#015 mini jug), I8 (#014 jug), L11 (#032 mini jug), L13 (#028 mini jug), L16 (#004 jug) | K19 (#046 finish jug) | GH0.6 (#244 foot chip) | 4.5 / 4.0 / 3.5 |
 
 ### V5 at 40° (5)
 
 | # | Name | Style | Start | Hands | Finish | Feet | Model grade (1.60 / 1.75 / 1.90 m) |
 |---|---|---|---|---|---|---|---|
-| z13-146 ★ | Al Gharafa 2 | mixed | M6 (#020 mini jug) | I8 (#014 jug), J10 (#108 rail), L13 (#028 mini jug), K16 (#190 pinch) | L19 (#044 finish jug) | L0.6 (#220 foot chip) | 5.4 / 5.0 / 4.8 |
+| z13-146 ★ | Al Gharafa 2 | mixed | M6 (#020 mini jug) | I8 (#014 jug), J10 (#108 rail), L13 (#028 mini jug), K16 (#190 pinch) | L19 (#044 finish jug) | LM0.6 (#220 foot chip) | 5.4 / 5.0 / 4.8 |
 | z13-147 | Al Markhiya 2 | crimps | I6 (#106 rail), K6 (#030 mini jug) | I8 (#014 jug), J10 (#108 rail), J12 (#026 mini jug), H13 (#104 rail), H17 (#042 mini jug) | F19 (#049 finish jug) | H1.9 (#218 foot chip) | 5.1 / 5.0 / 4.6 |
-| z13-148 | Duhail 2 | big moves | A4 (#017 mini jug), B5 (#009 jug) | C7 (#193 pinch), B11 (#031 mini jug), C15 (#037 mini jug) | B19 (#043 finish jug) | C1.25 (#239 foot chip) | 5.7 / 5.1 / 5.1 |
+| z13-148 | Duhail 2 | big moves | A4 (#017 mini jug), B5 (#009 jug) | C7 (#193 pinch), B11 (#031 mini jug), C15 (#037 mini jug) | B19 (#043 finish jug) | CD1.25 (#239 foot chip) | 5.7 / 5.1 / 5.1 |
 | z13-149 | Al Luqta 2 | pinches and slopers | I6 (#106 rail), K7 (#194 pinch) | I8 (#014 jug), G9 (#165 pinch), G13 (#016 mini jug), F17 (#041 mini jug) | E19 (#047 finish jug) | H1.9 (#218 foot chip) | 5.4 / 5.0 / 5.1 |
 | z13-150 | Al Furousiya 2 | mixed | E6 (#105 rail), G7 (#015 mini jug) | F11 (#033 mini jug), H13 (#104 rail), J14 (#058 edge), J17 (#036 mini jug) | M18 (#022 mini jug) | D1.9 (#223 foot chip) | 5.4 / 5.1 / 5.1 |
 

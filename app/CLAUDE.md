@@ -10,7 +10,7 @@ A Kilter-style training-board app for the owner's home board: 2.80 m wide x 3.95
 T-nuts on a 200 mm grid (13 x 19 main + 12 x 18 offset = 463 holes), carrying the owner's own
 3D-printed hold set "Set 04 (v13)" (set id `S04v13`, app 2.6): 264 holds, every one a unique print. 200 bolt-ons sit on
 main T-nuts, 12 screw-on micro crimps on offset holes, and 52 screw-on feet (40 chips, 12 smears) at free positions
-between rows 0.6 and 1.9 that have no hole of their own (`hole.free`, ids from 2000, labelled like `K1.25`; the lights
+between rows 0.6 and 1.9 that have no hole of their own (`hole.free`, ids from 2000, labelled like `K1.25`, or `FG0.6` between two columns, to the nearest half column so no two share a name; the lights
 use the nearest empty hole). Mirrored about column G. Hold ids Z4-001…Z4-264 (`hold.kind`, `hold.theme` and a proper
 `hold.name` from the set). Bolt-ons take an M10 button head with a pressed-in DIN 9021 washer, a torque and anti-spin
 pins (`fix[5]`, `fix[6]`, `fix[7]`). Families: sand (easy), olive brown (V2), stone gray (V3), maroon (V4–V5), black feet.

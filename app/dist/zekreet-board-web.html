@@ -874,11 +874,14 @@ const ZK = (function (DATA) {
   // the light of the nearest grid hole (it has no LED or laser spot of its own) and its mirror found by position.
   const offGrid = (c, r) => !(Number.isInteger(c * 2) && Number.isInteger(r * 2) && Number.isInteger(c) === Number.isInteger(r));
   let extraId = 2000;
+  // a screw-on foot's name: its height after the column it sits on, or the two it sits between ("FG0.6"), to the nearest
+  // half column. Feet on one row are 140 mm apart, so no two share a name (build04.py uses the same rule)
+  const freeLabel = (c, r) => { const k = Math.max(0, Math.min(24, Math.round(c * 2))); return (k % 2 ? COLS[(k - 1) / 2] + COLS[(k + 1) / 2] : COLS[k / 2]) + +r.toFixed(2); };
   for (const [id, c, r, rot, drop] of DATA.place) {
     let hole = offGrid(c, r) ? null : holeById.get(holeIdAt(c, r));
     if (!hole) {
       const x = 200 + 200 * c, y = 200 + 200 * (r - 1), near = holes.reduce((b, o) => o.id < 2000 && Math.hypot(o.x - x, o.y - y) < Math.hypot(b.x - x, b.y - y) ? o : b, holes[0]);
-      hole = { id: extraId++, i: null, j: null, x, y, main: false, free: true, label: COLS[Math.max(0, Math.min(12, Math.round(c)))] + +r.toFixed(2), mirror: null, hold: null, led: near.led, ledX: near.ledX, ledY: near.ledY };
+      hole = { id: extraId++, i: null, j: null, x, y, main: false, free: true, label: freeLabel(c, r), mirror: null, hold: null, led: near.led, ledX: near.ledX, ledY: near.ledY };
       holes.push(hole); holeById.set(hole.id, hole);
     }
     const h = holdById.get(id);
