@@ -1,0 +1,47 @@
+# Builds the iPhone app on Codemagic's Macs and uploads it to App Store Connect, where it shows up in TestFlight.
+# No Mac needed. The one-time setup on Apple's and Codemagic's websites is in app/TESTFLIGHT.md.
+# Codemagic only reads codemagic.yaml at the top of the repository, so this copy runs everything inside app/
+# (working_directory). Keep it in step with app/codemagic.yaml.
+workflows:
+  ios-testflight:
+    name: iOS to TestFlight
+    working_directory: app
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Zekreet ASC key   # the App Store Connect API key, under this exact name in Codemagic (TESTFLIGHT.md, step 8)
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: qa.zekreet.board
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Build the app
+        script: npm run build
+      - name: Copy the app into the iOS project
+        script: npx cap sync ios
+      - name: Build number
+        script: |
+          # every TestFlight upload needs a new build number: the project's (22 for app 2.2), then Codemagic's count, so 22.1, 22.2…
+          PBX="$XCODE_PROJECT/project.pbxproj"
+          BASE=$(grep -m1 -o 'CURRENT_PROJECT_VERSION = [0-9]*;' "$PBX" | grep -o '[0-9][0-9]*')
+          sed -i '' "s/CURRENT_PROJECT_VERSION = $BASE;/CURRENT_PROJECT_VERSION = $BASE.$BUILD_NUMBER;/g" "$PBX"
+          echo "Version $(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' "$PBX" | grep -o '[0-9.]*$'), build $BASE.$BUILD_NUMBER"
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Build the IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - app/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false   # internal testers (you) can install it as soon as Apple has processed it

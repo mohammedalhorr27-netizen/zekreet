@@ -421,6 +421,9 @@ function init() {
   const v9 = [...S.mine.values()].filter(p => !p.deleted && (p.set === 'S01v8' || p.set === 'S01v9')).length;
   const before = (sayStone ? 1 : 0) + (sayV6 ? 1 : 0);   // one notice after another, not on top of each other
   if (v9 > 0 && !S.set.oldV9Noted) { S.set.oldV9Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v9 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v9 layout. They’re hidden now and kept in your backups.', v9)), 900 + 3300 * before); }
+  // app 2.6: Set 04 is a new hold set and layout, so problems set on Set 01 v10 are hidden too
+  const v10 = [...S.mine.values()].filter(p => !p.deleted && p.set === 'S01v10').length;
+  if (v10 > 0 && !S.set.oldV10Noted) { S.set.oldV10Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v10 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v10 layout. They’re hidden now and kept in your backups.', v10)), 900 + 3300 * (before + (v9 > 0 ? 1 : 0))); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

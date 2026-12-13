@@ -41,9 +41,10 @@ function viewSet() {
 }
 
 // ================= board tab =================
-const holdName = h => tnum(h.name);                            // "Edge 19": the shape's name in the current language
+const holdName = h => h.kind ? h.name : tnum(h.name);          // "Edge 19": the shape's name in the current language (Set 04's names are proper names: "West Bay Jug")
 const famSw = f => `background:linear-gradient(${f.hex} 58%, ${f.base} 58%)`; // family swatch: face colour over base colour
 const fixText = h => h.screwOn ? t('Screw-on: {n} × 5 × {len} mm countersunk wood screws, no bolt', { n: h.screwOn, len: h.screwLen })
+  : h.torque ? t('M10 × {len} button head with a pressed-in DIN 9021 washer, {nm} Nm', { len: h.bolt, nm: h.torque })
   : h.washer === 30 ? t('M10 × {len} socket cap with DIN 9021 washer (30 mm), 4 Nm max', { len: h.bolt })
   : t('M10 × {len} socket cap with DIN 125 washer, 4 Nm max', { len: h.bolt });
 const lc = s => LANG === 'en' ? s.toLowerCase() : s;         // lower-case mid-sentence words in English only (German nouns keep their capital)
@@ -62,13 +63,13 @@ function holdCard(hole) {
     <dt>${t('Position')}</dt><dd>${t('{spot}, {x} mm from the left edge, {y} mm up from the bottom edge', { spot: hole.label, x: hole.x, y: hole.y })}</dd>
     <dt>${t('Turn')}</dt><dd>${t('Grip edge at {clock} ({pull})', { clock: tnum(ZK.clock(h.rot)), pull: lc(t(ZK.pullName(h.rot, h.cls))) })}</dd>
     <dt>${t('Mirror')}</dt><dd>${t('{hold} at {spot}', { hold: mh.hold.id, spot: mh.label })}</dd>
-    <dt>${t('Board light')}</dt><dd>${t('LED {n}, {d} mm below the T-nut', { n: hole.led + 1, d: hole.y - hole.ledY })}</dd>
+    <dt>${t('Board light')}</dt><dd>${hole.free ? t('Lit with the nearest hole, {spot}', { spot: ZK.holeByLed[hole.led].label }) : t('LED {n}, {d} mm below the T-nut', { n: hole.led + 1, d: hole.y - hole.ledY })}</dd>
     <dt>${esc(cn(me()))}</dt><dd>${mine.sent || mine.open ? (mine.open ? t('In {a} of your sent problems and {b} you haven’t sent yet', { a: mine.sent, b: mine.open }) : t('In {a} of your sent problems', { a: mine.sent })) : t('Not in anything you’ve logged yet')}</dd>
-    ${h.shape ? `<dt>${t('Shape')}</dt><dd>${t('{code}, one of {n} alike on the board. The code is on its back.', { code: h.shape, n: h.copies })}</dd>` : ''}
+    ${h.copies === 1 ? `<dt>${t('Number')}</dt><dd>${t('Number {n} is engraved on its back, with an up arrow.', { n: h.num })}</dd>` : h.shape ? `<dt>${t('Shape')}</dt><dd>${t('{code}, one of {n} alike on the board. The code is on its back.', { code: h.shape, n: h.copies })}</dd>` : ''}
     <dt>${t('Grip')}</dt><dd>${esc(tnum(h.note))}</dd>
     <dt>${t('Size')}</dt><dd>${t('{a} × {b} mm, {c} mm off the wall', { a: h.dims[0], b: h.dims[1], c: h.dims[2] })}</dd>
     <dt>${h.screwOn ? t('Fixing') : t('Bolt')}</dt><dd>${fixText(h)}</dd>
-    ${h.screwOn ? '' : `<dt>${t('Anti-spin')}</dt><dd>${h.screw ? t('5 × {n} mm countersunk wood screw', { n: h.screw }) : t('None, bolt only')}</dd>`}
+    ${h.screwOn ? '' : `<dt>${t('Anti-spin')}</dt><dd>${h.pins ? t('Pins: {n} × 6 × {len} mm countersunk wood screws', { n: h.pins, len: h.pinLen }) : h.screw ? t('5 × {n} mm countersunk wood screw', { n: h.screw }) : t('None, bolt only')}</dd>`}
     <dt>${t('Print')}</dt><dd>${t('ASA, {spec}% infill, 6 walls, base down, about {mass} g', { spec: h.spec, mass: h.mass })}</dd>
   </dl>
   <p class="blurb"><b>${esc(t(F.name))}.</b> ${esc(t(F.blurb))}</p>
@@ -86,7 +87,7 @@ function viewBoardTab() {
         : `<p class="small muted">${b.mine === 'sent' ? t('Send a few problems and the holds you use show up here.') : t('No unsent problems in your logbook. Nice.')}</p>`}`
     : b.color === 'grade' ? `<div class="gradeScale">${GRADE_COL.map((c, g) => `<i style="background:${c}"></i>V${g}`).join(' ')}</div>`
     : b.color === 'angle' ? `<div class="gradeScale"><i style="background:#3E9B5B"></i>${t('easy')} <i style="background:#2F7FC9"></i>V1 <i style="background:#E0B12F"></i>V2–3 <i style="background:#E0772F"></i>V4 <i style="background:#C23A4B"></i>V5–6 <i style="background:#6D2A7A"></i>V7+</div>` : '';
-  const clsRows = Object.entries(ZK.CLASS).map(([k, name]) => { const hs = ZK.holds.filter(h => h.cls === k), gs = [...new Set(hs.map(h => h.g))], low = hs.filter(h => h.low).length;
+  const clsRows = Object.entries(ZK.CLASS).filter(([k]) => ZK.holds.some(h => h.cls === k)).map(([k, name]) => { const hs = ZK.holds.filter(h => h.cls === k), gs = [...new Set(hs.map(h => h.g))], low = hs.filter(h => h.low).length;
     return `<tr><td>${t(name)}</td><td>${k === 'foot' ? '—' : 'V' + Math.min(...gs) + (gs.length > 1 ? '–V' + Math.max(...gs) : '')}</td><td>${hs.length}</td><td>${low || ''}</td></tr>`; }).join('');
   return `<div class="panel-in">
   ${b.sel ? holdCard(ZK.holeById.get(b.sel)) + '<div style="height:14px"></div>' : ''}
@@ -109,11 +110,11 @@ function viewBoardTab() {
     <dt>${t('Face')}</dt><dd>${t('2.80 m wide, 3.95 m long up the slope, 18 mm birch ply')}</dd>
     <dt>${t('Angle')}</dt><dd>${t('0–40° adjustable. Hold grades are rated at 0°.')}</dd>
     <dt>${t('Main grid')}</dt><dd>${t('13 columns (A–M) × 19 rows at 200 mm, 247 M10 T-nuts. Column A and row 1 sit 200 mm from the edges.')}</dd>
-    <dt>${t('Offset grid')}</dt><dd>${t('12 × 18 T-nuts in the centre of each square, 216 more. {n} carry foot chips; the rest are free.', { n: ZK.placed.filter(h => !h.main).length })}</dd>
-    <dt>${ZK.SET.name}</dt><dd>${t('A kit of {s} shapes, {n} holds in all: {a} hand holds in rows 4–19 graded V0–V4 at 0°, {b} holds in rows 1–3 as the foot band and {c} foot chips on the offset holes. Every copy of a shape is the same; the code on its back names it.', { s: new Set(ZK.holds.map(h => h.shape)).size, n: ZK.holds.length, a: ZK.holds.filter(h => !h.foot && !h.low).length, b: ZK.holds.filter(h => h.low && !h.foot).length, c: ZK.holds.filter(h => h.foot).length })}</dd>
+    <dt>${t('Offset grid')}</dt><dd>${t('12 × 18 T-nuts in the centre of each square, 216 more. {n} carry screw-on micro crimps; the rest are free.', { n: ZK.placed.filter(h => !h.main && !h.free).length })}</dd>
+    <dt>${ZK.SET.name}</dt><dd>${t('{n} holds, each its own print: {a} hand holds on the T-nuts in rows 3–19 graded V0–V5 at 0°, {b} screw-on micro crimps on offset holes, and {c} foot chips and smear pads screwed on in the bottom 0.45 m. Each hold’s number is engraved on its back.', { n: ZK.holds.length, a: ZK.holds.filter(h => !h.foot && h.bolt).length, b: ZK.holds.filter(h => !h.foot && !h.bolt).length, c: ZK.holds.filter(h => h.foot).length })}</dd>
     <dt>${t('Mirror line')}</dt><dd>${t('Column G. Every hold has a partner of the same type and grade on the other side, turned the opposite way. The holds on column G are symmetric.')}</dd>
     <dt>${t('Easy lines')}</dt><dd>${t('The holds of each grade are spread evenly over the whole board, with jugs and mini-jugs along the top row to finish on.')}</dd>
-    <dt>${t('Layout')}</dt><dd>${t('Densest in rows 7–15, where most crimps, pinches and pockets sit. Row 17 is kept sparse so the last move counts. Of the hand holds, about 70% pull down, 20% are sidepulls or pinches and 10% underclings, so the board still climbs well at 40°.')}</dd>
+    <dt>${t('Layout')}</dt><dd>${t('About 25 hand holds per square metre. Jugs, edges, rails, underclings, crimps, pinches and slopers are spread over every zone, with 8 matchable finish jugs on row 19 and a foot zone of chips and smear pads in the bottom 0.45 m.')}</dd>
   </dl>
   <table style="margin-top:12px"><tr><th>${t('Type')}</th><th>${t('Grades')}</th><th>${t('Holds')}</th><th>${t('Foot band')}</th></tr>${clsRows}</table></div>
   ${toolsSection()}
@@ -123,11 +124,11 @@ function viewBoardTab() {
 </div>`;
 }
 function installCSV() {
-  const rows = [['hole', 'x_mm_from_left', 'y_mm_from_bottom', 'hold_id', 'hold_name', 'family', 'type', 'set_grade', 'grade_0_20_40', 'grip_edge_clock', 'turn_deg_clockwise', 'pull', 'fixing', 'anti_spin_screw', 'mirror_hold', 'mirror_hole']];
+  const rows = [['hole', 'x_mm_from_left', 'y_mm_from_bottom', 'hold_id', 'hold_name', 'family', 'type', 'set_grade', 'grade_by_angle', 'grip_edge_clock', 'turn_deg_clockwise', 'pull', 'fixing', 'anti_spin_screw', 'mirror_hold', 'mirror_hole']];
   for (const hole of ZK.placed.slice().sort((a, b) => a.y - b.y || a.x - b.x)) {
     const h = hole.hold, m = ZK.holeById.get(hole.mirror);
-    const fix = h.screwOn ? `screw-on, ${h.screwOn}x 5x${h.screwLen} countersunk wood screws; keep them clear of the T-nut holes` : `M10x${h.bolt} + ${h.washer === 30 ? 'DIN 9021 (30 mm)' : 'DIN 125'} washer, 4 Nm max`;
-    rows.push([hole.label, hole.x, hole.y, h.id, h.name, ZK.FAM[h.fam].name, ZK.CLASS[h.cls], 'V' + h.g, h.gc.map(g => 'V' + Math.max(0, g)).join('/'), ZK.clock(h.rot), h.rot, ZK.pullName(h.rot, h.cls), fix, h.screwOn ? 'none' : h.screw ? '5x' + h.screw + ' countersunk' : 'none', m.hold.id, m.label]);
+    const fix = h.screwOn ? `screw-on, ${h.screwOn}x 5x${h.screwLen} countersunk wood screws; keep them clear of the T-nut holes` : h.torque ? `M10x${h.bolt} button head + pressed-in DIN 9021 washer, ${h.torque} Nm` : `M10x${h.bolt} + ${h.washer === 30 ? 'DIN 9021 (30 mm)' : 'DIN 125'} washer, 4 Nm max`;
+    rows.push([hole.label, hole.x, hole.y, h.id, h.name, ZK.FAM[h.fam].name, ZK.CLASS[h.cls], 'V' + h.g, (h.gc || []).map(g => g == null ? '-' : 'V' + Math.max(0, g)).join('/'), ZK.clock(h.rot), h.rot, ZK.pullName(h.rot, h.cls), fix, h.screwOn ? 'none' : h.pins ? h.pins + 'x 6x' + h.pinLen + ' countersunk pins' : h.screw ? '5x' + h.screw + ' countersunk' : 'none', m.hold.id, m.label]);
   }
   return rows.map(r => r.map(v => /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n') + '\n';
 }
@@ -150,7 +151,7 @@ const PAL_PREVIEW = {
   grey: ['#8C8A85', '#F4ECDE', '#1A0D10'], black: ['#1A0D10', '#E8D5B0', '#F4ECDE'], white: ['#FFFFFF', '#1A0D10', '#8A1538'],
 };
 const PAL_NAME = { maroon: N('Maroon'), army: N('Army green'), olive: N('Olive brown'), grey: N('Stone gray'), black: N('Black'), white: N('White') };
-const APP_VERSION = '2.5';
+const APP_VERSION = '2.6';
 function viewMore() {
   const s = S.set, fixedMode = s.palette === 'black' || s.palette === 'white';
   const pal = Object.keys(PAL_NAME).map(k => `<button aria-pressed="${s.palette === k}" data-act="palette" data-k="${k}"><span class="sws">${PAL_PREVIEW[k].map(c => `<i style="background:${c}"></i>`).join('')}</span>${t(PAL_NAME[k])}</button>`).join('');
