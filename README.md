@@ -17,11 +17,13 @@ Start with `HANDOFF.md`: what exists, what was decided and what is still open.
 | `holds-v11/` | **Set 02 (v11), replaced by Set 03:** 180 different holds, all bolted to T-nuts, every one checked (EN 12572-3 lever and rotation tests, finite-element stress at 2.4 kN, finger traps, edge radii). STL, 3MF, `holds.csv`, pictures, the generator, and `REVIEW.md` on why the earlier sets fell short |
 | `print-set01-v10/` | Current hold set: Set 01 v10 3MF files by colour and grade, `board.csv`, `shapes.csv`, README with print settings |
 | `repo/` | The hold generator (`holdgen/`), Set 01 v8 STL/3MF and catalogue (`print/`), design handoff (`project/`), older app builds (`app-update/`) |
+| `cad/` | Frame Rev 3 parametric CAD generator (`zekreet_frame_rev3.py`, writes STEP, STL and plywood DXFs) and its README. It imports `design.py` from `spray-wall/generator/` |
+| `docs/` | Short notes: frame Rev 3 proposal, frame Rev 4 timber angle mechanism, and summaries of hold Sets 02, 03 and 04 |
 | `spray-wall/` | Arabic owner's guide and carpenter drawings (PDF) for the 2.80 × 3.95 m wall, plus the generator that draws them |
 | `artifacts/` | Copies of the decks (investor and hackathon, Arabic and English), the Docs as Markdown, and the web pages |
 | `history/` | Conversation log, the first design brief, and `design-handoff-repo.bundle` (the old git history of `repo/`; restore with `git clone design-handoff-repo.bundle`) |
 | `your-uploads/` | Files Mohammed uploaded: the 2.0 app zip, the 2.4 changes zip, the hackathon PPTX and the voice note |
 
-Not in here: the release signing keystore (stays on the owner's PC) and the frame Rev 3/Rev 4 CAD notes, which live in the claude.ai Project docs (`zekreet/cad/`, `zekreet/docs/frame-rev*.md`).
+Not in here: the release signing keystore (stays on the owner's PC).
 
 Nothing in this repository has been tested on the real board, laser or phones unless HANDOFF.md says so.

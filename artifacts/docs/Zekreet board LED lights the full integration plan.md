@@ -6,7 +6,7 @@ Sep 30, 2026 · @Mohammed Alhorr
 
 Put one 12 V addressable RGB LED behind every T-nut position (463 in all), run by a small ESP32 controller that the Zekreet app talks to over Bluetooth. There is no Wi-Fi, no cloud and no outside app in the loop. Parts come to roughly US$450–600 (about QAR 1,650–2,200). The build takes two weekends on the board, plus about two weeks for me to write the controller firmware and app 1.6.
 
-**Decide one thing before the holds go on: where each LED hole is drilled.** Your v6 holds are large. The usual spot, 60 mm below the T-nut as on the MoonBoard, would hide 82 of your 180 LEDs behind their holds. Instead, the app can give the carpenter a drill map that puts each LED 15 mm below its own hold (40–115 mm below the T-nut). I checked that against every hold's real outline: all 180 stay visible, and only 2 sit closer to a neighbour than to their own hold.
+**Update, 10 Nov 2026 (Set 01 v10):** the LED hole rule is now one fixed spot, 85 mm below every T-nut. The v10 holds are compact (all within 70 mm of their fixing), so none hides its LED, and the per-hold drill map described in the older text below is no longer needed.
 
 Owning the whole chain matters. The old Kilter app went offline in March 2026 after a dispute between Kilter and Aurora, the company that ran it. Owners lost their app and training history even though their boards still worked. With your own firmware and your own app, that can't happen to the Zekreet board.
 
@@ -52,9 +52,9 @@ The whole kit comes to about US$440–600. Prices marked *est.* are my estimates
 
 ## LED positions and wiring
 
-**Where each LED goes.** Each LED sits in a 13 mm hole straight below its T-nut, 15 mm clear of the bottom edge of the hold at that spot. That works out at 40–115 mm below the T-nut. Empty main holes and all offset holes get the standard 60 mm. No two LED holes are closer than 110 mm, and none comes within 40 mm of a T-nut. Push each pixel in from the back until its lens is flush with the face, then fix it with a dab of hot glue. Before drilling, check the carpenter's frame drawing: a hole can't land on a stud or rail on the back, and any that would should move 20–30 mm sideways.
+**Where each LED goes.** Each LED sits in a 13 mm hole 85 mm straight below its T-nut, on the main grid and the offset grid alike (Set 01 v10, 10 Nov 2026). Every v10 hold stays within 70 mm of its fixing, so no hold at any turn covers an LED, and the closest hold edge is 18 mm from one. No two LED holes are closer than 140 mm, and none comes within 85 mm of a T-nut. Push each pixel in from the back until its lens is flush with the face, then fix it with a dab of hot glue. The frame timber runs between the T-nut columns, so no LED hole lands on it.
 
-**Wiring order.** One chain of 463 LEDs zig-zags like the MoonBoard's. It runs up main column A, down the offset column between A and B, up column B, and so on to column M. The chain is 10 strings of 50, so the last string uses 13 pixels and keeps 37 spare. Power goes in at the start of every string. The longest straight run between two neighbouring LEDs is 245 mm, so order strings with **30 cm between pixels**: 25 cm would be too tight once the wire goes round the frame.
+**Wiring order.** One chain of 463 LEDs zig-zags like the MoonBoard's. It runs up main column A, down the offset column between A and B, up column B, and so on to column M. The chain is 10 strings of 50, so the last string uses 13 pixels and keeps 37 spare. Power goes in at the start of every string. The longest straight run between two neighbouring LEDs is 200 mm, so order strings with **30 cm between pixels**: 25 cm would be too tight once the wire goes round the frame.
 
 &#91;image: LED drill map and wiring order\]
 
@@ -114,7 +114,7 @@ Steps 1, 2, 4 and 6 are hands-on work at the board; I do steps 3 and 5 while the
 ## Decisions for you
 
 1. **How many positions get an LED.** My pick is all 463: 216 more LEDs cost about $100, and adding them later means opening up the back of the board. The smaller option is the 247 main holes plus the 48 offset holes in rows 1–4, where foot chips would go.
-2. **The LED hole rule.** My pick is the per-hold drill map (15 mm below each hold). The simpler option is one fixed spot, 100 mm below every T-nut: only 1 of 180 is hidden, but each LED then sits halfway between two rows. Either way, empty and offset holes get the standard 60 mm.
+2. **The LED hole rule.** Decided with Set 01 v10: one fixed spot, 85 mm below every T-nut, main and offset.
 3. **When to drill.** Before the holds go on, and ideally while the carpenter still has the board flat. Tell me how far the build is and I'll send the drill map now.
 4. **Where the power supply lives.** Indoors with a 12 V lead out to the board, or in a shaded, vented box at the board.
 5. **Where to buy.** The long pixel spacing is made to order by factories that ship to Qatar (BTF-Lighting says it customises spacing on request). Everything else is common stock.
