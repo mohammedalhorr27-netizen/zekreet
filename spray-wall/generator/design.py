@@ -43,9 +43,8 @@ def strut_len(th):
 
 # ---------------- grid / LEDs (from the app's drill map) ----------------
 def load_leds():
-    path = os.path.join(REPO, 'project/board/set01-v8-led-drill-map.csv')
-    if not os.path.exists(path):   # in this repo the current map is the app's (v10: 85 mm below every T-nut)
-        path = os.path.join(HERE, '..', '..', 'app', 'tools', 'holds', 'led-drill-map.csv')
+    # ZEKREET_LED_MAP picks the map; without it, the v8 map in the repo/ bundle (used by these drawings).
+    path = os.environ.get('ZEKREET_LED_MAP') or os.path.join(REPO, 'project/board/set01-v8-led-drill-map.csv')
     rows = list(csv.DictReader(open(path)))
     out = []
     for r in rows:

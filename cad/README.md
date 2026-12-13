@@ -11,7 +11,7 @@ Rev 3 uses lighter steel sections; every other part matches the Rev 2 drawings.
 | `out/zekreet-frame-rev3-*.stl` | The same geometry as a mesh | Any 3D viewer, slicer, Blender |
 | `out/dxf/ply-P1.dxf` … `P6.dxf` | Plywood cut sheets, 1:1 in mm, front face up, origin at the sheet's bottom-left corner. Layers: `OUTLINE`, `TNUT_12MM` (463 holes in all), `LED_13MM` (463 holes), `NOTES` | CNC router, LibreCAD, AutoCAD, Fusion |
 | `zekreet_frame_rev3.py` | The generator: change a size, run it, get new files | Python 3, no extra packages |
-| `../spray-wall/generator/design.py` | Geometry, angles and load cases (the wall's single source of truth). The LED positions come from the app's map, `app/tools/holds/led-drill-map.csv` | — |
+| `../spray-wall/generator/design.py` | Geometry, angles and load cases (the wall's single source of truth). The LED positions come from the app's map, `app/tools/holds/led-drill-map.csv` (85 mm below every T-nut), unless `ZEKREET_LED_MAP` names another map | — |
 
 ## Making the files
 
