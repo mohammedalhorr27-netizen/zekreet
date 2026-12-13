@@ -17,7 +17,7 @@ Rev 3 uses lighter steel sections; every other part matches the Rev 2 drawings.
 
 The `out/` files are not stored in the repo. Make them from the repo's top folder with `python3 cad/zekreet_frame_rev3.py`. It takes under a second and needs no extra packages.
 
-**LED holes:** these DXFs put every LED hole 85 mm below its T-nut, as the v10 LED install guide says. The older spray-wall carpenter drawings (`spray-wall/generator/carpenter.py` and the `Zekreet-Board-Carpenter-Drawings-AR.pdf`) still show the v8 drops (40 to 115 mm). Don't mix the two: drill LED holes from these DXFs or the v10 guide.
+**LED holes:** with the default (app) map, these DXFs put every LED hole 85 mm below its T-nut, as the v10 LED install guide says. If you set `ZEKREET_LED_MAP` or `ZEKREET_REPO`, check the map you picked before drilling. The older spray-wall carpenter drawings (`spray-wall/generator/carpenter.py` and the `Zekreet-Board-Carpenter-Drawings-AR.pdf`) still show the v8 drops (40 to 115 mm). Don't mix the two: drill LED holes from these DXFs or the v10 guide.
 
 ## Axes and units
 
