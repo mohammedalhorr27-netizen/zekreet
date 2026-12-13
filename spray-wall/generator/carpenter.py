@@ -1,4 +1,7 @@
-import math
+import math, os
+# These drawings' text (60 mm offsets, the drop table notes) is written for the v8 map in repo/.
+if os.environ.get('ZEKREET_LED_MAP'):
+    raise SystemExit('carpenter.py is written for the v8 LED map; unset ZEKREET_LED_MAP (it is for the frame CAD only).')
 import design as D, d2, details as T, steel as S, model3d as M, steps3d as ST
 from common import *
 from svgkit import Svg
