@@ -17,8 +17,9 @@ Y forward toward the climber (0 = hinge axis), Z up (0 = underside of rails; flo
 import math, os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 # design.py (the wall's geometry) lives in spray-wall/generator/. The LED holes come from the app's
-# current map (v10: 85 mm below every T-nut); set ZEKREET_LED_MAP to use another map.
-os.environ.setdefault('ZEKREET_LED_MAP', os.path.join(HERE, '..', 'app', 'tools', 'holds', 'led-drill-map.csv'))
+# current map (v10: 85 mm below every T-nut); set ZEKREET_LED_MAP (or ZEKREET_REPO) to use another map.
+if not os.environ.get('ZEKREET_LED_MAP') and not os.environ.get('ZEKREET_REPO'):
+    os.environ['ZEKREET_LED_MAP'] = os.path.join(HERE, '..', 'app', 'tools', 'holds', 'led-drill-map.csv')
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(HERE, '..', 'spray-wall', 'generator'))
 import design as D
