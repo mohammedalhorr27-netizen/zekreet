@@ -1,6 +1,6 @@
 # Zekreet Board hold Set 04 (v13), 2 Dec 2026
 
-**Status:** this replaces Set 03 (v12) as the current hold set. Nothing has been printed yet. Print and test the 13-hold pilot in `PILOT.md` before the rest.
+**Status:** this replaces Set 03 (v12) as the current hold set. It is in the app since app 2.6 (merged 13 Dec 2026), with 1000 built-in problems from 0 to 40°. When this note was written nothing had been printed yet. Print and test the 13-hold pilot in `PILOT.md` before the rest.
 
 **Where the files are:** GitHub `mohammedalhorr27-netizen/zekreet`, folder `holds-v13/` (commit 3028368).
 - **Print files:** STL and 3MF, one per hold. Right twins are already mirrored.
@@ -82,4 +82,4 @@ Mohammed asked to study MoonBoard, Kilter and Tension, then build a set that fix
 
 ## Next
 1. Print and test the pilot (`PILOT.md`): 13 archetypes × 3 copies, floor-ladder discs, material bars.
-2. Put Set 04 into the app: `holds.csv` and `layout.csv`, then benchmarks per the README.
+2. ~~Put Set 04 into the app~~ Done in app 2.6 (13 Dec 2026): all 264 holds, 1000 built-in problems and 24 benchmarks. The app's copy of the set is in `app/tools/holds/set04/`.

@@ -43,7 +43,10 @@ def strut_len(th):
 
 # ---------------- grid / LEDs (from the app's drill map) ----------------
 def load_leds():
-    rows = list(csv.DictReader(open(os.path.join(REPO, 'project/board/set01-v8-led-drill-map.csv'))))
+    path = os.path.join(REPO, 'project/board/set01-v8-led-drill-map.csv')
+    if not os.path.exists(path):   # in this repo the current map is the app's (v10: 85 mm below every T-nut)
+        path = os.path.join(HERE, '..', '..', 'app', 'tools', 'holds', 'led-drill-map.csv')
+    rows = list(csv.DictReader(open(path)))
     out = []
     for r in rows:
         x = int(r['led_x_mm_from_left']); ly = int(r['led_y_mm_from_bottom']); d = int(r['mm_below_tnut'])

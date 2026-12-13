@@ -16,8 +16,9 @@ Y forward toward the climber (0 = hinge axis), Z up (0 = underside of rails; flo
 """
 import math, os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault('ZEKREET_REPO', os.path.join(HERE, 'data'))
+# design.py (the wall's geometry) lives in spray-wall/generator/; it reads the LED map from the app.
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, '..', 'spray-wall', 'generator'))
 import design as D
 
 REV = 'Rev 3'
