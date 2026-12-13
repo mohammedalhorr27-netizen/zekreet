@@ -11,7 +11,13 @@ Rev 3 uses lighter steel sections; every other part matches the Rev 2 drawings.
 | `out/zekreet-frame-rev3-*.stl` | The same geometry as a mesh | Any 3D viewer, slicer, Blender |
 | `out/dxf/ply-P1.dxf` … `P6.dxf` | Plywood cut sheets, 1:1 in mm, front face up, origin at the sheet's bottom-left corner. Layers: `OUTLINE`, `TNUT_12MM` (463 holes in all), `LED_13MM` (463 holes), `NOTES` | CNC router, LibreCAD, AutoCAD, Fusion |
 | `zekreet_frame_rev3.py` | The generator: change a size, run it, get new files | Python 3, no extra packages |
-| `design.py` | Geometry, angles and load cases (the wall's single source of truth) | — |
+| `../spray-wall/generator/design.py` | Geometry, angles and load cases (the wall's single source of truth). The LED positions come from the app's map, `app/tools/holds/led-drill-map.csv` (85 mm below every T-nut), when neither `ZEKREET_LED_MAP` nor `ZEKREET_REPO` is set. `ZEKREET_LED_MAP` picks a map by path; `ZEKREET_REPO` alone picks `project/board/set01-v8-led-drill-map.csv` in that folder | — |
+
+## Making the files
+
+The `out/` files are not stored in the repo. Make them from the repo's top folder with `python3 cad/zekreet_frame_rev3.py`. It takes under a second and needs no extra packages.
+
+**LED holes:** with the default (app) map, these DXFs put every LED hole 85 mm below its T-nut, as the v10 LED install guide says. If you set `ZEKREET_LED_MAP` or `ZEKREET_REPO`, check the map you picked before drilling. The older spray-wall carpenter drawings (`spray-wall/generator/carpenter.py` and the `Zekreet-Board-Carpenter-Drawings-AR.pdf`) still show the v8 drops (40 to 115 mm). Don't mix the two: drill LED holes from these DXFs or the v10 guide.
 
 ## Axes and units
 
