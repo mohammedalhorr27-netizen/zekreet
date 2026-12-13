@@ -69,7 +69,7 @@ Normal carpentry tools, plus a multimeter for the tests.
 - Drill-driver with the 13 mm brad-point bit
 - Steel tape, a 1 m steel rule and a square, to keep each mark straight below its T-nut
 - Pencil, and an awl or centre punch
-- A marking stick for the 60 mm holes (section 4 says how to make it)
+- A marking stick for the LED holes, 85 mm below each T-nut (section 4 says how to make it)
 - An offcut of the board's 18 mm plywood, for the test hole
 - Sandpaper (120 grit), a vacuum, and a small brush with the board's primer
 - Silicone gun, screwdriver bits for the tie mounts, wire strippers, side cutters
@@ -80,7 +80,7 @@ Normal carpentry tools, plus a multimeter for the tests.
 
 ## Mark and drill the LED holes
 
-Every LED hole is 13 mm wide and sits straight below a T-nut hole. Under the 180 T-nuts that carry a hold, the gap is 40–115 mm, set per hold so the hold never covers its LED (table below). Every other position gets 60 mm: that's the 67 empty main holes and all 216 offset holes.
+Every LED hole is 13 mm wide and sits **85 mm straight below its T-nut hole**. This is the same for all 463 positions, main grid and offset grid, whether or not a hold goes there (Set 01 v10, 10 Nov 2026). Every hold stays within 70 mm of its T-nut, so no hold can cover an LED, and holds can be moved later without drilling again.
 
 &#91;image: LED drill map and wiring order\]
 
@@ -94,10 +94,10 @@ The map is seen from the front. Grey dots are T-nuts and coloured dots are LED h
 
 **Mark**
 
-1. Make a marking stick for the 60 mm holes. Use a strip of wood with a peg at one end that fits the T-nut hole (or an M10 bolt if the T-nuts are already in), and a notch 60 mm below the peg's centre.
-2. For each T-nut, mark the LED hole straight down, towards the bottom edge and parallel to the side edges, by the distance in the table. Offset holes are always 60 mm.
-3. If the T-nut holes aren't drilled yet, use the spreadsheet: it gives every LED hole as x and y in mm from the bottom-left corner. Main T-nuts are at 200, 400 … 2,600 mm across and 200, 400 … 3,800 mm up. Offset T-nuts sit halfway between them.
-4. Tick off each column on the printed table as you go.
+1. Make a marking stick. Use a strip of wood with a peg at one end that fits the T-nut hole (or an M10 bolt if the T-nuts are already in), and a notch 85 mm below the peg's centre.
+2. For each T-nut, main and offset, mark the LED hole straight down, towards the bottom edge and parallel to the side edges, at the notch.
+3. If the T-nut holes aren't drilled yet, use the spreadsheet (led-drill-map.csv): it gives every LED hole as x and y in mm from the bottom-left corner. Main T-nuts are at 200, 400 … 2,600 mm across and 200, 400 … 3,800 mm up. Offset T-nuts sit halfway between them.
+4. Tick off each column as you go.
 
 **Drill**
 
@@ -106,29 +106,7 @@ The map is seen from the front. Grey dots are T-nuts and coloured dots are LED h
 3. Brush a thin coat of primer onto the bare wood inside each hole and let it dry. The board lives outdoors, and bare plywood soaks up damp.
 4. Count the holes: 247 main plus 216 offset makes 463.
 
-**How far below each main T-nut, in mm.** This is the view from the front, with row 19 at the top. Offset holes are all 60 mm.
-
-| Row | A | B | C | D | E | F | G | H | I | J | K | L | M |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 19 | 70 | 60 | 60 | 60 | 80 | 45 | 100 | 50 | 75 | 60 | 55 | 60 | 115 |
-| 18 | 60 | 90 | 75 | 95 | 60 | 55 | 105 | 55 | 60 | 95 | 60 | 80 | 60 |
-| 17 | 95 | 60 | 60 | 55 | 60 | 60 | 100 | 60 | 60 | 50 | 60 | 60 | 95 |
-| 16 | 90 | 70 | 60 | 60 | 70 | 60 | 65 | 60 | 75 | 70 | 60 | 80 | 70 |
-| 15 | 60 | 45 | 70 | 60 | 85 | 65 | 65 | 70 | 80 | 55 | 70 | 55 | 60 |
-| 14 | 55 | 65 | 50 | 60 | 60 | 60 | 55 | 90 | 60 | 50 | 55 | 60 | 50 |
-| 13 | 55 | 95 | 45 | 75 | 80 | 75 | 75 | 100 | 85 | 65 | 45 | 95 | 55 |
-| 12 | 80 | 70 | 65 | 90 | 65 | 45 | 105 | 45 | 70 | 105 | 60 | 70 | 90 |
-| 11 | 55 | 65 | 55 | 70 | 60 | 45 | 80 | 40 | 60 | 75 | 50 | 70 | 50 |
-| 10 | 70 | 40 | 95 | 70 | 80 | 60 | 95 | 60 | 80 | 65 | 95 | 45 | 65 |
-| 9 | 100 | 85 | 90 | 60 | 75 | 65 | 75 | 65 | 70 | 60 | 90 | 75 | 90 |
-| 8 | 45 | 90 | 90 | 65 | 60 | 50 | 80 | 50 | 60 | 65 | 85 | 80 | 40 |
-| 7 | 55 | 60 | 70 | 60 | 45 | 45 | 100 | 40 | 50 | 60 | 70 | 60 | 55 |
-| 6 | 60 | 55 | 60 | 60 | 70 | 60 | 100 | 60 | 75 | 55 | 60 | 60 | 70 |
-| 5 | 75 | 60 | 85 | 60 | 85 | 75 | 85 | 100 | 85 | 60 | 90 | 60 | 80 |
-| 4 | 60 | 75 | 90 | 55 | 60 | 95 | 90 | 65 | 60 | 65 | 90 | 60 | 60 |
-| 3 | 60 | 55 | 60 | 60 | 45 | 60 | 65 | 60 | 40 | 60 | 60 | 40 | 60 |
-| 2 | 60 | 40 | 60 | 40 | 60 | 65 | 60 | 45 | 60 | 45 | 60 | 40 | 60 |
-| 1 | 40 | 60 | 40 | 60 | 40 | 60 | 40 | 60 | 40 | 60 | 40 | 60 | 40 |
+**How far below each T-nut:** 85 mm, everywhere. The older drill table (a different distance under each hold, 40 to 115 mm) belonged to the v8 holds and no longer applies.
 
 ## Fit the LEDs
 
