@@ -6,17 +6,20 @@ in Xcode or Android Studio, do one step at a time, and check that it worked befo
 installing large tools (Xcode, Android Studio, CocoaPods, Homebrew) and say roughly how big they are.
 
 ## What this is
-A Kilter-style training-board app for the owner's home board: 2.80 m wide x 3.95 m, 0–40 degrees,
-T-nuts on a 200 mm grid (13 x 19 main + 12 x 18 offset = 463 holes), carrying the owner's own
-3D-printed hold set "Set 04 (v13)" (set id `S04v13`, app 2.6): 264 holds, every one a unique print. 200 bolt-ons sit on
-main T-nuts, 12 screw-on micro crimps on offset holes, and 52 screw-on feet (40 chips, 12 smears) at free positions
-between rows 0.6 and 1.9 that have no hole of their own (`hole.free`, ids from 2000, labelled like `K1.25`, or `FG0.6` between two columns, to the nearest half column so no two share a name; the lights
+A Kilter-style training-board app for the owner's home board: 2.44 m wide x 3.66 m, no kickboard, 0–40 degrees,
+T-nuts on a 200 mm grid (11 x 18 main + 10 x 17 offset = 368 holes, and 368 LEDs). The grid keeps Set 04's column
+letters and hole ids, so it runs from column B to L (column B 220 mm from the side edges) and rows 1–18 (row 1 145 mm
+from the bottom, row 18 115 mm from the top); hole positions in the app are the board's real millimetres
+(`BOARD.x0`, `BOARD.y0`). It carries the owner's own 3D-printed hold set "Set 04 (v13b)" (set id `S04v13b`):
+224 of the set's 264 holds, every one a unique print (the 2.80 x 3.95 m layout, `S04v13`, is holds-v13/layout-280x395.*;
+its 40 left-out holds are spares). 164 bolt-ons sit on main T-nuts, 12 screw-on micro crimps on offset holes, and 48
+screw-on feet (36 chips, 12 smears) at free positions between rows 0.75 and 2.05 that have no hole of their own (`hole.free`, ids from 2000, labelled like `K1.25`, or `FG0.6` between two columns, to the nearest half column so no two share a name; the lights
 use the nearest empty hole). Mirrored about column G. Hold ids Z4-001…Z4-264 (`hold.kind`, `hold.theme` and a proper
 `hold.name` from the set). Bolt-ons take an M10 button head with a pressed-in DIN 9021 washer, a torque and anti-spin
 pins (`fix[5]`, `fix[6]`, `fix[7]`). Families: sand (easy), olive brown (V2), stone gray (V3), maroon (V4–V5), black feet.
 Source: the set's holds.csv/layout.csv (tools/holds/set04/build04.py, build_app04.py). Grade curves have five points
 (0/10/20/30/40°) recalibrated against Kilter and MoonBoard angle data (tools/holds/set04/README.md); `null` = unusable
-at that angle. Problems from Set 01 v10 (`S01v10`) and earlier are hidden, kept in backups.
+at that angle. Problems from Set 04 on the 2.80 m board (`S04v13`), Set 01 v10 (`S01v10`) and earlier are hidden, kept in backups.
 It is a plain HTML/JS app wrapped with Capacitor 8. The same source also builds the web version
 published on claude.ai.
 

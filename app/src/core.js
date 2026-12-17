@@ -1,7 +1,11 @@
 // ===== Zekreet board core: geometry, grading, generator (pure, no DOM) =====
 // ZK_DATA is injected at build time: { set, fam, holds:[...], place:[...] }
 const ZK = (function (DATA) {
-  const BOARD = { w: 2800, h: 3950, cols: 13, rows: 19, pitch: 200, ply: 18, angleMin: 0, angleMax: 40 };
+  // The owner's board is 2.44 m wide and 3.66 m tall, with no kickboard. The grid keeps Set 04's column letters
+  // and hole numbers, but only columns B-L (11, from c0) and rows 1-18 fit: column B sits 220 mm from the left edge (x0 is
+  // where column A would be), row 1 145 mm from the bottom (y0), and the top row (18) 115 mm below the top edge.
+  // Positions are the board's real millimetres.
+  const BOARD = { w: 2440, h: 3660, cols: 11, rows: 18, pitch: 200, ply: 18, angleMin: 0, angleMax: 40, c0: 1, x0: 20, y0: 145 };
   const COLS = 'ABCDEFGHIJKLM';
   const ROLE = { start: 12, hand: 13, finish: 14, foot: 15 };
   const ROLE_NAME = { 12: 'start', 13: 'hand', 14: 'finish', 15: 'foot' };
@@ -9,22 +13,25 @@ const ZK = (function (DATA) {
   // grip classes of Set 01 ASA (v9 adds the foot chips), and the grip model each one uses
   const CLASS = { jug: N('Jug'), minijug: N('Mini-jug'), edge: N('Edge'), crimp: N('Crimp'), sloper: N('Sloper'), pinch: N('Pinch'), pocket: N('Pocket'), foot: N('Foot chip') };
   const TYPE = { jug: 'edge', minijug: 'edge', edge: 'edge', crimp: 'edge', sloper: 'sloper', pinch: 'pinch', pocket: 'pocket', foot: 'edge' };
-  const FOOT_BAND = 600; // rows 1-3: the low-profile holds there are the board's footholds
+  const FOOT_BAND = 600; // rows 1-3 (row 3 is 545 mm up): the low-profile holds there are the board's footholds
 
-  // ---- holes: main grid (13 x 19 @200) + sub grid (12 x 18, centred in each square) ----
-  const holes = [], holeById = new Map(), LED_DROP = 85, LED_COUNT = 463;   // v10: every LED 85 mm below its T-nut
-  for (let j = 0; j <= 36; j++) for (let i = 0; i <= 24; i++) {
+  // ---- holes: main grid (11 x 18 @200, columns B-L) + sub grid (10 x 17, centred in each square) ----
+  // i and j count half squares from column A and row 1 (Set 04's numbering), so a hole keeps its id on the smaller board
+  const I0 = 2 * BOARD.c0, I1 = I0 + 2 * (BOARD.cols - 1), J1 = 2 * (BOARD.rows - 1), PER_COL = 2 * BOARD.rows - 1;
+  const holes = [], holeById = new Map(), LED_DROP = 85, LED_COUNT = BOARD.cols * BOARD.rows + (BOARD.cols - 1) * (BOARD.rows - 1);   // v10: every LED 85 mm below its T-nut; 368 on this board
+  for (let j = 0; j <= J1; j++) for (let i = I0; i <= I1; i++) {
     const main = i % 2 === 0 && j % 2 === 0, sub = i % 2 === 1 && j % 2 === 1;
     if (!main && !sub) continue;
     const id = j * 25 + i + 1;
     const label = main ? COLS[i / 2] + (j / 2 + 1) : COLS[(i - 1) / 2] + '.5-' + ((j - 1) / 2 + 1) + '.5';
-    const h = { id, i, j, x: 200 + 100 * i, y: 200 + 100 * j, main, label, mirror: j * 25 + (24 - i) + 1, hold: null };
-    // board lights: one LED below every hole, numbered in wiring order (up column A, down the offset column A-B, up B...)
-    h.led = main ? (i / 2) * 37 + j / 2 : ((i - 1) / 2) * 37 + 19 + (17 - (j - 1) / 2);
+    const h = { id, i, j, x: BOARD.x0 + 100 * i, y: BOARD.y0 + 100 * j, main, label, mirror: j * 25 + (24 - i) + 1, hold: null };
+    // board lights: one LED below every hole, numbered in wiring order (up column B, down the offset column B-C, up C...)
+    h.led = main ? (i / 2 - BOARD.c0) * PER_COL + j / 2 : ((i - 1) / 2 - BOARD.c0) * PER_COL + BOARD.rows + (BOARD.rows - 2 - (j - 1) / 2);
     h.ledX = h.x; h.ledY = h.y - LED_DROP;
     holes.push(h); holeById.set(id, h);
   }
   const holeIdAt = (c, r) => 2 * (r - 1) * 25 + 2 * c + 1;
+  const ROW_Y = r => BOARD.y0 + BOARD.pitch * (r - 1), FINISH_Y = ROW_Y(BOARD.rows - 1), NEAR_TOP_Y = ROW_Y(BOARD.rows - 3);
 
   // ---- holds ----
   const holds = DATA.holds.map(a => {
@@ -49,7 +56,7 @@ const ZK = (function (DATA) {
   for (const [id, c, r, rot, drop] of DATA.place) {
     let hole = offGrid(c, r) ? null : holeById.get(holeIdAt(c, r));
     if (!hole) {
-      const x = 200 + 200 * c, y = 200 + 200 * (r - 1), near = holes.reduce((b, o) => o.id < 2000 && Math.hypot(o.x - x, o.y - y) < Math.hypot(b.x - x, b.y - y) ? o : b, holes[0]);
+      const x = BOARD.x0 + 200 * c, y = BOARD.y0 + 200 * (r - 1), near = holes.reduce((b, o) => o.id < 2000 && Math.hypot(o.x - x, o.y - y) < Math.hypot(b.x - x, b.y - y) ? o : b, holes[0]);
       hole = { id: extraId++, i: null, j: null, x, y, main: false, free: true, label: freeLabel(c, r), mirror: null, hold: null, led: near.led, ledX: near.ledX, ledY: near.ledY };
       holes.push(hole); holeById.set(hole.id, hole);
     }
@@ -57,7 +64,7 @@ const ZK = (function (DATA) {
     hole.hold = h; h.hole = hole; h.rot = rot; h.c = c; h.r = r; h.low = hole.y <= FOOT_BAND;
     if (drop) hole.ledY = hole.y - drop;   // sets before v10 moved the LED under a hold; v10 leaves it at LED_DROP
   }
-  for (const h of holes) if (h.free) { const m = holes.find(o => o.free && o.hold && Math.abs(o.x - (2800 - h.x)) < 2 && Math.abs(o.y - h.y) < 2); h.mirror = m ? m.id : h.id; }
+  for (const h of holes) if (h.free) { const m = holes.find(o => o.free && o.hold && Math.abs(o.x - (BOARD.w - h.x)) < 2 && Math.abs(o.y - h.y) < 2); h.mirror = m ? m.id : h.id; }
   const holeByLed = []; for (const h of holes) if (!h.free) holeByLed[h.led] = h;
   const placed = holes.filter(h => h.hold);
 
@@ -311,6 +318,7 @@ const ZK = (function (DATA) {
     const pick = arr => { let tot = 0; for (const a of arr) tot += a.w; if (tot <= 0) return null; let x = R() * tot; for (const a of arr) { x -= a.w; if (x <= 0) return a.o; } return arr[arr.length - 1].o; };
     const SW = opt.weights || STYLE[style] || {}; // weights: pull per grip class (training uses stronger ones than the styles)
     const handHoles = placed.filter(h => !h.hold.foot && !h.hold.low);
+    // a hold on the top two rows (17-18 here) finishes the problem; from row 15 up the generator looks for one to match
     const reach = (style === 'moves' ? 0.6 : 0.5) * Hc;
     // a hold's grade as the setter sees it: its rating at this angle plus what its direction usually costs on the way up
     const eff = new Map(handHoles.map(h => [h, handGrade(h.hold, deg) + 0.6 * Math.min(dirPen(h.hold, 0, -1, deg), dirPen(h.hold, 0.7071, -0.7071, deg), dirPen(h.hold, -0.7071, -0.7071, deg))]));
@@ -328,8 +336,8 @@ const ZK = (function (DATA) {
     for (let t = 0; t < tries; t++) {
       const used = new Set(), list = [];
       const w = (h, target) => { const g = eff.get(h); if (g > G + 0.6) return 0; const d = g - target; return Math.exp(-d * d / 1.6) * (SW[h.hold.cls] || 1); };
-      const startTop = Math.min(0.95 * Hc - 150, 1750);
-      const s1 = pick(handHoles.filter(h => h.y >= 800 && h.y <= startTop).map(h => ({ o: h, w: w(h, G - 1 - R()) })));
+      const startTop = Math.min(0.95 * Hc - 150, ROW_Y(8) + 155);   // starts on rows 4-8, lower for a short climber
+      const s1 = pick(handHoles.filter(h => h.y >= ROW_Y(4) - 45 && h.y <= startTop).map(h => ({ o: h, w: w(h, G - 1 - R()) })));
       if (!s1) continue;
       used.add(s1); list.push({ hole: s1, role: ROLE.start });
       let cur = s1;
@@ -346,10 +354,10 @@ const ZK = (function (DATA) {
           .map(h => { let ww = w(h, target); if (Math.sign(h.x - cur.x) === dir) ww *= 1.7; if (style === 'moves') ww *= 0.5 + Math.hypot(h.x - cur.x, h.y - cur.y) / reach; return { o: h, w: ww }; });
         const n = pick(nx); if (!n) break;
         used.add(n); dir = -Math.sign(n.x - cur.x) || dir; cur = n;
-        if (cur.y >= 3600) { list.push({ hole: cur, role: ROLE.finish }); ok = true; break; }
+        if (cur.y >= FINISH_Y) { list.push({ hole: cur, role: ROLE.finish }); ok = true; break; }
         list.push({ hole: cur, role: ROLE.hand });
-        if (cur.y >= 3200) {   // the finish: a good hold to match at the top
-          const f = pick(handHoles.filter(h => !used.has(h) && h.y >= 3600 && Math.hypot(h.x - cur.x, h.y - cur.y) <= reach && eff.get(h) <= G + 0.3)
+        if (cur.y >= NEAR_TOP_Y) {   // the finish: a good hold to match at the top
+          const f = pick(handHoles.filter(h => !used.has(h) && h.y >= FINISH_Y && Math.hypot(h.x - cur.x, h.y - cur.y) <= reach && eff.get(h) <= G + 0.3)
             .map(h => ({ o: h, w: 1 / (1 + Math.max(0, eff.get(h))) })));
           if (f) { used.add(f); list.push({ hole: f, role: ROLE.finish }); ok = true; break; }
         }

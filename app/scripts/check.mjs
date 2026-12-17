@@ -161,7 +161,7 @@ const PAGE = {
     Board.onTap(INSTALL_ORDER[40]); if (V.inst.i !== 40) return 'tap did not jump';
     A.installEnd(); A.ledckStart(); if (!$('.instcard')) return 'LED check did not open';
     A.ledckStep({ dataset: { d: -1 } }); if (V.ledck.n !== ZK.LED_COUNT - 1) return 'LED wrap';
-    A.ledckString({ dataset: { v: 9 } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 450) return 'string 10 size ' + tl.list.length;
+    const last = Math.ceil(ZK.LED_COUNT / 50) - 1; A.ledckString({ dataset: { v: last } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 50 * last) return 'last string size ' + tl.list.length;
     A.ledckEnd(); V.tab = 'climb'; render(true);`,
   // ota.js against a pretend controller in the page: it answers like firmware/src/ota.h (READY, an ACK every 4 pieces,
   // RESEND for a gap, OK or an error at the end), restarts with the new version, and can misbehave on purpose

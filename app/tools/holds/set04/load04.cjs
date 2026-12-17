@@ -15,14 +15,14 @@ rep(/for \(const \[id, c, r, rot, drop\] of DATA\.place\) \{[\s\S]*?\n  \}\n/.ex
 `let extra = 2000;
   for (const p of DATA.place) {
     let hole = holeById.get(holeIdAt(p.c, p.r));
-    if (!hole || Math.abs(hole.x - (200 + 200 * p.c)) > 1 || Math.abs(hole.y - (200 + 200 * (p.r - 1))) > 1) {   // a screw-on hold off the T-nut grid
-      hole = { id: extra++, x: 200 + 200 * p.c, y: 200 + 200 * (p.r - 1), main: false, label: p.pos, hold: null };
+    if (!hole || Math.abs(hole.x - (BOARD.x0 + 200 * p.c)) > 1 || Math.abs(hole.y - (BOARD.y0 + 200 * (p.r - 1))) > 1) {   // a screw-on hold off the T-nut grid
+      hole = { id: extra++, x: BOARD.x0 + 200 * p.c, y: BOARD.y0 + 200 * (p.r - 1), main: false, label: p.pos, hold: null };
       holes.push(hole); holeById.set(hole.id, hole);
     }
     const h = holdById.get(p.id);
     hole.hold = h; hole.label = p.pos; h.hole = hole; h.rot = p.rot; h.c = p.c; h.r = p.r; h.low = hole.y <= FOOT_BAND;
   }
-  for (const h of holes) if (h.id >= 2000) { const m = holes.find(o => o.hold && Math.abs(o.x - (2800 - h.x)) < 2 && Math.abs(o.y - h.y) < 2); h.mirror = m ? m.id : h.id; }
+  for (const h of holes) if (h.id >= 2000) { const m = holes.find(o => o.hold && Math.abs(o.x - (BOARD.w - h.x)) < 2 && Math.abs(o.y - h.y) < 2); h.mirror = m ? m.id : h.id; }
 `);
 rep(/function handGrade\(h, deg\) \{[\s\S]*?\n  \}\n/.exec(core)[0],
 `function handGrade(h, deg) {

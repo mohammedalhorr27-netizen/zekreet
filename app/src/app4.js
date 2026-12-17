@@ -107,19 +107,19 @@ function viewBoardTab() {
   <label class="toggle"><span><b>${t('Hole labels')}</b><p>${t('Grid names like G10 under each hold. Zoom in to read them.')}</p></span><span class="switch"><input type="checkbox" data-set="labels" ${S.set.labels ? 'checked' : ''}><i></i></span></label>
   <h3 class="h2">${t('Board specification')}</h3>
   <div class="card spec"><dl class="kv">
-    <dt>${t('Face')}</dt><dd>${t('2.80 m wide, 3.95 m long up the slope, 18 mm birch ply')}</dd>
+    <dt>${t('Face')}</dt><dd>${t('2.44 m wide, 3.66 m long up the slope, 18 mm birch ply')}</dd>
     <dt>${t('Angle')}</dt><dd>${t('0–40° adjustable. Hold grades are rated at 0°.')}</dd>
-    <dt>${t('Main grid')}</dt><dd>${t('13 columns (A–M) × 19 rows at 200 mm, 247 M10 T-nuts. Column A and row 1 sit 200 mm from the edges.')}</dd>
-    <dt>${t('Offset grid')}</dt><dd>${t('12 × 18 T-nuts in the centre of each square, 216 more. {n} carry screw-on micro crimps; the rest are free.', { n: ZK.placed.filter(h => !h.main && !h.free).length })}</dd>
-    <dt>${ZK.SET.name}</dt><dd>${t('{n} holds, each its own print: {a} hand holds on the T-nuts in rows 3–19 graded V0–V5 at 0°, {b} screw-on micro crimps on offset holes, and {c} foot chips and smear pads screwed on in the bottom 0.45 m. Each hold’s number is engraved on its back.', { n: ZK.holds.length, a: ZK.holds.filter(h => !h.foot && h.bolt).length, b: ZK.holds.filter(h => !h.foot && !h.bolt).length, c: ZK.holds.filter(h => h.foot).length })}</dd>
+    <dt>${t('Main grid')}</dt><dd>${t('11 columns (B–L) × 18 rows at 200 mm, 198 M10 T-nuts. Column B sits 220 mm from the side edges and row 1 sits 145 mm from the bottom.')}</dd>
+    <dt>${t('Offset grid')}</dt><dd>${t('10 × 17 T-nuts in the centre of each square, 170 more. {n} carry screw-on micro crimps; the rest are free.', { n: ZK.placed.filter(h => !h.main && !h.free).length })}</dd>
+    <dt>${ZK.SET.name}</dt><dd>${t('{n} holds, each its own print: {a} hand holds on the T-nuts in rows 3–18 graded V0–V5 at 0°, {b} screw-on micro crimps on offset holes, and {c} foot chips and smear pads screwed on in the bottom 0.45 m. Each hold’s number is engraved on its back.', { n: ZK.holds.length, a: ZK.holds.filter(h => !h.foot && h.bolt).length, b: ZK.holds.filter(h => !h.foot && !h.bolt).length, c: ZK.holds.filter(h => h.foot).length })}</dd>
     <dt>${t('Mirror line')}</dt><dd>${t('Column G. Every hold has a partner of the same type and grade on the other side, turned the opposite way. The holds on column G are symmetric.')}</dd>
     <dt>${t('Easy lines')}</dt><dd>${t('The holds of each grade are spread evenly over the whole board, with jugs and mini-jugs along the top row to finish on.')}</dd>
-    <dt>${t('Layout')}</dt><dd>${t('About 25 hand holds per square metre. Jugs, edges, rails, underclings, crimps, pinches and slopers are spread over every zone, with 8 matchable finish jugs on row 19 and a foot zone of chips and smear pads in the bottom 0.45 m.')}</dd>
+    <dt>${t('Layout')}</dt><dd>${t('About 25 hand holds per square metre. Jugs, edges, rails, underclings, crimps, pinches and slopers are spread over every zone, with 8 matchable finish jugs on row 18 and a foot zone of chips and smear pads in the bottom 0.45 m.')}</dd>
   </dl>
   <table style="margin-top:12px"><tr><th>${t('Type')}</th><th>${t('Grades')}</th><th>${t('Holds')}</th><th>${t('Foot band')}</th></tr>${clsRows}</table></div>
   ${toolsSection()}
   <h3 class="h2">${t('Install files')}</h3>
-  <p class="small muted">${t('A row per hold with its grid spot, millimetre position, turn, bolt and screw. The drill map lists all 463 T-nut positions.')} ${t('The LED drill map gives all 463 LED holes in wiring order, with the points where power goes in.')}</p>
+  <p class="small muted">${t('A row per hold with its grid spot, millimetre position, turn, bolt and screw. The drill map lists all 368 T-nut positions.')} ${t('The LED drill map gives all 368 LED holes in wiring order, with the points where power goes in.')}</p>
   <div class="row wrap" style="margin-top:10px"><button class="btn" data-act="dlInstall">${ICON.down}${t('Install sheet (CSV)')}</button><button class="btn" data-act="dlDrill">${ICON.down}${t('Drill map (CSV)')}</button><button class="btn" data-act="dlLeds">${ICON.down}${t('LED drill map (CSV)')}</button></div>
 </div>`;
 }
@@ -132,7 +132,7 @@ function installCSV() {
   }
   return rows.map(r => r.map(v => /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n') + '\n';
 }
-// one row per LED in wiring order: 10 strings of 50, power fed at the start of each (see tools/holds/leds.py)
+// one row per LED in wiring order: strings of 50 (8 on the 2.44 m board, the last one 18), power fed at the start of each (see tools/holds/leds.py)
 function ledCSV() {
   const rows = [['led_number', 'string', 'hole', 'grid', 'led_x_mm_from_left', 'led_y_mm_from_bottom', 'mm_below_tnut', 'hold_id', 'power_feed_here']];
   ZK.holeByLed.forEach((h, i) => rows.push([i + 1, Math.floor(i / 50) + 1, h.label, h.main ? 'main' : 'offset', h.ledX, h.ledY, h.y - h.ledY, h.hold ? h.hold.id : '', i % 50 === 0 ? 'yes' : '']));

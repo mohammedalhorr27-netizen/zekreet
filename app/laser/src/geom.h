@@ -7,43 +7,49 @@
 namespace zk {
 
 // ---- The hole grid -------------------------------------------------------------------------
-// Main grid: 13 columns (A..M) x 19 rows on 200 mm; offset grid: 12 x 18 holes in the middle of
-// each square. Board coordinates are millimetres in the panel's plane: x across (column G = 0,
-// the board's mirror line), y up the panel (main row 1 = 0). So the main grid runs
-// x -1200..1200, y 0..3600 whatever the board's angle or where its edges are.
+// The owner's 2.44 x 3.66 m board: main grid 11 columns (B..L) x 18 rows on 200 mm;
+// offset grid: 10 x 17 holes in the middle of each square. Board coordinates are millimetres in
+// the panel's plane: x across (column G = 0, the board's mirror line), y up the panel (main row 1
+// = 0). So the main grid runs x -1000..1000, y 0..3400 whatever the board's angle or where its
+// edges are.
 //
 // Hole numbers are the app's LED numbers (wiring order, 0-based):
-//   main column c (0..12), row r (1..19):  37c + r - 1
-//   offset column c (0..11), row j (1..18): 37c + 19 + 18 - j
-static const int HOLES = 463;
+//   main column c (0..10 = B..L), row r (1..18):  35c + r - 1
+//   offset column c (0..9 = B-C..K-L), row j (1..17): 35c + 18 + 17 - j
+static const int COLS_N = 11, ROWS_N = 18, PER_COL = 2 * ROWS_N - 1;   // 35 holes per column
+static const int HOLES = COLS_N * ROWS_N + (COLS_N - 1) * (ROWS_N - 1);   // 368
 static const float PITCH = 200.0f;
+static const float HALF_W = (COLS_N - 1) / 2 * PITCH;   // 1000: column B and L
+static const float TOP_Y = (ROWS_N - 1) * PITCH;        // 3400: row 18
 
 struct Pt { float x, y; };
 
 inline bool holeXY(int n, Pt& p) {
   if (n < 0 || n >= HOLES) return false;
-  int c = n / 37, k = n % 37;
-  if (k < 19) {                       // main hole, row k+1
-    if (c > 12) return false;
-    p.x = (c - 6) * PITCH;
+  int c = n / PER_COL, k = n % PER_COL;
+  if (k < ROWS_N) {                   // main hole, row k+1
+    if (c > COLS_N - 1) return false;
+    p.x = (c - COLS_N / 2) * PITCH;
     p.y = k * PITCH;
-  } else {                            // offset hole, row j = 37 - k, between rows j and j+1
-    if (c > 11) return false;
-    int j = 37 - k;
-    p.x = (c - 6 + 0.5f) * PITCH;
+  } else {                            // offset hole, row j = 35 - k, between rows j and j+1
+    if (c > COLS_N - 2) return false;
+    int j = PER_COL - k;
+    p.x = (c - COLS_N / 2 + 0.5f) * PITCH;
     p.y = (j - 1 + 0.5f) * PITCH;
   }
   return true;
 }
 
 // ---- Calibration ---------------------------------------------------------------------------
-// Nine reference holes per board angle, a 3 x 3 grid: columns A, G, M by rows 1, 10, 19.
+// Nine reference holes per board angle, a 3 x 3 grid: columns B, G, L by rows 1, 10, 18 (row 18 is
+// the top row on this board, so the upper half is 1600 mm tall and the lower one 1800 mm).
 // Index i = row*3 + col, row 0 = row 1 (bottom). For each one the owner lines a crosshair up on
 // the T-nut and the DAC position is stored. The board is then mapped one quarter at a time
 // (four homographies), which also takes out most of the galvo's pincushion bend.
 static const int CAL_N = 9;
-inline Pt calRef(int i) { return Pt{ (i % 3 - 1) * 1200.0f, (i / 3) * 1800.0f }; }
-// The four corners: 0 (A1), 2 (M1), 8 (M19), 6 (A19).
+static const float REF_Y[3] = { 0.0f, 1800.0f, TOP_Y };
+inline Pt calRef(int i) { return Pt{ (i % 3 - 1) * HALF_W, REF_Y[i / 3] }; }
+// The four corners: 0 (B1), 2 (L1), 8 (L18), 6 (B18).
 static const int CORNER[4] = { 0, 2, 8, 6 };
 
 struct Hom { float h[9]; };
@@ -201,7 +207,8 @@ struct BoardMap {
   bool map(Pt b, Pt& o) const {
     if (!raw(b, o)) return false;
     // bilinear spread of the nine corrections (clamped to the grid)
-    float gx = (b.x + 1200) / 1200, gy = b.y / 1800;
+    float gx = (b.x + HALF_W) / HALF_W;
+    float gy = b.y < REF_Y[1] ? (b.y - REF_Y[0]) / (REF_Y[1] - REF_Y[0]) : 1 + (b.y - REF_Y[1]) / (REF_Y[2] - REF_Y[1]);
     gx = gx < 0 ? 0 : gx > 2 ? 2 : gx;
     gy = gy < 0 ? 0 : gy > 2 ? 2 : gy;
     int c = gx >= 1 ? 1 : 0, r = gy >= 1 ? 1 : 0;
@@ -229,8 +236,8 @@ inline bool fillFromCorners(Pt* dac, float half = 20.0f) {
 // drawn with the laser off, so a bad calibration can't send the beam past the board.
 static const float CLIP_MARGIN = 150.0f;
 inline bool onBoard(Pt b) {
-  return b.x >= -1200 - CLIP_MARGIN && b.x <= 1200 + CLIP_MARGIN &&
-         b.y >= -CLIP_MARGIN && b.y <= 3600 + CLIP_MARGIN;
+  return b.x >= -HALF_W - CLIP_MARGIN && b.x <= HALF_W + CLIP_MARGIN &&
+         b.y >= -CLIP_MARGIN && b.y <= TOP_Y + CLIP_MARGIN;
 }
 
 }  // namespace zk
