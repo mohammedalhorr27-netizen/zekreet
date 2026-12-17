@@ -21,6 +21,43 @@ CREASE_GRIP_DEG = 20.0   # largest angle between neighbouring triangles where fi
 LIP_MIN = {'jug': 6.0, 'minijug': 5.0, 'finish': 5.0, 'edge': 4.2, 'undercling': 4.2, 'rail': 4.2, 'fingeredge': 4.0,
            'crimp': 3.5, 'micro': 3.3, 'chip': 2.2}
 
+# ---------------------------------------------------------------- edge comfort (Dec 2026, tester feedback on Set 04)
+# A tester found some holds, jugs above all, "too sharp on the outside": the lip was round enough, but the outer
+# shoulders, lip ends and theme relief (limestone pits, rose facets) were only held to R_MIN_ANY. comfort.py rounds
+# every convex edge of the finished shape with a morphological opening (a ball rolled over the outside), so concave
+# parts (the incut, pockets) and the mounting face stay as they are. Two radii per type, in mm:
+#   contact: where fingers or the palm load the hold (the grip zone); for crimps and edges this is their LIP_MIN, so
+#            the lip stays as crisp as the grade needs
+#   wrap:    everywhere else above the wall band: shoulders, sides, lip ends, back edges a thumb or palm wraps over
+# Sources: Bourne et al. 2011 (J Appl Biomech 27:40, fingertip skin pressure rises steeply as contact narrows);
+# Schweizer 2001 (J Biomech 34:217, crimping loads the A2 pulley about 3 x the fingertip force; open grips load it
+# less); Lattice Training, MXedge part 2 (front-edge radius is among the strongest comfort factors, 10 mm on their
+# test rung); EN 12572-3 (no sharp accessible edges). The numbers are ours, to be checked by hand on reprinted pilots.
+COMFORT_ON = True
+COMFORT = {
+    'jug':        {'contact': 8.0, 'wrap': 8.0},
+    'finish':     {'contact': 7.0, 'wrap': 7.0},
+    'minijug':    {'contact': 6.5, 'wrap': 6.0},
+    'rail':       {'contact': 5.0, 'wrap': 6.0},
+    'edge':       {'contact': 4.5, 'wrap': 5.0},
+    'undercling': {'contact': 4.5, 'wrap': 5.0},
+    'fingeredge': {'contact': 4.0, 'wrap': 5.0},
+    'crimp':      {'contact': 3.5, 'wrap': 4.0},
+    'micro':      {'contact': 3.3, 'wrap': 4.0},
+    'pinch':      {'contact': 4.0, 'wrap': 5.0},
+    'sloper':     {'contact': 10.0, 'wrap': 6.0},
+    'chip':       {'contact': 2.2, 'wrap': 3.0},
+    'smear':      {'contact': 2.0, 'wrap': 3.0},
+}
+COMFORT_CAP = 2.5        # where the full radius would take off more than this, use COMFORT_FALLBACK there (ours)
+COMFORT_FALLBACK = 2.5   # radius for thin details (towers, crystal tips, finger-edge walls) so they stay (ours)
+COMFORT_THIN_NEAR = 3.0  # thin details and this far round them get the fallback radius ...
+COMFORT_THIN_FAR = 20.0  # ... fading back to the full radius by here: a slow change of radius leaves no tight spot (ours)
+COMFORT_WALL_BAND = 4.0  # up to 4 mm above the wall the small COMFORT_FALLBACK radius: the footprint stays (ours) ...
+COMFORT_WALL_RAMP = 12.0 # ... changing to the full radius over the next 12 mm (ours)
+COMFORT_BLEND = 10.0     # mm over which the contact radius fades into the wrap radius outside the grip zone (ours)
+R_WRAP_CHECK = 2.0       # checks.py: smallest measured radius outside the grip zone once the pass is on (ours)
+
 # ---------------------------------------------------------------- hardware
 # bolt-on: M10 ISO 7380 button head on a DIN 9021 washer (30 x 2.5) PRESSED IN after printing (report 3.6): an open
 # 31 mm counterbore, 30.3 mm at the washer with three crush ribs to 29.7 mm. No print pause.

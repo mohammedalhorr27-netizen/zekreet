@@ -10,6 +10,7 @@ import rules as R
 from shapes import Hold
 from spec import make_specs
 import hardware
+import comfort
 from mesher import surface, check, write_stl, mesh_arrays, clean
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,6 +100,7 @@ def make_hold(spec):
         add_theme_extras(H)
         rep = hardware.place(H)
         if rep is not None:
+            comfort.attach(H, sp)         # round the outside edges (rules.COMFORT); fixings stay where they are
             rep['attempts'] = attempt
             return H, rep, sp
         p = sp['p']

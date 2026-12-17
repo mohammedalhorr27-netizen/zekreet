@@ -70,6 +70,7 @@ Depth is the *effective* depth: from where the lip's round starts to the back of
 | `generator/` | The code. `../run_all.sh` rebuilds the set; `python3 layout.py ..` re-makes the layout |
 | `PILOT.md`, `pilot/` | The pilot holds, test discs and bars, and the tests |
 | `REVIEW.md` | What Set 04 fixes, keeps and departs from |
+| `EDGE_COMFORT.md` | The edge comfort pass: rounder outside edges per hold type, sources, and what still has to be rebuilt and hand-tested. The files in `stl/`, `3mf/` and `report/` were made before it |
 
 ## Mounting
 

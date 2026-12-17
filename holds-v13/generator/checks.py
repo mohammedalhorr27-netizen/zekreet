@@ -689,6 +689,9 @@ def verdict(r):
         fails.append(f"contact radius {g['r_min_contact_mm']} < {rmin}")
     if g.get('r_min_shell_mm') is not None and g['r_min_shell_mm'] < R.R_MIN_ANY:
         fails.append(f"edge radius {g['r_min_shell_mm']} < 0.5")
+    elif R.COMFORT_ON and g.get('r_min_shell_mm') is not None and g['r_min_shell_mm'] < R.R_WRAP_CHECK * R.R_MEASURE:
+        # edge-comfort pass on: no outside edge a palm or thumb wraps over may stay this tight
+        fails.append(f"outside edge radius {g['r_min_shell_mm']} < {R.R_WRAP_CHECK} (edge comfort)")
     if g.get('crease_contact_deg', 0) > R.CREASE_GRIP_DEG:
         fails.append(f"crease {g['crease_contact_deg']} deg where fingers go")
     if g.get('gap'):

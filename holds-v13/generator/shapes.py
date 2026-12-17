@@ -182,6 +182,7 @@ class Hold:
         self.facets = []
         self.extra = []                   # dots, bosses
         self.boss = None
+        self.comfort = None               # edge-comfort pass (comfort.py), switched on by comfort.attach
         self.setup()
 
     # ------------------------------------------------------------------ parameters
@@ -683,11 +684,12 @@ class Hold:
     def sdf_nodetail(self, P3):
         return self.body_design(self.to_design(P3))
 
-    def sdf(self, P3):
-        zr = P3[:, 2].copy()
+    def body_field(self, P3):
+        """the hold's field in the bolt frame: shape, theme relief and extras, no recesses, no closing under the bed.
+        Below the bed it is a straight prism of the section at z = 0.15."""
         P3 = P3.copy()
-        P3[:, 2] = np.maximum(zr, 0.15)       # below the bed: a straight prism of the section at z = 0.15,
-        Q = self.to_design(P3)                # so the trim at z = 0 always cuts one clean wall (nothing above changes)
+        P3[:, 2] = np.maximum(P3[:, 2], 0.15)
+        Q = self.to_design(P3)
 
         def field(Q):
             f = self.body_design(Q)
@@ -700,9 +702,17 @@ class Hold:
             # centre holds: mirror-symmetric about the bolt's vertical line. The mean of the field and its mirror image
             # is smooth across the centre line (taking |x| would leave a crease there)
             Qm = Q.copy(); Qm[:, 0] = -Qm[:, 0]
-            f = 0.5 * (field(Q) + field(Qm))
-        else:
-            f = field(Q)
+            return 0.5 * (field(Q) + field(Qm))
+        return field(Q)
+
+    def sdf(self, P3):
+        zr = P3[:, 2].copy()
+        P3 = P3.copy()
+        P3[:, 2] = np.maximum(zr, 0.15)       # below the bed: a straight prism of the section at z = 0.15,
+                                              # so the trim at z = 0 always cuts one clean wall (nothing above changes)
+        f = self.body_field(P3)
+        if self.comfort is not None:          # edge-comfort pass: outside edges rounded to the type's minimum
+            f = self.comfort(P3, f)
         for q in self.hw:                     # round the rim of every recess, exact walls are cut later
             if q['t'] == 'bolt':
                 rr = R.CB_R + 0.25
