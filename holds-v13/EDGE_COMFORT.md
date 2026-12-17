@@ -95,7 +95,26 @@ comment hits hardest:
 Rebuilt from each hold's stored spec and fixings, with and without the pass (`generator/edge_comfort_report.py`).
 Radii are the 0.2 percentile of the surface, in mm.
 
-<!-- RESULTS -->
+| Hold | Outside edge | Grip edge | Footprint (cm²) | Grip depth (mm) | Grade | Fixings moved | Most removed (mm) |
+|---|---|---|---|---|---|---|---|
+| Z4-001 jug, skyline | 4.06 → 4.03 | 4.03 → 3.57 | 140.9 → 140.97 | 28.8 → 28.6 | easy → easy | no | 0.93 |
+| Z4-002 Mesa Jug (pilot), limestone | 2.88 → 3.38 | 3.52 → 3.24 | 141.43 → 141.41 | 27.0 → 27.0 | easy → easy | no | 1.19 |
+| Z4-009 Jebel Jug, limestone | 2.75 → 3.55 | 4.23 → 3.64 | 134.99 → 134.93 | 28.5 → 28.5 | easy → easy | no | 1.01 |
+| Z4-029 Bir Zekreet Mini Jug, limestone | 2.13 → 4.37 | 3.95 → 5.3 | 74.13 → 74.43 | 24.3 → 24.3 | easy → easy | no | 1.55 |
+| Z4-048 Zekreet Finish, limestone | 2.25 → 2.98 | 3.21 → 2.92 | 138.24 → 138.58 | 18.7 → 18.5 | easy → easy | no | 0.47 |
+| Z4-158 finger edge (pilot), desertrose | 3.57 → 4.72 | 3.56 → 4.1 | 117.33 → 117.67 | 12.5 → 12.5 | adv → adv | no | 0.15 |
+
+These radii are measured on a finer grid than the `report/` files, so the before values differ a little from
+`r_min_shell_mm` there. Grip depth changed by 0.2 mm at most, no grade tier changed, and no fixing moved.
+
+Two things to know:
+
+- On limestone holds the bedding ridges count as thin details, so they get the 2.5 mm radius, not the full type
+  radius. The outer edges are rounder, but the tightest measured point (often a ridge) improves less: Z4-048 goes from
+  2.25 to 2.98 mm, Z4-002 from 2.88 to 3.38 mm.
+- On four of the six jug-family holds the tightest grip-zone reading went down by 0.3 to 0.6 mm (Z4-001, Z4-002,
+  Z4-009, Z4-048), probably where the grip zone meets a ridge or a tower that only gets the 2.5 mm radius. This is not
+  understood yet. Check it on the rebuilt meshes and in the hand test before the full set is printed.
 
 Pictures: `set04-edge-comfort/<id>_before_after.png` in the project files.
 
@@ -116,4 +135,4 @@ Settings: `rules.COMFORT` and the `COMFORT_*` values in `generator/rules.py`. `C
   but `run_all.sh` has to be run before printing.
 - **No one has held the new shapes.** Reprint the pilot holds first and have the tester try them, above all the jugs
   and Z4-095 and Z4-096, before printing the rest of the set.
-- Near the thinnest theme details the grip radius can dip a little below the type's value (Z4-001: 4.03 to 3.57 mm).
+- The tightest grip-zone reading went down on four of six holds measured (above).
