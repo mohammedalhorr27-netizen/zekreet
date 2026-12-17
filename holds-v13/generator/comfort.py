@@ -32,6 +32,10 @@ SOFT_K = 8          # nearest inner-surface points blended into one smooth dista
 SOFT_BETA = 14.0    # 1/mm: weight falloff of that blend. A weighted mean of the distances (not a smooth minimum, which
                     # sits up to ln(8)/14 = 0.15 mm off): on a test sphere rounder than the ball the surface moves 0.01 mm
 OFFSET_TOL = 0.03   # mm: an inner point offset from the surface counts if its ball stays this close to inside the hold
+# outside the hold and farther than this from its surface the pass returns the hold's own field: the opened hold
+# lies inside the hold, so the sign there is the same, and every use of the exact value (the mesh cells on the
+# surface, the curvature stencil, the measuring rays) stays well inside this distance. Saves most of the time.
+FAR = 3.0           # mm
 
 
 def _ss(e0, e1, x):
@@ -157,7 +161,7 @@ class Comfort:
         self.rmax = rmax
         lo = np.array(lo, float); hi = np.array(hi, float)
         lo[2] = -(rmax + 3.0)         # the prism below the bed carries the inner surface straight down
-        F, lo2 = _sample(field, lo, hi, h, depth=2.0 * rmax + 2.0)
+        F, lo2 = _sample(field, lo, hi, h)   # D below needs only the sign of the field away from its surface
         zcut = lo[2] + 1.0
         # the hold's field is not a true distance (relief, smooth blends), so its -rho level is not rho deep
         # everywhere: rebuild a true signed distance inside the hold from its own surface first
@@ -196,7 +200,7 @@ class Comfort:
         depth = np.where(f < 0, dS, -1.0)
         # deep inside the hold nothing changes: keep the hold's own field there (it is solid either way)
         out = f.copy()
-        m = depth < self.rmax + 0.5
+        m = (depth < self.rmax + 0.5) & ((f < 0) | (dS <= FAR))
         if not m.any():
             return out
         Pm, dm, wm, bm = P[m], depth[m], w[m], b[m]
