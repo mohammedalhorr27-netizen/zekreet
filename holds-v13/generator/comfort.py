@@ -4,7 +4,8 @@ without changing anything that is already that round.
 How it works (a morphological "opening" of the solid by a ball):
   1. true distance: the hold's field is not a true distance (relief, smooth blends), so its surface is sampled and
      the depth of every point inside is measured to those surface points;
-  2. erode: the inner offset surface, rho mm deep;
+  2. erode: the inner offset surface, rho mm deep (from the distance grid, plus each surface point moved rho
+     inward along its normal where that ball fits, which keeps already-round parts exactly where they were);
   3. dilate back: the distance from a point to that inner surface, minus rho. A ball of radius rho rolled along the
      inside of the hold touches every point that is at least rho round, so those points stay where they are; only
      material the ball cannot reach (an edge sharper than rho) comes off, replaced by a round of radius rho;
@@ -28,7 +29,9 @@ from skimage.measure import marching_cubes
 import rules as R
 
 SOFT_K = 8          # nearest inner-surface points blended into one smooth distance
-SOFT_BETA = 14.0    # 1/mm: smooth-min sharpness. Its bias (at most ln(8)/14 = 0.15 mm) leaves a little material on
+SOFT_BETA = 14.0    # 1/mm: weight falloff of that blend. A weighted mean of the distances (not a smooth minimum, which
+                    # sits up to ln(8)/14 = 0.15 mm off): on a test sphere rounder than the ball the surface moves 0.01 mm
+OFFSET_TOL = 0.03   # mm: an inner point offset from the surface counts if its ball stays this close to inside the hold
 
 
 def _ss(e0, e1, x):
@@ -86,19 +89,42 @@ def _project(f, V, level, iters=4, eps=1e-3, maxstep=0.5):
     return V
 
 
+def _normals(f, V, eps=1e-3):
+    """outward unit normals of the field at V"""
+    g = np.zeros_like(V)
+    for k in range(3):
+        e = np.zeros(3); e[k] = eps
+        g[:, k] = (f(V + e) - f(V - e)) / (2 * eps)
+    return g / np.maximum(np.linalg.norm(g, axis=1), 1e-9)[:, None]
+
+
 class Opening:
     """distance field of the opening of {f < 0} by a ball of radius rho, from a grid F of f (sampled once)"""
 
-    def __init__(self, f, D, lo2, h, rho, zcut):
-        """D: true signed distance inside the hold on the grid (from its surface points)"""
+    def __init__(self, f, D, lo2, h, rho, zcut, S=None, N=None, surf=None):
+        """D: true signed distance inside the hold on the grid (from its surface points).
+        S, N, surf: the hold's surface points, their outward normals and a KD tree of S. The inner surface is the
+        -rho level of D (good at edges, where the inner surface folds) plus every surface point moved rho inward
+        whose ball stays inside the hold (exact on rounded parts, where the grid level alone cuts a few tenths of a
+        millimetre off and tightens radii that were already rounder than rho)"""
         self.rho = rho
-        if D.min() > -rho:            # nothing is thicker than 2 rho: no inner surface (cannot happen on a real hold)
+        pts = []
+        if D.min() <= -rho:
+            V, _, _, _ = marching_cubes(D, -rho, spacing=(h, h, h))
+            V = V + lo2
+            pts.append(V[V[:, 2] > zcut])         # drop the artificial floor of the sampling box
+        if S is not None:
+            Q = S - rho * N
+            d, _ = surf.query(Q, workers=-1)
+            ok = (d >= rho - OFFSET_TOL) & (Q[:, 2] > zcut)
+            if ok.any():
+                ok[ok] = f(Q[ok]) < 0
+            pts.append(Q[ok])
+        pts = [p for p in pts if len(p)]
+        if not pts:                   # nothing is thicker than 2 rho: no inner surface (cannot happen on a real hold)
             self.tree = None
             return
-        V, _, _, _ = marching_cubes(D, -rho, spacing=(h, h, h))
-        V = V + lo2
-        V = V[V[:, 2] > zcut]         # drop the artificial floor of the sampling box
-        self.tree = cKDTree(V)
+        self.tree = cKDTree(np.vstack(pts))
 
     def __call__(self, P, depth):
         """opened field at P. depth: distance from P to the hold's surface where P is inside the hold, else -1.
@@ -109,9 +135,8 @@ class Opening:
         m = depth <= self.rho
         if m.any():
             d, _ = self.tree.query(P[m], k=SOFT_K, workers=-1)
-            dm = d[:, :1]
-            soft = dm[:, 0] - np.log(np.exp(-SOFT_BETA * (d - dm)).sum(1)) / SOFT_BETA
-            out[m] = soft - self.rho
+            wgt = np.exp(-SOFT_BETA * (d - d[:, :1]))
+            out[m] = (wgt * d).sum(1) / wgt.sum(1) - self.rho
         return out
 
 
@@ -120,7 +145,7 @@ class Comfort:
     no crease): the contact radius in the grip zone and the band next to the wall, the wrap radius elsewhere, and
     the small fallback radius on and around thin details that the full radius would take away"""
 
-    def __init__(self, H, field, lo, hi, rule, h=0.4):
+    def __init__(self, H, field, lo, hi, rule, h=0.3):
         self.H = H
         self.s0 = np.array(H.shift, float).copy()   # bolt frame the openings were built in
         self.rule = rule
@@ -140,6 +165,7 @@ class Comfort:
         S = _project(field, S + lo2, 0.0)
         S = S[S[:, 2] > zcut]
         self.surf = cKDTree(S)
+        N = _normals(field, S)
         D = np.where(F < 0, -(rmax + 2.0), rmax + 2.0).astype(np.float32)
         band = (F < 0) & (F > -(2.0 * rmax + 2.0))
         ijk = np.argwhere(band)
@@ -147,9 +173,9 @@ class Comfort:
             q = lo2 + ijk[a:a + 2_000_000] * h
             dist, _ = self.surf.query(q, workers=-1, distance_upper_bound=rmax + 2.0)
             D[tuple(ijk[a:a + 2_000_000].T)] = -np.minimum(dist, rmax + 2.0)
-        self.oc = Opening(field, D, lo2, h, rc, zcut)
-        self.ow = Opening(field, D, lo2, h, rw, zcut) if abs(rw - rc) > 1e-6 else self.oc
-        self.os = Opening(field, D, lo2, h, rs, zcut) if rs < rmax - 1e-6 else None
+        self.oc = Opening(field, D, lo2, h, rc, zcut, S, N, self.surf)
+        self.ow = Opening(field, D, lo2, h, rw, zcut, S, N, self.surf) if abs(rw - rc) > 1e-6 else self.oc
+        self.os = Opening(field, D, lo2, h, rs, zcut, S, N, self.surf) if rs < rmax - 1e-6 else None
         self.thin = None
         self.n_thin = 0
         if self.os is not None:
