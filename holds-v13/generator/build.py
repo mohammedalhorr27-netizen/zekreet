@@ -607,6 +607,8 @@ if __name__ == '__main__':
                 rep_, ok_ = {}, None
             if R.COMFORT_ON and ok_ and not rep_.get('comfort'):
                 ok_ = None                 # built before the edge-comfort pass: rebuild it
+            if s['type'] in R.ROLL and rep_ and not rep_.get('spec', {}).get('p', {}).get('roll_m'):
+                ok_ = None                 # a jug-type hold built before the round-belly lip (rules.ROLL): rebuild it
             if ok_ or (ok_ is False and not a.retry):
                 continue                   # a failed hold waits for the --retry pass, so a restart doesn't redo it
         # a hold whose run was killed twice is left for the single-process passes

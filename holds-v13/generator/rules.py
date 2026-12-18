@@ -137,6 +137,31 @@ def mesh_k(r_corner):
 # ---------------------------------------------------------------- envelopes
 # dense: next-door T-nuts stay usable (141 mm diagonal grid) -> radius from the bolt <= 55; mainline (200 mm) <= 85;
 # screw-on holds sit off the grid: free, radius <= 70 from their screw centre
+# ---------------------------------------------------------------- rolled jug lip (Dec 18 2026, tester feedback on Set 04)
+# The tester, holding a printed Mesa Jug: the lip stood up like a wall, so even rounded it pressed into the fingers
+# where they wrap over it. On the jugs the ledge rose 20-30 deg to the lip and the face below it was nearly vertical:
+# the fingers wrapped a corner of about 60-70 deg. Now the top of the face leans back (k mm in per mm of height over
+# the top h mm, smoothed over e mm), so the lip falls away outward in a slope, and the incut is capped at a_max: the
+# corner the fingers wrap opens to about 100 deg or more. The depth lost to the lean is put back behind the ledge where
+# the body allows (spec.py). Numbers are ours, to be checked by hand on a reprinted jug.
+ROLL = {'jug':     dict(k=0.80, h=12.0, e=8.0, a_max=18.0, m=1.0),
+        'minijug': dict(k=0.90, h=8.0, e=6.0, a_max=14.0, m=1.0),
+        'finish':  dict(k=0.70, h=8.0, e=6.0, a_max=14.0, m=1.0)}
+ROLL_N_LOW = 2.0    # below the widest point the belly is a plain ellipse too, still thick at the bolt and screws
+ROLL_R_TOP, ROLL_R_FIL = 14.0, 10.0   # the hollow of the S: rounder top over the pocket and a softer pocket floor
+# Second look, same day: seen from the side the jug still read as a Z (lip, flat upright face, corner). The tester
+# wants an S: the pocket hollow on the inside and, outside, one round belly from the bottom of the hold to the lip,
+# with no upright face and no 90 deg corner. So the face is now part of an ellipse whose widest point (the full
+# thickness P) sits partway down the face; at the lip it has fallen back by roll_setback and leans back m mm per mm
+# of height (m = 1 is 45 deg). It reads a little more like a sloper, which the tester accepted.
+
+
+def roll_setback(typ):
+    """how far the lean moves the top of the lip back from the face (mm)"""
+    r = ROLL[typ]
+    return r['k'] * 0.5 * (r['h'] + math.sqrt(r['h'] ** 2 + r['e'] ** 2))
+
+
 ENV_R = {'dense': 55.0, 'mainline': 85.0, 'free': 70.0}
 # proud of the wall (report 3.3)
 # (ours: edges, underclings, rails and crimps 2 mm over the report's estimates, because the stricter stress check

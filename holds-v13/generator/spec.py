@@ -98,7 +98,9 @@ def edge_params(typ, th, rng, g_target=None, t=0.5, fingers=0, sym=False):
     d0, d1 = T['d']                          # effective depth range (from the lip tangent)
     dense = T['env'] in ('dense', 'free')
     screwon = typ in R.SCREWON_TYPES
-    a = float(rng.uniform(*T['a']))
+    a = a0 = float(rng.uniform(*T['a']))
+    if typ in R.ROLL:                        # rolled lip: incut capped (rules.ROLL); the draw stays the same
+        a = min(a, R.ROLL[typ]['a_max'])
     zb = float(rng.uniform(*ZB[typ]))
     h_up = float(rng.uniform(*HUP[typ]))
     r_side = float(rng.uniform(5, 6) if typ == 'chip' else (rng.uniform(6, 7.5) if dense else rng.uniform(6.5, 8)))
@@ -114,7 +116,7 @@ def edge_params(typ, th, rng, g_target=None, t=0.5, fingers=0, sym=False):
     else:
         w = float(rng.uniform(*T['w']))
     # elliptical lip: a along the ledge, b down the face; smallest radius a^2/b >= LIP_MIN by design
-    lmin = R.LIP_MIN[typ] * (1.0 + 0.5 * math.sin(math.radians(max(a, 0.0))))   # incut makes the lip corner acute
+    lmin = R.LIP_MIN[typ] * (1.0 + 0.5 * math.sin(math.radians(max(a0, 0.0))))  # incut makes the lip corner acute (rolled lips keep the radius of the uncapped incut)
     lip_a = lmin * float(rng.uniform(1.05, 1.12))
     lip_b = min(lip_a * float(rng.uniform(1.0, 1.12)), lip_a * lip_a / lmin)
     Hmax = R.HEIGHT_MAX[typ] - 1.0
@@ -140,7 +142,7 @@ def edge_params(typ, th, rng, g_target=None, t=0.5, fingers=0, sym=False):
         d = G.solve(lambda dd: G.edge_g0(dd, a, w, typ, fingers), d0, d1, g_target)
         if abs(G.edge_g0(d, a, w, typ, fingers) - g_target) > 0.15:
             # the depth range alone can't reach the grade: move the incut inside its range too
-            a = G.solve(lambda aa: G.edge_g0(d, aa, w, typ, fingers), T['a'][0], T['a'][1], g_target)
+            a = G.solve(lambda aa: G.edge_g0(d, aa, w, typ, fingers), T['a'][0], min(T['a'][1], R.ROLL.get(typ, {}).get('a_max', 90)), g_target)
             d = G.solve(lambda dd: G.edge_g0(dd, a, w, typ, fingers), d0, d1, g_target)
     P = shape_for(d)
     d = float(min(d, P - ZB[typ][0] - lip_a))          # keep at least the type's minimum body behind the ledge
@@ -156,6 +158,17 @@ def edge_params(typ, th, rng, g_target=None, t=0.5, fingers=0, sym=False):
              bulge=float(rng.uniform(2, 5) if dense else rng.uniform(4, 9)),
              pillow_w=float(rng.uniform(6, 9) if typ == 'chip' else (rng.uniform(9, 13) if dense else rng.uniform(14, 20))),
              pillow_h=float(rng.uniform(4, 8)), env=T['env'], cls=cls, screwon=screwon, sym=bool(sym))
+    if typ in R.ROLL:
+        # rolled lip: the lean takes the top of the lip back by roll_setback; deepen the pocket by as much as the
+        # body behind the ledge allows, so the usable depth stays close to what it was
+        rl = R.ROLL[typ]
+        p['roll_k'], p['roll_h'], p['roll_e'] = rl['k'], rl['h'], rl['e']
+        sb = R.roll_setback(typ)
+        p['roll_m'], p['roll_sb'] = rl['m'], sb
+        dg = float(min(p['d'] + sb, P - ZB[typ][0]))
+        p['d'] = dg; p['d_eff'] = dg - lip_a
+        p['r_fil'] = float(min(max(p['r_fil'], R.fillet_for(typ, p['d_eff']), R.ROLL_R_FIL), (1 - R.FLAT_MIN) * p['d_eff']))
+        p['r_top'] = float(max(p['r_top'], R.ROLL_R_TOP))
     if typ == 'fingeredge':
         p['fingers'] = fingers
         p['wall_h'] = R.FINGER_WALL_H
