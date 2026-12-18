@@ -100,7 +100,7 @@ def make_hold(spec):
         add_theme_extras(H)
         rep = hardware.place(H)
         if rep is not None:
-            comfort.attach(H, sp)         # round the outside edges (rules.COMFORT); fixings stay where they are
+            H.comfort_rule = comfort.attach(H, sp)   # round the outside edges (rules.COMFORT); fixings stay put
             rep['attempts'] = attempt
             return H, rep, sp
         p = sp['p']
@@ -422,7 +422,8 @@ def build_one(spec, out, res=0.30, do_fea=True, repairs=3):
         hw_out = [dict(q, x=(-q['x'] if spec.get('mirror') else q['x'])) for q in H.hw]
         r = dict(id=spec['id'], name=spec['name'], type=spec['type'], theme=spec['theme'], stem=stem,
                  hand=spec.get('hand'), twin=spec.get('twin'), pair=spec.get('pair'), mirrored=bool(spec.get('mirror')),
-                 spec=used, hardware=rep, hw=hw_out, mesh=info, geometry=geo, fea=None)
+                 spec=used, hardware=rep, hw=hw_out, mesh=info, geometry=geo, fea=None,
+                 comfort=getattr(H, 'comfort_rule', None))
         pre_ok, pre_fails = checks.verdict(r)
         # FEA is the slow part: run it once the shape itself passes (or on the last try, so the report is complete)
         res_fea = None
@@ -600,9 +601,12 @@ if __name__ == '__main__':
         rp = f"{a.out}/report/{s['id']}.json"
         if not a.force and os.path.exists(rp):
             try:
-                ok_ = json.load(open(rp)).get('ok')
+                rep_ = json.load(open(rp))
+                ok_ = rep_.get('ok')
             except Exception:
-                ok_ = None
+                rep_, ok_ = {}, None
+            if R.COMFORT_ON and ok_ and not rep_.get('comfort'):
+                ok_ = None                 # built before the edge-comfort pass: rebuild it
             if ok_ or (ok_ is False and not a.retry):
                 continue                   # a failed hold waits for the --retry pass, so a restart doesn't redo it
         # a hold whose run was killed twice is left for the single-process passes

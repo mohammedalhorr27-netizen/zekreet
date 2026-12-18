@@ -108,26 +108,26 @@
   }
  ],
  "mesh": {
-  "tris": 75812,
-  "verts": 37904,
-  "volume": 199121.50828255984,
+  "tris": 63964,
+  "verts": 31980,
+  "volume": 198476.9438003359,
   "dup_edges": 0,
   "open_edges": 0,
   "euler": -2,
   "genus": 2,
-  "min_area": 3.2197199392199356e-05,
+  "min_area": 4.8660565845788606e-06,
   "bbox_min": [
-   -48.75041198730469,
-   -49.8917350769043,
+   -48.73892593383789,
+   -49.86674880981445,
    0.0
   ],
   "bbox_max": [
-   50.04438781738281,
-   49.85585403442383,
-   36.761993408203125
+   50.03013229370117,
+   49.83974075317383,
+   36.70323181152344
   ],
   "watertight": true,
-  "raw_tris": 692170,
+  "raw_tris": 689856,
   "genus_m3": 2,
   "expected_genus": 2,
   "parts": 1,
@@ -140,47 +140,47 @@
   "file_bodies": 1,
   "file_degenerate": 0,
   "file_euler": -2,
-  "file_mb": 3.8
+  "file_mb": 3.21
  },
  "geometry": {
-  "depth_outer_mm": 25.2,
-  "depth_mm": 18.9,
+  "depth_outer_mm": 25.0,
+  "depth_mm": 18.6,
   "depth_range": [
-   18.4,
-   19.4
+   18.1,
+   19.1
   ],
   "incut_deg": 15.4,
   "size_mm": [
    98.8,
    99.7,
-   36.8
+   36.7
   ],
-  "volume_cm3": 199.1,
-  "mass_g_solid": 213.0,
-  "r_min_contact_mm": 3.74,
+  "volume_cm3": 198.4,
+  "mass_g_solid": 212.3,
+  "r_min_contact_mm": 5.89,
   "r_min_contact_at": [
    28.7,
-   29.2,
-   35.9
+   37.7,
+   10.1
   ],
-  "r_min_shell_mm": 3.96,
+  "r_min_shell_mm": 4.85,
   "r_min_shell_at": [
-   37.0,
-   24.6,
-   35.5
+   -8.7,
+   -16.5,
+   35.3
   ],
   "r_lip_design_mm": 6.85,
-  "crease_contact_deg": 9.2,
-  "crease_shell_p999_deg": 5.7,
+  "crease_contact_deg": 6.7,
+  "crease_shell_p999_deg": 5.1,
   "overhang_mm2": 0.0,
   "env_r_mm": 52.8,
-  "height_mm": 36.8,
+  "height_mm": 36.7,
   "gap": null,
   "pointed": false
  },
  "fea": {
-  "tets": 18396,
-  "dofs": 93183,
+  "tets": 17278,
+  "dofs": 89265,
   "cases": [
    {
     "patch": 0,
@@ -189,31 +189,31 @@
      -0.94,
      0.34
     ],
-    "area_mm2": 1454,
-    "szz_MPa": 6.65,
+    "area_mm2": 1451,
+    "szz_MPa": 7.21,
     "szz_at": [
-     14.1,
-     29.0,
-     16.3
+     12.4,
+     28.7,
+     16.9
     ],
-    "vm_MPa": 4.94,
+    "vm_MPa": 8.23,
     "vm_at": [
-     -14.6,
-     6.0,
-     33.0
+     0.1,
+     15.0,
+     12.3
     ],
-    "szz_p999": 6.09,
-    "szz_reg_max": 5.27,
+    "szz_p999": 6.1,
+    "szz_reg_max": 5.53,
     "szz_reg_at": [
-     5.8,
-     28.2,
-     16.3
+     12.9,
+     28.9,
+     16.6
     ],
-    "vm_p999": 4.69,
+    "vm_p999": 4.56,
     "strip": false,
     "bolt_kN": 2.56,
     "support": "clamped base",
-    "max_disp_mm": 0.097
+    "max_disp_mm": 0.092
    },
    {
     "patch": 1,
@@ -222,31 +222,31 @@
      -0.66,
      0.27
     ],
-    "area_mm2": 951,
-    "szz_MPa": 6.98,
+    "area_mm2": 950,
+    "szz_MPa": 7.31,
     "szz_at": [
-     14.1,
-     29.0,
-     16.3
+     12.4,
+     28.7,
+     16.9
     ],
-    "vm_MPa": 6.77,
+    "vm_MPa": 9.6,
     "vm_at": [
-     -1.2,
+     0.1,
      15.0,
      12.3
     ],
-    "szz_p999": 6.09,
-    "szz_reg_max": 5.43,
+    "szz_p999": 5.76,
+    "szz_reg_max": 5.67,
     "szz_reg_at": [
-     14.1,
-     29.0,
-     16.3
+     14.4,
+     28.9,
+     16.5
     ],
-    "vm_p999": 5.74,
+    "vm_p999": 5.66,
     "strip": false,
     "bolt_kN": 2.24,
     "support": "clamped base",
-    "max_disp_mm": 0.11
+    "max_disp_mm": 0.104
    },
    {
     "patch": 2,
@@ -256,62 +256,62 @@
      0.27
     ],
     "area_mm2": 942,
-    "szz_MPa": 6.59,
+    "szz_MPa": 6.91,
     "szz_at": [
-     -6.9,
-     26.9,
+     -5.7,
+     27.0,
      16.6
     ],
-    "vm_MPa": 6.69,
+    "vm_MPa": 9.72,
     "vm_at": [
-     8.6,
-     13.2,
-     33.6
+     0.1,
+     15.0,
+     12.3
     ],
-    "szz_p999": 5.46,
-    "szz_reg_max": 5.04,
+    "szz_p999": 5.74,
+    "szz_reg_max": 5.34,
     "szz_reg_at": [
-     -9.3,
-     26.8,
-     16.4
+     -8.9,
+     26.6,
+     16.7
     ],
-    "vm_p999": 5.56,
+    "vm_p999": 5.76,
     "strip": false,
     "bolt_kN": 2.44,
     "support": "clamped base",
-    "max_disp_mm": 0.106
+    "max_disp_mm": 0.104
    }
   ],
-  "szz_max": 6.09,
-  "vm_max": 5.74,
-  "szz_reg_max": 5.43,
-  "szz_peak": 6.98,
-  "vm_peak": 6.77,
+  "szz_max": 6.1,
+  "vm_max": 5.76,
+  "szz_reg_max": 5.67,
+  "szz_peak": 7.31,
+  "vm_peak": 9.72,
   "sustained": {
    "preload_N": 5000,
    "seat_mm2": 612,
-   "tension_p999": 2.9,
-   "tension_max": 3.91,
+   "tension_p999": 1.37,
+   "tension_max": 2.86,
    "at": [
-    -9.9,
-    11.6,
-    14.1
+    -9.8,
+    14.4,
+    12.3
    ],
    "seat_MPa": 8.2,
    "model": "washer pushed down, base on the wall"
   },
   "ultimate_kN_est": 12.2,
   "mesh_k": 1.147,
-  "szz_max_corr": 6.99,
-  "szz_reg_max_corr": 6.23,
-  "ultimate_kN_corr": 10.7
+  "szz_max_corr": 7.0,
+  "szz_reg_max_corr": 6.5,
+  "ultimate_kN_corr": 10.6
  },
  "grade": {
-  "0": 1.4,
-  "10": 2.4,
-  "20": 3.4,
-  "30": 4.4,
-  "40": 5.4,
+  "0": 1.5,
+  "10": 2.5,
+  "20": 3.5,
+  "30": 4.5,
+  "40": 5.5,
   "tier": "easy",
   "tier_target": "easy"
  },
@@ -319,31 +319,36 @@
  "fails": [],
  "repairs": [
   [
-   "stress across layers 7.39 x 1.20 MPa > 7.0"
+   "stress across layers 7.44 x 1.20 MPa > 7.0"
   ],
   [
-   "stress across layers 6.59 x 1.17 MPa > 7.0"
+   "stress across layers 6.53 x 1.17 MPa > 7.0"
   ]
  ],
  "timing": [
   {
-   "hold": 4,
-   "mesh": 33,
-   "geometry": 1,
-   "fea": 29
+   "hold": 98,
+   "mesh": 475,
+   "geometry": 16,
+   "fea": 20
   },
   {
-   "hold": 4,
-   "mesh": 32,
-   "geometry": 1,
-   "fea": 33
+   "hold": 120,
+   "mesh": 759,
+   "geometry": 15,
+   "fea": 25
   },
   {
-   "hold": 4,
-   "mesh": 34,
-   "geometry": 1,
-   "fea": 29
+   "hold": 188,
+   "mesh": 785,
+   "geometry": 22,
+   "fea": 35
   }
  ],
- "secs": 204.4
+ "secs": 2560.2,
+ "comfort": {
+  "contact": 6.5,
+  "wrap": 6.0,
+  "cap": 2.5
+ }
 }
