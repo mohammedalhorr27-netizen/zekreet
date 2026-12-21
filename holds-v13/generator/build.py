@@ -383,7 +383,9 @@ def build_one(spec, out, res=0.30, do_fea=True, repairs=3):
         if os.path.exists(tw):
             try:
                 rt = json.load(open(tw))
-                if rt.get('ok'):
+                # only a twin built with the current rules (comfort pass, round-belly lip on jug types) counts
+                current = rt.get('comfort') and (spec['type'] not in R.ROLL or rt['spec']['p'].get('roll_m'))
+                if rt.get('ok') and current:
                     sp['p'] = copy.deepcopy(rt['spec']['p'])
             except Exception:
                 pass
