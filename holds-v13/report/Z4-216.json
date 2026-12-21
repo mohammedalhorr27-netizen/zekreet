@@ -338,17 +338,17 @@
  ],
  "timing": [
   {
-   "hold": 17,
-   "mesh": 83,
-   "geometry": 13,
-   "fea": 17
+   "hold": 16,
+   "mesh": 78,
+   "geometry": 10,
+   "fea": 10
   },
   {
-   "hold": 25,
-   "mesh": 110,
-   "geometry": 14,
-   "fea": 30
+   "hold": 18,
+   "mesh": 79,
+   "geometry": 9,
+   "fea": 13
   }
  ],
- "secs": 309.9
+ "secs": 232.1
 }
