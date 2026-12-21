@@ -288,11 +288,11 @@
  "repairs": [],
  "timing": [
   {
-   "hold": 1369,
-   "mesh": 1609,
-   "geometry": 68,
-   "fea": 26
+   "hold": 1204,
+   "mesh": 1264,
+   "geometry": 50,
+   "fea": 23
   }
  ],
- "secs": 3072.1
+ "secs": 2541.4
 }
