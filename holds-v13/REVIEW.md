@@ -15,7 +15,7 @@ This file goes through Set 03's weak points in the report's order.
 | Advantage | How Set 04 keeps it |
 | --- | --- |
 | Every hold unique and themed | **Twins:** each pair shares one grip and wears two different theme skins. Every file is different. **Centre holds:** symmetric Doha Skyline and Zekreet Limestone pieces |
-| Rounded, crease-free grips | Lips raised from 1.5 to at least 3.2 mm. The crease check on the STL is kept (worst 18°) |
+| Rounded, crease-free grips | Lips raised from 1.5 to at least 3.2 mm. The crease check on the STL is kept (worst 13°) |
 | No pockets | Unchanged. Finger edges keep their open, flared side walls |
 | No finger traps or points | Unchanged EN checks, with the installed bolt head modelled |
 | Strength verified | **Same limits, stricter model:** the stress at small back corners is multiplied by 1.10–1.25 first. **The pilot now breaks holds on purpose** |
@@ -30,14 +30,14 @@ This file goes through Set 03's weak points in the report's order.
 
 ### 1. Heavy and bulky
 **Set 04:**
-- **Smaller holds:** 55–162 mm across, average 175 g solid (Set 03: 232 g). Lower height caps (jug 45, mini jug 38, edge 34, crimp 28 mm).
+- **Smaller holds:** 56–162 mm across, average 169 g solid (Set 03: 232 g). Lower height caps (jug 45, mini jug 38, edge 34, crimp 28 mm).
 - **Pins instead of rings of screws:** the body no longer has to reach out for 2–4 screws.
 - **Screw-on small holds:** no T-nut or bolt boss.
 
 **Result:**
-- The set is 46 kg printed solid, about the same as Set 03, because it has 84 more holds.
+- The set is 45 kg printed solid, about the same as Set 03, because it has 84 more holds.
 - With the light recipe in `README.md` it would be about 28 kg. That is close to the report's 20 kg target, but only if the pilot's light copies pass the break test.
-- The report's per-type gram targets (crimps 35–60 g, edges 50–80 g) were not reached. These holds measure 122–155 g (crimps) and 150–200 g (edges) solid. Three things keep them bigger:
+- The report's per-type gram targets (crimps 35–60 g, edges 50–80 g) were not reached. These holds measure 121–160 g (crimps) and 150–193 g (edges) solid. Three things keep them bigger:
   - the M10 bolt and its 31 mm counterbore must sit below the ledge;
   - the pins need about 40 mm of reach;
   - the stricter stress check (point 2).
@@ -54,7 +54,7 @@ This file goes through Set 03's weak points in the report's order.
 
 **Result:**
 - Worst across-layer stress 7.0 MPa after the factor.
-- Lowest estimated breaking load 7.5 kN (median 13.3).
+- Lowest estimated breaking load 7.5 kN (median 13.1).
 
 **Proof comes from the pilot:**
 - material bars for the real layer strength;
@@ -62,7 +62,7 @@ This file goes through Set 03's weak points in the report's order.
 
 ### 3. Labour: 532 screws and print pauses
 **Set 04:**
-- **Screws:** 411 for 264 holds. That is 1.56 per hold, against 2.96 in Set 03.
+- **Screws:** 410 for 264 holds. That is 1.55 per hold, against 2.96 in Set 03.
 - **Pauses:** none. Washers press into the counterbore after printing; the three crush ribs hold them in place.
 
 ### 4. No standard set, no benchmarks
@@ -84,7 +84,7 @@ This file goes through Set 03's weak points in the report's order.
 - **Make-up:** 20 % feet, the same as Tension Board 2.
 - **Zones:** a foot zone, a start zone and a finish row of 8 matchable jugs.
 - **Turns:** 55 % upright, 25 % sidepulls (mostly leaning away from the centre), 12 % underclings and gastons, 8 % diagonal.
-- **Clashes:** the footprint check found no overlapping footprints. 244 T-nuts stay free for later holds.
+- **Clashes:** the footprint check found no overlapping footprints. 240 T-nuts stay free for later holds.
 
 ## Where Set 04 departs from the report, and why
 

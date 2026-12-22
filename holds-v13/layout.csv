@@ -1,265 +1,265 @@
 id,name,type,tier,hand,twin,pair,fixing,grid,c,r,position,x_mm,y_mm,turn_deg,kicker
 Z4-001,West Bay Jug,jug,easy,C,,,bolt + pin,main,6.0,4.0,G4,0.0,775.0,0.0,False
 Z4-002,Mesa Jug,jug,easy,C,,,bolt + pin,main,6.0,19.0,G19,0.0,3775.0,0.0,False
-Z4-003,Fa Jug,jug,easy,L,Z4-004,1,bolt + pin,main,1.0,16.0,B16,-1000.0,3175.0,-1.5,False
-Z4-004,Spire Jug,jug,easy,R,Z4-003,1,bolt + pin,main,11.0,16.0,L16,1000.0,3175.0,1.5,False
-Z4-005,Halo Jug,jug,easy,L,Z4-006,2,bolt + pin,main,3.0,4.0,D4,-600.0,775.0,-9.7,False
-Z4-006,Oolite Jug,jug,easy,R,Z4-005,2,bolt + pin,main,9.0,4.0,J4,600.0,775.0,9.7,False
-Z4-007,Lusail Plaza Jug,jug,easy,L,Z4-008,3,bolt + pin,main,5.0,15.0,F15,-200.0,2975.0,-32.9,False
-Z4-008,Crystal Jug,jug,easy,R,Z4-007,3,bolt + pin,main,7.0,15.0,H15,200.0,2975.0,32.9,False
-Z4-009,Jebel Jug,jug,easy,L,Z4-010,4,bolt + pin,main,1.0,5.0,B5,-1000.0,975.0,7.3,False
-Z4-010,Jim Jug,jug,easy,R,Z4-009,4,bolt + pin,main,11.0,5.0,L5,1000.0,975.0,-7.3,False
-Z4-011,Tha Jug,jug,easy,L,Z4-012,5,bolt + pin,main,1.0,7.0,B7,-1000.0,1375.0,-2.0,False
-Z4-012,Musheireb Jug,jug,easy,R,Z4-011,5,bolt + pin,main,11.0,7.0,L7,1000.0,1375.0,2.0,False
-Z4-013,Thorn Jug,jug,easy,L,Z4-014,6,bolt + pin,main,4.0,8.0,E8,-400.0,1575.0,-11.3,False
-Z4-014,Fatha Jug,jug,easy,R,Z4-013,6,bolt + pin,main,8.0,8.0,I8,400.0,1575.0,11.3,False
+Z4-003,Fa Jug,jug,easy,L,Z4-004,1,bolt + pin,main,5.0,6.0,F6,-200.0,1175.0,-23.3,False
+Z4-004,Spire Jug,jug,easy,R,Z4-003,1,bolt + pin,main,7.0,6.0,H6,200.0,1175.0,23.3,False
+Z4-005,Halo Jug,jug,easy,L,Z4-006,2,bolt + pin,main,2.0,15.0,C15,-800.0,2975.0,6.6,False
+Z4-006,Oolite Jug,jug,easy,R,Z4-005,2,bolt + pin,main,10.0,15.0,K15,800.0,2975.0,-6.6,False
+Z4-007,Lusail Plaza Jug,jug,easy,L,Z4-008,3,bolt + pin,main,5.0,12.0,F12,-200.0,2375.0,10.3,False
+Z4-008,Crystal Jug,jug,easy,R,Z4-007,3,bolt + pin,main,7.0,12.0,H12,200.0,2375.0,-10.3,False
+Z4-009,Jebel Jug,jug,easy,L,Z4-010,4,bolt + pin,main,2.0,6.0,C6,-800.0,1175.0,7.5,False
+Z4-010,Jim Jug,jug,easy,R,Z4-009,4,bolt + pin,main,10.0,6.0,K6,800.0,1175.0,-7.5,False
+Z4-011,Tha Jug,jug,easy,L,Z4-012,5,bolt + pin,main,3.0,4.0,D4,-600.0,775.0,-31.7,False
+Z4-012,Musheireb Jug,jug,easy,R,Z4-011,5,bolt + pin,main,9.0,4.0,J4,600.0,775.0,31.7,False
+Z4-013,Thorn Jug,jug,easy,L,Z4-014,6,bolt + pin,main,3.0,11.0,D11,-600.0,2175.0,-7.2,False
+Z4-014,Fatha Jug,jug,easy,R,Z4-013,6,bolt + pin,main,9.0,11.0,J11,600.0,2175.0,7.2,False
 Z4-015,Corniche Mini Jug,minijug,easy,C,,,bolt + pin,main,6.0,7.0,G7,0.0,1375.0,0.0,False
 Z4-016,Hoodoo Mini Jug,minijug,easy,C,,,bolt + pin,main,6.0,13.0,G13,0.0,2575.0,0.0,False
-Z4-017,Sandrose Mini Jug,minijug,easy,L,Z4-018,7,bolt + pin,main,0.0,4.0,A4,-1200.0,775.0,-7.2,False
-Z4-018,Al Sadd Mini Jug,minijug,easy,R,Z4-017,7,bolt + pin,main,12.0,4.0,M4,1200.0,775.0,7.2,False
-Z4-019,Duhail Mini Jug,minijug,easy,L,Z4-020,8,bolt + pin,main,0.0,6.0,A6,-1200.0,1175.0,-69.7,False
-Z4-020,Raqq Mini Jug,minijug,easy,R,Z4-019,8,bolt + pin,main,12.0,6.0,M6,1200.0,1175.0,69.7,False
-Z4-021,Basin Mini Jug,minijug,easy,L,Z4-022,9,bolt + pin,main,0.0,18.0,A18,-1200.0,3575.0,-2.7,False
-Z4-022,Souq Mini Jug,minijug,easy,R,Z4-021,9,bolt + pin,main,12.0,18.0,M18,1200.0,3575.0,2.7,False
-Z4-023,Qaf Mini Jug,minijug,easy,L,Z4-024,10,bolt + pin,main,4.0,3.0,E3,-400.0,575.0,-36.2,False
-Z4-024,Geode Mini Jug,minijug,easy,R,Z4-023,10,bolt + pin,main,8.0,3.0,I3,400.0,575.0,36.2,False
-Z4-025,Sepal Mini Jug,minijug,easy,L,Z4-026,11,bolt + pin,main,3.0,12.0,D12,-600.0,2375.0,2.5,False
-Z4-026,Coquina Mini Jug,minijug,easy,R,Z4-025,11,bolt + pin,main,9.0,12.0,J12,600.0,2375.0,-2.5,False
-Z4-027,Porto Mini Jug,minijug,easy,L,Z4-028,12,bolt + pin,main,1.0,13.0,B13,-1000.0,2575.0,4.0,False
-Z4-028,Petal Mini Jug,minijug,easy,R,Z4-027,12,bolt + pin,main,11.0,13.0,L13,1000.0,2575.0,-4.0,False
-Z4-029,Bir Zekreet Mini Jug,minijug,easy,L,Z4-030,13,bolt + pin,main,2.0,6.0,C6,-800.0,1175.0,-4.0,False
-Z4-030,Ta Mini Jug,minijug,easy,R,Z4-029,13,bolt + pin,main,10.0,6.0,K6,800.0,1175.0,4.0,False
-Z4-031,Ghayn Mini Jug,minijug,easy,L,Z4-032,14,bolt + pin,main,1.0,11.0,B11,-1000.0,2175.0,5.8,False
-Z4-032,Hazm Mini Jug,minijug,easy,R,Z4-031,14,bolt + pin,main,11.0,11.0,L11,1000.0,2175.0,-5.8,False
-Z4-033,Crest Mini Jug,minijug,easy,L,Z4-034,15,bolt + pin,main,5.0,11.0,F11,-200.0,2175.0,3.1,False
-Z4-034,Madda Mini Jug,minijug,easy,R,Z4-033,15,bolt + pin,main,7.0,11.0,H11,200.0,2175.0,-3.1,False
-Z4-035,Msheireb Mini Jug,minijug,easy,L,Z4-036,16,bolt + pin,main,3.0,17.0,D17,-600.0,3375.0,4.4,False
-Z4-036,Khashm Mini Jug,minijug,easy,R,Z4-035,16,bolt + pin,main,9.0,17.0,J17,600.0,3375.0,-4.4,False
-Z4-037,Shelf Mini Jug,minijug,easy,L,Z4-038,17,bolt + pin,main,2.0,15.0,C15,-800.0,2975.0,4.6,False
-Z4-038,Cluster Mini Jug,minijug,easy,R,Z4-037,17,bolt + pin,main,10.0,15.0,K15,800.0,2975.0,-4.6,False
-Z4-039,Naskh Mini Jug,minijug,easy,L,Z4-040,18,bolt + pin,main,1.0,3.0,B3,-1000.0,575.0,11.5,False
-Z4-040,Bench Mini Jug,minijug,easy,R,Z4-039,18,bolt + pin,main,11.0,3.0,L3,1000.0,575.0,-11.5,False
-Z4-041,Mica Mini Jug,minijug,easy,L,Z4-042,19,bolt + pin,main,5.0,17.0,F17,-200.0,3375.0,10.7,False
-Z4-042,Katara Mini Jug,minijug,easy,R,Z4-041,19,bolt + pin,main,7.0,17.0,H17,200.0,3375.0,-10.7,False
-Z4-043,Al Bidda Finish,finish,easy,L,Z4-044,20,bolt + pin,main,1.0,19.0,B19,-1000.0,3775.0,1.7,False
-Z4-044,Bluff Finish,finish,easy,R,Z4-043,20,bolt + pin,main,11.0,19.0,L19,1000.0,3775.0,-1.7,False
-Z4-045,Scarp Finish,finish,int,L,Z4-046,21,bolt + pin,main,2.0,19.0,C19,-800.0,3775.0,1.3,False
-Z4-046,Plate Finish,finish,int,R,Z4-045,21,bolt + pin,main,10.0,19.0,K19,800.0,3775.0,-1.3,False
-Z4-047,Sukun Finish,finish,easy,L,Z4-048,22,bolt + pin,main,4.0,19.0,E19,-400.0,3775.0,-1.6,False
-Z4-048,Zekreet Finish,finish,easy,R,Z4-047,22,bolt + pin,main,8.0,19.0,I19,400.0,3775.0,1.6,False
-Z4-049,Blade Finish,finish,easy,L,Z4-050,23,bolt + pin,main,5.0,19.0,F19,-200.0,3775.0,8.0,False
-Z4-050,Fanar Finish,finish,easy,R,Z4-049,23,bolt + pin,main,7.0,19.0,H19,200.0,3775.0,-8.0,False
+Z4-017,Sandrose Mini Jug,minijug,easy,L,Z4-018,7,bolt + pin,main,1.0,7.0,B7,-1000.0,1375.0,7.3,False
+Z4-018,Al Sadd Mini Jug,minijug,easy,R,Z4-017,7,bolt + pin,main,11.0,7.0,L7,1000.0,1375.0,-7.3,False
+Z4-019,Duhail Mini Jug,minijug,easy,L,Z4-020,8,bolt + pin,main,1.0,13.0,B13,-1000.0,2575.0,-1.9,False
+Z4-020,Raqq Mini Jug,minijug,easy,R,Z4-019,8,bolt + pin,main,11.0,13.0,L13,1000.0,2575.0,1.9,False
+Z4-021,Basin Mini Jug,minijug,easy,L,Z4-022,9,bolt + pin,main,4.0,18.0,E18,-400.0,3575.0,11.9,False
+Z4-022,Souq Mini Jug,minijug,easy,R,Z4-021,9,bolt + pin,main,8.0,18.0,I18,400.0,3575.0,-11.9,False
+Z4-023,Qaf Mini Jug,minijug,easy,L,Z4-024,10,bolt + pin,main,1.0,17.0,B17,-1000.0,3375.0,6.6,False
+Z4-024,Geode Mini Jug,minijug,easy,R,Z4-023,10,bolt + pin,main,11.0,17.0,L17,1000.0,3375.0,-6.6,False
+Z4-025,Sepal Mini Jug,minijug,easy,L,Z4-026,11,bolt + pin,main,4.0,16.0,E16,-400.0,3175.0,-6.0,False
+Z4-026,Coquina Mini Jug,minijug,easy,R,Z4-025,11,bolt + pin,main,8.0,16.0,I16,400.0,3175.0,6.0,False
+Z4-027,Porto Mini Jug,minijug,easy,L,Z4-028,12,bolt + pin,main,2.0,9.0,C9,-800.0,1775.0,11.6,False
+Z4-028,Petal Mini Jug,minijug,easy,R,Z4-027,12,bolt + pin,main,10.0,9.0,K9,800.0,1775.0,-11.6,False
+Z4-029,Bir Zekreet Mini Jug,minijug,easy,L,Z4-030,13,bolt + pin,main,3.0,13.0,D13,-600.0,2575.0,-38.4,False
+Z4-030,Ta Mini Jug,minijug,int,R,Z4-029,13,bolt + pin,main,9.0,13.0,J13,600.0,2575.0,38.4,False
+Z4-031,Ghayn Mini Jug,minijug,easy,L,Z4-032,14,bolt + pin,main,1.0,4.0,B4,-1000.0,775.0,8.1,False
+Z4-032,Hazm Mini Jug,minijug,easy,R,Z4-031,14,bolt + pin,main,11.0,4.0,L4,1000.0,775.0,-8.1,False
+Z4-033,Crest Mini Jug,minijug,easy,L,Z4-034,15,bolt + pin,main,0.0,6.0,A6,-1200.0,1175.0,-26.5,False
+Z4-034,Madda Mini Jug,minijug,easy,R,Z4-033,15,bolt + pin,main,12.0,6.0,M6,1200.0,1175.0,26.5,False
+Z4-035,Msheireb Mini Jug,minijug,easy,L,Z4-036,16,bolt + pin,main,1.0,11.0,B11,-1000.0,2175.0,0.4,False
+Z4-036,Khashm Mini Jug,minijug,easy,R,Z4-035,16,bolt + pin,main,11.0,11.0,L11,1000.0,2175.0,-0.4,False
+Z4-037,Shelf Mini Jug,minijug,easy,L,Z4-038,17,bolt + pin,main,4.0,3.0,E3,-400.0,575.0,6.6,False
+Z4-038,Cluster Mini Jug,minijug,easy,R,Z4-037,17,bolt + pin,main,8.0,3.0,I3,400.0,575.0,-6.6,False
+Z4-039,Naskh Mini Jug,minijug,easy,L,Z4-040,18,bolt + pin,main,0.0,15.0,A15,-1200.0,2975.0,-10.0,False
+Z4-040,Bench Mini Jug,minijug,easy,R,Z4-039,18,bolt + pin,main,12.0,15.0,M15,1200.0,2975.0,10.0,False
+Z4-041,Mica Mini Jug,minijug,easy,L,Z4-042,19,bolt + pin,main,4.0,5.0,E5,-400.0,975.0,22.4,False
+Z4-042,Katara Mini Jug,minijug,easy,R,Z4-041,19,bolt + pin,main,8.0,5.0,I5,400.0,975.0,-22.4,False
+Z4-043,Al Bidda Finish,finish,easy,L,Z4-044,20,bolt + pin,main,1.0,19.0,B19,-1000.0,3775.0,-2.9,False
+Z4-044,Bluff Finish,finish,easy,R,Z4-043,20,bolt + pin,main,11.0,19.0,L19,1000.0,3775.0,2.9,False
+Z4-045,Scarp Finish,finish,easy,L,Z4-046,21,bolt + pin,main,2.0,19.0,C19,-800.0,3775.0,3.0,False
+Z4-046,Plate Finish,finish,easy,R,Z4-045,21,bolt + pin,main,10.0,19.0,K19,800.0,3775.0,-3.0,False
+Z4-047,Sukun Finish,finish,easy,L,Z4-048,22,bolt + pin,main,4.0,19.0,E19,-400.0,3775.0,3.9,False
+Z4-048,Zekreet Finish,finish,easy,R,Z4-047,22,bolt + pin,main,8.0,19.0,I19,400.0,3775.0,-3.9,False
+Z4-049,Blade Finish,finish,easy,L,Z4-050,23,bolt + pin,main,5.0,19.0,F19,-200.0,3775.0,7.1,False
+Z4-050,Fanar Finish,finish,easy,R,Z4-049,23,bolt + pin,main,7.0,19.0,H19,200.0,3775.0,-7.1,False
 Z4-051,Najma Edge,edge,int,C,,,bolt + pin,main,6.0,11.0,G11,0.0,2175.0,0.0,False
 Z4-052,Pedestal Edge,edge,int,C,,,bolt + pin,main,6.0,17.0,G17,0.0,3375.0,0.0,False
-Z4-053,Oolite Edge,edge,int,L,Z4-054,24,bolt + pin,main,0.0,14.0,A14,-1200.0,2775.0,11.3,False
-Z4-054,Tanwin Edge,edge,int,R,Z4-053,24,bolt + pin,main,12.0,14.0,M14,1200.0,2775.0,-11.3,False
-Z4-055,Nun Edge,edge,int,L,Z4-056,25,bolt + pin,main,5.0,3.0,F3,-200.0,575.0,-85.2,False
-Z4-056,Dafna Edge,edge,int,R,Z4-055,25,bolt + pin,main,7.0,3.0,H3,200.0,575.0,85.2,False
-Z4-057,Khor Edge,edge,int,L,Z4-058,26,bolt + pin,main,3.0,14.0,D14,-600.0,2775.0,-10.9,False
-Z4-058,Tha Edge,edge,int,R,Z4-057,26,bolt + pin,main,9.0,14.0,J14,600.0,2775.0,10.9,False
-Z4-059,Musheireb Edge,edge,adv,L,Z4-060,27,bolt + pin,main,0.0,19.0,A19,-1200.0,3775.0,61.1,False
-Z4-060,Dolomite Edge,edge,adv,R,Z4-059,27,bolt + pin,main,12.0,19.0,M19,1200.0,3775.0,-61.1,False
-Z4-061,Cove Edge,edge,int,L,Z4-062,28,bolt + pin,main,0.0,11.0,A11,-1200.0,2175.0,-2.4,False
-Z4-062,Selenite Edge,edge,int,R,Z4-061,28,bolt + pin,main,12.0,11.0,M11,1200.0,2175.0,2.4,False
-Z4-063,Dal Edge,edge,int,L,Z4-064,29,bolt + pin,main,2.0,3.0,C3,-800.0,575.0,5.3,False
-Z4-064,Terrace Edge,edge,int,R,Z4-063,29,bolt + pin,main,10.0,3.0,K3,800.0,575.0,-5.3,False
-Z4-065,Fan Edge,edge,adv,L,Z4-066,30,bolt + pin,main,4.0,18.0,E18,-400.0,3575.0,-11.0,False
-Z4-066,Duhail Edge,edge,adv,R,Z4-065,30,bolt + pin,main,8.0,18.0,I18,400.0,3575.0,11.0,False
-Z4-067,Qetaifan Edge,edge,int,L,Z4-068,31,bolt + pin,main,0.0,5.0,A5,-1200.0,975.0,29.0,False
-Z4-068,Damma Edge,edge,int,R,Z4-067,31,bolt + pin,main,12.0,5.0,M5,1200.0,975.0,-29.0,False
-Z4-069,Wadi Edge,edge,int,L,Z4-070,32,bolt + pin,main,4.0,15.0,E15,-400.0,2975.0,-56.1,False
-Z4-070,Rumeilah Edge,edge,int,R,Z4-069,32,bolt + pin,main,8.0,15.0,I15,400.0,2975.0,56.1,False
-Z4-071,Shin Edge,edge,int,L,Z4-072,33,bolt + pin,main,3.0,6.0,D6,-600.0,1175.0,-79.3,False
-Z4-072,Sepal Edge,edge,int,R,Z4-071,33,bolt + pin,main,9.0,6.0,J6,600.0,1175.0,79.3,False
-Z4-073,Wedge Edge,edge,adv,L,Z4-074,34,bolt + pin,main,1.0,8.0,B8,-1000.0,1575.0,-73.8,False
-Z4-074,Shoulder Edge,edge,adv,R,Z4-073,34,bolt + pin,main,11.0,8.0,L8,1000.0,1575.0,73.8,False
-Z4-075,Lusail Edge,edge,int,L,Z4-076,35,bolt + pin,main,5.0,7.0,F7,-200.0,1375.0,3.8,False
-Z4-076,Prism Edge,edge,int,R,Z4-075,35,bolt + pin,main,7.0,7.0,H7,200.0,1375.0,-3.8,False
-Z4-077,Tafoni Edge,edge,adv,L,Z4-078,36,bolt + pin,main,2.0,10.0,C10,-800.0,1975.0,2.3,False
-Z4-078,Ghayn Edge,edge,adv,R,Z4-077,36,bolt + pin,main,10.0,10.0,K10,800.0,1975.0,-2.3,False
-Z4-079,Diwani Edge,edge,adv,L,Z4-080,37,bolt + pin,main,2.0,12.0,C12,-800.0,2375.0,-11.8,False
-Z4-080,Energy City Edge,edge,adv,R,Z4-079,37,bolt + pin,main,10.0,12.0,K12,800.0,2375.0,11.8,False
-Z4-081,Sliver Edge,edge,int,L,Z4-082,38,bolt + pin,main,4.0,9.0,E9,-400.0,1775.0,-88.3,False
-Z4-082,Ra Edge,edge,int,R,Z4-081,38,bolt + pin,main,8.0,9.0,I9,400.0,1775.0,88.3,False
-Z4-083,Marina Edge,edge,adv,L,Z4-084,39,bolt + pin,main,2.0,17.0,C17,-800.0,3375.0,-5.4,False
-Z4-084,Shelf Edge,edge,adv,R,Z4-083,39,bolt + pin,main,10.0,17.0,K17,800.0,3375.0,5.4,False
-Z4-085,Dhal Undercling,undercling,int,L,Z4-086,40,bolt + pin,main,2.0,5.0,C5,-800.0,975.0,193.0,False
-Z4-086,Rime Undercling,undercling,int,R,Z4-085,40,bolt + pin,main,10.0,5.0,K5,800.0,975.0,-193.0,False
-Z4-087,Vane Undercling,undercling,adv,L,Z4-088,41,bolt + pin,main,3.0,13.0,D13,-600.0,2575.0,192.6,False
-Z4-088,Hollow Undercling,undercling,adv,R,Z4-087,41,bolt + pin,main,9.0,13.0,J13,600.0,2575.0,-192.6,False
-Z4-089,Katara Undercling,undercling,adv,L,Z4-090,42,bolt + pin,main,5.0,10.0,F10,-200.0,1975.0,178.3,False
-Z4-090,Quartz Undercling,undercling,adv,R,Z4-089,42,bolt + pin,main,7.0,10.0,H10,200.0,1975.0,-178.3,False
-Z4-091,Bluff Undercling,undercling,adv,L,Z4-092,43,bolt + pin,main,5.0,4.0,F4,-200.0,775.0,169.9,False
-Z4-092,Hamza Undercling,undercling,adv,R,Z4-091,43,bolt + pin,main,7.0,4.0,H4,200.0,775.0,-169.9,False
-Z4-093,Ruqaa Undercling,undercling,int,L,Z4-094,44,bolt + pin,main,1.0,9.0,B9,-1000.0,1775.0,171.0,False
-Z4-094,Viva Bahriya Undercling,undercling,int,R,Z4-093,44,bolt + pin,main,11.0,9.0,L9,1000.0,1775.0,-171.0,False
-Z4-095,Gypsum Undercling,undercling,int,L,Z4-096,45,bolt + pin,main,3.0,18.0,D18,-600.0,3575.0,165.1,False
-Z4-096,Kaf Undercling,undercling,int,R,Z4-095,45,bolt + pin,main,9.0,18.0,J18,600.0,3575.0,-165.1,False
-Z4-097,Fanar Undercling,undercling,adv,L,Z4-098,46,bolt + pin,main,0.0,13.0,A13,-1200.0,2575.0,175.3,False
-Z4-098,Cuesta Undercling,undercling,adv,R,Z4-097,46,bolt + pin,main,12.0,13.0,M13,1200.0,2575.0,-175.3,False
-Z4-099,Pedestal Undercling,undercling,int,L,Z4-100,47,bolt + pin,main,1.0,17.0,B17,-1000.0,3375.0,184.1,False
-Z4-100,Arete Undercling,undercling,int,R,Z4-099,47,bolt + pin,main,11.0,17.0,L17,1000.0,3375.0,-184.1,False
-Z4-101,Gleam Rail,rail,int,L,Z4-102,48,bolt + pin,main,4.0,17.0,E17,-400.0,3375.0,7.3,False
-Z4-102,Pearl Rail,rail,int,R,Z4-101,48,bolt + pin,main,8.0,17.0,I17,400.0,3375.0,-7.3,False
-Z4-103,Dafna Rail,rail,int,L,Z4-104,49,bolt + pin,main,5.0,13.0,F13,-200.0,2575.0,-1.5,False
-Z4-104,Jim Rail,rail,int,R,Z4-103,49,bolt + pin,main,7.0,13.0,H13,200.0,2575.0,1.5,False
-Z4-105,Pillar Rail,rail,easy,L,Z4-106,50,bolt + pin,main,4.0,6.0,E6,-400.0,1175.0,14.6,False
-Z4-106,Musheireb Rail,rail,easy,R,Z4-105,50,bolt + pin,main,8.0,6.0,I6,400.0,1175.0,-14.6,False
-Z4-107,Qalam Rail,rail,easy,L,Z4-108,51,bolt + pin,main,3.0,10.0,D10,-600.0,1975.0,-70.2,False
-Z4-108,Tessera Rail,rail,easy,R,Z4-107,51,bolt + pin,main,9.0,10.0,J10,600.0,1975.0,70.2,False
-Z4-109,Selenite Rail,rail,int,L,Z4-110,52,bolt + pin,main,2.0,13.0,C13,-800.0,2575.0,2.4,False
-Z4-110,Hoodoo Rail,rail,int,R,Z4-109,52,bolt + pin,main,10.0,13.0,K13,800.0,2575.0,-2.4,False
-Z4-111,Old Port Crimp,crimp,adv,L,Z4-112,53,bolt + pin,main,2.0,14.0,C14,-800.0,2775.0,14.5,False
-Z4-112,Knob Crimp,crimp,adv,R,Z4-111,53,bolt + pin,main,10.0,14.0,K14,800.0,2775.0,-14.5,False
-Z4-113,Caliche Crimp,crimp,adv,L,Z4-114,54,bolt + pin,main,3.0,8.0,D8,-600.0,1575.0,-79.6,False
-Z4-114,Tablet Crimp,crimp,adv,R,Z4-113,54,bolt + pin,main,9.0,8.0,J8,600.0,1575.0,79.6,False
-Z4-115,Damma Crimp,crimp,hard,L,Z4-116,55,bolt + pin,main,4.0,16.0,E16,-400.0,3175.0,-44.9,False
-Z4-116,Wadi Crimp,crimp,hard,R,Z4-115,55,bolt + pin,main,8.0,16.0,I16,400.0,3175.0,44.9,False
-Z4-117,Barchan Crimp,crimp,adv,L,Z4-118,56,bolt + pin,main,0.0,15.0,A15,-1200.0,2975.0,-5.0,False
-Z4-118,Onaiza Crimp,crimp,adv,R,Z4-117,56,bolt + pin,main,12.0,15.0,M15,1200.0,2975.0,5.0,False
-Z4-119,Fereej Crimp,crimp,adv,L,Z4-120,57,bolt + pin,main,0.0,12.0,A12,-1200.0,2375.0,5.9,False
-Z4-120,Maghribi Crimp,crimp,adv,R,Z4-119,57,bolt + pin,main,12.0,12.0,M12,1200.0,2375.0,-5.9,False
-Z4-121,Shoulder Crimp,crimp,adv,L,Z4-122,58,bolt + pin,main,1.0,18.0,B18,-1000.0,3575.0,41.6,False
-Z4-122,Lusail Crimp,crimp,adv,R,Z4-121,58,bolt + pin,main,11.0,18.0,L18,1000.0,3575.0,-41.6,False
-Z4-123,Lam Crimp,crimp,adv,L,Z4-124,59,bolt + pin,main,0.0,17.0,A17,-1200.0,3375.0,-80.2,False
-Z4-124,Mirage Crimp,crimp,adv,R,Z4-123,59,bolt + pin,main,12.0,17.0,M17,1200.0,3375.0,80.2,False
-Z4-125,Lattice Crimp,crimp,adv,L,Z4-126,60,bolt + pin,main,0.0,10.0,A10,-1200.0,1975.0,-23.7,False
-Z4-126,Erosion Crimp,crimp,adv,R,Z4-125,60,bolt + pin,main,12.0,10.0,M10,1200.0,1975.0,23.7,False
-Z4-127,Energy City Crimp,crimp,int,L,Z4-128,61,bolt + pin,main,1.0,4.0,B4,-1000.0,775.0,77.4,False
-Z4-128,Sliver Crimp,crimp,int,R,Z4-127,61,bolt + pin,main,11.0,4.0,L4,1000.0,775.0,-77.4,False
-Z4-129,Ras Abrouk Crimp,crimp,adv,L,Z4-130,62,bolt + pin,main,3.0,3.0,D3,-600.0,575.0,84.8,False
-Z4-130,Ya Crimp,crimp,adv,R,Z4-129,62,bolt + pin,main,9.0,3.0,J3,600.0,575.0,-84.8,False
-Z4-131,Sad Crimp,crimp,adv,L,Z4-132,63,bolt + pin,main,3.0,19.0,D19,-600.0,3775.0,12.5,False
-Z4-132,Simaisma Crimp,crimp,adv,R,Z4-131,63,bolt + pin,main,9.0,19.0,J19,600.0,3775.0,-12.5,False
-Z4-133,Rime Crimp,crimp,hard,L,Z4-134,64,bolt + pin,main,5.0,9.0,F9,-200.0,1775.0,-3.6,False
-Z4-134,Midad Crimp,crimp,hard,R,Z4-133,64,bolt + pin,main,7.0,9.0,H9,200.0,1775.0,3.6,False
-Z4-135,Tower 22 Crimp,crimp,adv,L,Z4-136,65,bolt + pin,main,5.0,12.0,F12,-200.0,2375.0,-33.5,False
-Z4-136,Dukhan Crimp,crimp,adv,R,Z4-135,65,bolt + pin,main,7.0,12.0,H12,200.0,2375.0,33.5,False
-Z4-137,Ledge Crimp,crimp,adv,L,Z4-138,66,bolt + pin,main,3.0,5.0,D5,-600.0,975.0,-74.4,False
-Z4-138,Calcite Crimp,crimp,adv,R,Z4-137,66,bolt + pin,main,9.0,5.0,J5,600.0,975.0,74.4,False
-Z4-139,Hamza Crimp,crimp,int,L,Z4-140,67,bolt + pin,main,5.0,5.0,F5,-200.0,975.0,-4.8,False
-Z4-140,Marl Crimp,crimp,int,R,Z4-139,67,bolt + pin,main,7.0,5.0,H5,200.0,975.0,4.8,False
-Z4-141,Lens Crimp,crimp,adv,L,Z4-142,68,bolt + pin,main,5.0,14.0,F14,-200.0,2775.0,3.2,False
-Z4-142,West Bay Crimp,crimp,adv,R,Z4-141,68,bolt + pin,main,7.0,14.0,H14,200.0,2775.0,-3.2,False
-Z4-143,Aspire Crimp,crimp,int,L,Z4-144,69,bolt + pin,main,2.0,11.0,C11,-800.0,2175.0,-43.0,False
-Z4-144,Fa Crimp,crimp,int,R,Z4-143,69,bolt + pin,main,10.0,11.0,K11,800.0,2175.0,43.0,False
-Z4-145,Cuesta Micro Crimp,micro,hard,L,Z4-146,70,screw-on,offset,1.5,9.5,BC9.5,-900.0,1875.0,-34.1,False
-Z4-146,Kashida Micro Crimp,micro,hard,R,Z4-145,70,screw-on,offset,10.5,9.5,KL9.5,900.0,1875.0,34.1,False
-Z4-147,Muhaqqaq Micro Crimp,micro,hard,L,Z4-148,71,screw-on,offset,3.5,11.5,DE11.5,-500.0,2275.0,20.4,False
-Z4-148,Lusail Plaza Micro Crimp,micro,hard,R,Z4-147,71,screw-on,offset,8.5,11.5,IJ11.5,500.0,2275.0,-20.4,False
-Z4-149,Crystal Micro Crimp,micro,hard,L,Z4-150,72,screw-on,offset,0.5,6.5,AB6.5,-1100.0,1275.0,124.6,False
-Z4-150,Mim Micro Crimp,micro,hard,R,Z4-149,72,screw-on,offset,11.5,6.5,LM6.5,1100.0,1275.0,-124.6,False
-Z4-151,Tornado Micro Crimp,micro,hard,L,Z4-152,73,screw-on,offset,3.5,13.5,DE13.5,-500.0,2675.0,36.8,False
-Z4-152,Pillar Micro Crimp,micro,hard,R,Z4-151,73,screw-on,offset,8.5,13.5,IJ13.5,500.0,2675.0,-36.8,False
-Z4-153,Bedding Micro Crimp,micro,hard,L,Z4-154,74,screw-on,offset,1.5,7.5,BC7.5,-900.0,1475.0,-58.9,False
-Z4-154,Thorn Micro Crimp,micro,hard,R,Z4-153,74,screw-on,offset,10.5,7.5,KL7.5,900.0,1475.0,58.9,False
-Z4-155,Fatha Micro Crimp,micro,hard,L,Z4-156,75,screw-on,offset,5.5,12.5,FG12.5,-100.0,2475.0,-6.0,False
-Z4-156,Film City Micro Crimp,micro,hard,R,Z4-155,75,screw-on,offset,6.5,12.5,GH12.5,100.0,2475.0,6.0,False
-Z4-157,Dal 3-Finger Edge,fingeredge,adv,L,Z4-158,76,bolt + pin,main,3.0,11.0,D11,-600.0,2175.0,9.1,False
-Z4-158,Sandrose 3-Finger Edge,fingeredge,adv,R,Z4-157,76,bolt + pin,main,9.0,11.0,J11,600.0,2175.0,-9.1,False
-Z4-159,Fan 2-Finger Edge,fingeredge,adv,L,Z4-160,77,bolt + pin,main,1.0,15.0,B15,-1000.0,2975.0,8.3,False
-Z4-160,Caliche 2-Finger Edge,fingeredge,adv,R,Z4-159,77,bolt + pin,main,11.0,15.0,L15,1000.0,2975.0,-8.3,False
-Z4-161,Qetaifan 3-Finger Edge,fingeredge,hard,L,Z4-162,78,bolt + pin,main,0.0,8.0,A8,-1200.0,1575.0,2.1,False
-Z4-162,Chert 3-Finger Edge,fingeredge,hard,R,Z4-161,78,bolt + pin,main,12.0,8.0,M8,1200.0,1575.0,-2.1,False
-Z4-163,Wadi 2-Finger Edge,fingeredge,hard,L,Z4-164,79,bolt + pin,main,2.0,8.0,C8,-800.0,1575.0,-83.4,False
-Z4-164,Qaf 2-Finger Edge,fingeredge,hard,R,Z4-163,79,bolt + pin,main,10.0,8.0,K8,800.0,1575.0,83.4,False
+Z4-053,Oolite Edge,edge,int,L,Z4-054,24,bolt + pin,main,5.0,13.0,F13,-200.0,2575.0,-0.2,False
+Z4-054,Tanwin Edge,edge,int,R,Z4-053,24,bolt + pin,main,7.0,13.0,H13,200.0,2575.0,0.2,False
+Z4-055,Nun Edge,edge,int,L,Z4-056,25,bolt + pin,main,3.0,15.0,D15,-600.0,2975.0,-120.3,False
+Z4-056,Dafna Edge,edge,int,R,Z4-055,25,bolt + pin,main,9.0,15.0,J15,600.0,2975.0,120.3,False
+Z4-057,Khor Edge,edge,int,L,Z4-058,26,bolt + pin,main,0.0,5.0,A5,-1200.0,975.0,-44.8,False
+Z4-058,Tha Edge,edge,int,R,Z4-057,26,bolt + pin,main,12.0,5.0,M5,1200.0,975.0,44.8,False
+Z4-059,Musheireb Edge,edge,adv,L,Z4-060,27,bolt + pin,main,0.0,16.0,A16,-1200.0,3175.0,11.3,False
+Z4-060,Dolomite Edge,edge,adv,R,Z4-059,27,bolt + pin,main,12.0,16.0,M16,1200.0,3175.0,-11.3,False
+Z4-061,Cove Edge,edge,int,L,Z4-062,28,bolt + pin,main,0.0,18.0,A18,-1200.0,3575.0,33.6,False
+Z4-062,Selenite Edge,edge,int,R,Z4-061,28,bolt + pin,main,12.0,18.0,M18,1200.0,3575.0,-33.6,False
+Z4-063,Dal Edge,edge,int,L,Z4-064,29,bolt + pin,main,0.0,9.0,A9,-1200.0,1775.0,0.8,False
+Z4-064,Terrace Edge,edge,int,R,Z4-063,29,bolt + pin,main,12.0,9.0,M9,1200.0,1775.0,-0.8,False
+Z4-065,Fan Edge,edge,adv,L,Z4-066,30,bolt + pin,main,2.0,12.0,C12,-800.0,2375.0,-34.4,False
+Z4-066,Duhail Edge,edge,adv,R,Z4-065,30,bolt + pin,main,10.0,12.0,K12,800.0,2375.0,34.4,False
+Z4-067,Qetaifan Edge,edge,int,L,Z4-068,31,bolt + pin,main,2.0,5.0,C5,-800.0,975.0,27.4,False
+Z4-068,Damma Edge,edge,int,R,Z4-067,31,bolt + pin,main,10.0,5.0,K5,800.0,975.0,-27.4,False
+Z4-069,Wadi Edge,edge,adv,L,Z4-070,32,bolt + pin,main,5.0,4.0,F4,-200.0,775.0,11.1,False
+Z4-070,Rumeilah Edge,edge,adv,R,Z4-069,32,bolt + pin,main,7.0,4.0,H4,200.0,775.0,-11.1,False
+Z4-071,Shin Edge,edge,int,L,Z4-072,33,bolt + pin,main,5.0,7.0,F7,-200.0,1375.0,72.8,False
+Z4-072,Sepal Edge,edge,int,R,Z4-071,33,bolt + pin,main,7.0,7.0,H7,200.0,1375.0,-72.8,False
+Z4-073,Wedge Edge,edge,adv,L,Z4-074,34,bolt + pin,main,3.0,10.0,D10,-600.0,1975.0,-68.2,False
+Z4-074,Shoulder Edge,edge,adv,R,Z4-073,34,bolt + pin,main,9.0,10.0,J10,600.0,1975.0,68.2,False
+Z4-075,Lusail Edge,edge,int,L,Z4-076,35,bolt + pin,main,3.0,8.0,D8,-600.0,1575.0,2.9,False
+Z4-076,Prism Edge,edge,int,R,Z4-075,35,bolt + pin,main,9.0,8.0,J8,600.0,1575.0,-2.9,False
+Z4-077,Tafoni Edge,edge,adv,L,Z4-078,36,bolt + pin,main,2.0,18.0,C18,-800.0,3575.0,-10.3,False
+Z4-078,Ghayn Edge,edge,adv,R,Z4-077,36,bolt + pin,main,10.0,18.0,K18,800.0,3575.0,10.3,False
+Z4-079,Diwani Edge,edge,adv,L,Z4-080,37,bolt + pin,main,3.0,3.0,D3,-600.0,575.0,83.3,False
+Z4-080,Energy City Edge,edge,adv,R,Z4-079,37,bolt + pin,main,9.0,3.0,J3,600.0,575.0,-83.3,False
+Z4-081,Sliver Edge,edge,int,L,Z4-082,38,bolt + pin,main,0.0,3.0,A3,-1200.0,575.0,-5.8,False
+Z4-082,Ra Edge,edge,int,R,Z4-081,38,bolt + pin,main,12.0,3.0,M3,1200.0,575.0,5.8,False
+Z4-083,Marina Edge,edge,adv,L,Z4-084,39,bolt + pin,main,0.0,12.0,A12,-1200.0,2375.0,126.7,False
+Z4-084,Shelf Edge,edge,adv,R,Z4-083,39,bolt + pin,main,12.0,12.0,M12,1200.0,2375.0,-126.7,False
+Z4-085,Dhal Undercling,undercling,int,L,Z4-086,40,bolt + pin,main,3.0,18.0,D18,-600.0,3575.0,189.1,False
+Z4-086,Rime Undercling,undercling,int,R,Z4-085,40,bolt + pin,main,9.0,18.0,J18,600.0,3575.0,-189.1,False
+Z4-087,Vane Undercling,undercling,adv,L,Z4-088,41,bolt + pin,main,4.0,9.0,E9,-400.0,1775.0,187.9,False
+Z4-088,Hollow Undercling,undercling,adv,R,Z4-087,41,bolt + pin,main,8.0,9.0,I9,400.0,1775.0,-187.9,False
+Z4-089,Katara Undercling,undercling,adv,L,Z4-090,42,bolt + pin,main,5.0,14.0,F14,-200.0,2775.0,184.1,False
+Z4-090,Quartz Undercling,undercling,adv,R,Z4-089,42,bolt + pin,main,7.0,14.0,H14,200.0,2775.0,-184.1,False
+Z4-091,Bluff Undercling,undercling,adv,L,Z4-092,43,bolt + pin,main,5.0,11.0,F11,-200.0,2175.0,179.9,False
+Z4-092,Hamza Undercling,undercling,adv,R,Z4-091,43,bolt + pin,main,7.0,11.0,H11,200.0,2175.0,-179.9,False
+Z4-093,Ruqaa Undercling,undercling,int,L,Z4-094,44,bolt + pin,main,4.0,4.0,E4,-400.0,775.0,184.0,False
+Z4-094,Viva Bahriya Undercling,undercling,int,R,Z4-093,44,bolt + pin,main,8.0,4.0,I4,400.0,775.0,-184.0,False
+Z4-095,Gypsum Undercling,undercling,int,L,Z4-096,45,bolt + pin,main,3.0,12.0,D12,-600.0,2375.0,180.3,False
+Z4-096,Kaf Undercling,undercling,int,R,Z4-095,45,bolt + pin,main,9.0,12.0,J12,600.0,2375.0,-180.3,False
+Z4-097,Fanar Undercling,undercling,adv,L,Z4-098,46,bolt + pin,main,2.0,8.0,C8,-800.0,1575.0,187.8,False
+Z4-098,Cuesta Undercling,undercling,adv,R,Z4-097,46,bolt + pin,main,10.0,8.0,K8,800.0,1575.0,-187.8,False
+Z4-099,Pedestal Undercling,undercling,int,L,Z4-100,47,bolt + pin,main,1.0,14.0,B14,-1000.0,2775.0,176.7,False
+Z4-100,Arete Undercling,undercling,int,R,Z4-099,47,bolt + pin,main,11.0,14.0,L14,1000.0,2775.0,-176.7,False
+Z4-101,Gleam Rail,rail,int,L,Z4-102,48,bolt + pin,main,2.0,3.0,C3,-800.0,575.0,-3.3,False
+Z4-102,Pearl Rail,rail,int,R,Z4-101,48,bolt + pin,main,10.0,3.0,K3,800.0,575.0,3.3,False
+Z4-103,Dafna Rail,rail,int,L,Z4-104,49,bolt + pin,main,4.0,14.0,E14,-400.0,2775.0,-1.3,False
+Z4-104,Jim Rail,rail,int,R,Z4-103,49,bolt + pin,main,8.0,14.0,I14,400.0,2775.0,1.3,False
+Z4-105,Pillar Rail,rail,int,L,Z4-106,50,bolt + pin,main,1.0,16.0,B16,-1000.0,3175.0,-70.6,False
+Z4-106,Musheireb Rail,rail,int,R,Z4-105,50,bolt + pin,main,11.0,16.0,L16,1000.0,3175.0,70.6,False
+Z4-107,Qalam Rail,rail,int,L,Z4-108,51,bolt + pin,main,1.0,12.0,B12,-1000.0,2375.0,7.8,False
+Z4-108,Tessera Rail,rail,int,R,Z4-107,51,bolt + pin,main,11.0,12.0,L12,1000.0,2375.0,-7.8,False
+Z4-109,Selenite Rail,rail,int,L,Z4-110,52,bolt + pin,main,5.0,17.0,F17,-200.0,3375.0,-1.7,False
+Z4-110,Hoodoo Rail,rail,int,R,Z4-109,52,bolt + pin,main,7.0,17.0,H17,200.0,3375.0,1.7,False
+Z4-111,Old Port Crimp,crimp,adv,L,Z4-112,53,bolt + pin,main,0.0,10.0,A10,-1200.0,1975.0,-77.0,False
+Z4-112,Knob Crimp,crimp,adv,R,Z4-111,53,bolt + pin,main,12.0,10.0,M10,1200.0,1975.0,77.0,False
+Z4-113,Caliche Crimp,crimp,adv,L,Z4-114,54,bolt + pin,main,0.0,17.0,A17,-1200.0,3375.0,-66.6,False
+Z4-114,Tablet Crimp,crimp,adv,R,Z4-113,54,bolt + pin,main,12.0,17.0,M17,1200.0,3375.0,66.6,False
+Z4-115,Damma Crimp,crimp,hard,L,Z4-116,55,bolt + pin,main,3.0,9.0,D9,-600.0,1775.0,-13.3,False
+Z4-116,Wadi Crimp,crimp,hard,R,Z4-115,55,bolt + pin,main,9.0,9.0,J9,600.0,1775.0,13.3,False
+Z4-117,Barchan Crimp,crimp,adv,L,Z4-118,56,bolt + pin,main,3.0,5.0,D5,-600.0,975.0,-82.2,False
+Z4-118,Onaiza Crimp,crimp,adv,R,Z4-117,56,bolt + pin,main,9.0,5.0,J5,600.0,975.0,82.2,False
+Z4-119,Fereej Crimp,crimp,adv,L,Z4-120,57,bolt + pin,main,4.0,12.0,E12,-400.0,2375.0,-7.1,False
+Z4-120,Maghribi Crimp,crimp,adv,R,Z4-119,57,bolt + pin,main,8.0,12.0,I12,400.0,2375.0,7.1,False
+Z4-121,Shoulder Crimp,crimp,adv,L,Z4-122,58,bolt + pin,main,2.0,11.0,C11,-800.0,2175.0,34.7,False
+Z4-122,Lusail Crimp,crimp,adv,R,Z4-121,58,bolt + pin,main,10.0,11.0,K11,800.0,2175.0,-34.7,False
+Z4-123,Lam Crimp,crimp,adv,L,Z4-124,59,bolt + pin,main,2.0,16.0,C16,-800.0,3175.0,123.4,False
+Z4-124,Mirage Crimp,crimp,adv,R,Z4-123,59,bolt + pin,main,10.0,16.0,K16,800.0,3175.0,-123.4,False
+Z4-125,Lattice Crimp,crimp,adv,L,Z4-126,60,bolt + pin,main,3.0,19.0,D19,-600.0,3775.0,4.1,False
+Z4-126,Erosion Crimp,crimp,adv,R,Z4-125,60,bolt + pin,main,9.0,19.0,J19,600.0,3775.0,-4.1,False
+Z4-127,Energy City Crimp,crimp,int,L,Z4-128,61,bolt + pin,main,1.0,6.0,B6,-1000.0,1175.0,-89.3,False
+Z4-128,Sliver Crimp,crimp,int,R,Z4-127,61,bolt + pin,main,11.0,6.0,L6,1000.0,1175.0,89.3,False
+Z4-129,Ras Abrouk Crimp,crimp,adv,L,Z4-130,62,bolt + pin,main,5.0,16.0,F16,-200.0,3175.0,-2.5,False
+Z4-130,Ya Crimp,crimp,adv,R,Z4-129,62,bolt + pin,main,7.0,16.0,H16,200.0,3175.0,2.5,False
+Z4-131,Sad Crimp,crimp,adv,L,Z4-132,63,bolt + pin,main,3.0,14.0,D14,-600.0,2775.0,35.1,False
+Z4-132,Simaisma Crimp,crimp,adv,R,Z4-131,63,bolt + pin,main,9.0,14.0,J14,600.0,2775.0,-35.1,False
+Z4-133,Rime Crimp,crimp,hard,L,Z4-134,64,bolt + pin,main,5.0,9.0,F9,-200.0,1775.0,-74.3,False
+Z4-134,Midad Crimp,crimp,hard,R,Z4-133,64,bolt + pin,main,7.0,9.0,H9,200.0,1775.0,74.3,False
+Z4-135,Tower 22 Crimp,crimp,adv,L,Z4-136,65,bolt + pin,main,0.0,4.0,A4,-1200.0,775.0,37.8,False
+Z4-136,Dukhan Crimp,crimp,adv,R,Z4-135,65,bolt + pin,main,12.0,4.0,M4,1200.0,775.0,-37.8,False
+Z4-137,Ledge Crimp,crimp,adv,L,Z4-138,66,bolt + pin,main,0.0,19.0,A19,-1200.0,3775.0,-80.2,False
+Z4-138,Calcite Crimp,crimp,adv,R,Z4-137,66,bolt + pin,main,12.0,19.0,M19,1200.0,3775.0,80.2,False
+Z4-139,Hamza Crimp,crimp,int,L,Z4-140,67,bolt + pin,main,5.0,3.0,F3,-200.0,575.0,0.2,False
+Z4-140,Marl Crimp,crimp,int,R,Z4-139,67,bolt + pin,main,7.0,3.0,H3,200.0,575.0,-0.2,False
+Z4-141,Lens Crimp,crimp,adv,L,Z4-142,68,bolt + pin,main,0.0,8.0,A8,-1200.0,1575.0,-84.0,False
+Z4-142,West Bay Crimp,crimp,adv,R,Z4-141,68,bolt + pin,main,12.0,8.0,M8,1200.0,1575.0,84.0,False
+Z4-143,Aspire Crimp,crimp,int,L,Z4-144,69,bolt + pin,main,0.0,13.0,A13,-1200.0,2575.0,-31.1,False
+Z4-144,Fa Crimp,crimp,int,R,Z4-143,69,bolt + pin,main,12.0,13.0,M13,1200.0,2575.0,31.1,False
+Z4-145,Cuesta Micro Crimp,micro,hard,L,Z4-146,70,screw-on,offset,0.5,11.5,AB11.5,-1100.0,2275.0,-27.9,False
+Z4-146,Kashida Micro Crimp,micro,hard,R,Z4-145,70,screw-on,offset,11.5,11.5,LM11.5,1100.0,2275.0,27.9,False
+Z4-147,Muhaqqaq Micro Crimp,micro,hard,L,Z4-148,71,screw-on,offset,0.5,13.5,AB13.5,-1100.0,2675.0,39.2,False
+Z4-148,Lusail Plaza Micro Crimp,micro,hard,R,Z4-147,71,screw-on,offset,11.5,13.5,LM13.5,1100.0,2675.0,-39.2,False
+Z4-149,Crystal Micro Crimp,micro,hard,L,Z4-150,72,screw-on,offset,1.5,13.5,BC13.5,-900.0,2675.0,60.4,False
+Z4-150,Mim Micro Crimp,micro,hard,R,Z4-149,72,screw-on,offset,10.5,13.5,KL13.5,900.0,2675.0,-60.4,False
+Z4-151,Tornado Micro Crimp,micro,hard,L,Z4-152,73,screw-on,offset,4.5,9.5,EF9.5,-300.0,1875.0,125.2,False
+Z4-152,Pillar Micro Crimp,micro,hard,R,Z4-151,73,screw-on,offset,7.5,9.5,HI9.5,300.0,1875.0,-125.2,False
+Z4-153,Bedding Micro Crimp,micro,hard,L,Z4-154,74,screw-on,offset,5.5,8.5,FG8.5,-100.0,1675.0,-62.1,False
+Z4-154,Thorn Micro Crimp,micro,hard,R,Z4-153,74,screw-on,offset,6.5,8.5,GH8.5,100.0,1675.0,62.1,False
+Z4-155,Fatha Micro Crimp,micro,hard,L,Z4-156,75,screw-on,offset,4.5,7.5,EF7.5,-300.0,1475.0,-4.0,False
+Z4-156,Film City Micro Crimp,micro,hard,R,Z4-155,75,screw-on,offset,7.5,7.5,HI7.5,300.0,1475.0,4.0,False
+Z4-157,Dal 3-Finger Edge,fingeredge,adv,L,Z4-158,76,bolt + pin,main,5.0,8.0,F8,-200.0,1575.0,-23.9,False
+Z4-158,Sandrose 3-Finger Edge,fingeredge,adv,R,Z4-157,76,bolt + pin,main,7.0,8.0,H8,200.0,1575.0,23.9,False
+Z4-159,Fan 2-Finger Edge,fingeredge,adv,L,Z4-160,77,bolt + pin,main,4.0,17.0,E17,-400.0,3375.0,9.3,False
+Z4-160,Caliche 2-Finger Edge,fingeredge,adv,R,Z4-159,77,bolt + pin,main,8.0,17.0,I17,400.0,3375.0,-9.3,False
+Z4-161,Qetaifan 3-Finger Edge,fingeredge,hard,L,Z4-162,78,bolt + pin,main,1.0,15.0,B15,-1000.0,2975.0,4.7,False
+Z4-162,Chert 3-Finger Edge,fingeredge,hard,R,Z4-161,78,bolt + pin,main,11.0,15.0,L15,1000.0,2975.0,-4.7,False
+Z4-163,Wadi 2-Finger Edge,fingeredge,hard,L,Z4-164,79,bolt + pin,main,1.0,10.0,B10,-1000.0,1975.0,2.1,False
+Z4-164,Qaf 2-Finger Edge,fingeredge,hard,R,Z4-163,79,bolt + pin,main,11.0,10.0,L10,1000.0,1975.0,-2.1,False
 Z4-165,Onaiza Pinch,pinch,int,C,,,bolt + pin,main,6.0,9.0,G9,0.0,1775.0,0.0,False
 Z4-166,Overhang Pinch,pinch,int,C,,,bolt + pin,main,6.0,15.0,G15,0.0,2975.0,0.0,False
-Z4-167,Wedge Pinch,pinch,adv,L,Z4-168,80,bolt + pin,main,0.0,9.0,A9,-1200.0,1775.0,77.7,False
-Z4-168,Porto Pinch,pinch,adv,R,Z4-167,80,bolt + pin,main,12.0,9.0,M9,1200.0,1775.0,-77.7,False
-Z4-169,Lusail Pinch,pinch,hard,L,Z4-170,81,bolt + pin,main,4.0,14.0,E14,-400.0,2775.0,-68.0,False
-Z4-170,Lam Pinch,pinch,hard,R,Z4-169,81,bolt + pin,main,8.0,14.0,I14,400.0,2775.0,68.0,False
-Z4-171,Tafoni Pinch,pinch,hard,L,Z4-172,82,bolt + pin,main,4.0,12.0,E12,-400.0,2375.0,-1.7,False
-Z4-172,Mushaireb Pinch,pinch,hard,R,Z4-171,82,bolt + pin,main,8.0,12.0,I12,400.0,2375.0,1.7,False
-Z4-173,Diwani Pinch,pinch,hard,L,Z4-174,83,bolt + pin,main,3.0,9.0,D9,-600.0,1775.0,17.0,False
-Z4-174,Crest Pinch,pinch,hard,R,Z4-173,83,bolt + pin,main,9.0,9.0,J9,600.0,1775.0,-17.0,False
-Z4-175,Sliver Pinch,pinch,adv,L,Z4-176,84,bolt + pin,main,1.0,6.0,B6,-1000.0,1175.0,14.1,False
-Z4-176,Ras Abrouk Pinch,pinch,adv,R,Z4-175,84,bolt + pin,main,11.0,6.0,L6,1000.0,1175.0,-14.1,False
-Z4-177,Marina Pinch,pinch,int,L,Z4-178,85,bolt + pin,main,4.0,4.0,E4,-400.0,775.0,-85.8,False
-Z4-178,Saltpan Pinch,pinch,int,R,Z4-177,85,bolt + pin,main,8.0,4.0,I4,400.0,775.0,85.8,False
-Z4-179,Nub Pinch,pinch,int,L,Z4-180,86,bolt + pin,main,0.0,16.0,A16,-1200.0,3175.0,-12.9,False
-Z4-180,Naskh Pinch,pinch,int,R,Z4-179,86,bolt + pin,main,12.0,16.0,M16,1200.0,3175.0,12.9,False
-Z4-181,Midad Pinch,pinch,adv,L,Z4-182,87,bolt + pin,main,5.0,6.0,F6,-200.0,1175.0,-17.7,False
-Z4-182,Tower 22 Pinch,pinch,adv,R,Z4-181,87,bolt + pin,main,7.0,6.0,H6,200.0,1175.0,17.7,False
-Z4-183,Rosette Pinch,pinch,int,L,Z4-184,88,bolt + pin,main,1.0,12.0,B12,-1000.0,2375.0,5.7,False
-Z4-184,Ayn Pinch,pinch,int,R,Z4-183,88,bolt + pin,main,11.0,12.0,L12,1000.0,2375.0,-5.7,False
-Z4-185,Lagoona Pinch,pinch,adv,L,Z4-186,89,bolt + pin,main,0.0,3.0,A3,-1200.0,575.0,77.3,False
-Z4-186,Scarp Pinch,pinch,adv,R,Z4-185,89,bolt + pin,main,12.0,3.0,M3,1200.0,575.0,-77.3,False
-Z4-187,Marl Pinch,pinch,hard,L,Z4-188,90,bolt + pin,main,2.0,18.0,C18,-800.0,3575.0,-18.2,False
-Z4-188,Lens Pinch,pinch,hard,R,Z4-187,90,bolt + pin,main,10.0,18.0,K18,800.0,3575.0,18.2,False
-Z4-189,Alif Pinch,pinch,int,L,Z4-190,91,bolt + pin,main,2.0,16.0,C16,-800.0,3175.0,-0.1,False
-Z4-190,Mesa Pinch,pinch,int,R,Z4-189,91,bolt + pin,main,10.0,16.0,K16,800.0,3175.0,0.1,False
-Z4-191,Erg Pinch,pinch,adv,L,Z4-192,92,bolt + pin,main,5.0,18.0,F18,-200.0,3575.0,6.2,False
-Z4-192,Najma Pinch,pinch,adv,R,Z4-191,92,bolt + pin,main,7.0,18.0,H18,200.0,3575.0,-6.2,False
-Z4-193,Najada Pinch,pinch,int,L,Z4-194,93,bolt + pin,main,2.0,7.0,C7,-800.0,1375.0,9.5,False
-Z4-194,Muhaqqaq Pinch,pinch,int,R,Z4-193,93,bolt + pin,main,10.0,7.0,K7,800.0,1375.0,-9.5,False
-Z4-195,Lusail Plaza Sloper,sloper,adv,L,Z4-196,94,bolt + pin,main,2.0,4.0,C4,-800.0,775.0,9.0,False
-Z4-196,Strata Sloper,sloper,adv,R,Z4-195,94,bolt + pin,main,10.0,4.0,K4,800.0,775.0,-9.0,False
-Z4-197,Jebel Sloper,sloper,int,L,Z4-198,95,bolt + pin,main,4.0,11.0,E11,-400.0,2175.0,-0.1,False
-Z4-198,Khor Sloper,sloper,int,R,Z4-197,95,bolt + pin,main,8.0,11.0,I11,400.0,2175.0,0.1,False
-Z4-199,Tha Sloper,sloper,adv,L,Z4-200,96,bolt + pin,main,5.0,16.0,F16,-200.0,3175.0,-2.9,False
-Z4-200,Bedding Sloper,sloper,adv,R,Z4-199,96,bolt + pin,main,7.0,16.0,H16,200.0,3175.0,2.9,False
-Z4-201,Thorn Sloper,sloper,hard,L,Z4-202,97,bolt + pin,main,1.0,14.0,B14,-1000.0,2775.0,-4.7,False
-Z4-202,Seef Sloper,sloper,hard,R,Z4-201,97,bolt + pin,main,11.0,14.0,L14,1000.0,2775.0,4.7,False
-Z4-203,Corniche Sloper,sloper,adv,L,Z4-204,98,bolt + pin,main,5.0,8.0,F8,-200.0,1575.0,-30.3,False
-Z4-204,Dal Sloper,sloper,adv,R,Z4-203,98,bolt + pin,main,7.0,8.0,H8,200.0,1575.0,30.3,False
-Z4-205,Terrace Sloper,sloper,adv,L,Z4-206,99,bolt + pin,main,3.0,16.0,D16,-600.0,3175.0,11.3,False
-Z4-206,Al Sadd Sloper,sloper,adv,R,Z4-205,99,bolt + pin,main,9.0,16.0,J16,600.0,3175.0,-11.3,False
-Z4-207,Kufi Sloper,sloper,hard,L,Z4-208,100,bolt + pin,main,1.0,10.0,B10,-1000.0,1975.0,-4.5,False
-Z4-208,Tablet Sloper,sloper,hard,R,Z4-207,100,bolt + pin,main,11.0,10.0,L10,1000.0,1975.0,4.5,False
-Z4-209,Chert Sloper,sloper,int,L,Z4-210,101,bolt + pin,main,0.0,7.0,A7,-1200.0,1375.0,6.3,False
-Z4-210,Wadi Sloper,sloper,int,R,Z4-209,101,bolt + pin,main,12.0,7.0,M7,1200.0,1375.0,-6.3,False
-Z4-211,Rumeilah Sloper,sloper,hard,L,Z4-212,102,bolt + pin,main,4.0,5.0,E5,-400.0,975.0,-38.5,False
-Z4-212,Geode Sloper,sloper,hard,R,Z4-211,102,bolt + pin,main,8.0,5.0,I5,400.0,975.0,38.5,False
-Z4-213,Overhang Foot Chip,chip,,L,Z4-214,103,screw-on,free,2.83,0.6,screwed,-635.0,95.0,7.4,True
-Z4-214,Maghribi Foot Chip,chip,,R,Z4-213,103,screw-on,free,9.18,0.6,screwed,635.0,95.0,-7.4,True
-Z4-215,Shadda Foot Chip,chip,,L,Z4-216,104,screw-on,free,0.03,0.6,screwed,-1195.0,95.0,-0.8,False
-Z4-216,Lusail Foot Chip,chip,,R,Z4-215,104,screw-on,free,11.97,0.6,screwed,1195.0,95.0,0.8,False
-Z4-217,Prism Foot Chip,chip,,L,Z4-218,105,screw-on,free,4.92,1.9,screwed,-215.0,355.0,12.2,False
-Z4-218,Ta Foot Chip,chip,,R,Z4-217,105,screw-on,free,7.08,1.9,screwed,215.0,355.0,-12.2,False
-Z4-219,Mushaireb Foot Chip,chip,,L,Z4-220,106,screw-on,free,0.72,0.6,screwed,-1055.0,95.0,18.8,False
-Z4-220,Erosion Foot Chip,chip,,R,Z4-219,106,screw-on,free,11.28,0.6,screwed,1055.0,95.0,-18.8,False
-Z4-221,Chalk Foot Chip,chip,,L,Z4-222,107,screw-on,free,4.58,1.25,screwed,-285.0,225.0,-9.0,False
-Z4-222,Sliver Foot Chip,chip,,R,Z4-221,107,screw-on,free,7.42,1.25,screwed,285.0,225.0,9.0,False
-Z4-223,Ra Foot Chip,chip,,L,Z4-224,108,screw-on,free,2.83,1.9,screwed,-635.0,355.0,5.0,False
-Z4-224,Khashm Foot Chip,chip,,R,Z4-223,108,screw-on,free,9.18,1.9,screwed,635.0,355.0,-5.0,False
-Z4-225,Saltpan Foot Chip,chip,,L,Z4-226,109,screw-on,free,1.42,1.9,screwed,-915.0,355.0,0.3,False
-Z4-226,Simaisma Foot Chip,chip,,R,Z4-225,109,screw-on,free,10.57,1.9,screwed,915.0,355.0,-0.3,False
-Z4-227,Gharrafa Foot Chip,chip,,L,Z4-228,110,screw-on,free,0.72,1.9,screwed,-1055.0,355.0,16.2,False
-Z4-228,Midad Foot Chip,chip,,R,Z4-227,110,screw-on,free,11.28,1.9,screwed,1055.0,355.0,-16.2,False
-Z4-229,Hollow Foot Chip,chip,,L,Z4-230,111,screw-on,free,1.42,0.6,screwed,-915.0,95.0,-6.7,False
-Z4-230,Katara Foot Chip,chip,,R,Z4-229,111,screw-on,free,10.57,0.6,screwed,915.0,95.0,6.7,False
-Z4-231,Ayn Foot Chip,chip,,L,Z4-232,112,screw-on,free,2.12,0.6,screwed,-775.0,95.0,-19.8,False
-Z4-232,Calcite Foot Chip,chip,,R,Z4-231,112,screw-on,free,9.88,0.6,screwed,775.0,95.0,19.8,False
-Z4-233,Corolla Foot Chip,chip,,L,Z4-234,113,screw-on,free,-0.33,1.25,screwed,-1265.0,225.0,-3.7,False
-Z4-234,Marl Foot Chip,chip,,R,Z4-233,113,screw-on,free,12.32,1.25,screwed,1265.0,225.0,3.7,False
-Z4-235,Viva Bahriya Foot Chip,chip,,L,Z4-236,114,screw-on,free,1.78,1.25,screwed,-845.0,225.0,-1.0,False
-Z4-236,Gypsum Foot Chip,chip,,R,Z4-235,114,screw-on,free,10.22,1.25,screwed,845.0,225.0,1.0,False
-Z4-237,Mesa Foot Chip,chip,,L,Z4-238,115,screw-on,free,1.08,1.25,screwed,-985.0,225.0,18.0,False
-Z4-238,Fa Foot Chip,chip,,R,Z4-237,115,screw-on,free,10.93,1.25,screwed,985.0,225.0,-18.0,False
-Z4-239,Kha Foot Chip,chip,,L,Z4-240,116,screw-on,free,2.48,1.25,screwed,-705.0,225.0,-16.0,False
-Z4-240,Najada Foot Chip,chip,,R,Z4-239,116,screw-on,free,9.53,1.25,screwed,705.0,225.0,16.0,False
-Z4-241,Arete Foot Chip,chip,,L,Z4-242,117,screw-on,free,4.22,1.9,screwed,-355.0,355.0,-2.3,False
-Z4-242,Tanwin Foot Chip,chip,,R,Z4-241,117,screw-on,free,7.78,1.9,screwed,355.0,355.0,2.3,False
-Z4-243,Pearl Foot Chip,chip,,L,Z4-244,118,screw-on,free,5.62,0.6,screwed,-75.0,95.0,-6.6,True
-Z4-244,Jebel Foot Chip,chip,,R,Z4-243,118,screw-on,free,6.38,0.6,screwed,75.0,95.0,6.6,True
-Z4-245,Plinth Foot Chip,chip,,L,Z4-246,119,screw-on,free,5.28,1.25,screwed,-145.0,225.0,-1.8,False
-Z4-246,Twin Foot Chip,chip,,R,Z4-245,119,screw-on,free,6.72,1.25,screwed,145.0,225.0,1.8,False
-Z4-247,Thuluth Foot Chip,chip,,L,Z4-248,120,screw-on,free,0.38,1.25,screwed,-1125.0,225.0,10.8,False
-Z4-248,Dolomite Foot Chip,chip,,R,Z4-247,120,screw-on,free,11.62,1.25,screwed,1125.0,225.0,-10.8,False
-Z4-249,Tessera Foot Chip,chip,,L,Z4-250,121,screw-on,free,3.52,1.9,screwed,-495.0,355.0,15.9,False
-Z4-250,Corniche Foot Chip,chip,,R,Z4-249,121,screw-on,free,8.47,1.9,screwed,495.0,355.0,-15.9,False
-Z4-251,Doha Tower Foot Chip,chip,,L,Z4-252,122,screw-on,free,3.17,1.25,screwed,-565.0,225.0,13.7,False
-Z4-252,Dad Foot Chip,chip,,R,Z4-251,122,screw-on,free,8.82,1.25,screwed,565.0,225.0,-13.7,False
-Z4-253,Zha Smear Pad,smear,,L,Z4-254,123,screw-on,free,5.62,1.9,screwed,-75.0,355.0,0.0,False
-Z4-254,Flake Smear Pad,smear,,R,Z4-253,123,screw-on,free,6.38,1.9,screwed,75.0,355.0,-0.0,False
-Z4-255,Tablet Smear Pad,smear,,L,Z4-256,124,screw-on,free,3.52,0.6,screwed,-495.0,95.0,0.0,True
-Z4-256,Basin Smear Pad,smear,,R,Z4-255,124,screw-on,free,8.47,0.6,screwed,495.0,95.0,-0.0,True
-Z4-257,Souq Smear Pad,smear,,L,Z4-258,125,screw-on,free,4.22,0.6,screwed,-355.0,95.0,0.0,True
-Z4-258,Barchan Smear Pad,smear,,R,Z4-257,125,screw-on,free,7.78,0.6,screwed,355.0,95.0,-0.0,True
-Z4-259,Escarp Smear Pad,smear,,L,Z4-260,126,screw-on,free,4.92,0.6,screwed,-215.0,95.0,0.0,True
-Z4-260,Nuqta Smear Pad,smear,,R,Z4-259,126,screw-on,free,7.08,0.6,screwed,215.0,95.0,-0.0,True
-Z4-261,Maghribi Smear Pad,smear,,L,Z4-262,127,screw-on,free,2.12,1.9,screwed,-775.0,355.0,0.0,False
-Z4-262,Porto Smear Pad,smear,,R,Z4-261,127,screw-on,free,9.88,1.9,screwed,775.0,355.0,-0.0,False
-Z4-263,Petal Smear Pad,smear,,L,Z4-264,128,screw-on,free,3.88,1.25,screwed,-425.0,225.0,0.0,False
-Z4-264,Lam Smear Pad,smear,,R,Z4-263,128,screw-on,free,8.12,1.25,screwed,425.0,225.0,-0.0,False
+Z4-167,Wedge Pinch,pinch,adv,L,Z4-168,80,bolt + pin,main,5.0,18.0,F18,-200.0,3575.0,-4.8,False
+Z4-168,Porto Pinch,pinch,adv,R,Z4-167,80,bolt + pin,main,7.0,18.0,H18,200.0,3575.0,4.8,False
+Z4-169,Lusail Pinch,pinch,hard,L,Z4-170,81,bolt + pin,main,4.0,11.0,E11,-400.0,2175.0,17.0,False
+Z4-170,Lam Pinch,pinch,hard,R,Z4-169,81,bolt + pin,main,8.0,11.0,I11,400.0,2175.0,-17.0,False
+Z4-171,Tafoni Pinch,pinch,hard,L,Z4-172,82,bolt + pin,main,1.0,8.0,B8,-1000.0,1575.0,-16.3,False
+Z4-172,Mushaireb Pinch,pinch,hard,R,Z4-171,82,bolt + pin,main,11.0,8.0,L8,1000.0,1575.0,16.3,False
+Z4-173,Diwani Pinch,pinch,hard,L,Z4-174,83,bolt + pin,main,2.0,13.0,C13,-800.0,2575.0,9.7,False
+Z4-174,Crest Pinch,pinch,hard,R,Z4-173,83,bolt + pin,main,10.0,13.0,K13,800.0,2575.0,-9.7,False
+Z4-175,Sliver Pinch,pinch,adv,L,Z4-176,84,bolt + pin,main,1.0,3.0,B3,-1000.0,575.0,-76.6,False
+Z4-176,Ras Abrouk Pinch,pinch,adv,R,Z4-175,84,bolt + pin,main,11.0,3.0,L3,1000.0,575.0,76.6,False
+Z4-177,Marina Pinch,pinch,int,L,Z4-178,85,bolt + pin,main,3.0,6.0,D6,-600.0,1175.0,9.4,False
+Z4-178,Saltpan Pinch,pinch,int,R,Z4-177,85,bolt + pin,main,9.0,6.0,J6,600.0,1175.0,-9.4,False
+Z4-179,Nub Pinch,pinch,int,L,Z4-180,86,bolt + pin,main,2.0,17.0,C17,-800.0,3375.0,7.7,False
+Z4-180,Naskh Pinch,pinch,int,R,Z4-179,86,bolt + pin,main,10.0,17.0,K17,800.0,3375.0,-7.7,False
+Z4-181,Midad Pinch,pinch,adv,L,Z4-182,87,bolt + pin,main,2.0,4.0,C4,-800.0,775.0,11.8,False
+Z4-182,Tower 22 Pinch,pinch,adv,R,Z4-181,87,bolt + pin,main,10.0,4.0,K4,800.0,775.0,-11.8,False
+Z4-183,Rosette Pinch,pinch,int,L,Z4-184,88,bolt + pin,main,5.0,5.0,F5,-200.0,975.0,-9.9,False
+Z4-184,Ayn Pinch,pinch,int,R,Z4-183,88,bolt + pin,main,7.0,5.0,H5,200.0,975.0,9.9,False
+Z4-185,Lagoona Pinch,pinch,adv,L,Z4-186,89,bolt + pin,main,4.0,15.0,E15,-400.0,2975.0,16.8,False
+Z4-186,Scarp Pinch,pinch,adv,R,Z4-185,89,bolt + pin,main,8.0,15.0,I15,400.0,2975.0,-16.8,False
+Z4-187,Marl Pinch,pinch,hard,L,Z4-188,90,bolt + pin,main,1.0,18.0,B18,-1000.0,3575.0,6.5,False
+Z4-188,Lens Pinch,pinch,hard,R,Z4-187,90,bolt + pin,main,11.0,18.0,L18,1000.0,3575.0,-6.5,False
+Z4-189,Alif Pinch,pinch,int,L,Z4-190,91,bolt + pin,main,0.0,7.0,A7,-1200.0,1375.0,70.8,False
+Z4-190,Mesa Pinch,pinch,int,R,Z4-189,91,bolt + pin,main,12.0,7.0,M7,1200.0,1375.0,-70.8,False
+Z4-191,Erg Pinch,pinch,adv,L,Z4-192,92,bolt + pin,main,0.0,14.0,A14,-1200.0,2775.0,76.0,False
+Z4-192,Najma Pinch,pinch,adv,R,Z4-191,92,bolt + pin,main,12.0,14.0,M14,1200.0,2775.0,-76.0,False
+Z4-193,Najada Pinch,pinch,int,L,Z4-194,93,bolt + pin,main,2.0,10.0,C10,-800.0,1975.0,-14.3,False
+Z4-194,Muhaqqaq Pinch,pinch,int,R,Z4-193,93,bolt + pin,main,10.0,10.0,K10,800.0,1975.0,14.3,False
+Z4-195,Lusail Plaza Sloper,sloper,adv,L,Z4-196,94,bolt + pin,main,2.0,14.0,C14,-800.0,2775.0,-9.0,False
+Z4-196,Strata Sloper,sloper,adv,R,Z4-195,94,bolt + pin,main,10.0,14.0,K14,800.0,2775.0,9.0,False
+Z4-197,Jebel Sloper,sloper,int,L,Z4-198,95,bolt + pin,main,4.0,10.0,E10,-400.0,1975.0,-26.8,False
+Z4-198,Khor Sloper,sloper,int,R,Z4-197,95,bolt + pin,main,8.0,10.0,I10,400.0,1975.0,26.8,False
+Z4-199,Tha Sloper,sloper,adv,L,Z4-200,96,bolt + pin,main,1.0,9.0,B9,-1000.0,1775.0,4.7,False
+Z4-200,Bedding Sloper,sloper,adv,R,Z4-199,96,bolt + pin,main,11.0,9.0,L9,1000.0,1775.0,-4.7,False
+Z4-201,Thorn Sloper,sloper,hard,L,Z4-202,97,bolt + pin,main,4.0,13.0,E13,-400.0,2575.0,7.3,False
+Z4-202,Seef Sloper,sloper,hard,R,Z4-201,97,bolt + pin,main,8.0,13.0,I13,400.0,2575.0,-7.3,False
+Z4-203,Corniche Sloper,sloper,adv,L,Z4-204,98,bolt + pin,main,4.0,6.0,E6,-400.0,1175.0,-6.3,False
+Z4-204,Dal Sloper,sloper,adv,R,Z4-203,98,bolt + pin,main,8.0,6.0,I6,400.0,1175.0,6.3,False
+Z4-205,Terrace Sloper,sloper,adv,L,Z4-206,99,bolt + pin,main,1.0,5.0,B5,-1000.0,975.0,-4.4,False
+Z4-206,Al Sadd Sloper,sloper,adv,R,Z4-205,99,bolt + pin,main,11.0,5.0,L5,1000.0,975.0,4.4,False
+Z4-207,Kufi Sloper,sloper,hard,L,Z4-208,100,bolt + pin,main,5.0,15.0,F15,-200.0,2975.0,-1.2,False
+Z4-208,Tablet Sloper,sloper,hard,R,Z4-207,100,bolt + pin,main,7.0,15.0,H15,200.0,2975.0,1.2,False
+Z4-209,Chert Sloper,sloper,int,L,Z4-210,101,bolt + pin,main,0.0,11.0,A11,-1200.0,2175.0,-35.1,False
+Z4-210,Wadi Sloper,sloper,int,R,Z4-209,101,bolt + pin,main,12.0,11.0,M11,1200.0,2175.0,35.1,False
+Z4-211,Rumeilah Sloper,sloper,hard,L,Z4-212,102,bolt + pin,main,3.0,17.0,D17,-600.0,3375.0,-9.5,False
+Z4-212,Geode Sloper,sloper,hard,R,Z4-211,102,bolt + pin,main,9.0,17.0,J17,600.0,3375.0,9.5,False
+Z4-213,Overhang Foot Chip,chip,,L,Z4-214,103,screw-on,free,1.78,1.25,screwed,-845.0,225.0,14.6,False
+Z4-214,Maghribi Foot Chip,chip,,R,Z4-213,103,screw-on,free,10.22,1.25,screwed,845.0,225.0,-14.6,False
+Z4-215,Shadda Foot Chip,chip,,L,Z4-216,104,screw-on,free,3.52,0.6,screwed,-495.0,95.0,4.2,True
+Z4-216,Lusail Foot Chip,chip,,R,Z4-215,104,screw-on,free,8.47,0.6,screwed,495.0,95.0,-4.2,True
+Z4-217,Prism Foot Chip,chip,,L,Z4-218,105,screw-on,free,2.12,0.6,screwed,-775.0,95.0,-12.5,False
+Z4-218,Ta Foot Chip,chip,,R,Z4-217,105,screw-on,free,9.88,0.6,screwed,775.0,95.0,12.5,False
+Z4-219,Mushaireb Foot Chip,chip,,L,Z4-220,106,screw-on,free,4.92,0.6,screwed,-215.0,95.0,2.9,True
+Z4-220,Erosion Foot Chip,chip,,R,Z4-219,106,screw-on,free,7.08,0.6,screwed,215.0,95.0,-2.9,True
+Z4-221,Chalk Foot Chip,chip,,L,Z4-222,107,screw-on,free,2.83,1.9,screwed,-635.0,355.0,8.4,False
+Z4-222,Sliver Foot Chip,chip,,R,Z4-221,107,screw-on,free,9.18,1.9,screwed,635.0,355.0,-8.4,False
+Z4-223,Ra Foot Chip,chip,,L,Z4-224,108,screw-on,free,4.92,1.9,screwed,-215.0,355.0,-19.1,False
+Z4-224,Khashm Foot Chip,chip,,R,Z4-223,108,screw-on,free,7.08,1.9,screwed,215.0,355.0,19.1,False
+Z4-225,Saltpan Foot Chip,chip,,L,Z4-226,109,screw-on,free,3.52,1.9,screwed,-495.0,355.0,2.7,False
+Z4-226,Simaisma Foot Chip,chip,,R,Z4-225,109,screw-on,free,8.47,1.9,screwed,495.0,355.0,-2.7,False
+Z4-227,Gharrafa Foot Chip,chip,,L,Z4-228,110,screw-on,free,2.12,1.9,screwed,-775.0,355.0,1.2,False
+Z4-228,Midad Foot Chip,chip,,R,Z4-227,110,screw-on,free,9.88,1.9,screwed,775.0,355.0,-1.2,False
+Z4-229,Hollow Foot Chip,chip,,L,Z4-230,111,screw-on,free,4.22,1.9,screwed,-355.0,355.0,-10.0,False
+Z4-230,Katara Foot Chip,chip,,R,Z4-229,111,screw-on,free,7.78,1.9,screwed,355.0,355.0,10.0,False
+Z4-231,Ayn Foot Chip,chip,,L,Z4-232,112,screw-on,free,5.62,0.6,screwed,-75.0,95.0,-11.2,True
+Z4-232,Calcite Foot Chip,chip,,R,Z4-231,112,screw-on,free,6.38,0.6,screwed,75.0,95.0,11.2,True
+Z4-233,Corolla Foot Chip,chip,,L,Z4-234,113,screw-on,free,0.38,1.25,screwed,-1125.0,225.0,-12.3,False
+Z4-234,Marl Foot Chip,chip,,R,Z4-233,113,screw-on,free,11.62,1.25,screwed,1125.0,225.0,12.3,False
+Z4-235,Viva Bahriya Foot Chip,chip,,L,Z4-236,114,screw-on,free,1.42,1.9,screwed,-915.0,355.0,15.2,False
+Z4-236,Gypsum Foot Chip,chip,,R,Z4-235,114,screw-on,free,10.57,1.9,screwed,915.0,355.0,-15.2,False
+Z4-237,Mesa Foot Chip,chip,,L,Z4-238,115,screw-on,free,0.03,0.6,screwed,-1195.0,95.0,-13.6,False
+Z4-238,Fa Foot Chip,chip,,R,Z4-237,115,screw-on,free,11.97,0.6,screwed,1195.0,95.0,13.6,False
+Z4-239,Kha Foot Chip,chip,,L,Z4-240,116,screw-on,free,1.08,1.25,screwed,-985.0,225.0,-7.3,False
+Z4-240,Najada Foot Chip,chip,,R,Z4-239,116,screw-on,free,10.93,1.25,screwed,985.0,225.0,7.3,False
+Z4-241,Arete Foot Chip,chip,,L,Z4-242,117,screw-on,free,2.83,0.6,screwed,-635.0,95.0,-6.7,True
+Z4-242,Tanwin Foot Chip,chip,,R,Z4-241,117,screw-on,free,9.18,0.6,screwed,635.0,95.0,6.7,True
+Z4-243,Pearl Foot Chip,chip,,L,Z4-244,118,screw-on,free,4.22,0.6,screwed,-355.0,95.0,-1.7,True
+Z4-244,Jebel Foot Chip,chip,,R,Z4-243,118,screw-on,free,7.78,0.6,screwed,355.0,95.0,1.7,True
+Z4-245,Plinth Foot Chip,chip,,L,Z4-246,119,screw-on,free,1.42,0.6,screwed,-915.0,95.0,12.1,False
+Z4-246,Twin Foot Chip,chip,,R,Z4-245,119,screw-on,free,10.57,0.6,screwed,915.0,95.0,-12.1,False
+Z4-247,Thuluth Foot Chip,chip,,L,Z4-248,120,screw-on,free,0.72,1.9,screwed,-1055.0,355.0,-12.7,False
+Z4-248,Dolomite Foot Chip,chip,,R,Z4-247,120,screw-on,free,11.28,1.9,screwed,1055.0,355.0,12.7,False
+Z4-249,Tessera Foot Chip,chip,,L,Z4-250,121,screw-on,free,-0.33,1.25,screwed,-1265.0,225.0,1.4,False
+Z4-250,Corniche Foot Chip,chip,,R,Z4-249,121,screw-on,free,12.32,1.25,screwed,1265.0,225.0,-1.4,False
+Z4-251,Doha Tower Foot Chip,chip,,L,Z4-252,122,screw-on,free,4.58,1.25,screwed,-285.0,225.0,16.9,False
+Z4-252,Dad Foot Chip,chip,,R,Z4-251,122,screw-on,free,7.42,1.25,screwed,285.0,225.0,-16.9,False
+Z4-253,Zha Smear Pad,smear,,L,Z4-254,123,screw-on,free,0.72,0.6,screwed,-1055.0,95.0,0.0,False
+Z4-254,Flake Smear Pad,smear,,R,Z4-253,123,screw-on,free,11.28,0.6,screwed,1055.0,95.0,-0.0,False
+Z4-255,Tablet Smear Pad,smear,,L,Z4-256,124,screw-on,free,5.28,1.25,screwed,-145.0,225.0,0.0,False
+Z4-256,Basin Smear Pad,smear,,R,Z4-255,124,screw-on,free,6.72,1.25,screwed,145.0,225.0,-0.0,False
+Z4-257,Souq Smear Pad,smear,,L,Z4-258,125,screw-on,free,3.17,1.25,screwed,-565.0,225.0,0.0,False
+Z4-258,Barchan Smear Pad,smear,,R,Z4-257,125,screw-on,free,8.82,1.25,screwed,565.0,225.0,-0.0,False
+Z4-259,Escarp Smear Pad,smear,,L,Z4-260,126,screw-on,free,5.62,1.9,screwed,-75.0,355.0,0.0,False
+Z4-260,Nuqta Smear Pad,smear,,R,Z4-259,126,screw-on,free,6.38,1.9,screwed,75.0,355.0,-0.0,False
+Z4-261,Maghribi Smear Pad,smear,,L,Z4-262,127,screw-on,free,3.88,1.25,screwed,-425.0,225.0,0.0,False
+Z4-262,Porto Smear Pad,smear,,R,Z4-261,127,screw-on,free,8.12,1.25,screwed,425.0,225.0,-0.0,False
+Z4-263,Petal Smear Pad,smear,,L,Z4-264,128,screw-on,free,2.48,1.25,screwed,-705.0,225.0,0.0,False
+Z4-264,Lam Smear Pad,smear,,R,Z4-263,128,screw-on,free,9.53,1.25,screwed,705.0,225.0,-0.0,False

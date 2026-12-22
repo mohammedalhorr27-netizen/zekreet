@@ -116,7 +116,7 @@ Two things to know:
   Z4-009, Z4-048), probably where the grip zone meets a ridge or a tower that only gets the 2.5 mm radius. This is not
   understood yet. Check it on the rebuilt meshes and in the hand test before the full set is printed.
 
-Pictures: `set04-edge-comfort/<id>_before_after.png` in the project files.
+Pictures: `set04-edge-comfort/<id>_before_after.png` in the project files (before the round-belly lip).
 
 ## How it works
 
@@ -128,11 +128,76 @@ placed and before their recesses are cut, and the face on the wall never changes
 
 Settings: `rules.COMFORT` and the `COMFORT_*` values in `generator/rules.py`. `COMFORT_ON = False` turns the pass off.
 
+## Round-belly lip on jugs, mini jugs and finish holds
+
+The tester's second look: even rounded, the jug lip stood out from the hold like a wall, and seen from the side the
+lip read as a Z (an upright face with a sharp turn into the pocket). That makes the fingers hook round a corner, which
+loads the finger pulleys the wrong way. They asked for an S instead: one rounded curve from the pocket over the lip and
+down the face, with no 90 degree turns, even if the hold gets a little more sloper-like.
+
+So on these three types the front of the hold is now part of an egg-shaped curve (`shapes.edge_core`, `rules.ROLL`):
+
+- The lip is set back into the hold (jug 10.6 mm, mini jug 8.1 mm, finish 6.3 mm) and the face below it rolls out in
+  one curve down to the bottom of the hold. There is no upright face any more.
+- The pocket corner and the top get bigger rounds (`ROLL_R_FIL` 10 mm, `ROLL_R_TOP` 14 mm).
+- The incut is capped (jug 18 degrees, mini jug and finish 14 degrees), so the lip can't hook back into a Z.
+- Grip depth is kept: the ledge is made deeper by the set-back, so the fingers still go in as far as before.
+
+Result on the rebuilt set: jug incut is now 7.9 to 10.8 degrees (it was up to about 27), grip depth 28 to 31 mm. Mini
+jugs 23.8 to 28.8 mm deep, finish holds 25.2 to 28.8 mm. Pictures of the side views: `set04-round-belly/` in the
+project files, and every group in `set04-views/`.
+
+On limestone holds the bedding ridges cross the rounded belly as low ribs (about 2 mm). They are part of the theme and
+were kept; they can be smoothed on the jug family if they feel like ridges in the hand test.
+
+## Rebuild result (December 2026)
+
+All 264 holds were rebuilt with the comfort pass and the round-belly lip, and every one passes every check, including
+the finite-element strength check (breaking load at least 7.2 kN; the weakest hold is a foot chip at 7.5 kN, the
+weakest hand hold a pinch at 7.7 kN).
+
+| Type | Holds | Tightest outside edge (mm) | Tightest grip edge (mm) | Grip depth (mm) | Incut (deg) | Weakest breaking load (kN) |
+|---|---|---|---|---|---|---|
+| jug | 14 | 3.4 | 4.8 | 28.0 to 31.0 | 7.9 to 10.8 | 9.6 |
+| finish | 8 | 2.9 | 6.9 | 25.2 to 28.8 | 4.3 to 9.0 | 11.6 |
+| minijug | 28 | 2.8 | 5.8 | 23.8 to 28.8 | 0 to 6.6 | 10.7 |
+| rail | 10 | 3.4 | 4.7 | 19.1 to 19.6 | 2.2 to 9.1 | 9.1 |
+| edge | 34 | 2.7 | 4.3 | 13.0 to 20.1 | 1.2 to 14.1 | 8.4 |
+| undercling | 16 | 3.0 | 4.3 | 12.3 to 18.3 | 7.1 to 14.5 | 7.8 |
+| fingeredge | 8 | 3.5 | 3.9 | 12.5 to 20.3 | -1.8 to 10.3 | 10.8 |
+| pinch | 30 | 2.6 | 3.0 | | | 7.7 |
+| crimp | 34 | 2.8 | 3.4 | 11.3 to 16.8 | 0 to 10.1 | 7.9 |
+| micro | 12 | 2.9 | 3.3 | 10.2 to 12.0 | 0 to 4.9 | 9.0 |
+| sloper | 18 | 3.0 | 12.5 | | | 21.6 |
+| chip (foot) | 40 | 2.2 | 2.1 | 9.0 to 12.8 | 0 to 8.8 | 7.5 |
+| smear (foot) | 12 | 2.2 | 3.4 | | | 33.4 |
+
+Two holds needed the longer repair pass to reach the strength limit: Z4-165 Onaiza Pinch and Z4-129 Ras Abrouk Crimp
+(the rounder edges took a little stock from their root; the repair adds it back under the grip).
+
+### Grade changes
+
+The grade target still holds for 199 of the 212 hand holds that have one (208 before). Nine holds moved a tier with
+the rounder shapes:
+
+- Easier: Z4-045 Scarp Finish and Z4-046 Plate Finish (intermediate to easy). The round belly is the reason; it is the
+  "more sloper-like" trade the tester accepted.
+- Harder: Z4-030 Ta Mini Jug and the rails Z4-105 to Z4-108 (easy to intermediate), Z4-069 and Z4-070 edges
+  (intermediate to advanced).
+- Z4-089, Z4-090, Z4-141 and Z4-142 were already one tier off before this change.
+
+These are measured grades (`checks.grade`), not a climber's. Check them in the hand test before re-labelling.
+
+### Left and right twins
+
+A right-hand twin is the mirror of its left twin and starts from the left twin's final shape. A bug let five big right
+jugs start from the left twin's old shape (no round belly); `build.py` now only copies a twin that was built with the
+current rules, and those jugs were rebuilt. About 20 right twins still differ from their left twin by a small repair
+step (a 1 mm rounder corner or a 3 mm longer end), because each side's own strength check asked for it. Both sides
+pass; the grip is the same.
+
 ## Not checked yet
 
-- **STL files and stress checks were not rebuilt.** The mesh step needs `manifold3d` and `fast_simplification`, which
-  are not installed here. The measurements above come from the same field the STL is made from, so they should hold,
-  but `run_all.sh` has to be run before printing.
-- **No one has held the new shapes.** Reprint the pilot holds first and have the tester try them, above all the jugs
-  and Z4-095 and Z4-096, before printing the rest of the set.
-- The tightest grip-zone reading went down on four of six holds measured (above).
+- **No one has held the new shapes.** Print the pilots first (Mesa Z4-002, Jebel Z4-009, a mini jug and a finish hold)
+  and have the tester try them before printing the rest of the set.
+- The grade changes above need a climber's check.
