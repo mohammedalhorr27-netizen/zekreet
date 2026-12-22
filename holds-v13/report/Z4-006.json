@@ -344,11 +344,11 @@
  "repairs": [],
  "timing": [
   {
-   "hold": 659,
-   "mesh": 761,
-   "geometry": 26,
+   "hold": 517,
+   "mesh": 533,
+   "geometry": 25,
    "fea": 24
   }
  ],
- "secs": 1469.5
+ "secs": 1099.0
 }
