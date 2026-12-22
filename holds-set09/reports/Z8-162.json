@@ -1,0 +1,460 @@
+{
+  "id": "Z8-162",
+  "name": "Old Port Three",
+  "hand": "R",
+  "twin": "Z8-161",
+  "master": "Z8-161",
+  "prototype_only": true,
+  "physical_validation": false,
+  "frame": "X right, Y up, Z out. Master parameters and simulation coordinates precede reflection. Hardware coordinates are final.",
+  "params": {
+    "id": 161,
+    "type": "fingeredge",
+    "theme": "Doha Skyline",
+    "style": 3,
+    "no": 3,
+    "center": false,
+    "phase": 3.1195800000000506,
+    "wave": 1,
+    "taper": 0,
+    "cheek": 0,
+    "kind": "three",
+    "d": 16,
+    "a": 8,
+    "w": 65,
+    "r": 6.45,
+    "b": 6.8,
+    "roll": 14,
+    "side": 12.25,
+    "base": 8,
+    "cy": 32,
+    "revision": "form",
+    "outline": "tower",
+    "B": 33,
+    "X": 49,
+    "end_relief": true,
+    "soft_ends": true,
+    "blend_scale": 0.4163265306122449,
+    "throw": 1.1,
+    "trim": 0.9,
+    "pin_y": -10,
+    "pin_x": 33.64,
+    "edition": 8,
+    "motion": "outer finger space",
+    "revision8": "finger clearance",
+    "P": 32.56570371320447,
+    "name": "Old Port Three",
+    "screwon": false
+  },
+  "geometry": {
+    "solid": true,
+    "min_area": 1.2460156995075522e-06,
+    "intersections": 0,
+    "overhang": 0.0,
+    "faces": 21600,
+    "volume_cm3": 159.103,
+    "size_mm": [
+      108.54,
+      81.13,
+      32.56
+    ],
+    "mass_g_solid": 170.24,
+    "body_count": 1,
+    "base_mark": "8162 up",
+    "through_holes": 3,
+    "grip": {
+      "samples": [
+        {
+          "x_mm": -14.95,
+          "hook_rise_mm": 1.28,
+          "crest_z_mm": 25.03,
+          "straight_run_mm": 8.25,
+          "bed_incut_deg": 8.0
+        },
+        {
+          "x_mm": 0.0,
+          "hook_rise_mm": 1.28,
+          "crest_z_mm": 25.03,
+          "straight_run_mm": 8.25,
+          "bed_incut_deg": 8.0
+        },
+        {
+          "x_mm": 14.95,
+          "hook_rise_mm": 1.29,
+          "crest_z_mm": 25.03,
+          "straight_run_mm": 8.25,
+          "bed_incut_deg": 8.0
+        }
+      ],
+      "nominal_grip_width_mm": 65,
+      "center_incut_deg": 8.0,
+      "center_hook_mm": 1.28
+    }
+  },
+  "hardware": [
+    {
+      "t": "bolt",
+      "x": 0,
+      "y": 0,
+      "zs": 12.0
+    },
+    {
+      "t": "screw",
+      "x": 33.64,
+      "y": -10,
+      "r": 3.25,
+      "rh": 6,
+      "fixing": false,
+      "L": 35,
+      "zs": 20,
+      "shoulder_clear_mm": 5.25
+    },
+    {
+      "t": "screw",
+      "x": -33.64,
+      "y": -10,
+      "r": 3.25,
+      "rh": 6,
+      "fixing": false,
+      "L": 35,
+      "zs": 20,
+      "shoulder_clear_mm": 4.75
+    }
+  ],
+  "bolt_length_model_mm": 35,
+  "mount_model": {
+    "insert_est_N": 2300,
+    "insert_limit_N": 5000.0,
+    "pin_moment_est_Nm": 126.34,
+    "pin_scenario_Nm": 77.71,
+    "moment_ratio": 1.6258,
+    "minimum_ratio": 1.35,
+    "passes_estimate": true
+  },
+  "elastic_master": {
+    "tets": 12329,
+    "dofs": 62937,
+    "cases": [
+      {
+        "patch": 0,
+        "dir": [
+          0.0,
+          -0.94,
+          0.34
+        ],
+        "area_mm2": 1301,
+        "szz_MPa": 3.29,
+        "szz_at": [
+          4.7,
+          31.3,
+          12.5
+        ],
+        "vm_MPa": 4.71,
+        "vm_at": [
+          4.7,
+          14.9,
+          12.7
+        ],
+        "szz_p999": 3.03,
+        "szz_reg_max": 2.19,
+        "szz_reg_at": [
+          0.7,
+          30.8,
+          12.8
+        ],
+        "vm_p999": 3.32,
+        "strip": false,
+        "bolt_kN": 2.9,
+        "support": "clamped base",
+        "max_disp_mm": 0.045
+      },
+      {
+        "patch": 1,
+        "dir": [
+          0.7,
+          -0.66,
+          0.27
+        ],
+        "area_mm2": 816,
+        "szz_MPa": 3.35,
+        "szz_at": [
+          -5.7,
+          30.3,
+          11.9
+        ],
+        "vm_MPa": 6.08,
+        "vm_at": [
+          -11.2,
+          10.4,
+          12.2
+        ],
+        "szz_p999": 3.03,
+        "szz_reg_max": 2.21,
+        "szz_reg_at": [
+          -9.8,
+          30.6,
+          9.7
+        ],
+        "vm_p999": 4.11,
+        "strip": false,
+        "bolt_kN": 2.36,
+        "support": "clamped base",
+        "max_disp_mm": 0.061
+      },
+      {
+        "patch": 2,
+        "dir": [
+          -0.7,
+          -0.66,
+          0.27
+        ],
+        "area_mm2": 808,
+        "szz_MPa": 3.32,
+        "szz_at": [
+          16.6,
+          32.0,
+          10.2
+        ],
+        "vm_MPa": 6.65,
+        "vm_at": [
+          -1.2,
+          24.1,
+          32.5
+        ],
+        "szz_p999": 2.77,
+        "szz_reg_max": 1.96,
+        "szz_reg_at": [
+          8.7,
+          30.9,
+          11.0
+        ],
+        "vm_p999": 4.42,
+        "strip": false,
+        "bolt_kN": 2.3,
+        "support": "clamped base",
+        "max_disp_mm": 0.059
+      }
+    ],
+    "szz_max": 3.03,
+    "vm_max": 4.42,
+    "szz_reg_max": 2.21,
+    "szz_peak": 3.35,
+    "vm_peak": 6.65,
+    "core_volume_fraction": 0.0,
+    "sustained": {
+      "preload_N": 5000,
+      "seat_mm2": 612,
+      "tension_p999": 1.77,
+      "tension_max": 4.74,
+      "at": [
+        22.9,
+        45.2,
+        1.9
+      ],
+      "seat_MPa": 8.2,
+      "model": "washer pushed down, base on the wall"
+    },
+    "model": "P2 solid, submodel without rear ID. Isotropic linear elasticity. Unrated.",
+    "k": 1.164,
+    "szz_screen": 3.527,
+    "szz_reg_screen": 2.572,
+    "base_sha256": "edfaaf78bccb7d19b3551dd6ae4da63afefd49064f20074353de4a090aab2889",
+    "spacing_mm": 0.68
+  },
+  "files": {
+    "stl": "stl/Z8-162_fingeredge.stl",
+    "model": "3mf/Z8-162_fingeredge.3mf",
+    "triangle_coordinates_identical": true,
+    "stl_sha256": "a36f657a346eae9c713a47f3bc4173473d0ab578c8bb2388d916f6e38a050da6",
+    "3mf_sha256": "da3b0b3aeb684b8d87da8ba527d64246e4a25d107c01522f5bda97c9ad1ef39a"
+  },
+  "curvature_master": {
+    "contact": {
+      "n": 1123,
+      "p002_mm": 6.39,
+      "minimum_sample_mm": 6.38,
+      "at_mm": [
+        -23.46,
+        28.81,
+        29.46
+      ]
+    },
+    "wrap": {
+      "n": 5733,
+      "p002_mm": 5.35,
+      "minimum_sample_mm": 5.21,
+      "at_mm": [
+        43.82,
+        -11.3,
+        24.39
+      ]
+    }
+  },
+  "contact_target_mm": 4,
+  "screen": "geometry and model only",
+  "released_for_climbing": false,
+  "light_trials": [
+    {
+      "tets": 12329,
+      "dofs": 62937,
+      "cases": [
+        {
+          "patch": 0,
+          "dir": [
+            0.0,
+            -0.94,
+            0.34
+          ],
+          "area_mm2": 1301,
+          "szz_MPa": 4.88,
+          "szz_at": [
+            -5.7,
+            30.3,
+            11.9
+          ],
+          "vm_MPa": 6.41,
+          "vm_at": [
+            4.7,
+            14.9,
+            12.7
+          ],
+          "szz_p999": 4.31,
+          "szz_reg_max": 3.04,
+          "szz_reg_at": [
+            0.7,
+            30.8,
+            12.8
+          ],
+          "vm_p999": 4.51,
+          "strip": false,
+          "bolt_kN": 2.9,
+          "support": "clamped base",
+          "max_disp_mm": 0.077
+        },
+        {
+          "patch": 1,
+          "dir": [
+            0.7,
+            -0.66,
+            0.27
+          ],
+          "area_mm2": 816,
+          "szz_MPa": 5.26,
+          "szz_at": [
+            -5.7,
+            30.3,
+            11.9
+          ],
+          "vm_MPa": 7.59,
+          "vm_at": [
+            -5.7,
+            14.4,
+            12.0
+          ],
+          "szz_p999": 4.53,
+          "szz_reg_max": 3.11,
+          "szz_reg_at": [
+            -24.6,
+            28.3,
+            10.6
+          ],
+          "vm_p999": 5.74,
+          "strip": false,
+          "bolt_kN": 2.36,
+          "support": "clamped base",
+          "max_disp_mm": 0.101
+        },
+        {
+          "patch": 2,
+          "dir": [
+            -0.7,
+            -0.66,
+            0.27
+          ],
+          "area_mm2": 808,
+          "szz_MPa": 4.51,
+          "szz_at": [
+            4.7,
+            31.3,
+            12.5
+          ],
+          "vm_MPa": 8.18,
+          "vm_at": [
+            -1.2,
+            24.1,
+            32.5
+          ],
+          "szz_p999": 3.8,
+          "szz_reg_max": 2.59,
+          "szz_reg_at": [
+            8.7,
+            30.9,
+            11.0
+          ],
+          "vm_p999": 5.41,
+          "strip": false,
+          "bolt_kN": 2.3,
+          "support": "clamped base",
+          "max_disp_mm": 0.096
+        }
+      ],
+      "szz_max": 4.53,
+      "vm_max": 5.74,
+      "szz_reg_max": 3.11,
+      "szz_peak": 5.26,
+      "vm_peak": 8.18,
+      "core_volume_fraction": 0.46826,
+      "sustained": {
+        "preload_N": 5000,
+        "seat_mm2": 612,
+        "tension_p999": 1.73,
+        "tension_max": 4.51,
+        "at": [
+          22.9,
+          45.2,
+          1.9
+        ],
+        "seat_MPa": 8.2,
+        "model": "washer pushed down, base on the wall"
+      },
+      "model": "Reduced-core sensitivity. E(core) = 0.10 E(shell) is a hypothesis. Isotropic P2. No printed material rating.",
+      "k": 1.164,
+      "szz_screen": 5.273,
+      "szz_reg_screen": 3.62,
+      "base_sha256": "edfaaf78bccb7d19b3551dd6ae4da63afefd49064f20074353de4a090aab2889",
+      "flags": [],
+      "comparison": 1,
+      "block": [
+        -37.5,
+        37.5,
+        18,
+        50,
+        0,
+        20.8
+      ]
+    }
+  ],
+  "material_study": {
+    "mode": "zones",
+    "profile": "A",
+    "body": "Z8-162",
+    "master": "Z8-161",
+    "estimation": "individual CAD slice",
+    "density_g_cm3": 1.07,
+    "filament_g": 109.61936,
+    "extrusion_mm3": 102448,
+    "layers": 162,
+    "block": [
+      -37.5,
+      37.5,
+      18,
+      50,
+      0,
+      20.8
+    ],
+    "modifier": "Union of block and axial cylinder in local mm. See regions.py.",
+    "source_stl_sha256": "a36f657a346eae9c713a47f3bc4173473d0ab578c8bb2388d916f6e38a050da6",
+    "selected_model": "light_trials[0]",
+    "warning": "Research estimate only. No physical validation. Mesh files do not embed the analysis settings."
+  }
+}

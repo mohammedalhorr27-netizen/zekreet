@@ -1,0 +1,221 @@
+{
+  "id": "Z9-256",
+  "name": "Gharrafa Trough",
+  "hand": "R",
+  "twin": "Z9-255",
+  "master": "Z9-255",
+  "prototype_only": true,
+  "physical_validation": false,
+  "frame": "X right, Y up, Z out. Master parameters and simulation coordinates precede reflection. Hardware coordinates are final.",
+  "params": {
+    "id": 255,
+    "type": "smear",
+    "theme": "Doha Skyline",
+    "style": 3,
+    "no": 1,
+    "center": false,
+    "phase": 2.521340000000082,
+    "wave": 1,
+    "taper": 0,
+    "cheek": 0,
+    "a": 16,
+    "P": 16.0,
+    "w": 70,
+    "r": 4.75,
+    "cy": 7,
+    "side": 7.6,
+    "kind": "trough",
+    "revision": "contact9",
+    "edition": 9,
+    "motion": "continuous contact",
+    "B": 25.5,
+    "X": 41.5,
+    "revision8": "shoe transition",
+    "soft_ends": true,
+    "blend_scale": 0.49,
+    "upper_blend": 3.35,
+    "bed_blend": 1.6,
+    "name": "Gharrafa Trough",
+    "screwon": true
+  },
+  "geometry": {
+    "solid": true,
+    "min_area": 9.250652510672808e-08,
+    "intersections": 0,
+    "overhang": 0.0,
+    "faces": 16628,
+    "volume_cm3": 50.302,
+    "size_mm": [
+      82.11,
+      56.46,
+      15.8
+    ],
+    "mass_g_solid": 53.82,
+    "body_count": 1,
+    "base_mark": "9256 up",
+    "through_holes": 2,
+    "grip": {
+      "samples": [
+        {
+          "x_mm": -16.1,
+          "bed_incut_deg": -78.79
+        },
+        {
+          "x_mm": 0.0,
+          "bed_incut_deg": -76.84
+        },
+        {
+          "x_mm": 16.1,
+          "bed_incut_deg": -78.79
+        }
+      ],
+      "nominal_grip_width_mm": 70,
+      "center_incut_deg": -76.84,
+      "center_hook_mm": null
+    }
+  },
+  "hardware": [
+    {
+      "t": "screw",
+      "x": 25,
+      "y": -10,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 25,
+      "zs": 10,
+      "shoulder_clear_mm": 2.75
+    },
+    {
+      "t": "screw",
+      "x": -25,
+      "y": -10,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 25,
+      "zs": 10,
+      "shoulder_clear_mm": 3.0
+    }
+  ],
+  "bolt_length_model_mm": null,
+  "mount_model": {
+    "withdrawal_est_N": 0.0,
+    "withdrawal_limit_N": 1600.0,
+    "withdrawal_ratio": 0.0,
+    "passes_estimate": true
+  },
+  "elastic_master": {
+    "tets": 7889,
+    "dofs": 42180,
+    "cases": [
+      {
+        "patch": 0,
+        "dir": [
+          0.0,
+          -0.67,
+          -0.74
+        ],
+        "area_mm2": 1734,
+        "szz_MPa": 0.38,
+        "szz_at": [
+          22.7,
+          30.3,
+          2.6
+        ],
+        "vm_MPa": 1.35,
+        "vm_at": [
+          -19.4,
+          -0.3,
+          11.9
+        ],
+        "szz_p999": 0.29,
+        "szz_reg_max": 0.23,
+        "szz_reg_at": [
+          34.2,
+          29.2,
+          2.5
+        ],
+        "vm_p999": 1.28,
+        "strip": false,
+        "bolt_kN": 0.0,
+        "support": "clamped base",
+        "max_disp_mm": 0.012
+      }
+    ],
+    "szz_max": 0.29,
+    "vm_max": 1.28,
+    "szz_reg_max": 0.23,
+    "szz_peak": 0.38,
+    "vm_peak": 1.35,
+    "core_volume_fraction": 0.0,
+    "sustained": {
+      "preload_N": 1600,
+      "seat_mm2": 155,
+      "tension_p999": 3.55,
+      "tension_max": 3.95,
+      "at": [
+        -20.4,
+        -7.0,
+        12.0
+      ],
+      "seat_MPa": 10.3,
+      "model": "washer pushed down, base on the wall"
+    },
+    "model": "P2 solid, submodel without rear ID. Isotropic linear elasticity. Unrated.",
+    "k": 1.205,
+    "szz_screen": 0.349,
+    "szz_reg_screen": 0.277,
+    "base_sha256": "9acc5a4d8ebad914f431ee379ffd34d9eed42d298f6a0daa56d73b204379bf7a",
+    "spacing_mm": 0.68
+  },
+  "files": {
+    "stl": "stl/Z9-256_smear.stl",
+    "model": "3mf/Z9-256_smear.3mf",
+    "triangle_coordinates_identical": true,
+    "stl_sha256": "c83a7814b5d9c61874e8a09d42c50983ff6c6fa2edb6436f4b90d001274c8587",
+    "3mf_sha256": "3963b780e2ec91ad271a6034acd894ec6bc718a189dfb8ef86e39a05b8251f9d"
+  },
+  "curvature_master": {
+    "contact": {
+      "n": 1474,
+      "p002_mm": 6.5,
+      "minimum_sample_mm": 6.48,
+      "at_mm": [
+        -0.36,
+        26.84,
+        6.89
+      ]
+    },
+    "wrap": {
+      "n": 4217,
+      "p002_mm": 5.83,
+      "minimum_sample_mm": 5.82,
+      "at_mm": [
+        37.32,
+        5.94,
+        12.41
+      ]
+    }
+  },
+  "contact_target_mm": 2.0,
+  "screen": "geometry and model only",
+  "released_for_climbing": false,
+  "light_trials": [],
+  "material_study": {
+    "mode": "solid",
+    "profile": "dense",
+    "body": "Z9-256",
+    "master": "Z9-255",
+    "estimation": "individual CAD slice",
+    "density_g_cm3": 1.07,
+    "filament_g": 54.48119,
+    "extrusion_mm3": 50917,
+    "layers": 78,
+    "block": null,
+    "modifier": "None",
+    "source_stl_sha256": "c83a7814b5d9c61874e8a09d42c50983ff6c6fa2edb6436f4b90d001274c8587",
+    "selected_model": "elastic_master",
+    "warning": "Research estimate only. No physical validation. Mesh files do not embed the analysis settings."
+  }
+}
