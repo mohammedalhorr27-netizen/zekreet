@@ -1,0 +1,55 @@
+{
+  "description": "CuraEngine via cura-wasm 1.5.2. 18 new slices and 246 retained Set 08 estimates on unchanged meshes. Unvalidated estimates, no hardware or print waste.",
+  "slicing_runs": 264,
+  "new_slicing_runs": 18,
+  "retained_slices": 246,
+  "master_count": 136,
+  "sensitivity_runs": 192,
+  "sensitivity_cases": 610,
+  "density_g_cm3": 1.07,
+  "wall_g": 27600.34077,
+  "wall_profiles": {
+    "A": 72,
+    "B": 60,
+    "C": 34,
+    "dense": 58
+  },
+  "wall_families_g": {
+    "chip": 1820.57825,
+    "crimp": 2708.21387,
+    "edge": 3659.22559,
+    "fingeredge": 714.77712,
+    "finish": 1562.34338,
+    "jug": 3290.61594,
+    "micro": 845.45194,
+    "minijug": 2803.54124,
+    "pinch": 3585.19336,
+    "rail": 2204.69113,
+    "sloper": 2437.62371,
+    "smear": 560.66288,
+    "undercling": 1407.42236
+  },
+  "wall_plus_5_percent_g": 28980.358,
+  "wall_margin_g": 2399.659,
+  "wall_over_stretch_g": 2600.341,
+  "wall_max_extra_percent": 8.69,
+  "spare_g": 5106.07745,
+  "spare_profiles": {
+    "A": 10,
+    "B": 14,
+    "C": 10,
+    "dense": 6
+  },
+  "spare_families_g": {
+    "chip": 187.59454,
+    "crimp": 1283.42862,
+    "edge": 864.48831,
+    "fingeredge": 219.24942,
+    "minijug": 452.12101,
+    "pinch": 616.14024,
+    "rail": 357.73631,
+    "sloper": 381.99642,
+    "undercling": 743.32258
+  },
+  "all_g": 32706.41822
+}

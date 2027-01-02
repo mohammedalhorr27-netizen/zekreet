@@ -1,4 +1,4 @@
-# Set 04 (v13) into the app: writes src/data.js (set S04v13) and one picture per hold, src/holds/Z4-###.webp.
+# Set 04 (v13) into the app: writes src/data.js (set S04v13b, the 2.44 x 3.66 m board) and one picture per hold, src/holds/Z4-###.webp.
 # Reads holds-v13/holds.csv, layout.csv and stl/, and data04.json (build04.py: the grade curves with the angle
 # recalibration). Run build04.py first. Pictures: python3 build_app04.py --pics (about 3 minutes).
 import csv, json, math, os, re, struct, sys
@@ -110,7 +110,7 @@ for p in P:
         a = render(T, rgb, 'face', 300, mm); b = render(T, rgb, 'three', 300, mm)
         im = Image.fromarray(np.concatenate([a, b], 1).astype(np.uint8), 'RGBA')
         im.save(os.path.join(APP, 'src', 'holds', i + '.webp'), 'WEBP', quality=72, method=6)
-data = {'set': {'id': 'S04v13', 'name': 'Set 04 (v13)'}, 'fam': {k: {'name': v[0], 'hex': v[1], 'base': v[2], 'blurb': v[3]} for k, v in FAM.items()},
+data = {'set': {'id': 'S04v13b', 'name': 'Set 04 (v13b)'}, 'fam': {k: {'name': v[0], 'hex': v[1], 'base': v[2], 'blurb': v[3]} for k, v in FAM.items()},
         'holds': holds, 'place': place}
 js = 'const ZK_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(APP, 'src', 'data.js'), 'w').write(js)

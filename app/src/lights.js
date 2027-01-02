@@ -332,7 +332,7 @@ function laserSection() {
     ${laserReady(S.set.angle) ? '' : `<p class="warn">${t('Nothing is drawn at {a}° until the laser is lined up for that angle.', { a: S.set.angle })}</p>`}
     <button class="btn block" data-act="laserCal">${t('Line up the laser for {a}°', { a: S.set.angle })}</button></div>`;
 }
-const LASER_REF = ['A1', 'G1', 'M1', 'A10', 'G10', 'M10', 'A19', 'G19', 'M19'];   // laser.h calRef(): bottom row first
+const LASER_REF = ['B1', 'G1', 'L1', 'B10', 'G10', 'L10', 'B18', 'G18', 'L18'];   // laser.h calRef(): bottom row first
 function laserCalStart() {
   if (!lightsOn() || !isLaser()) return;
   Lights.cal = { angle: S.set.angle, sel: 0, step: 4, done: new Set(), msg: '' };
@@ -354,7 +354,7 @@ function sheetLaserCal() {
   <div class="seg full" style="margin-top:8px"><button aria-pressed="${c.step === 4}" data-act="laserStep" data-v="4">${t('Small steps')}</button><button aria-pressed="${c.step === 40}" data-act="laserStep" data-v="40">${t('Big steps')}</button></div>
   <p class="small muted" style="margin-top:10px">${t('Quick way: line up the four corners, then fill in the five crosses between them and check those.')}</p>
   <button class="btn block" data-act="laserFill">${t('Fill in the middle crosses from the corners')}</button>
-  <p class="small muted" style="margin-top:10px">${t('If the crosses are the board flipped over (A1 on the right, or at the top), swap them:')}</p>
+  <p class="small muted" style="margin-top:10px">${t('If the crosses are the board flipped over (B1 on the right, or at the top), swap them:')}</p>
   <div class="row wrap"><button class="btn" data-act="laserFlip" data-v="0">${t('Swap left and right')}</button><button class="btn" data-act="laserFlip" data-v="1">${t('Swap top and bottom')}</button></div>
   <details style="margin-top:12px"><summary>${t('Fine tuning')}</summary>
     ${slider(1, 'radius', 50, 120, 5, t('Ring size (mm)'), t('Rings go round the hold. Make them bigger if they cut across holds.'))}

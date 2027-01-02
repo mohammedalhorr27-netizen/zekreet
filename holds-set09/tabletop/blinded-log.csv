@@ -1,0 +1,10 @@
+pair,first,second,condition,reviewer,size_band,material_batch,surface,contact_location,first_comfort_1_to_5,second_comfort_1_to_5,first_release_1_to_5,second_release_1_to_5,catch_or_hotspot,preferred_code_or_tie,reason,stop_or_retest
+Pair 01,939,662,"loose, no load",,,,,,,,,,,,,
+Pair 02,417,877,"loose, no load",,,,,,,,,,,,,
+Pair 03,740,820,"loose, no load",,,,,,,,,,,,,
+Pair 04,238,624,"loose, no load",,,,,,,,,,,,,
+Pair 05,257,625,"loose, no load",,,,,,,,,,,,,
+Pair 06,704,845,"loose, no load",,,,,,,,,,,,,
+Pair 07,727,536,"loose, no load",,,,,,,,,,,,,
+Pair 08,775,255,"loose, no load",,,,,,,,,,,,,
+Pair 09,348,550,"loose, no load",,,,,,,,,,,,,

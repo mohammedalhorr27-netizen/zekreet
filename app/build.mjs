@@ -72,7 +72,7 @@ const appJs = [i18nJs, `const CLOUD_CFG = ${JSON.stringify(cloudCfg)};`, ...['da
 
 // hold pictures: the phone app reads src/holds/*.webp from www/holds; the web build is one file, so it carries them inline
 const picDir = path.join(root, 'src', 'holds');
-const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^[A-Z]\d{1,2}\.webp$/.test(f)).sort() : [];
+const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^[A-Z]\d{1,2}(-\d{3})?\.webp$/.test(f)).sort() : [];
 const picsJs = 'const ZK_PICS = ' + JSON.stringify(Object.fromEntries(picFiles.map(f => [f.slice(0, -5), fs.readFileSync(path.join(picDir, f)).toString('base64')]))) + ';';
 
 // Controller firmware that comes with the phone app (ota.js): the newest src/firmware/zekreet-leds-<x.y.z>.bin, if the
@@ -113,7 +113,7 @@ ${src('style.css')}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${logo}</svg>
 <div class="app" data-layout="panel">
   <header class="bar">
-    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 01 ASA v10</small></div>
+    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 09</small></div>
     <span class="grow"></span>
     <button class="lightsbtn" id="lightsBtn" data-act="lights" data-s="off" hidden></button>
     <button class="sync" id="sync" data-act="syncInfo" data-s="local"></button>
@@ -123,7 +123,7 @@ ${src('style.css')}
   </header>
   <main class="main">
     <section class="stage" data-i18n-aria="Board">
-      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board with Set 01 ASA v10 holds"></svg>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board"></svg>
       <div class="stage-tag" id="stageTag"></div>
       <div class="timer" id="timer" role="timer" aria-live="off"></div>
       <div class="zoom" id="zoom"></div>

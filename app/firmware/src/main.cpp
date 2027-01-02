@@ -31,7 +31,7 @@
 #include "ota.h"
 
 // ---- board settings: change these if the wiring differs ----
-#define NUM_LEDS    463          // 13 x 19 main holes + 12 x 18 offset holes
+#define NUM_LEDS    368          // 11 x 18 main holes + 10 x 17 offset holes (the 2.44 x 3.66 m board)
 #define DATA_PIN    16           // GPIO to the level shifter input
 #define COLOR_ORDER RGB          // 12 mm WS2811 bullets are usually RGB; if red shows as green, try GRB
 #define VOLTS       12

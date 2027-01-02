@@ -79,7 +79,7 @@ too big, or isn't this firmware (it looks for the text `ZKLEDFW:` and the versio
 
 ## Settings in `src/main.cpp`
 
-`NUM_LEDS` (463), `DATA_PIN` (GPIO 16, to the level shifter), `COLOR_ORDER` (RGB; if red shows green, use GRB),
+`NUM_LEDS` (368 for the 2.44 x 3.66 m board; it was 463 for the 2.80 x 3.95 m design), `DATA_PIN` (GPIO 16, to the level shifter), `COLOR_ORDER` (RGB; if red shows green, use GRB),
 `MAX_MA` (the power cap), `FW_MAJOR` / `FW_MINOR` / `FW_PATCH` (the version).
 
 ## Tests

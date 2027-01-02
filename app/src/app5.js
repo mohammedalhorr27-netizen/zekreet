@@ -196,7 +196,7 @@ const A = {
   playList() { const q = filtered().map(p => p.id); if (!q.length) return; const title = V.f.list === 'projects' ? t('Projects') : (S.lists.find(x => x.id === V.f.list) || { name: t('List') }).name; openWall(q, 0, title, 'list'); },
   project() { const on = toggleProject(V.pid); render(); toast(on ? t('Added to your projects') : t('Removed from your projects')); },
   problemMore() { const p = getProblem(V.pid); if (p) sheetProblemMore(p); },
-  findSimilar() { const p = getProblem(SH.pid || V.pid); if (!p) return; V.f.holds = ZK.parse(p.frames).filter(o => o.role === ZK.ROLE.start).map(o => o.hole.id); V.f.angle = 'any'; V.f.list = null; V.f.gmin = 0; V.f.gmax = 17; V.tab = 'climb'; V.route = 'list'; closeSheet(); render(true); },
+  findSimilar() { const p = getProblem(SH.pid || V.pid); if (!p) return; V.f.holds = ZK.parse(p.frames).filter(o => o.role === ZK.ROLE.start).map(o => o.hole.id); V.f.angle = 'any'; V.f.list = null; V.f.style = ''; V.f.gmin = 0; V.f.gmax = 17; V.tab = 'climb'; V.route = 'list'; closeSheet(); render(true); },
   surprise() { const l = filtered(); if (!l.length) return; const p = l[Math.floor(Math.random() * l.length)]; V.pid = p.id; V.route = 'problem'; V.mirror = false; render(true); toast(t('Try {name}', { name: iso(pname(p)) })); },
   // hold search
   pickHolds() { V.pick = true; V.tab = 'climb'; V.route = 'list'; closeSheet(); render(true); },
@@ -311,7 +311,7 @@ const A = {
   btGal() { V.bt.gal = !V.bt.gal; render(); },
   btPick(el) { V.bt.sel = +el.dataset.h; render(); $('#panel').scrollTop = 0; },
   closeHold() { if (sheetOpen()) closeSheet(); else { V.bt.sel = null; render(); } },
-  holdProblems(el) { V.f.holds = [+el.dataset.h]; V.f.angle = 'any'; V.f.list = null; V.f.gmin = 0; V.f.gmax = 17; V.tab = 'climb'; V.route = 'list'; V.pick = false; closeSheet(); render(true); },
+  holdProblems(el) { V.f.holds = [+el.dataset.h]; V.f.angle = 'any'; V.f.list = null; V.f.style = ''; V.f.gmin = 0; V.f.gmax = 17; V.tab = 'climb'; V.route = 'list'; V.pick = false; closeSheet(); render(true); },
   dlInstall() { download('zekreet-set01-install-sheet.csv', installCSV()); },
   dlLeds() { download('zekreet-led-drill-map.csv', ledCSV()); },
   dlDrill() { download('zekreet-drill-map.csv', drillCSV()); },
@@ -384,6 +384,7 @@ function init() {
   });
   document.addEventListener('change', e => {
     const el = e.target;
+    if (el.dataset.in === 'fstyle') { V.f.style = el.value; render(); }
     if (el.dataset.in === 'gmin' || el.dataset.in === 'gmax') { V.f[el.dataset.in] = +el.value; if (V.f.gmin > V.f.gmax) { if (el.dataset.in === 'gmin') V.f.gmax = V.f.gmin; else V.f.gmin = V.f.gmax; } render(); }
     if (el.dataset.in === 'sort') { V.f.sort = el.value; render(); }
     if (el.id === 'aGrade' || el.id === 'aAngle') autoHint();
@@ -424,6 +425,9 @@ function init() {
   // app 2.6: Set 04 is a new hold set and layout, so problems set on Set 01 v10 are hidden too
   const v10 = [...S.mine.values()].filter(p => !p.deleted && p.set === 'S01v10').length;
   if (v10 > 0 && !S.set.oldV10Noted) { S.set.oldV10Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 01 v10 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 01 v10 layout. They’re hidden now and kept in your backups.', v10)), 900 + 3300 * (before + (v9 > 0 ? 1 : 0))); }
+  // app 2.7: Set 09 is a new hold set, so problems set on Set 04 (either board size) are hidden too
+  const s04 = [...S.mine.values()].filter(p => !p.deleted && /^S04v13/.test(p.set || '')).length;
+  if (s04 > 0 && !S.set.oldS04Noted) { S.set.oldS04Noted = true; saveSettings(); setTimeout(() => toast(tp('{n} problem was set on the old Set 04 layout. It’s hidden now and kept in your backups.|{n} problems were set on the old Set 04 layout. They’re hidden now and kept in your backups.', s04)), 900 + 3300 * (before + (v9 > 0 ? 1 : 0) + (v10 > 0 ? 1 : 0))); }
   if (NATIVE) {
     window.ZK_NATIVE.hideSplash(); window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     window.ZK_NATIVE.onBack(() => { if (!goBack()) window.ZK_NATIVE.minimize(); }); // Android back: close what's on top, else leave the app running

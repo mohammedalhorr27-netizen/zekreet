@@ -1,0 +1,299 @@
+{
+  "id": "Z8-230",
+  "name": "Glint Rounded",
+  "hand": "R",
+  "twin": "Z8-229",
+  "master": "Z8-229",
+  "prototype_only": true,
+  "physical_validation": false,
+  "frame": "X right, Y up, Z out. Master parameters and simulation coordinates precede reflection. Hardware coordinates are final.",
+  "params": {
+    "id": 229,
+    "type": "chip",
+    "theme": "Desert Rose",
+    "style": 2,
+    "no": 7,
+    "center": false,
+    "phase": 2.9541800000000915,
+    "wave": 1,
+    "taper": 0,
+    "cheek": 0,
+    "kind": "rounded",
+    "d": 11.5,
+    "a": 2,
+    "w": 41,
+    "r": 3.8000000000000003,
+    "b": 3.6,
+    "roll": 5,
+    "side": 5.65,
+    "base": 4.0,
+    "cy": 14,
+    "end_relief": true,
+    "revision": "toe",
+    "edition": 8,
+    "motion": "toe placement",
+    "B": 25,
+    "X": 33,
+    "soft_ends": true,
+    "blend_scale": 0.55,
+    "revision8": "shoe transition",
+    "P": 19.626213405934994,
+    "name": "Glint Rounded",
+    "screwon": true
+  },
+  "geometry": {
+    "solid": true,
+    "min_area": 5.721647997872899e-08,
+    "intersections": 0,
+    "overhang": 0.0,
+    "faces": 14996,
+    "volume_cm3": 43.007,
+    "size_mm": [
+      68.17,
+      50.04,
+      19.62
+    ],
+    "mass_g_solid": 46.02,
+    "body_count": 1,
+    "base_mark": "8230 up",
+    "through_holes": 2,
+    "grip": {
+      "samples": [
+        {
+          "x_mm": -9.43,
+          "hook_rise_mm": 0.26,
+          "crest_z_mm": 15.85,
+          "straight_run_mm": 7.77,
+          "bed_incut_deg": 1.99
+        },
+        {
+          "x_mm": 0.0,
+          "hook_rise_mm": 0.26,
+          "crest_z_mm": 15.36,
+          "straight_run_mm": 7.77,
+          "bed_incut_deg": 2.01
+        },
+        {
+          "x_mm": 9.43,
+          "hook_rise_mm": 0.26,
+          "crest_z_mm": 15.36,
+          "straight_run_mm": 7.77,
+          "bed_incut_deg": 2.0
+        }
+      ],
+      "nominal_grip_width_mm": 41,
+      "center_incut_deg": 2.01,
+      "center_hook_mm": 0.26
+    }
+  },
+  "hardware": [
+    {
+      "t": "screw",
+      "x": 19,
+      "y": -2,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 30,
+      "zs": 15,
+      "shoulder_clear_mm": 3.5
+    },
+    {
+      "t": "screw",
+      "x": -19,
+      "y": -2,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 30,
+      "zs": 15,
+      "shoulder_clear_mm": 3.5
+    }
+  ],
+  "bolt_length_model_mm": null,
+  "mount_model": {
+    "withdrawal_est_N": 932.32,
+    "withdrawal_limit_N": 1600.0,
+    "withdrawal_ratio": 0.5827,
+    "passes_estimate": true
+  },
+  "elastic_master": {
+    "tets": 9461,
+    "dofs": 47835,
+    "cases": [
+      {
+        "patch": 0,
+        "dir": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "area_mm2": 629,
+        "szz_MPa": 3.28,
+        "szz_at": [
+          -4.1,
+          13.5,
+          5.7
+        ],
+        "vm_MPa": 4.66,
+        "vm_at": [
+          -15.3,
+          5.0,
+          13.4
+        ],
+        "szz_p999": 2.92,
+        "szz_reg_max": 1.78,
+        "szz_reg_at": [
+          -4.8,
+          13.0,
+          6.5
+        ],
+        "vm_p999": 4.36,
+        "strip": false,
+        "bolt_kN": 1.06,
+        "support": "clamped base",
+        "max_disp_mm": 0.04
+      },
+      {
+        "patch": 1,
+        "dir": [
+          0.5,
+          -0.87,
+          0.0
+        ],
+        "area_mm2": 611,
+        "szz_MPa": 3.13,
+        "szz_at": [
+          7.3,
+          14.2,
+          5.9
+        ],
+        "vm_MPa": 4.85,
+        "vm_at": [
+          19.0,
+          5.8,
+          14.3
+        ],
+        "szz_p999": 2.77,
+        "szz_reg_max": 1.55,
+        "szz_reg_at": [
+          -21.7,
+          15.2,
+          6.4
+        ],
+        "vm_p999": 4.45,
+        "strip": false,
+        "bolt_kN": 0.98,
+        "support": "clamped base",
+        "max_disp_mm": 0.043
+      },
+      {
+        "patch": 2,
+        "dir": [
+          -0.5,
+          -0.87,
+          0.0
+        ],
+        "area_mm2": 617,
+        "szz_MPa": 2.93,
+        "szz_at": [
+          -4.1,
+          13.5,
+          5.7
+        ],
+        "vm_MPa": 5.52,
+        "vm_at": [
+          -15.3,
+          5.0,
+          13.4
+        ],
+        "szz_p999": 2.49,
+        "szz_reg_max": 1.61,
+        "szz_reg_at": [
+          -4.8,
+          13.0,
+          6.5
+        ],
+        "vm_p999": 5.02,
+        "strip": false,
+        "bolt_kN": 0.95,
+        "support": "clamped base",
+        "max_disp_mm": 0.043
+      }
+    ],
+    "szz_max": 2.92,
+    "vm_max": 5.02,
+    "szz_reg_max": 1.78,
+    "szz_peak": 3.28,
+    "vm_peak": 5.52,
+    "core_volume_fraction": 0.0,
+    "sustained": {
+      "preload_N": 1600,
+      "seat_mm2": 155,
+      "tension_p999": 2.23,
+      "tension_max": 2.89,
+      "at": [
+        19.2,
+        3.3,
+        17.4
+      ],
+      "seat_MPa": 10.3,
+      "model": "washer pushed down, base on the wall"
+    },
+    "model": "P2 solid, submodel without rear ID. Isotropic linear elasticity. Unrated.",
+    "k": 1.228,
+    "szz_screen": 3.586,
+    "szz_reg_screen": 2.186,
+    "base_sha256": "b11a72170116c340a382787c2ed81098b667229277a8aeb4514e34f384b7702b",
+    "spacing_mm": 0.68
+  },
+  "files": {
+    "stl": "stl/Z8-230_chip.stl",
+    "model": "3mf/Z8-230_chip.3mf",
+    "triangle_coordinates_identical": true,
+    "stl_sha256": "577b0e6de31e8e2452f483d54a78e1e81848349c38fd8788e71d9259fae08545",
+    "3mf_sha256": "f74dfa1f8df59dd2469d6a8dcfb85978f20ba3a37f424597e268de514e818865"
+  },
+  "curvature_master": {
+    "contact": {
+      "n": 571,
+      "p002_mm": 3.75,
+      "minimum_sample_mm": 3.74,
+      "at_mm": [
+        15.8,
+        14.61,
+        18.22
+      ]
+    },
+    "wrap": {
+      "n": 4345,
+      "p002_mm": 2.78,
+      "minimum_sample_mm": 2.52,
+      "at_mm": [
+        28.79,
+        15.66,
+        15.89
+      ]
+    }
+  },
+  "contact_target_mm": 2.2,
+  "screen": "geometry and model only",
+  "released_for_climbing": false,
+  "light_trials": [],
+  "material_study": {
+    "mode": "solid",
+    "profile": "dense",
+    "body": "Z8-230",
+    "master": "Z8-229",
+    "estimation": "individual CAD slice",
+    "density_g_cm3": 1.07,
+    "filament_g": 46.73011,
+    "extrusion_mm3": 43673,
+    "layers": 98,
+    "block": null,
+    "modifier": "None",
+    "source_stl_sha256": "577b0e6de31e8e2452f483d54a78e1e81848349c38fd8788e71d9259fae08545",
+    "selected_model": "elastic_master",
+    "warning": "Research estimate only. No physical validation. Mesh files do not embed the analysis settings."
+  }
+}

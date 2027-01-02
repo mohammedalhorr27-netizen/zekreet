@@ -43,9 +43,9 @@ Depth is the *effective* depth: from where the lip's round starts to the back of
 ## What changed from Set 03
 
 - **A standard board, not a pile of holds.**
-  - Every hold has a fixed T-nut and turn (`layout.csv`, `pictures/layout-board.png`), mirrored about column G.
+  - Every hold has a fixed T-nut and turn (`layout.csv`, `pictures/layout-board-244x366.png`), mirrored about column G.
   - The layout is 25 holds per m², the same density as the MoonBoard, Kilter and Tension boards. Set 03 was 16 per m².
-  - The bottom 0.45 m is a foot zone. The start zone (0.45–1.35 m) is kept mostly easy and V2. Row 19 has eight matchable finish jugs.
+  - The bottom 0.45 m is a foot zone. The start zone (0.45–1.35 m) is kept mostly easy and V2. Row 18, the top row on the 2.44 × 3.66 m board, has eight matchable finish jugs.
 - **Labels.** The hold number and an "up" arrow are engraved into the base of every hold with room for them (264 of 264).
 - **Rounder grips.**
   - **Lips:** every lip a hand loads is at least 3.2 mm round, 3.3–6 mm by type and larger on incut holds (Set 03: 1.5 mm). This is Tension's 1/8-inch rule. Smallest measured in the set: 3.00 mm.
@@ -63,11 +63,12 @@ Depth is the *effective* depth: from where the lip's round starts to the back of
 | --- | --- |
 | `stl/`, `3mf/` | One file per hold, mm, base flat at z = 0. Print as they are. The right twin of each pair is already mirrored. |
 | `zip/` | The files in three print groups (below), plus `zekreetboard_set04_PILOT_STL.zip` |
-| `layout.csv`, `layout.json` | Every hold's T-nut (column A–M, row 1–19) or screw position, turn, twin, fixing and grade tier |
+| `layout.csv`, `layout.json` | The 2.44 × 3.66 m board: 224 holds, each with its T-nut (column B–L, row 1–18) or screw position, turn, twin, fixing and grade tier. The 40 holds that don't fit are spares, marked in `holds.csv`. |
+| `layout-280x395.csv`, `layout-280x395.json` | The original layout for a 2.80 × 3.95 m board (columns A–M, rows 1–19, 264 holds) |
 | `pictures/` | Every hold drawn at one scale, twins side by side, and the board layout |
 | `holds.csv` | Every hold's grip, grade, size, weight, fixing, screws and check results |
 | `report/Z4-###.json` | All check results per hold |
-| `generator/` | The code. `../run_all.sh` rebuilds the set; `python3 layout.py ..` re-makes the layout |
+| `generator/` | The code. `../run_all.sh` rebuilds the set; `python3 layout.py ..` re-makes the original 2.80 m layout and overwrites `layout.csv`, so copy the 2.44 m one back afterwards |
 | `PILOT.md`, `pilot/` | The pilot holds, test discs and bars, and the tests |
 | `REVIEW.md` | What Set 04 fixes, keeps and departs from |
 

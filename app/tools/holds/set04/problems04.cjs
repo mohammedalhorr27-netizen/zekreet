@@ -20,7 +20,7 @@ const SC = { crimps: 'crimp', pinches: 'pinch', moves: 'jug' };
 const handSet = fr => new Set(ZK.parse(fr).filter(o => o.role !== 15).map(o => o.hole.id));
 const mirrorSet = s => new Set([...s].map(id => ZK.holeById.get(id).mirror));
 const jac = (a, b) => { let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i || 1); };
-const side = fr => { const st = ZK.parse(fr).filter(o => o.role === 12); const x = st.reduce((s, o) => s + o.hole.x, 0) / st.length; return x < 1100 ? 'L' : x > 1700 ? 'R' : 'C'; };
+const side = fr => { const st = ZK.parse(fr).filter(o => o.role === 12); const x = st.reduce((s, o) => s + o.hole.x, 0) / st.length; return x < ZK.BOARD.w / 2 - 300 ? 'L' : x > ZK.BOARD.w / 2 + 300 ? 'R' : 'C'; };
 const use = new Map(), out = [], sets = {}, msets = {}, sides = {};
 for (const a of ANGLES) { sets[a] = []; msets[a] = []; sides[a] = { L: 0, C: 0, R: 0 }; }
 const moveSet = (fr, a, feet) => { const e = ZK.estimate(fr, a, 1750, feet), m = new Set(); for (const x of e.beta) if (!x.match) m.add(Math.min(x.stay, x.to) + '-' + Math.max(x.stay, x.to)); return m; };

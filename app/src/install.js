@@ -23,7 +23,7 @@ function viewInstall() {
       <dt>${t('Position')}</dt><dd>${t('{spot}, {x} mm from the left edge, {y} mm up from the bottom edge', { spot: hole.label, x: hole.x, y: hole.y })}</dd>
       <dt>${t('Turn')}</dt><dd>${t('Grip edge at {clock} ({pull})', { clock: tnum(ZK.clock(h.rot)), pull: lc(t(ZK.pullName(h.rot, h.cls))) })}</dd>
       <dt>${h.screwOn ? t('Fixing') : t('Bolt')}</dt><dd>${fixText(h)}</dd>
-      ${h.screwOn ? '' : `<dt>${t('Anti-spin')}</dt><dd>${h.screw ? t('5 × {n} mm countersunk wood screw', { n: h.screw }) : t('None, bolt only')}</dd>`}
+      ${h.screwOn ? '' : `<dt>${t('Anti-spin')}</dt><dd>${h.pins ? t('Pins: {n} × 6 × {len} mm countersunk wood screws', { n: h.pins, len: h.pinLen }) : h.screw ? t('5 × {n} mm countersunk wood screw', { n: h.screw }) : t('None, bolt only')}</dd>`}
     </dl></div>
   <div class="instnav"><button class="btn" data-act="installStep" data-d="-1" ${i ? '' : 'disabled'}>${ICON.left}${t('Back')}</button><button class="btn primary" data-act="installStep" data-d="1" ${i < INSTALL_ORDER.length - 1 ? '' : 'disabled'}>${t('Next hold')}${ICON.right}</button></div>
   <p class="small muted">${lightsOn() ? (isLaser() ? t('The laser rings this hole.') : t('The board lights this hole in the hold’s colour.')) : t('Connect the board lights and the board shows each hole as you go.')} ${t('Tap any hole on the board to jump to it.')}</p>

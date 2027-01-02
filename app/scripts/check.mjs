@@ -73,6 +73,20 @@ const PAGE = {
     }
     setLanguage('auto'); V.tab = 'climb'; render(true);
     return bad.length ? bad.join('\\n') : null;`,
+  'filter by hold type': `
+    V.tab = 'climb'; V.route = 'list'; V.f.angle = 'any'; render(true);
+    const all = filtered().length, parts = [...document.querySelectorAll('[data-in="fstyle"] option')].map(o => o.value).filter(Boolean);
+    let sum = 0; for (const v of parts) { const el = $('[data-in="fstyle"]'); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); const n = filtered().length; if (!n || n >= all) return v + ' shows ' + n + ' of ' + all; if (filtered().some(p => styleOf(p).main !== v)) return v + ' lets others through'; sum += n; }
+    V.f.style = ''; V.f.angle = 'board'; render(true); if (sum !== all) return 'types add up to ' + sum + ', not ' + all;`,
+  'an untested hold set says so': `
+    if (!ZK.SET.unrated) return; V.tab = 'board'; render(true);
+    if (!$('#panel').textContent.includes(t('Not tested for climbing yet'))) return 'no note on the Board tab';
+    V.bt.sel = ZK.placed.find(h => h.hold.bolt).id; render(true); if (/\\d Nm/.test($('#panel .holdcard').textContent)) return 'a torque is shown';
+    V.bt.sel = null; V.tab = 'climb'; render(true);`,
+  'every hold on the board has its picture': `
+    const bad = [];
+    for (const x of ZK.placed) { const u = holdPic(x.hold.shape || x.hold.id), i = new Image(); i.src = u; try { await i.decode(); } catch (e) { bad.push(x.hold.id); } }
+    return bad.length ? bad.length + ' without a picture, such as ' + bad.slice(0, 5).join(', ') : null;`,
   'open and log a problem': `
     const p = allProblems()[0]; A.open({ dataset: { id: p.id } }); if (V.route !== 'problem') return 'problem view did not open';
     A.log(); A.lRes({ dataset: { v: 'flash' } }); A.saveLog();
@@ -161,7 +175,7 @@ const PAGE = {
     Board.onTap(INSTALL_ORDER[40]); if (V.inst.i !== 40) return 'tap did not jump';
     A.installEnd(); A.ledckStart(); if (!$('.instcard')) return 'LED check did not open';
     A.ledckStep({ dataset: { d: -1 } }); if (V.ledck.n !== ZK.LED_COUNT - 1) return 'LED wrap';
-    A.ledckString({ dataset: { v: 9 } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 450) return 'string 10 size ' + tl.list.length;
+    const last = Math.ceil(ZK.LED_COUNT / 50) - 1; A.ledckString({ dataset: { v: last } }); tl = toolsLights(); if (tl.list.length !== ZK.LED_COUNT - 50 * last) return 'last string size ' + tl.list.length;
     A.ledckEnd(); V.tab = 'climb'; render(true);`,
   // ota.js against a pretend controller in the page: it answers like firmware/src/ota.h (READY, an ACK every 4 pieces,
   // RESEND for a gap, OK or an error at the end), restarts with the new version, and can misbehave on purpose
