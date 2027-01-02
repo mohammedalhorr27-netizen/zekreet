@@ -15,6 +15,7 @@ session with this folder and give it this file first, then `history/conversation
 
 Zekreet Board is a standard home and gym climbing board, made in Qatar and named after the mushroom rocks of Zekreet.
 The board is 2.80 × 3.95 m and tilts from 0° to 40°. It has three parts:
+- **Holds in the app (2.7, 2 Jan 2027):** Set 09 (R1, `holds-set09/`), 224 holds on the 2.44 × 3.66 m board, with 1000 problems V0–V8. Unrated and untested: no mounting or climbing until it has passed strength tests. Pipeline: `app/tools/holds/set09/README.md`.
 - **Holds:** Set 04 (v13, `holds-v13/`, 2 Dec 2026): 264 holds in one fixed, mirrored layout (96 mirrored pairs, 8 centre holds, 64 screw-on small holds and feet), designed in code and 3D printed in ASA.
   Earlier sets (Set 01 v8–v10, Set 02 v11) are described in section 3 and at the end of this file.
 - **Route display:** since 2026-11-23 the **Zekreet Laser**, a galvo laser projector that draws each problem on the

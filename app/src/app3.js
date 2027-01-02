@@ -1,7 +1,7 @@
 // ================= view state =================
 const V = {
   tab: 'climb', route: 'list', pid: null, mirror: false,
-  f: { angle: 'board', gmin: 0, gmax: 17, sort: 'grade', q: '', auto: true, unsent: false, holds: [], mirrorHolds: false, list: null },
+  f: { angle: 'board', gmin: 0, gmax: 17, sort: 'grade', q: '', auto: true, unsent: false, holds: [], mirrorHolds: false, list: null, style: '' },
   pick: false,  // choosing holds on the board for hold search
   wall: null,   // { queue: [pid], idx, title, tries, mirror } while the wall view is open
   hang: null,   // the hang timer while it runs (strength.js)
@@ -118,6 +118,7 @@ function filtered() {
   if (f.unsent) a = a.filter(p => !['sent', 'flash'].includes(statusOf(p.id)));
   if (f.list === 'projects') { const ids = S.projects[me().id] || []; a = a.filter(p => ids.includes(p.id)); }
   else if (f.list) { const l = S.lists.find(x => x.id === f.list); const ids = l ? l.pids : []; a = a.filter(p => ids.includes(p.id)); }
+  if (f.style) a = a.filter(p => styleOf(p).main === f.style); // app 2.7: by hold type
   if (f.holds.length) a = a.filter(p => usesHolds(p, f.holds, f.mirrorHolds));
   if (q) a = a.filter(p => (pname(p) + ' ' + p.name + ' ' + (p.setter || '') + ' ' + (p.notes || '')).toLowerCase().includes(q));
   const byName = (x, y) => pname(x).localeCompare(pname(y), LN.loc);
@@ -201,6 +202,7 @@ function viewClimb() {
     </div>
     <div class="row wrap">
       <select data-in="sort" aria-label="${t('Sort')}">${f.list ? sortOpt('list', t('List order')) : ''}${sortOpt('grade', t('Easiest first'))}${sortOpt('hard', t('Hardest first'))}${sortOpt('rating', t('Best rated'))}${sortOpt('new', t('Newest first'))}${sortOpt('name', t('By name'))}</select>
+      <select data-in="fstyle" aria-label="${t('Hold type')}">${[['', t('Any hold type')], ...STYLE_ORDER.filter(k => ZK.placed.some(h => STYLE_CAT[h.hold.cls] === k)).map(k => [k, t(STYLE_INFO[k].name)]), ['mixed', t('Mixed')]].map(([k, n]) => `<option value="${k}"${f.style === k ? ' selected' : ''}>${n}</option>`).join('')}</select>
       <button class="chip" aria-pressed="${f.unsent}" data-act="fUnsent">${t('Not sent yet')}</button>
       <button class="chip" aria-pressed="${f.auto}" data-act="fAuto">${t('Include auto-set')}</button>
       <button class="chip" aria-pressed="${f.holds.length > 0}" data-act="pickHolds">${smallIcon(ICON.holds, 15)}${t('By holds')}</button>

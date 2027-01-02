@@ -113,7 +113,7 @@ ${src('style.css')}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${logo}</svg>
 <div class="app" data-layout="panel">
   <header class="bar">
-    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 01 ASA v10</small></div>
+    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#zk-logo"/></svg><span class="wm" aria-label="Zekreet Board"><b>Zekreet</b><i>Board</i></span><small>Set 09</small></div>
     <span class="grow"></span>
     <button class="lightsbtn" id="lightsBtn" data-act="lights" data-s="off" hidden></button>
     <button class="sync" id="sync" data-act="syncInfo" data-s="local"></button>
@@ -123,7 +123,7 @@ ${src('style.css')}
   </header>
   <main class="main">
     <section class="stage" data-i18n-aria="Board">
-      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board with Set 01 ASA v10 holds"></svg>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="Zekreet board"></svg>
       <div class="stage-tag" id="stageTag"></div>
       <div class="timer" id="timer" role="timer" aria-live="off"></div>
       <div class="zoom" id="zoom"></div>

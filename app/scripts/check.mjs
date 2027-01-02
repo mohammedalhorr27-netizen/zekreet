@@ -73,6 +73,16 @@ const PAGE = {
     }
     setLanguage('auto'); V.tab = 'climb'; render(true);
     return bad.length ? bad.join('\\n') : null;`,
+  'filter by hold type': `
+    V.tab = 'climb'; V.route = 'list'; V.f.angle = 'any'; render(true);
+    const all = filtered().length, parts = [...document.querySelectorAll('[data-in="fstyle"] option')].map(o => o.value).filter(Boolean);
+    let sum = 0; for (const v of parts) { const el = $('[data-in="fstyle"]'); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); const n = filtered().length; if (!n || n >= all) return v + ' shows ' + n + ' of ' + all; if (filtered().some(p => styleOf(p).main !== v)) return v + ' lets others through'; sum += n; }
+    V.f.style = ''; V.f.angle = 'board'; render(true); if (sum !== all) return 'types add up to ' + sum + ', not ' + all;`,
+  'an untested hold set says so': `
+    if (!ZK.SET.unrated) return; V.tab = 'board'; render(true);
+    if (!$('#panel').textContent.includes(t('Not tested for climbing yet'))) return 'no note on the Board tab';
+    V.bt.sel = ZK.placed.find(h => h.hold.bolt).id; render(true); if (/\\d Nm/.test($('#panel .holdcard').textContent)) return 'a torque is shown';
+    V.bt.sel = null; V.tab = 'climb'; render(true);`,
   'open and log a problem': `
     const p = allProblems()[0]; A.open({ dataset: { id: p.id } }); if (V.route !== 'problem') return 'problem view did not open';
     A.log(); A.lRes({ dataset: { v: 'flash' } }); A.saveLog();
