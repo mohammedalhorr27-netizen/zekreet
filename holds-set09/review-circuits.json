@@ -1,0 +1,1160 @@
+[
+  {
+    "brief": "Q01L",
+    "mirror": "Q01R",
+    "name": "First light",
+    "angle_deg": 0,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-025",
+      "Z8-129",
+      "Z8-013",
+      "Z8-017",
+      "Z8-005",
+      "Z8-057",
+      "Z8-037"
+    ],
+    "finish": "Z8-045",
+    "foot_observations": [
+      "Z9-253",
+      "Z8-241",
+      "Z8-231",
+      "Z8-243"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Compare the low start and the first change of hand against the mirror.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q01R",
+    "mirror": "Q01L",
+    "name": "First light",
+    "angle_deg": 0,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-026",
+      "Z8-130",
+      "Z8-014",
+      "Z8-018",
+      "Z8-006",
+      "Z8-058",
+      "Z8-038"
+    ],
+    "finish": "Z8-046",
+    "foot_observations": [
+      "Z9-254",
+      "Z8-242",
+      "Z8-232",
+      "Z8-244"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Compare the low start and the first change of hand against the mirror.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q02L",
+    "mirror": "Q02R",
+    "name": "Wind lines",
+    "angle_deg": 0,
+    "start": "Z8-039",
+    "hands": [
+      "Z8-195",
+      "Z8-029",
+      "Z8-073",
+      "Z8-207",
+      "Z8-079",
+      "Z8-209",
+      "Z8-003"
+    ],
+    "finish": "Z8-043",
+    "foot_observations": [
+      "Z8-219",
+      "Z8-247",
+      "Z8-239",
+      "Z8-235"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Do the sloping palms invite a different choice from the edges?",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q02R",
+    "mirror": "Q02L",
+    "name": "Wind lines",
+    "angle_deg": 0,
+    "start": "Z8-040",
+    "hands": [
+      "Z8-196",
+      "Z8-030",
+      "Z8-074",
+      "Z8-208",
+      "Z8-080",
+      "Z8-210",
+      "Z8-004"
+    ],
+    "finish": "Z8-044",
+    "foot_observations": [
+      "Z8-220",
+      "Z8-248",
+      "Z8-240",
+      "Z8-236"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Do the sloping palms invite a different choice from the edges?",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q03L",
+    "mirror": "Q03R",
+    "name": "Pearl beds",
+    "angle_deg": 0,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-139",
+      "Z8-075",
+      "Z8-133",
+      "Z8-033",
+      "Z8-065",
+      "Z8-121",
+      "Z8-035"
+    ],
+    "finish": "Z8-107",
+    "foot_observations": [
+      "Z9-255",
+      "Z8-225",
+      "Z8-227",
+      "Z8-249"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare resting a pad on the fan with contacting the wider shelf.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q03R",
+    "mirror": "Q03L",
+    "name": "Pearl beds",
+    "angle_deg": 0,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-140",
+      "Z8-076",
+      "Z8-134",
+      "Z8-034",
+      "Z8-066",
+      "Z8-122",
+      "Z8-036"
+    ],
+    "finish": "Z8-108",
+    "foot_observations": [
+      "Z9-256",
+      "Z8-226",
+      "Z8-228",
+      "Z8-250"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare resting a pad on the fan with contacting the wider shelf.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q04L",
+    "mirror": "Q04R",
+    "name": "Tidal step",
+    "angle_deg": 10,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-105",
+      "Z8-147",
+      "Z8-173",
+      "Z8-033",
+      "Z8-095",
+      "Z8-007",
+      "Z8-101"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-257",
+      "Z8-217",
+      "Z8-225",
+      "Z8-231",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Test changes of toe direction across the center without a kickboard.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q04R",
+    "mirror": "Q04L",
+    "name": "Tidal step",
+    "angle_deg": 10,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-106",
+      "Z8-148",
+      "Z8-174",
+      "Z8-034",
+      "Z8-096",
+      "Z8-008",
+      "Z8-102"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-258",
+      "Z8-218",
+      "Z8-226",
+      "Z8-232",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Test changes of toe direction across the center without a kickboard.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q05L",
+    "mirror": "Q05R",
+    "name": "Crystalline",
+    "angle_deg": 10,
+    "start": "Z8-025",
+    "hands": [
+      "Z8-029",
+      "Z8-193",
+      "Z8-187",
+      "Z8-031",
+      "Z8-183",
+      "Z8-109",
+      "Z8-037",
+      "Z8-189"
+    ],
+    "finish": "Z8-043",
+    "foot_observations": [
+      "Z8-213",
+      "Z8-261",
+      "Z8-239",
+      "Z8-243",
+      "Z8-249"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Distinguish the outer shoulder and release of the two pinches.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q05R",
+    "mirror": "Q05L",
+    "name": "Crystalline",
+    "angle_deg": 10,
+    "start": "Z8-026",
+    "hands": [
+      "Z8-030",
+      "Z8-194",
+      "Z8-188",
+      "Z8-032",
+      "Z8-184",
+      "Z8-110",
+      "Z8-038",
+      "Z8-190"
+    ],
+    "finish": "Z8-044",
+    "foot_observations": [
+      "Z8-214",
+      "Z8-262",
+      "Z8-240",
+      "Z8-244",
+      "Z8-250"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Distinguish the outer shoulder and release of the two pinches.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q06L",
+    "mirror": "Q06R",
+    "name": "Quiet feet",
+    "angle_deg": 10,
+    "start": "Z8-039",
+    "hands": [
+      "Z8-009",
+      "Z8-011",
+      "Z8-093",
+      "Z8-077",
+      "Z8-079",
+      "Z8-027",
+      "Z8-159",
+      "Z8-083"
+    ],
+    "finish": "Z8-045",
+    "foot_observations": [
+      "Z8-229",
+      "Z8-237",
+      "Z8-223",
+      "Z9-263",
+      "Z8-235"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Check the shallow dish against the tilted pad at the edge of the panel.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q06R",
+    "mirror": "Q06L",
+    "name": "Quiet feet",
+    "angle_deg": 10,
+    "start": "Z8-040",
+    "hands": [
+      "Z8-010",
+      "Z8-012",
+      "Z8-094",
+      "Z8-078",
+      "Z8-080",
+      "Z8-028",
+      "Z8-160",
+      "Z8-084"
+    ],
+    "finish": "Z8-046",
+    "foot_observations": [
+      "Z8-230",
+      "Z8-238",
+      "Z8-224",
+      "Z9-264",
+      "Z8-236"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Check the shallow dish against the tilted pad at the edge of the panel.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q07L",
+    "mirror": "Q07R",
+    "name": "Saddle",
+    "angle_deg": 20,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-105",
+      "Z8-013",
+      "Z8-089",
+      "Z8-171",
+      "Z8-169",
+      "Z8-101"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z8-245",
+      "Z9-253",
+      "Z8-225",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Compare the two gripping stations on the upper rail and the matching finish.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q07R",
+    "mirror": "Q07L",
+    "name": "Saddle",
+    "angle_deg": 20,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-106",
+      "Z8-014",
+      "Z8-090",
+      "Z8-172",
+      "Z8-170",
+      "Z8-102"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z8-246",
+      "Z9-254",
+      "Z8-226",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Compare the two gripping stations on the upper rail and the matching finish.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q08L",
+    "mirror": "Q08R",
+    "name": "At the quarry",
+    "angle_deg": 20,
+    "start": "Z8-177",
+    "hands": [
+      "Z8-181",
+      "Z8-013",
+      "Z8-191",
+      "Z8-171",
+      "Z8-179",
+      "Z8-037",
+      "Z8-189"
+    ],
+    "finish": "Z8-045",
+    "foot_observations": [
+      "Z8-251",
+      "Z8-241",
+      "Z8-231",
+      "Z8-243",
+      "Z8-249"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the near-vertical, diagonal and horizontal thumb positions.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q08R",
+    "mirror": "Q08L",
+    "name": "At the quarry",
+    "angle_deg": 20,
+    "start": "Z8-178",
+    "hands": [
+      "Z8-182",
+      "Z8-014",
+      "Z8-192",
+      "Z8-172",
+      "Z8-180",
+      "Z8-038",
+      "Z8-190"
+    ],
+    "finish": "Z8-046",
+    "foot_observations": [
+      "Z8-252",
+      "Z8-242",
+      "Z8-232",
+      "Z8-244",
+      "Z8-250"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the near-vertical, diagonal and horizontal thumb positions.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q09L",
+    "mirror": "Q09R",
+    "name": "Three ridges",
+    "angle_deg": 20,
+    "start": "Z8-091",
+    "hands": [
+      "Z8-105",
+      "Z8-013",
+      "Z8-089",
+      "Z8-033",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-002",
+    "foot_observations": [
+      "Z8-217",
+      "Z8-225",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Distinguish the pull directions of the lower and upper underclings.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q09R",
+    "mirror": "Q09L",
+    "name": "Three ridges",
+    "angle_deg": 20,
+    "start": "Z8-092",
+    "hands": [
+      "Z8-106",
+      "Z8-014",
+      "Z8-090",
+      "Z8-034",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-002",
+    "foot_observations": [
+      "Z8-218",
+      "Z8-226",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Distinguish the pull directions of the lower and upper underclings.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q10L",
+    "mirror": "Q10R",
+    "name": "Strata",
+    "angle_deg": 30,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-105",
+      "Z8-147",
+      "Z8-017",
+      "Z8-005",
+      "Z8-109",
+      "Z8-057",
+      "Z8-101"
+    ],
+    "finish": "Z8-107",
+    "foot_observations": [
+      "Z9-255",
+      "Z8-241",
+      "Z8-231",
+      "Z8-243"
+    ],
+    "max_consecutive_target_gap_mm": 632.5,
+    "question": "Look for a different resting place at each end of the rails.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q10R",
+    "mirror": "Q10L",
+    "name": "Strata",
+    "angle_deg": 30,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-106",
+      "Z8-148",
+      "Z8-018",
+      "Z8-006",
+      "Z8-110",
+      "Z8-058",
+      "Z8-102"
+    ],
+    "finish": "Z8-108",
+    "foot_observations": [
+      "Z9-256",
+      "Z8-242",
+      "Z8-232",
+      "Z8-244"
+    ],
+    "max_consecutive_target_gap_mm": 632.5,
+    "question": "Look for a different resting place at each end of the rails.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q11L",
+    "mirror": "Q11R",
+    "name": "Shore break",
+    "angle_deg": 30,
+    "start": "Z8-009",
+    "hands": [
+      "Z8-175",
+      "Z8-011",
+      "Z8-207",
+      "Z8-183",
+      "Z8-209",
+      "Z8-003"
+    ],
+    "finish": "Z8-043",
+    "foot_observations": [
+      "Z8-219",
+      "Z8-247",
+      "Z8-239",
+      "Z9-263",
+      "Z8-235"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Record how hand size affects the outer compression and crown.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q11R",
+    "mirror": "Q11L",
+    "name": "Shore break",
+    "angle_deg": 30,
+    "start": "Z8-010",
+    "hands": [
+      "Z8-176",
+      "Z8-012",
+      "Z8-208",
+      "Z8-184",
+      "Z8-210",
+      "Z8-004"
+    ],
+    "finish": "Z8-044",
+    "foot_observations": [
+      "Z8-220",
+      "Z8-248",
+      "Z8-240",
+      "Z9-264",
+      "Z8-236"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Record how hand size affects the outer compression and crown.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q12L",
+    "mirror": "Q12R",
+    "name": "Headland",
+    "angle_deg": 30,
+    "start": "Z8-025",
+    "hands": [
+      "Z8-129",
+      "Z8-013",
+      "Z8-191",
+      "Z8-157",
+      "Z8-179",
+      "Z8-169",
+      "Z8-115"
+    ],
+    "finish": "Z8-069",
+    "foot_observations": [
+      "Z8-213",
+      "Z8-261",
+      "Z8-239",
+      "Z8-243",
+      "Z8-249"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the wide pinch and angled rail to the fan and offset beds.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q12R",
+    "mirror": "Q12L",
+    "name": "Headland",
+    "angle_deg": 30,
+    "start": "Z8-026",
+    "hands": [
+      "Z8-130",
+      "Z8-014",
+      "Z8-192",
+      "Z8-158",
+      "Z8-180",
+      "Z8-170",
+      "Z8-116"
+    ],
+    "finish": "Z8-070",
+    "foot_observations": [
+      "Z8-214",
+      "Z8-262",
+      "Z8-240",
+      "Z8-244",
+      "Z8-250"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the wide pinch and angled rail to the fan and offset beds.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q13L",
+    "mirror": "Q13R",
+    "name": "Return line",
+    "angle_deg": 40,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-025",
+      "Z8-129",
+      "Z8-013",
+      "Z8-017",
+      "Z8-005",
+      "Z8-169",
+      "Z8-007",
+      "Z8-101"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-257",
+      "Z8-217",
+      "Z8-231",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Check whether an intended recovery is accessible from each side.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q13R",
+    "mirror": "Q13L",
+    "name": "Return line",
+    "angle_deg": 40,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-026",
+      "Z8-130",
+      "Z8-014",
+      "Z8-018",
+      "Z8-006",
+      "Z8-170",
+      "Z8-008",
+      "Z8-102"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-258",
+      "Z8-218",
+      "Z8-232",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Check whether an intended recovery is accessible from each side.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q14L",
+    "mirror": "Q14R",
+    "name": "Upper turn",
+    "angle_deg": 40,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-015",
+      "Z8-013",
+      "Z8-017",
+      "Z8-033",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-002",
+    "foot_observations": [
+      "Z9-253",
+      "Z8-225",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Check access to the upper undercling from both directions.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q14R",
+    "mirror": "Q14L",
+    "name": "Upper turn",
+    "angle_deg": 40,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-015",
+      "Z8-014",
+      "Z8-018",
+      "Z8-034",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-002",
+    "foot_observations": [
+      "Z9-254",
+      "Z8-226",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 600.0,
+    "question": "Check access to the upper undercling from both directions.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q15L",
+    "mirror": "Q15R",
+    "name": "Long shadow",
+    "angle_deg": 40,
+    "start": "Z8-039",
+    "hands": [
+      "Z8-009",
+      "Z8-011",
+      "Z8-093",
+      "Z8-031",
+      "Z8-027",
+      "Z8-037",
+      "Z8-003"
+    ],
+    "finish": "Z8-043",
+    "foot_observations": [
+      "Z8-237",
+      "Z8-247",
+      "Z8-239",
+      "Z8-235",
+      "Z8-249"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the positive jugs with the two stations at the finish.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q15R",
+    "mirror": "Q15L",
+    "name": "Long shadow",
+    "angle_deg": 40,
+    "start": "Z8-040",
+    "hands": [
+      "Z8-010",
+      "Z8-012",
+      "Z8-094",
+      "Z8-032",
+      "Z8-028",
+      "Z8-038",
+      "Z8-004"
+    ],
+    "finish": "Z8-044",
+    "foot_observations": [
+      "Z8-238",
+      "Z8-248",
+      "Z8-240",
+      "Z8-236",
+      "Z8-250"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the positive jugs with the two stations at the finish.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q16L",
+    "mirror": "Q16R",
+    "name": "Outer line",
+    "angle_deg": 0,
+    "start": "Z8-039",
+    "hands": [
+      "Z8-009",
+      "Z8-011",
+      "Z9-145",
+      "Z8-031",
+      "Z8-005",
+      "Z8-033",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z8-219",
+      "Z8-237",
+      "Z8-239",
+      "Z9-263",
+      "Z8-235"
+    ],
+    "max_consecutive_target_gap_mm": 565.7,
+    "question": "Check whether the outer diagonal crimp and elevated saddle are distinguishable from nearby options.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q16R",
+    "mirror": "Q16L",
+    "name": "Outer line",
+    "angle_deg": 0,
+    "start": "Z8-040",
+    "hands": [
+      "Z8-010",
+      "Z8-012",
+      "Z9-146",
+      "Z8-032",
+      "Z8-006",
+      "Z8-034",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z8-220",
+      "Z8-238",
+      "Z8-240",
+      "Z9-264",
+      "Z8-236"
+    ],
+    "max_consecutive_target_gap_mm": 565.7,
+    "question": "Check whether the outer diagonal crimp and elevated saddle are distinguishable from nearby options.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q17L",
+    "mirror": "Q17R",
+    "name": "Shallow arc",
+    "angle_deg": 0,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-025",
+      "Z8-105",
+      "Z9-149",
+      "Z8-014",
+      "Z8-018",
+      "Z8-034",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-257",
+      "Z8-241",
+      "Z8-225",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 574.2,
+    "question": "Compare the central saddle with a flat lip. Identify possible conflicts at the adjacent pinch.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q17R",
+    "mirror": "Q17L",
+    "name": "Shallow arc",
+    "angle_deg": 0,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-026",
+      "Z8-106",
+      "Z9-150",
+      "Z8-013",
+      "Z8-017",
+      "Z8-033",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-258",
+      "Z8-242",
+      "Z8-226",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 574.2,
+    "question": "Compare the central saddle with a flat lip. Identify possible conflicts at the adjacent pinch.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q18L",
+    "mirror": "Q18R",
+    "name": "Taper",
+    "angle_deg": 10,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-025",
+      "Z8-129",
+      "Z8-013",
+      "Z8-017",
+      "Z8-033",
+      "Z9-151",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-255",
+      "Z8-241",
+      "Z8-231",
+      "Z8-226",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 551.8,
+    "question": "Inspect the reversing diagonal near the center and the position of the narrow end.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q18R",
+    "mirror": "Q18L",
+    "name": "Taper",
+    "angle_deg": 10,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-026",
+      "Z8-130",
+      "Z8-014",
+      "Z8-018",
+      "Z8-034",
+      "Z9-152",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-256",
+      "Z8-242",
+      "Z8-232",
+      "Z8-225",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 551.8,
+    "question": "Inspect the reversing diagonal near the center and the position of the narrow end.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q19L",
+    "mirror": "Q19R",
+    "name": "Crescent",
+    "angle_deg": 10,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-139",
+      "Z8-105",
+      "Z8-075",
+      "Z8-013",
+      "Z8-017",
+      "Z8-033",
+      "Z9-155",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-259",
+      "Z8-225",
+      "Z8-231",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the curved and diagonal contacts. Does the crown interrupt the intended lateral transition?",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q19R",
+    "mirror": "Q19L",
+    "name": "Crescent",
+    "angle_deg": 10,
+    "start": "Z8-001",
+    "hands": [
+      "Z8-140",
+      "Z8-106",
+      "Z8-076",
+      "Z8-014",
+      "Z8-018",
+      "Z8-034",
+      "Z9-156",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-260",
+      "Z8-226",
+      "Z8-232",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the curved and diagonal contacts. Does the crown interrupt the intended lateral transition?",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q20L",
+    "mirror": "Q20R",
+    "name": "Two ramps",
+    "angle_deg": 20,
+    "start": "Z8-041",
+    "hands": [
+      "Z8-025",
+      "Z8-105",
+      "Z8-015",
+      "Z8-014",
+      "Z8-018",
+      "Z8-034",
+      "Z8-096",
+      "Z8-008",
+      "Z8-024"
+    ],
+    "finish": "Z8-050",
+    "foot_observations": [
+      "Z9-253",
+      "Z9-257",
+      "Z8-241",
+      "Z8-225",
+      "Z8-228"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the broad and banked pads in the contact map. Keep the hand references constant.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  },
+  {
+    "brief": "Q20R",
+    "mirror": "Q20L",
+    "name": "Two ramps",
+    "angle_deg": 20,
+    "start": "Z8-042",
+    "hands": [
+      "Z8-026",
+      "Z8-106",
+      "Z8-015",
+      "Z8-013",
+      "Z8-017",
+      "Z8-033",
+      "Z8-095",
+      "Z8-007",
+      "Z8-023"
+    ],
+    "finish": "Z8-049",
+    "foot_observations": [
+      "Z9-254",
+      "Z9-258",
+      "Z8-242",
+      "Z8-226",
+      "Z8-227"
+    ],
+    "max_consecutive_target_gap_mm": 447.2,
+    "question": "Compare the broad and banked pads in the contact map. Keep the hand references constant.",
+    "grade": "UNRATED",
+    "professional_review": "PENDING",
+    "released": false
+  }
+]
