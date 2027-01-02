@@ -1,0 +1,221 @@
+{
+  "id": "Z9-253",
+  "name": "Plate Apron",
+  "hand": "L",
+  "twin": "Z9-254",
+  "master": "Z9-253",
+  "prototype_only": true,
+  "physical_validation": false,
+  "frame": "X right, Y up, Z out. Master parameters and simulation coordinates precede reflection. Hardware coordinates are final.",
+  "params": {
+    "id": 253,
+    "type": "smear",
+    "theme": "Desert Rose",
+    "style": 2,
+    "no": 0,
+    "center": false,
+    "phase": 4.004600000000039,
+    "wave": -1,
+    "taper": 0,
+    "cheek": 0,
+    "a": 12,
+    "P": 15.0,
+    "w": 66,
+    "r": 4.4,
+    "cy": 7,
+    "side": 7.6,
+    "kind": "apron",
+    "edition": 9,
+    "motion": "continuous contact",
+    "B": 25.5,
+    "X": 41.5,
+    "revision8": "comparison control",
+    "revision": "contact9",
+    "soft_ends": true,
+    "blend_scale": 0.49,
+    "upper_blend": 3.35,
+    "bed_blend": 1.6,
+    "name": "Plate Apron",
+    "screwon": true
+  },
+  "geometry": {
+    "solid": true,
+    "min_area": 5.34077116753906e-07,
+    "intersections": 0,
+    "overhang": 0.0,
+    "faces": 16384,
+    "volume_cm3": 51.159,
+    "size_mm": [
+      82.84,
+      57.24,
+      14.69
+    ],
+    "mass_g_solid": 54.74,
+    "body_count": 1,
+    "base_mark": "9253 up",
+    "through_holes": 2,
+    "grip": {
+      "samples": [
+        {
+          "x_mm": -15.18,
+          "bed_incut_deg": -80.37
+        },
+        {
+          "x_mm": 0.0,
+          "bed_incut_deg": -80.22
+        },
+        {
+          "x_mm": 15.18,
+          "bed_incut_deg": -80.37
+        }
+      ],
+      "nominal_grip_width_mm": 66,
+      "center_incut_deg": -80.22,
+      "center_hook_mm": null
+    }
+  },
+  "hardware": [
+    {
+      "t": "screw",
+      "x": -25,
+      "y": -10,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 25,
+      "zs": 10,
+      "shoulder_clear_mm": 2.75
+    },
+    {
+      "t": "screw",
+      "x": 25,
+      "y": -10,
+      "r": 2.75,
+      "rh": 5,
+      "fixing": true,
+      "L": 25,
+      "zs": 10,
+      "shoulder_clear_mm": 2.5
+    }
+  ],
+  "bolt_length_model_mm": null,
+  "mount_model": {
+    "withdrawal_est_N": 0.0,
+    "withdrawal_limit_N": 1600.0,
+    "withdrawal_ratio": 0.0,
+    "passes_estimate": true
+  },
+  "elastic_master": {
+    "tets": 8195,
+    "dofs": 43707,
+    "cases": [
+      {
+        "patch": 0,
+        "dir": [
+          0.0,
+          -0.64,
+          -0.77
+        ],
+        "area_mm2": 1532,
+        "szz_MPa": 0.51,
+        "szz_at": [
+          3.6,
+          31.1,
+          2.5
+        ],
+        "vm_MPa": 1.43,
+        "vm_at": [
+          -15.8,
+          -1.1,
+          13.4
+        ],
+        "szz_p999": 0.44,
+        "szz_reg_max": 0.39,
+        "szz_reg_at": [
+          -10.5,
+          31.0,
+          2.9
+        ],
+        "vm_p999": 1.37,
+        "strip": false,
+        "bolt_kN": 0.0,
+        "support": "clamped base",
+        "max_disp_mm": 0.013
+      }
+    ],
+    "szz_max": 0.44,
+    "vm_max": 1.37,
+    "szz_reg_max": 0.39,
+    "szz_peak": 0.51,
+    "vm_peak": 1.43,
+    "core_volume_fraction": 0.0,
+    "sustained": {
+      "preload_N": 1600,
+      "seat_mm2": 155,
+      "tension_p999": 2.54,
+      "tension_max": 3.19,
+      "at": [
+        -21.3,
+        -6.2,
+        12.6
+      ],
+      "seat_MPa": 10.3,
+      "model": "washer pushed down, base on the wall"
+    },
+    "model": "P2 solid, submodel without rear ID. Isotropic linear elasticity. Unrated.",
+    "k": 1.212,
+    "szz_screen": 0.533,
+    "szz_reg_screen": 0.473,
+    "base_sha256": "37bfa36b1ff193eeae4def56795707e84dde7c287278d4c7fa564a3bb1f0ad1b",
+    "spacing_mm": 0.68
+  },
+  "files": {
+    "stl": "stl/Z9-253_smear.stl",
+    "model": "3mf/Z9-253_smear.3mf",
+    "triangle_coordinates_identical": true,
+    "stl_sha256": "2404fc92012219b57d3e997c7ce9fb4971fc3e1677e4467baa5a5c7077452ed5",
+    "3mf_sha256": "482e08c5caac4b9cafd9e4af39ed906fbdeaafd96e4d4a535b36304acaeebf4c"
+  },
+  "curvature_master": {
+    "contact": {
+      "n": 1178,
+      "p002_mm": 6.42,
+      "minimum_sample_mm": 6.42,
+      "at_mm": [
+        16.35,
+        29.49,
+        7.72
+      ]
+    },
+    "wrap": {
+      "n": 4416,
+      "p002_mm": 6.04,
+      "minimum_sample_mm": 6.0,
+      "at_mm": [
+        37.84,
+        -3.18,
+        12.06
+      ]
+    }
+  },
+  "contact_target_mm": 2.0,
+  "screen": "geometry and model only",
+  "released_for_climbing": false,
+  "light_trials": [],
+  "material_study": {
+    "mode": "solid",
+    "profile": "dense",
+    "body": "Z9-253",
+    "master": "Z9-253",
+    "estimation": "individual CAD slice",
+    "density_g_cm3": 1.07,
+    "filament_g": 55.58115,
+    "extrusion_mm3": 51945,
+    "layers": 73,
+    "block": null,
+    "modifier": "None",
+    "source_stl_sha256": "2404fc92012219b57d3e997c7ce9fb4971fc3e1677e4467baa5a5c7077452ed5",
+    "selected_model": "elastic_master",
+    "warning": "Research estimate only. No physical validation. Mesh files do not embed the analysis settings."
+  }
+}

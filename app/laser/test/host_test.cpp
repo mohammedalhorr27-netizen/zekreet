@@ -22,7 +22,7 @@ static int fails = 0, checks = 0;
 
 // ---- Projector model --------------------------------------------------------------------------
 // Board: hinge line at 0.31 m height; panel tilts towards the climber (+y) by `ang` degrees.
-// Main row 1 sits 175 mm up the panel. Projector at (0, D, H), aimed at `aim`.
+// Main row 1 sits 145 mm up the panel (the 2.44 x 3.66 m board). Projector at (0, D, H), aimed at `aim`.
 struct V3 { double x, y, z; };
 static V3 sub(V3 a, V3 b) { return { a.x - b.x, a.y - b.y, a.z - b.z }; }
 static double dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
@@ -42,7 +42,7 @@ struct Proj {
     v = cross(f, h);
   }
   static V3 boardPt(double ang, Pt b) {
-    double t = ang * M_PI / 180, s = 0.175 + b.y / 1000.0;
+    double t = ang * M_PI / 180, s = 0.145 + b.y / 1000.0;
     return { b.x / 1000.0, s * sin(t), 0.31 + s * cos(t) };
   }
   // DAC for a board point: X mirror first, then Y (pincushion).
@@ -75,17 +75,18 @@ static void testHoles() {
     Pt p{};
     CHECK(holeXY(i, p), "hole %d has no position", i);
     seen.insert({ (int)p.x, (int)p.y });
-    CHECK(p.x >= -1200 && p.x <= 1200 && p.y >= 0 && p.y <= 3600, "hole %d off grid", i);
+    CHECK(p.x >= -1000 && p.x <= 1000 && p.y >= 0 && p.y <= 3400, "hole %d off grid", i);
     if (fmodf(p.x, 200) == 0) mainN++; else offN++;
   }
-  CHECK(seen.size() == 463, "positions not unique: %zu", seen.size());
-  CHECK(mainN == 247 && offN == 216, "main %d offset %d", mainN, offN);
+  CHECK(HOLES == 368 && seen.size() == 368, "positions not unique: %zu", seen.size());
+  CHECK(mainN == 198 && offN == 170, "main %d offset %d", mainN, offN);
   Pt p;
-  CHECK(!holeXY(463, p) && !holeXY(-1, p), "out of range accepted");
-  // The app's formula: main column c row r = 37c + r - 1; offset column c row j = 37c + 19 + 18 - j.
-  holeXY(37 * 6 + 10 - 1, p); CHECK(p.x == 0 && p.y == 1800, "G10 at %g,%g", p.x, p.y);
-  holeXY(37 * 0 + 19 + 18 - 1, p); CHECK(p.x == -1100 && p.y == 100, "offset A/B 1.5 at %g,%g", p.x, p.y);
-  holeXY(37 * 12 + 19 - 1, p); CHECK(p.x == 1200 && p.y == 3600, "M19 at %g,%g", p.x, p.y);
+  CHECK(!holeXY(368, p) && !holeXY(-1, p), "out of range accepted");
+  // The app's formula (core.js): main column c (0 = B) row r = 35c + r - 1; offset column c row j = 35c + 18 + 17 - j.
+  holeXY(35 * 5 + 10 - 1, p); CHECK(p.x == 0 && p.y == 1800, "G10 at %g,%g", p.x, p.y);
+  holeXY(35 * 0 + 18 + 17 - 1, p); CHECK(p.x == -900 && p.y == 100, "offset B/C 1.5 at %g,%g", p.x, p.y);
+  holeXY(35 * 0 + 18, p); CHECK(p.x == -900 && p.y == 3300, "offset B/C 17.5 at %g,%g", p.x, p.y);
+  holeXY(35 * 10 + 18 - 1, p); CHECK(p.x == 1000 && p.y == 3400, "L18 at %g,%g", p.x, p.y);
 }
 
 static void calibrate(const Proj& pr, double ang, Pt* dac, bool cornersOnly) {
@@ -125,7 +126,7 @@ static void testCalibration() {
       CHECK(hypot(o.x - d9[i].x, o.y - d9[i].y) < 0.05, "ref %d off at %d", i, ang);
     }
     double e9 = worstMm(pr, ang, m9), e4 = worstMm(pr, ang, m4);
-    // all 463 holes must land in the DAC range
+    // all 368 holes must land in the DAC range
     int out = 0;
     for (int i = 0; i < HOLES; i++) { Pt b, o; holeXY(i, b); if (!pr.dac(ang, b, o)) out++; }
     printf("    %2d deg: 9 points %5.1f mm, 4 corners only %5.1f mm, holes out of range %d\n", ang, e9, e4, out);
@@ -172,7 +173,7 @@ static void dumpFrame(const char* path, const FrameBuilder& fb) {
   fclose(f);
 }
 
-static int hole(int col, int row) { return 37 * col + row - 1; }  // main grid helper (col 0 = A)
+static int hole(int col, int row) { return PER_COL * (col - 1) + row - 1; }  // main grid helper (col 1 = B, Set 04's letters)
 
 static void testFrames() {
   Proj pr(6.0, 2.4, V3{ 0, 0.9, 2.2 }, 20.0);
@@ -188,9 +189,9 @@ static void testFrames() {
       { (uint16_t)hole(5, 10), R_HAND, 0 }, { (uint16_t)hole(9, 11), R_HAND, 0 },
       { (uint16_t)hole(3, 13), R_HAND, 0 }, { (uint16_t)hole(7, 14), R_HAND, 0 },
       { (uint16_t)hole(5, 16), R_HAND, 0 }, { (uint16_t)hole(8, 17), R_HAND, 0 },
-      { (uint16_t)hole(6, 19), R_FINISH, 0 },
+      { (uint16_t)hole(6, 18), R_FINISH, 0 },
       { (uint16_t)hole(4, 2), R_FOOT, 0 }, { (uint16_t)hole(8, 2), R_FOOT, 0 },
-      { (uint16_t)hole(6, 1), R_FOOT, 0 }, { (uint16_t)(37 * 5 + 19 + 18 - 3), R_FOOT, 0 },
+      { (uint16_t)hole(6, 1), R_FOOT, 0 }, { (uint16_t)(PER_COL * 4 + 18 + 17 - 3), R_FOOT, 0 },
     };
     int n = fb.build(m, it, 15, t, Pt{ 2048, 2048 });
     int lit = 0;
@@ -216,7 +217,7 @@ static void testFrames() {
     Pt d[CAL_N]; calibrate(pr, 0, d, false);
     BoardMap m; m.build(d);
     Tune big = t; big.radius = 400;  // rings far bigger than allowed: edges must switch off
-    Item it[] = { { (uint16_t)hole(0, 1), R_HAND, 0 }, { (uint16_t)hole(12, 19), R_FINISH, 0 } };
+    Item it[] = { { (uint16_t)hole(1, 1), R_HAND, 0 }, { (uint16_t)hole(11, 18), R_FINISH, 0 } };
     int n = fb.build(m, it, 2, big, Pt{ 2048, 2048 });
     int lit = 0, off = 0;
     for (int i = 0; i < n; i++) (fb.pts[i].on ? lit : off)++;
@@ -346,7 +347,7 @@ static void testLaserState() {
   for (int i = 0; i < CAL_N; i++) L.calPts[i] = d[i];
   cmd({ 'K', 8, 0 });   // swap left/right: now the grid is mirrored, which is still a valid shape
   Pt sw = L.calPts[0];
-  CHECK(fabsf(sw.x - d[2].x) < 0.5f && fabsf(sw.y - d[2].y) < 0.5f, "flip did not swap A1 and M1");
+  CHECK(fabsf(sw.x - d[2].x) < 0.5f && fabsf(sw.y - d[2].y) < 0.5f, "flip did not swap B1 and L1");
   std::swap(L.calPts[0], L.calPts[1]);  // fold: refused
   R.clear(); cmd({ 'K', 4 });
   CHECK(R.size() == 1 && R[0][1] == 2 && !(L.calMask & 8), "folded calibration taken");
@@ -379,9 +380,9 @@ static void testLaserState() {
   CHECK(L.mode == M_TEST && n == 9, "test pattern");
   it = L.current(n, 5000 + TEST_MS);
   CHECK(L.mode == M_SHOW, "test did not end");
-  // the nine test holes are A1 G1 M1 A10 G10 M10 A19 G19 M19
+  // the nine test holes are B1 G1 L1 B10 G10 L10 B18 G18 L18
   Pt p0, p8; holeXY(L.test[0].hole, p0); holeXY(L.test[8].hole, p8);
-  CHECK(p0.x == -1200 && p0.y == 0 && p8.x == 1200 && p8.y == 3600, "test holes");
+  CHECK(p0.x == -1000 && p0.y == 0 && p8.x == 1000 && p8.y == 3400, "test holes");
   // the phone drops (or the app closes) half-way through lining up: the crosses go, the problem comes back
   cmd({ 'K', 0, 20 });
   L.disconnected();

@@ -45,7 +45,7 @@ for p in L:
         gc = [None if gc[k] is None else round(g0 + OFF[t][k], 2) for k in range(5)]
     holds.append({'id': p['id'], 'name': h['name'], 'type': t, 'cls': CLS[t], 'fam': 'TF' if h['role'] == 'foot' else TIERFAM[p['tier']],
                   'grip': depth, 'inc': inc, 'gc': gc, 'note': grip, 'theme': h['theme'], 'twin': p['twin'] or None})
-    # core coordinates: x = 200 + 200 c, y = 200 + 200 (r - 1) (Set 04's own origin is 25 mm lower; a constant shift)
+    # core coordinates (the 2.44 x 3.66 m board): x = 20 + 200 c, y = 145 + 200 (r - 1), the board's real millimetres from its left and bottom edges
     place.append({'id': p['id'], 'c': float(p['c']), 'r': float(p['r']), 'rot': float(p['turn_deg']), 'pos': p['position'] if p['grid'] != 'free' else free_pos(float(p['c']), float(p['r'])), 'grid': p['grid']})
-json.dump({'set': {'id': 'S04v13', 'name': 'Set 04 (v13)'}, 'holds': holds, 'place': place}, open(os.path.join(HERE, 'data04.json'), 'w'), indent=0)
+json.dump({'set': {'id': 'S04v13b', 'name': 'Set 04 (v13b)'}, 'holds': holds, 'place': place}, open(os.path.join(HERE, 'data04.json'), 'w'), indent=0)
 print(len(holds), 'holds')

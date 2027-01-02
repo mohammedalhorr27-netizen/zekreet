@@ -19,7 +19,7 @@ function diagReport() {
 
 // ---- the first-run tour: a few sheets, then the app (S.set.onboarded) ----
 // A new install gets it once; someone updating from 1.x already has data, so they get "What's new" instead.
-const NEWS_VERSION = '2.6';
+const NEWS_VERSION = '2.7';
 function startFlow() {
   if (S.set.onboarded) { if (S.set.seenNews !== NEWS_VERSION && hasData()) setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
   if (hasData()) { S.set.onboarded = true; saveSettings(); setTimeout(() => { if (!sheetOpen()) sheetNews(); }, 700); return; }
@@ -80,9 +80,10 @@ function sheetNews() {
   const row = (ic, title, line) => `<li><span class="tic">${ICON[ic]}</span><span><b>${t(title)}</b><span class="small muted">${t(line)}</span></span></li>`;
   S.set.seenNews = NEWS_VERSION; saveSettings();
   openSheet(`<p class="eyebrow">${t('Zekreet board {v}', { v: APP_VERSION })}</p><h2>${t('What’s new')}</h2>
-  <ul class="tourtabs">${row('holds', N('Set 04 holds'), N('Every hold is its own print, in four themes: 264 holds on a frozen, mirrored layout, with screw-on micro crimps, foot chips and smear pads. Problems from the older layout are hidden and kept in your backups.'))}
-  ${row('climb', N('1000 new problems'), N('200 at each of 0°, 10°, 20°, 30° and 40°, graded V0 to V5. Each one was checked for climbers of 1.60 and 1.90 m, for its mirror image and for extra feet.'))}
-  ${row('wand', N('Fair grades at every angle'), N('Holds get harder with the angle the way they do on Kilter boards: about one grade from 0° to 40° on jugs, three to four on crimps. Your grade votes still have the last word.'))}
+  <ul class="tourtabs">${row('holds', N('Set 09 holds'), N('224 new holds in four themes on the 2.44 × 3.66 m board, mirrored about the middle. Problems from the older layout are hidden and kept in your backups.'))}
+  ${ZK.SET.unrated ? row('flag', N('Not tested for climbing yet'), UNRATED_LINE) : ''}
+  ${row('climb', N('1000 new problems'), N('200 at each of 0°, 10°, 20°, 30° and 40°, from V0 up to V8 where the holds allow it. Each one was checked for climbers of 1.60 and 1.90 m, for its mirror image and for extra feet.'))}
+  ${row('wand', N('Filter by hold type'), N('On the Climb tab, show only problems on jugs, on crimps, or on pinches and slopers, at any level.'))}
   ${groupsOn() ? row('cloud', N('Sync between phones'), N('Start a board group on one phone and join it on the others. Problems, logbooks, lists and sessions then match on all of them.')) : ''}</ul>
   <div class="foot"><button class="btn" data-act="closeSheet">${t('Close')}</button><button class="btn primary" data-act="newsClimb">${ICON.climb}${t('Show me')}</button></div>`);
 }

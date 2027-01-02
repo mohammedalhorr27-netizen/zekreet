@@ -1,7 +1,7 @@
 {
 "set": {
-"id": "S04v13",
-"name": "Set 04 (v13)"
+"id": "S04v13b",
+"name": "Set 04 (v13b)"
 },
 "holds": [
 {
@@ -307,120 +307,6 @@
 "note": "20 mm deep, 19 deg incut, lip 6.2 x 6.5 mm (ellipse), 56 mm wide",
 "theme": "Zekreet Limestone",
 "twin": null
-},
-{
-"id": "Z4-017",
-"name": "Sandrose Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 26.0,
-"inc": 13,
-"gc": [
-0.5,
-0.8,
-1.1,
-1.4,
-2.2
-],
-"note": "26 mm deep, 13 deg incut, lip 5.9 x 6.3 mm (ellipse), 53 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-018"
-},
-{
-"id": "Z4-018",
-"name": "Al Sadd Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 26.0,
-"inc": 13,
-"gc": [
-0.5,
-0.8,
-1.1,
-1.4,
-2.2
-],
-"note": "26 mm deep, 13 deg incut, lip 5.9 x 6.3 mm (ellipse), 53 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-017"
-},
-{
-"id": "Z4-019",
-"name": "Duhail Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 25.0,
-"inc": 11,
-"gc": [
-0.9,
-1.2,
-1.5,
-1.8,
-2.6
-],
-"note": "25 mm deep, 11 deg incut, lip 6.0 x 6.1 mm (ellipse), 53 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-020"
-},
-{
-"id": "Z4-020",
-"name": "Raqq Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 25.0,
-"inc": 11,
-"gc": [
-0.9,
-1.2,
-1.5,
-1.8,
-2.6
-],
-"note": "25 mm deep, 11 deg incut, lip 6.0 x 6.1 mm (ellipse), 53 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-019"
-},
-{
-"id": "Z4-021",
-"name": "Basin Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 21.0,
-"inc": 19,
-"gc": [
-0.8,
-1.1,
-1.4,
-1.7,
-2.5
-],
-"note": "21 mm deep, 19 deg incut, lip 6.3 x 6.4 mm (ellipse), 53 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-022"
-},
-{
-"id": "Z4-022",
-"name": "Souq Mini Jug",
-"type": "minijug",
-"cls": "minijug",
-"fam": "T0",
-"grip": 21.0,
-"inc": 19,
-"gc": [
-0.9,
-1.2,
-1.5,
-1.8,
-2.6
-],
-"note": "21 mm deep, 19 deg incut, lip 6.3 x 6.4 mm (ellipse), 53 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-021"
 },
 {
 "id": "Z4-023",
@@ -993,44 +879,6 @@
 "twin": null
 },
 {
-"id": "Z4-053",
-"name": "Oolite Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 15.0,
-"inc": 11,
-"gc": [
-2.8,
-3.3,
-3.8,
-4.8,
-5.8
-],
-"note": "15 mm deep, 11 deg incut, lip 5.1 x 5.5 mm (ellipse), 48 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-054"
-},
-{
-"id": "Z4-054",
-"name": "Tanwin Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 15.0,
-"inc": 11,
-"gc": [
-2.8,
-3.3,
-3.8,
-4.8,
-5.8
-],
-"note": "15 mm deep, 11 deg incut, lip 5.1 x 5.5 mm (ellipse), 48 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-053"
-},
-{
 "id": "Z4-055",
 "name": "Nun Edge",
 "type": "edge",
@@ -1107,82 +955,6 @@
 "twin": "Z4-057"
 },
 {
-"id": "Z4-059",
-"name": "Musheireb Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T3",
-"grip": 18.0,
-"inc": 1,
-"gc": [
-3.3,
-3.8,
-4.3,
-5.3,
-6.3
-],
-"note": "18 mm deep, 1 deg incut, lip 4.6 x 4.6 mm (ellipse), 46 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-060"
-},
-{
-"id": "Z4-060",
-"name": "Dolomite Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T3",
-"grip": 18.0,
-"inc": 1,
-"gc": [
-3.3,
-3.8,
-4.3,
-5.3,
-6.3
-],
-"note": "18 mm deep, 1 deg incut, lip 4.6 x 4.6 mm (ellipse), 46 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-059"
-},
-{
-"id": "Z4-061",
-"name": "Cove Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 20.0,
-"inc": 6,
-"gc": [
-2.4,
-2.9,
-3.4,
-4.4,
-5.4
-],
-"note": "20 mm deep, 6 deg incut, lip 4.9 x 5.3 mm (ellipse), 47 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-062"
-},
-{
-"id": "Z4-062",
-"name": "Selenite Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 20.0,
-"inc": 5,
-"gc": [
-2.4,
-2.9,
-3.4,
-4.4,
-5.4
-],
-"note": "20 mm deep, 5 deg incut, lip 4.9 x 5.3 mm (ellipse), 47 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-061"
-},
-{
 "id": "Z4-063",
 "name": "Dal Edge",
 "type": "edge",
@@ -1257,44 +1029,6 @@
 "note": "13 mm deep, 8 deg incut, lip 5.0 x 5.5 mm (ellipse), 46 mm wide",
 "theme": "Doha Skyline",
 "twin": "Z4-065"
-},
-{
-"id": "Z4-067",
-"name": "Qetaifan Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 20.0,
-"inc": 2,
-"gc": [
-2.7,
-3.2,
-3.7,
-4.7,
-5.7
-],
-"note": "20 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 50 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-068"
-},
-{
-"id": "Z4-068",
-"name": "Damma Edge",
-"type": "edge",
-"cls": "edge",
-"fam": "T2",
-"grip": 20.0,
-"inc": 2,
-"gc": [
-2.7,
-3.2,
-3.7,
-4.7,
-5.7
-],
-"note": "20 mm deep, 2 deg incut, lip 4.8 x 5.3 mm (ellipse), 50 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-067"
 },
 {
 "id": "Z4-069",
@@ -1829,44 +1563,6 @@
 "twin": "Z4-095"
 },
 {
-"id": "Z4-097",
-"name": "Fanar Undercling",
-"type": "undercling",
-"cls": "edge",
-"fam": "T3",
-"grip": 12.0,
-"inc": 7,
-"gc": [
-3.9,
-4.4,
-4.9,
-5.9,
-6.9
-],
-"note": "12 mm deep, 7 deg incut, lip 5.0 x 5.0 mm (ellipse), 47 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-098"
-},
-{
-"id": "Z4-098",
-"name": "Cuesta Undercling",
-"type": "undercling",
-"cls": "edge",
-"fam": "T3",
-"grip": 12.0,
-"inc": 7,
-"gc": [
-3.9,
-4.4,
-4.9,
-5.9,
-6.9
-],
-"note": "12 mm deep, 7 deg incut, lip 5.0 x 5.0 mm (ellipse), 47 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-097"
-},
-{
 "id": "Z4-099",
 "name": "Pedestal Undercling",
 "type": "undercling",
@@ -2209,82 +1905,6 @@
 "twin": "Z4-115"
 },
 {
-"id": "Z4-117",
-"name": "Barchan Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 15.0,
-"inc": 7,
-"gc": [
-3.3,
-3.9,
-4.5,
-5.7,
-6.9
-],
-"note": "15 mm deep, 7 deg incut, lip 4.2 x 4.2 mm (ellipse), 50 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-118"
-},
-{
-"id": "Z4-118",
-"name": "Onaiza Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 15.0,
-"inc": 7,
-"gc": [
-3.3,
-3.9,
-4.5,
-5.7,
-6.9
-],
-"note": "15 mm deep, 7 deg incut, lip 4.2 x 4.2 mm (ellipse), 50 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-117"
-},
-{
-"id": "Z4-119",
-"name": "Fereej Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 13.0,
-"inc": 9,
-"gc": [
-3.4,
-4.0,
-4.6,
-5.8,
-7.0
-],
-"note": "13 mm deep, 9 deg incut, lip 4.1 x 4.3 mm (ellipse), 51 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-120"
-},
-{
-"id": "Z4-120",
-"name": "Maghribi Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 13.0,
-"inc": 9,
-"gc": [
-3.4,
-4.0,
-4.6,
-5.8,
-7.0
-],
-"note": "13 mm deep, 9 deg incut, lip 4.1 x 4.3 mm (ellipse), 51 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-119"
-},
-{
 "id": "Z4-121",
 "name": "Shoulder Crimp",
 "type": "crimp",
@@ -2321,82 +1941,6 @@
 "note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 47 mm wide",
 "theme": "Doha Skyline",
 "twin": "Z4-121"
-},
-{
-"id": "Z4-123",
-"name": "Lam Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 12.0,
-"inc": 10,
-"gc": [
-3.8,
-4.4,
-5.0,
-6.2,
-7.4
-],
-"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 48 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-124"
-},
-{
-"id": "Z4-124",
-"name": "Mirage Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 12.0,
-"inc": 10,
-"gc": [
-3.8,
-4.4,
-5.0,
-6.2,
-7.4
-],
-"note": "12 mm deep, 10 deg incut, lip 4.2 x 4.7 mm (ellipse), 48 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-123"
-},
-{
-"id": "Z4-125",
-"name": "Lattice Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 14.0,
-"inc": 8,
-"gc": [
-3.4,
-4.0,
-4.6,
-5.8,
-7.0
-],
-"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 49 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-126"
-},
-{
-"id": "Z4-126",
-"name": "Erosion Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 14.0,
-"inc": 8,
-"gc": [
-3.4,
-4.0,
-4.6,
-5.8,
-7.0
-],
-"note": "14 mm deep, 8 deg incut, lip 4.0 x 4.3 mm (ellipse), 49 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-125"
 },
 {
 "id": "Z4-127",
@@ -2473,44 +2017,6 @@
 "note": "13 mm deep, 12 deg incut, lip 4.1 x 4.4 mm (ellipse), 47 mm wide",
 "theme": "Calligraphy",
 "twin": "Z4-129"
-},
-{
-"id": "Z4-131",
-"name": "Sad Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 16.0,
-"inc": 0,
-"gc": [
-3.7,
-4.3,
-4.9,
-6.1,
-7.3
-],
-"note": "16 mm deep, 0 deg incut, lip 3.9 x 4.1 mm (ellipse), 49 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-132"
-},
-{
-"id": "Z4-132",
-"name": "Simaisma Crimp",
-"type": "crimp",
-"cls": "crimp",
-"fam": "T3",
-"grip": 16.0,
-"inc": 0,
-"gc": [
-3.7,
-4.3,
-4.9,
-6.1,
-7.3
-],
-"note": "16 mm deep, 0 deg incut, lip 3.9 x 4.1 mm (ellipse), 49 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-131"
 },
 {
 "id": "Z4-133",
@@ -3045,44 +2551,6 @@
 "twin": "Z4-159"
 },
 {
-"id": "Z4-161",
-"name": "Qetaifan 3-Finger Edge",
-"type": "fingeredge",
-"cls": "crimp",
-"fam": "T4",
-"grip": 13.0,
-"inc": -2,
-"gc": [
-4.9,
-5.5,
-6.1,
-7.3,
-8.5
-],
-"note": "3 fingers (56 mm between side walls), 13 mm deep, -2 deg incut, lip 4.5 x 4.8 mm (ellipse)",
-"theme": "Doha Skyline",
-"twin": "Z4-162"
-},
-{
-"id": "Z4-162",
-"name": "Chert 3-Finger Edge",
-"type": "fingeredge",
-"cls": "crimp",
-"fam": "T4",
-"grip": 13.0,
-"inc": -2,
-"gc": [
-4.9,
-5.5,
-6.1,
-7.3,
-8.5
-],
-"note": "3 fingers (56 mm between side walls), 13 mm deep, -2 deg incut, lip 4.5 x 4.8 mm (ellipse)",
-"theme": "Desert Rose",
-"twin": "Z4-161"
-},
-{
 "id": "Z4-163",
 "name": "Wadi 2-Finger Edge",
 "type": "fingeredge",
@@ -3157,44 +2625,6 @@
 "note": "66 mm wide at the top, faces 0/8 deg",
 "theme": "Zekreet Limestone",
 "twin": null
-},
-{
-"id": "Z4-167",
-"name": "Wedge Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T3",
-"grip": 25,
-"inc": 0,
-"gc": [
-3.3,
-3.8,
-4.3,
-5.3,
-6.3
-],
-"note": "70 mm wide at the top, faces 0/0 deg, thumb catch 0 mm",
-"theme": "Desert Rose",
-"twin": "Z4-168"
-},
-{
-"id": "Z4-168",
-"name": "Porto Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T3",
-"grip": 25,
-"inc": 0,
-"gc": [
-3.3,
-3.8,
-4.3,
-5.3,
-6.3
-],
-"note": "70 mm wide at the top, faces 0/0 deg, thumb catch 0 mm",
-"theme": "Doha Skyline",
-"twin": "Z4-167"
 },
 {
 "id": "Z4-169",
@@ -3387,44 +2817,6 @@
 "twin": "Z4-177"
 },
 {
-"id": "Z4-179",
-"name": "Nub Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T2",
-"grip": 25,
-"inc": 0,
-"gc": [
-2.5,
-3.0,
-3.5,
-4.5,
-5.5
-],
-"note": "67 mm wide at the top, faces 0/9 deg, thumb catch 12 mm",
-"theme": "Zekreet Limestone",
-"twin": "Z4-180"
-},
-{
-"id": "Z4-180",
-"name": "Naskh Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T2",
-"grip": 25,
-"inc": 0,
-"gc": [
-2.5,
-3.0,
-3.5,
-4.5,
-5.5
-],
-"note": "67 mm wide at the top, faces 0/9 deg, thumb catch 12 mm",
-"theme": "Calligraphy",
-"twin": "Z4-179"
-},
-{
 "id": "Z4-181",
 "name": "Midad Pinch",
 "type": "pinch",
@@ -3499,44 +2891,6 @@
 "note": "66 mm wide at the top, faces 0/7 deg, thumb catch 12 mm",
 "theme": "Calligraphy",
 "twin": "Z4-183"
-},
-{
-"id": "Z4-185",
-"name": "Lagoona Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T3",
-"grip": 25,
-"inc": 0,
-"gc": [
-3.8,
-4.3,
-4.8,
-5.8,
-6.8
-],
-"note": "70 mm wide at the top, faces -6/-6 deg, thumb catch 2 mm",
-"theme": "Doha Skyline",
-"twin": "Z4-186"
-},
-{
-"id": "Z4-186",
-"name": "Scarp Pinch",
-"type": "pinch",
-"cls": "pinch",
-"fam": "T3",
-"grip": 25,
-"inc": 0,
-"gc": [
-3.8,
-4.3,
-4.8,
-5.8,
-6.8
-],
-"note": "70 mm wide at the top, faces -6/-6 deg, thumb catch 2 mm",
-"theme": "Zekreet Limestone",
-"twin": "Z4-185"
 },
 {
 "id": "Z4-187",
@@ -3957,44 +3311,6 @@ null
 "twin": "Z4-207"
 },
 {
-"id": "Z4-209",
-"name": "Chert Sloper",
-"type": "sloper",
-"cls": "sloper",
-"fam": "T2",
-"grip": 20,
-"inc": 0,
-"gc": [
-2.7,
-3.5,
-4.3,
-null,
-null
-],
-"note": "28 deg slope, roll R15",
-"theme": "Desert Rose",
-"twin": "Z4-210"
-},
-{
-"id": "Z4-210",
-"name": "Wadi Sloper",
-"type": "sloper",
-"cls": "sloper",
-"fam": "T2",
-"grip": 20,
-"inc": 0,
-"gc": [
-2.7,
-3.5,
-4.3,
-null,
-null
-],
-"note": "28 deg slope, roll R15",
-"theme": "Zekreet Limestone",
-"twin": "Z4-209"
-},
-{
 "id": "Z4-211",
 "name": "Rumeilah Sloper",
 "type": "sloper",
@@ -4057,32 +3373,6 @@ null
 "note": "11 mm deep, 5 deg incut, lip 2.4 x 2.5 mm (ellipse), 40 mm wide",
 "theme": "Calligraphy",
 "twin": "Z4-213"
-},
-{
-"id": "Z4-215",
-"name": "Shadda Foot Chip",
-"type": "chip",
-"cls": "foot",
-"fam": "TF",
-"grip": 10.0,
-"inc": 6,
-"gc": null,
-"note": "10 mm deep, 6 deg incut, lip 2.4 x 2.5 mm (ellipse), 35 mm wide",
-"theme": "Calligraphy",
-"twin": "Z4-216"
-},
-{
-"id": "Z4-216",
-"name": "Lusail Foot Chip",
-"type": "chip",
-"cls": "foot",
-"fam": "TF",
-"grip": 9.0,
-"inc": 0,
-"gc": null,
-"note": "9 mm deep, 0 deg incut, lip 2.4 x 2.5 mm (ellipse), 38 mm wide",
-"theme": "Doha Skyline",
-"twin": "Z4-215"
 },
 {
 "id": "Z4-217",
@@ -4291,32 +3581,6 @@ null
 "note": "9 mm deep, 7 deg incut, lip 2.5 x 2.5 mm (ellipse), 36 mm wide",
 "theme": "Desert Rose",
 "twin": "Z4-231"
-},
-{
-"id": "Z4-233",
-"name": "Corolla Foot Chip",
-"type": "chip",
-"cls": "foot",
-"fam": "TF",
-"grip": 12.0,
-"inc": 3,
-"gc": null,
-"note": "12 mm deep, 3 deg incut, lip 2.4 x 2.6 mm (ellipse), 31 mm wide",
-"theme": "Desert Rose",
-"twin": "Z4-234"
-},
-{
-"id": "Z4-234",
-"name": "Marl Foot Chip",
-"type": "chip",
-"cls": "foot",
-"fam": "TF",
-"grip": 10.0,
-"inc": 5,
-"gc": null,
-"note": "10 mm deep, 5 deg incut, lip 2.4 x 2.6 mm (ellipse), 34 mm wide",
-"theme": "Zekreet Limestone",
-"twin": "Z4-233"
 },
 {
 "id": "Z4-235",
@@ -4721,9 +3985,9 @@ null
 {
 "id": "Z4-002",
 "c": 6.0,
-"r": 19.0,
+"r": 18.0,
 "rot": 0.0,
-"pos": "G19",
+"pos": "G18",
 "grid": "main"
 },
 {
@@ -4836,54 +4100,6 @@ null
 "r": 13.0,
 "rot": 0.0,
 "pos": "G13",
-"grid": "main"
-},
-{
-"id": "Z4-017",
-"c": 0.0,
-"r": 4.0,
-"rot": -7.2,
-"pos": "A4",
-"grid": "main"
-},
-{
-"id": "Z4-018",
-"c": 12.0,
-"r": 4.0,
-"rot": 7.2,
-"pos": "M4",
-"grid": "main"
-},
-{
-"id": "Z4-019",
-"c": 0.0,
-"r": 6.0,
-"rot": -69.7,
-"pos": "A6",
-"grid": "main"
-},
-{
-"id": "Z4-020",
-"c": 12.0,
-"r": 6.0,
-"rot": 69.7,
-"pos": "M6",
-"grid": "main"
-},
-{
-"id": "Z4-021",
-"c": 0.0,
-"r": 18.0,
-"rot": -2.7,
-"pos": "A18",
-"grid": "main"
-},
-{
-"id": "Z4-022",
-"c": 12.0,
-"r": 18.0,
-"rot": 2.7,
-"pos": "M18",
 "grid": "main"
 },
 {
@@ -5049,65 +4265,65 @@ null
 {
 "id": "Z4-043",
 "c": 1.0,
-"r": 19.0,
+"r": 18.0,
 "rot": 1.7,
-"pos": "B19",
+"pos": "B18",
 "grid": "main"
 },
 {
 "id": "Z4-044",
 "c": 11.0,
-"r": 19.0,
+"r": 18.0,
 "rot": -1.7,
-"pos": "L19",
+"pos": "L18",
 "grid": "main"
 },
 {
 "id": "Z4-045",
 "c": 2.0,
-"r": 19.0,
+"r": 18.0,
 "rot": 1.3,
-"pos": "C19",
+"pos": "C18",
 "grid": "main"
 },
 {
 "id": "Z4-046",
 "c": 10.0,
-"r": 19.0,
+"r": 18.0,
 "rot": -1.3,
-"pos": "K19",
+"pos": "K18",
 "grid": "main"
 },
 {
 "id": "Z4-047",
 "c": 4.0,
-"r": 19.0,
+"r": 18.0,
 "rot": -1.6,
-"pos": "E19",
+"pos": "E18",
 "grid": "main"
 },
 {
 "id": "Z4-048",
 "c": 8.0,
-"r": 19.0,
+"r": 18.0,
 "rot": 1.6,
-"pos": "I19",
+"pos": "I18",
 "grid": "main"
 },
 {
 "id": "Z4-049",
 "c": 5.0,
-"r": 19.0,
+"r": 18.0,
 "rot": 8.0,
-"pos": "F19",
+"pos": "F18",
 "grid": "main"
 },
 {
 "id": "Z4-050",
 "c": 7.0,
-"r": 19.0,
+"r": 18.0,
 "rot": -8.0,
-"pos": "H19",
+"pos": "H18",
 "grid": "main"
 },
 {
@@ -5124,22 +4340,6 @@ null
 "r": 17.0,
 "rot": 0.0,
 "pos": "G17",
-"grid": "main"
-},
-{
-"id": "Z4-053",
-"c": 0.0,
-"r": 14.0,
-"rot": 11.3,
-"pos": "A14",
-"grid": "main"
-},
-{
-"id": "Z4-054",
-"c": 12.0,
-"r": 14.0,
-"rot": -11.3,
-"pos": "M14",
 "grid": "main"
 },
 {
@@ -5175,38 +4375,6 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-059",
-"c": 0.0,
-"r": 19.0,
-"rot": 61.1,
-"pos": "A19",
-"grid": "main"
-},
-{
-"id": "Z4-060",
-"c": 12.0,
-"r": 19.0,
-"rot": -61.1,
-"pos": "M19",
-"grid": "main"
-},
-{
-"id": "Z4-061",
-"c": 0.0,
-"r": 11.0,
-"rot": -2.4,
-"pos": "A11",
-"grid": "main"
-},
-{
-"id": "Z4-062",
-"c": 12.0,
-"r": 11.0,
-"rot": 2.4,
-"pos": "M11",
-"grid": "main"
-},
-{
 "id": "Z4-063",
 "c": 2.0,
 "r": 3.0,
@@ -5225,33 +4393,17 @@ null
 {
 "id": "Z4-065",
 "c": 4.0,
-"r": 18.0,
+"r": 13.0,
 "rot": -11.0,
-"pos": "E18",
+"pos": "E13",
 "grid": "main"
 },
 {
 "id": "Z4-066",
 "c": 8.0,
-"r": 18.0,
+"r": 13.0,
 "rot": 11.0,
-"pos": "I18",
-"grid": "main"
-},
-{
-"id": "Z4-067",
-"c": 0.0,
-"r": 5.0,
-"rot": 29.0,
-"pos": "A5",
-"grid": "main"
-},
-{
-"id": "Z4-068",
-"c": 12.0,
-"r": 5.0,
-"rot": -29.0,
-"pos": "M5",
+"pos": "I13",
 "grid": "main"
 },
 {
@@ -5479,22 +4631,6 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-097",
-"c": 0.0,
-"r": 13.0,
-"rot": 175.3,
-"pos": "A13",
-"grid": "main"
-},
-{
-"id": "Z4-098",
-"c": 12.0,
-"r": 13.0,
-"rot": -175.3,
-"pos": "M13",
-"grid": "main"
-},
-{
 "id": "Z4-099",
 "c": 1.0,
 "r": 17.0,
@@ -5639,83 +4775,19 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-117",
-"c": 0.0,
-"r": 15.0,
-"rot": -5.0,
-"pos": "A15",
-"grid": "main"
-},
-{
-"id": "Z4-118",
-"c": 12.0,
-"r": 15.0,
-"rot": 5.0,
-"pos": "M15",
-"grid": "main"
-},
-{
-"id": "Z4-119",
-"c": 0.0,
-"r": 12.0,
-"rot": 5.9,
-"pos": "A12",
-"grid": "main"
-},
-{
-"id": "Z4-120",
-"c": 12.0,
-"r": 12.0,
-"rot": -5.9,
-"pos": "M12",
-"grid": "main"
-},
-{
 "id": "Z4-121",
-"c": 1.0,
-"r": 18.0,
+"c": 3.0,
+"r": 15.0,
 "rot": 41.6,
-"pos": "B18",
+"pos": "D15",
 "grid": "main"
 },
 {
 "id": "Z4-122",
-"c": 11.0,
-"r": 18.0,
+"c": 9.0,
+"r": 15.0,
 "rot": -41.6,
-"pos": "L18",
-"grid": "main"
-},
-{
-"id": "Z4-123",
-"c": 0.0,
-"r": 17.0,
-"rot": -80.2,
-"pos": "A17",
-"grid": "main"
-},
-{
-"id": "Z4-124",
-"c": 12.0,
-"r": 17.0,
-"rot": 80.2,
-"pos": "M17",
-"grid": "main"
-},
-{
-"id": "Z4-125",
-"c": 0.0,
-"r": 10.0,
-"rot": -23.7,
-"pos": "A10",
-"grid": "main"
-},
-{
-"id": "Z4-126",
-"c": 12.0,
-"r": 10.0,
-"rot": 23.7,
-"pos": "M10",
+"pos": "J15",
 "grid": "main"
 },
 {
@@ -5748,22 +4820,6 @@ null
 "r": 3.0,
 "rot": -84.8,
 "pos": "J3",
-"grid": "main"
-},
-{
-"id": "Z4-131",
-"c": 3.0,
-"r": 19.0,
-"rot": 12.5,
-"pos": "D19",
-"grid": "main"
-},
-{
-"id": "Z4-132",
-"c": 9.0,
-"r": 19.0,
-"rot": -12.5,
-"pos": "J19",
 "grid": "main"
 },
 {
@@ -5896,18 +4952,18 @@ null
 },
 {
 "id": "Z4-149",
-"c": 0.5,
+"c": 1.5,
 "r": 6.5,
 "rot": 124.6,
-"pos": "AB6.5",
+"pos": "BC6.5",
 "grid": "offset"
 },
 {
 "id": "Z4-150",
-"c": 11.5,
+"c": 10.5,
 "r": 6.5,
 "rot": -124.6,
-"pos": "LM6.5",
+"pos": "KL6.5",
 "grid": "offset"
 },
 {
@@ -5991,22 +5047,6 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-161",
-"c": 0.0,
-"r": 8.0,
-"rot": 2.1,
-"pos": "A8",
-"grid": "main"
-},
-{
-"id": "Z4-162",
-"c": 12.0,
-"r": 8.0,
-"rot": -2.1,
-"pos": "M8",
-"grid": "main"
-},
-{
 "id": "Z4-163",
 "c": 2.0,
 "r": 8.0,
@@ -6036,22 +5076,6 @@ null
 "r": 15.0,
 "rot": 0.0,
 "pos": "G15",
-"grid": "main"
-},
-{
-"id": "Z4-167",
-"c": 0.0,
-"r": 9.0,
-"rot": 77.7,
-"pos": "A9",
-"grid": "main"
-},
-{
-"id": "Z4-168",
-"c": 12.0,
-"r": 9.0,
-"rot": -77.7,
-"pos": "M9",
 "grid": "main"
 },
 {
@@ -6135,22 +5159,6 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-179",
-"c": 0.0,
-"r": 16.0,
-"rot": -12.9,
-"pos": "A16",
-"grid": "main"
-},
-{
-"id": "Z4-180",
-"c": 12.0,
-"r": 16.0,
-"rot": 12.9,
-"pos": "M16",
-"grid": "main"
-},
-{
 "id": "Z4-181",
 "c": 5.0,
 "r": 6.0,
@@ -6183,35 +5191,19 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-185",
-"c": 0.0,
-"r": 3.0,
-"rot": 77.3,
-"pos": "A3",
-"grid": "main"
-},
-{
-"id": "Z4-186",
-"c": 12.0,
-"r": 3.0,
-"rot": -77.3,
-"pos": "M3",
-"grid": "main"
-},
-{
 "id": "Z4-187",
 "c": 2.0,
-"r": 18.0,
+"r": 9.0,
 "rot": -18.2,
-"pos": "C18",
+"pos": "C9",
 "grid": "main"
 },
 {
 "id": "Z4-188",
 "c": 10.0,
-"r": 18.0,
+"r": 9.0,
 "rot": 18.2,
-"pos": "K18",
+"pos": "K9",
 "grid": "main"
 },
 {
@@ -6232,18 +5224,18 @@ null
 },
 {
 "id": "Z4-191",
-"c": 5.0,
-"r": 18.0,
+"c": 4.0,
+"r": 10.0,
 "rot": 6.2,
-"pos": "F18",
+"pos": "E10",
 "grid": "main"
 },
 {
 "id": "Z4-192",
-"c": 7.0,
-"r": 18.0,
+"c": 8.0,
+"r": 10.0,
 "rot": -6.2,
-"pos": "H18",
+"pos": "I10",
 "grid": "main"
 },
 {
@@ -6375,22 +5367,6 @@ null
 "grid": "main"
 },
 {
-"id": "Z4-209",
-"c": 0.0,
-"r": 7.0,
-"rot": 6.3,
-"pos": "A7",
-"grid": "main"
-},
-{
-"id": "Z4-210",
-"c": 12.0,
-"r": 7.0,
-"rot": -6.3,
-"pos": "M7",
-"grid": "main"
-},
-{
 "id": "Z4-211",
 "c": 4.0,
 "r": 5.0,
@@ -6408,418 +5384,386 @@ null
 },
 {
 "id": "Z4-213",
-"c": 2.83,
-"r": 0.6,
+"c": 2.825,
+"r": 0.75,
 "rot": 7.4,
-"pos": "D0.6",
+"pos": "D0.75",
 "grid": "free"
 },
 {
 "id": "Z4-214",
-"c": 9.18,
-"r": 0.6,
+"c": 9.175,
+"r": 0.75,
 "rot": -7.4,
-"pos": "J0.6",
-"grid": "free"
-},
-{
-"id": "Z4-215",
-"c": 0.03,
-"r": 0.6,
-"rot": -0.8,
-"pos": "A0.6",
-"grid": "free"
-},
-{
-"id": "Z4-216",
-"c": 11.97,
-"r": 0.6,
-"rot": 0.8,
-"pos": "M0.6",
+"pos": "J0.75",
 "grid": "free"
 },
 {
 "id": "Z4-217",
-"c": 4.92,
-"r": 1.9,
+"c": 4.925,
+"r": 2.05,
 "rot": 12.2,
-"pos": "F1.9",
+"pos": "F2.05",
 "grid": "free"
 },
 {
 "id": "Z4-218",
-"c": 7.08,
-"r": 1.9,
+"c": 7.075,
+"r": 2.05,
 "rot": -12.2,
-"pos": "H1.9",
+"pos": "H2.05",
 "grid": "free"
 },
 {
 "id": "Z4-219",
-"c": 0.72,
-"r": 0.6,
+"c": 0.725,
+"r": 0.75,
 "rot": 18.8,
-"pos": "AB0.6",
+"pos": "AB0.75",
 "grid": "free"
 },
 {
 "id": "Z4-220",
-"c": 11.28,
-"r": 0.6,
+"c": 11.275,
+"r": 0.75,
 "rot": -18.8,
-"pos": "LM0.6",
+"pos": "LM0.75",
 "grid": "free"
 },
 {
 "id": "Z4-221",
-"c": 4.58,
-"r": 1.25,
+"c": 4.575,
+"r": 1.4,
 "rot": -9.0,
-"pos": "EF1.25",
+"pos": "EF1.4",
 "grid": "free"
 },
 {
 "id": "Z4-222",
-"c": 7.42,
-"r": 1.25,
+"c": 7.425,
+"r": 1.4,
 "rot": 9.0,
-"pos": "HI1.25",
+"pos": "HI1.4",
 "grid": "free"
 },
 {
 "id": "Z4-223",
-"c": 2.83,
-"r": 1.9,
+"c": 2.825,
+"r": 2.05,
 "rot": 5.0,
-"pos": "D1.9",
+"pos": "D2.05",
 "grid": "free"
 },
 {
 "id": "Z4-224",
-"c": 9.18,
-"r": 1.9,
+"c": 9.175,
+"r": 2.05,
 "rot": -5.0,
-"pos": "J1.9",
+"pos": "J2.05",
 "grid": "free"
 },
 {
 "id": "Z4-225",
-"c": 1.42,
-"r": 1.9,
+"c": 1.425,
+"r": 2.05,
 "rot": 0.3,
-"pos": "BC1.9",
+"pos": "BC2.05",
 "grid": "free"
 },
 {
 "id": "Z4-226",
-"c": 10.57,
-"r": 1.9,
+"c": 10.575,
+"r": 2.05,
 "rot": -0.3,
-"pos": "KL1.9",
+"pos": "KL2.05",
 "grid": "free"
 },
 {
 "id": "Z4-227",
-"c": 0.72,
-"r": 1.9,
+"c": 0.725,
+"r": 2.05,
 "rot": 16.2,
-"pos": "AB1.9",
+"pos": "AB2.05",
 "grid": "free"
 },
 {
 "id": "Z4-228",
-"c": 11.28,
-"r": 1.9,
+"c": 11.275,
+"r": 2.05,
 "rot": -16.2,
-"pos": "LM1.9",
+"pos": "LM2.05",
 "grid": "free"
 },
 {
 "id": "Z4-229",
-"c": 1.42,
-"r": 0.6,
+"c": 1.425,
+"r": 0.75,
 "rot": -6.7,
-"pos": "BC0.6",
+"pos": "BC0.75",
 "grid": "free"
 },
 {
 "id": "Z4-230",
-"c": 10.57,
-"r": 0.6,
+"c": 10.575,
+"r": 0.75,
 "rot": 6.7,
-"pos": "KL0.6",
+"pos": "KL0.75",
 "grid": "free"
 },
 {
 "id": "Z4-231",
-"c": 2.12,
-"r": 0.6,
+"c": 2.125,
+"r": 0.75,
 "rot": -19.8,
-"pos": "C0.6",
+"pos": "C0.75",
 "grid": "free"
 },
 {
 "id": "Z4-232",
-"c": 9.88,
-"r": 0.6,
+"c": 9.875,
+"r": 0.75,
 "rot": 19.8,
-"pos": "K0.6",
-"grid": "free"
-},
-{
-"id": "Z4-233",
-"c": -0.33,
-"r": 1.25,
-"rot": -3.7,
-"pos": "A1.25",
-"grid": "free"
-},
-{
-"id": "Z4-234",
-"c": 12.32,
-"r": 1.25,
-"rot": 3.7,
-"pos": "M1.25",
+"pos": "K0.75",
 "grid": "free"
 },
 {
 "id": "Z4-235",
-"c": 1.78,
-"r": 1.25,
+"c": 1.775,
+"r": 1.4,
 "rot": -1.0,
-"pos": "C1.25",
+"pos": "C1.4",
 "grid": "free"
 },
 {
 "id": "Z4-236",
-"c": 10.22,
-"r": 1.25,
+"c": 10.225,
+"r": 1.4,
 "rot": 1.0,
-"pos": "K1.25",
+"pos": "K1.4",
 "grid": "free"
 },
 {
 "id": "Z4-237",
-"c": 1.08,
-"r": 1.25,
+"c": 1.075,
+"r": 1.4,
 "rot": 18.0,
-"pos": "B1.25",
+"pos": "B1.4",
 "grid": "free"
 },
 {
 "id": "Z4-238",
-"c": 10.93,
-"r": 1.25,
+"c": 10.925,
+"r": 1.4,
 "rot": -18.0,
-"pos": "L1.25",
+"pos": "L1.4",
 "grid": "free"
 },
 {
 "id": "Z4-239",
-"c": 2.48,
-"r": 1.25,
+"c": 2.475,
+"r": 1.4,
 "rot": -16.0,
-"pos": "CD1.25",
+"pos": "CD1.4",
 "grid": "free"
 },
 {
 "id": "Z4-240",
-"c": 9.53,
-"r": 1.25,
+"c": 9.525,
+"r": 1.4,
 "rot": 16.0,
-"pos": "JK1.25",
+"pos": "JK1.4",
 "grid": "free"
 },
 {
 "id": "Z4-241",
-"c": 4.22,
-"r": 1.9,
+"c": 4.225,
+"r": 2.05,
 "rot": -2.3,
-"pos": "E1.9",
+"pos": "E2.05",
 "grid": "free"
 },
 {
 "id": "Z4-242",
-"c": 7.78,
-"r": 1.9,
+"c": 7.775,
+"r": 2.05,
 "rot": 2.3,
-"pos": "I1.9",
+"pos": "I2.05",
 "grid": "free"
 },
 {
 "id": "Z4-243",
-"c": 5.62,
-"r": 0.6,
+"c": 5.625,
+"r": 0.75,
 "rot": -6.6,
-"pos": "FG0.6",
+"pos": "FG0.75",
 "grid": "free"
 },
 {
 "id": "Z4-244",
-"c": 6.38,
-"r": 0.6,
+"c": 6.375,
+"r": 0.75,
 "rot": 6.6,
-"pos": "GH0.6",
+"pos": "GH0.75",
 "grid": "free"
 },
 {
 "id": "Z4-245",
-"c": 5.28,
-"r": 1.25,
+"c": 5.275,
+"r": 1.4,
 "rot": -1.8,
-"pos": "FG1.25",
+"pos": "FG1.4",
 "grid": "free"
 },
 {
 "id": "Z4-246",
-"c": 6.72,
-"r": 1.25,
+"c": 6.725,
+"r": 1.4,
 "rot": 1.8,
-"pos": "GH1.25",
+"pos": "GH1.4",
 "grid": "free"
 },
 {
 "id": "Z4-247",
-"c": 0.38,
-"r": 1.25,
+"c": 0.375,
+"r": 1.4,
 "rot": 10.8,
-"pos": "AB1.25",
+"pos": "AB1.4",
 "grid": "free"
 },
 {
 "id": "Z4-248",
-"c": 11.62,
-"r": 1.25,
+"c": 11.625,
+"r": 1.4,
 "rot": -10.8,
-"pos": "LM1.25",
+"pos": "LM1.4",
 "grid": "free"
 },
 {
 "id": "Z4-249",
-"c": 3.52,
-"r": 1.9,
+"c": 3.525,
+"r": 2.05,
 "rot": 15.9,
-"pos": "DE1.9",
+"pos": "DE2.05",
 "grid": "free"
 },
 {
 "id": "Z4-250",
-"c": 8.47,
-"r": 1.9,
+"c": 8.475,
+"r": 2.05,
 "rot": -15.9,
-"pos": "IJ1.9",
+"pos": "IJ2.05",
 "grid": "free"
 },
 {
 "id": "Z4-251",
-"c": 3.17,
-"r": 1.25,
+"c": 3.175,
+"r": 1.4,
 "rot": 13.7,
-"pos": "D1.25",
+"pos": "D1.4",
 "grid": "free"
 },
 {
 "id": "Z4-252",
-"c": 8.82,
-"r": 1.25,
+"c": 8.825,
+"r": 1.4,
 "rot": -13.7,
-"pos": "J1.25",
+"pos": "J1.4",
 "grid": "free"
 },
 {
 "id": "Z4-253",
-"c": 5.62,
-"r": 1.9,
+"c": 5.625,
+"r": 2.05,
 "rot": 0.0,
-"pos": "FG1.9",
+"pos": "FG2.05",
 "grid": "free"
 },
 {
 "id": "Z4-254",
-"c": 6.38,
-"r": 1.9,
+"c": 6.375,
+"r": 2.05,
 "rot": -0.0,
-"pos": "GH1.9",
+"pos": "GH2.05",
 "grid": "free"
 },
 {
 "id": "Z4-255",
-"c": 3.52,
-"r": 0.6,
+"c": 3.525,
+"r": 0.75,
 "rot": 0.0,
-"pos": "DE0.6",
+"pos": "DE0.75",
 "grid": "free"
 },
 {
 "id": "Z4-256",
-"c": 8.47,
-"r": 0.6,
+"c": 8.475,
+"r": 0.75,
 "rot": -0.0,
-"pos": "IJ0.6",
+"pos": "IJ0.75",
 "grid": "free"
 },
 {
 "id": "Z4-257",
-"c": 4.22,
-"r": 0.6,
+"c": 4.225,
+"r": 0.75,
 "rot": 0.0,
-"pos": "E0.6",
+"pos": "E0.75",
 "grid": "free"
 },
 {
 "id": "Z4-258",
-"c": 7.78,
-"r": 0.6,
+"c": 7.775,
+"r": 0.75,
 "rot": -0.0,
-"pos": "I0.6",
+"pos": "I0.75",
 "grid": "free"
 },
 {
 "id": "Z4-259",
-"c": 4.92,
-"r": 0.6,
+"c": 4.925,
+"r": 0.75,
 "rot": 0.0,
-"pos": "F0.6",
+"pos": "F0.75",
 "grid": "free"
 },
 {
 "id": "Z4-260",
-"c": 7.08,
-"r": 0.6,
+"c": 7.075,
+"r": 0.75,
 "rot": -0.0,
-"pos": "H0.6",
+"pos": "H0.75",
 "grid": "free"
 },
 {
 "id": "Z4-261",
-"c": 2.12,
-"r": 1.9,
+"c": 2.125,
+"r": 2.05,
 "rot": 0.0,
-"pos": "C1.9",
+"pos": "C2.05",
 "grid": "free"
 },
 {
 "id": "Z4-262",
-"c": 9.88,
-"r": 1.9,
+"c": 9.875,
+"r": 2.05,
 "rot": -0.0,
-"pos": "K1.9",
+"pos": "K2.05",
 "grid": "free"
 },
 {
 "id": "Z4-263",
-"c": 3.88,
-"r": 1.25,
+"c": 3.875,
+"r": 1.4,
 "rot": 0.0,
-"pos": "E1.25",
+"pos": "E1.4",
 "grid": "free"
 },
 {
 "id": "Z4-264",
-"c": 8.12,
-"r": 1.25,
+"c": 8.125,
+"r": 1.4,
 "rot": -0.0,
-"pos": "I1.25",
+"pos": "I1.4",
 "grid": "free"
 }
 ]

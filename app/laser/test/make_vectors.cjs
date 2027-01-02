@@ -8,11 +8,11 @@ const hex = b => Array.from(b).map(x => x.toString(16)).join(' ');
 const lines = [];
 const add = (name, bytes, expect) => lines.push(name + ' ' + hex(bytes) + ' | ' + expect);
 // a problem with every role, and a dimmed one
-const prob = [{ led: 5, role: 12 }, { led: 80, role: 12 }, { led: 120, role: 13 }, { led: 300, role: 14 }, { led: 2, role: 15 }, { led: 462, role: 0 }];
+const prob = [{ led: 5, role: 12 }, { led: 80, role: 12 }, { led: 120, role: 13 }, { led: 300, role: 14 }, { led: 2, role: 15 }, { led: 367, role: 0 }];
 const items = (list, dim) => list.map(o => o.led + ':' + E.laserCode(o.role, dim)).sort((a, b) => parseInt(a) - parseInt(b)).join(',');
 add('problem', E.laserShowBytes(prob.map(o => ({ led: o.led, code: E.laserCode(o.role) }))), items(prob));
 add('dimmed', E.laserShowBytes(prob.map(o => ({ led: o.led, code: E.laserCode(o.role, true) }))), items(prob, true));
-const many = Array.from({ length: 200 }, (_, i) => ({ led: (i * 37 + 11) % 463, role: 13 }));
+const many = Array.from({ length: 200 }, (_, i) => ({ led: (i * 37 + 11) % 368, role: 13 }));
 add('three_parts', E.laserShowBytes(many.map(o => ({ led: o.led, code: E.laserCode(o.role) }))), items(many));
 add('clear', E.laserShowBytes([]), '');
 // an older app sending 'S' still gets rings (code 5), dim below 100 on every channel

@@ -16,8 +16,9 @@ const Board = {
     const gBoard = mk('g', {}, svg);
     mk('rect', { x: 0, y: 0, width: BW, height: BH, rx: 14, fill: 'var(--board)', stroke: 'var(--line)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, gBoard);
     // grid labels
-    for (let c = 0; c < 13; c++) { const t = mk('text', { class: 'lbl', x: 200 + 200 * c, y: BH + 80 }, gBoard); t.textContent = ZK.COLS[c]; }
-    for (let r = 1; r <= 19; r++) { const t = mk('text', { class: 'lbl', x: -80, y: BH - 200 * r }, gBoard); t.textContent = r; }
+    const B = ZK.BOARD;   // columns B-L and rows 1-18 on the 2.44 x 3.66 m board
+    for (let c = B.c0; c < B.c0 + B.cols; c++) { const t = mk('text', { class: 'lbl', x: B.x0 + 200 * c, y: BH + 80 }, gBoard); t.textContent = ZK.COLS[c]; }
+    for (let r = 1; r <= B.rows; r++) { const t = mk('text', { class: 'lbl', x: -80, y: BH - B.y0 - 200 * (r - 1) }, gBoard); t.textContent = r; }
     // T-nut holes
     let holesSvg = '';
     for (const h of ZK.holes) holesSvg += `<circle class="hole${h.main ? '' : ' sub'}" cx="${h.x}" cy="${BH - h.y}" r="${h.main ? 10 : 7}"/>`;

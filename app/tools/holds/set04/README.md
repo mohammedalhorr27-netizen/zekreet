@@ -13,10 +13,14 @@ Not wired into the app yet (`src/data.js` and `src/starters.js` still hold Set 0
 `set04-problem-book.md` is the readable book; `calibration-report.md` is the research behind the angle offsets.
 
 ## The 1000-problem library (app 2.6)
+
+The library is for the 2.44 × 3.66 m board (set `S04v13b`, 224 holds, columns B–L, rows 1–18). The earlier `z13`
+library was made for the 2.80 × 3.95 m layout; `merge1000.cjs` moves it to `ZK_RETIRED`, where any hold that is no
+longer on the board is left out.
 1. For each angle: `ANGLES=<a> QUOTA=quota1000.json OUT=run1000/a<a>.json node problems04.cjs`, then the same with
    `FILL=1` to fill the slots the first pass missed (a slot still empty moves one grade up). The five angles run in
    parallel in about an hour on four cores.
-2. `node merge1000.cjs` joins them, numbers them `z13-0001…`, names them, marks one benchmark per grade per angle,
+2. `node merge1000.cjs` joins them, numbers them `z14-0001…`, names them, marks one benchmark per grade per angle,
    re-estimates every problem with the app's own `src/core.js` + `src/data.js` (it stops if any grade or hole
    disagrees), writes `problems1000.json` and `src/starters.js`, and keeps the old v10 library in
    `../starters-v10.json` and in `ZK_RETIRED`.

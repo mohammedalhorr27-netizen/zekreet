@@ -18,7 +18,7 @@
 //   'I'                          info: 'i' fwMajor fwMinor countLo countHi brightness idle 0 fwPatch features
 //                                calMask angle. features bit0 = updates over Bluetooth, bit1 = laser. calMask bit k
 //                                = angle k*10 is calibrated.
-// Calibration ('K'), for one board angle at a time. The nine reference holes are A1 G1 M1, A10 G10 M10, A19 G19 M19
+// Calibration ('K'), for one board angle at a time. The nine reference holes are B1 G1 L1, B10 G10 L10, B18 G18 L18
 // (index 0-8, bottom row first). The laser draws a cross on each, the selected one bigger.
 //   'K' 0 angle         start lining up `angle` (stored points, else the nearest calibrated angle's, else a guess)
 //   'K' 1 i ulo uhi vlo vhi   put point i at this DAC position and select it
@@ -185,8 +185,8 @@ struct Laser {
         if (p[1] == 0) {
           for (int i = 0; i < CAL_N; i++) {
             Pt r = calRef(i);
-            int c = (int)(r.x / 200) + 6, row = (int)(r.y / 200);   // main hole: 37c + row
-            test[testCount++] = Item{ (uint16_t)(37 * c + row), R_MARK, 0 };
+            int c = (int)lroundf(r.x / PITCH) + COLS_N / 2, row = (int)lroundf(r.y / PITCH);   // main hole: 35c + row
+            test[testCount++] = Item{ (uint16_t)(PER_COL * c + row), R_MARK, 0 };
           }
           mode = M_TEST; testUntil = now + TEST_MS;
         } else if (p[1] == 1) {
