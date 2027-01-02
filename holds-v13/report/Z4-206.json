@@ -110,26 +110,26 @@
   }
  ],
  "mesh": {
-  "tris": 86572,
-  "verts": 43282,
-  "volume": 365768.6308766915,
+  "tris": 87892,
+  "verts": 43942,
+  "volume": 365661.21371665894,
   "dup_edges": 0,
   "open_edges": 0,
   "euler": -4,
   "genus": 3,
-  "min_area": 2.682665394375325e-05,
+  "min_area": 1.7695627103644073e-06,
   "bbox_min": [
-   -68.74530792236328,
-   -53.07221221923828,
+   -68.73062133789062,
+   -53.04808807373047,
    0.0
   ],
   "bbox_max": [
-   68.1094741821289,
-   66.4896469116211,
-   38.882266998291016
+   68.09431457519531,
+   66.38662719726562,
+   38.873695373535156
   ],
   "watertight": true,
-  "raw_tris": 1055880,
+  "raw_tris": 1054828,
   "genus_m3": 3,
   "expected_genus": 3,
   "parts": 1,
@@ -142,31 +142,31 @@
   "file_bodies": 1,
   "file_degenerate": 0,
   "file_euler": -4,
-  "file_mb": 4.34
+  "file_mb": 4.41
  },
  "geometry": {
   "size_mm": [
-   136.9,
-   119.6,
+   136.8,
+   119.4,
    38.9
   ],
-  "volume_cm3": 365.7,
-  "mass_g_solid": 391.3,
-  "r_min_contact_mm": 30.12,
+  "volume_cm3": 365.6,
+  "mass_g_solid": 391.2,
+  "r_min_contact_mm": 30.02,
   "r_min_contact_at": [
-   4.1,
-   37.4,
-   32.4
+   27.2,
+   38.3,
+   32.3
   ],
-  "r_min_shell_mm": 4.53,
+  "r_min_shell_mm": 5.0,
   "r_min_shell_at": [
-   12.6,
-   -13.7,
-   38.0
+   2.9,
+   18.4,
+   38.7
   ],
   "r_lip_design_mm": 19.41,
   "crease_contact_deg": 2.0,
-  "crease_shell_p999_deg": 5.1,
+  "crease_shell_p999_deg": 4.9,
   "overhang_mm2": 0.0,
   "env_r_mm": 83.7,
   "height_mm": 38.9,
@@ -174,8 +174,8 @@
   "pointed": false
  },
  "fea": {
-  "tets": 23246,
-  "dofs": 114417,
+  "tets": 18804,
+  "dofs": 95106,
   "cases": [
    {
     "patch": 0,
@@ -184,27 +184,27 @@
      -0.94,
      0.34
     ],
-    "area_mm2": 1940,
-    "szz_MPa": 1.71,
+    "area_mm2": 1922,
+    "szz_MPa": 1.67,
     "szz_at": [
-     -4.3,
-     54.4,
-     13.7
+     12.8,
+     51.5,
+     18.7
     ],
-    "vm_MPa": 4.29,
+    "vm_MPa": 1.91,
     "vm_at": [
-     -0.5,
-     14.8,
-     12.1
+     9.4,
+     49.0,
+     19.2
     ],
-    "szz_p999": 1.24,
-    "szz_reg_max": 1.19,
+    "szz_p999": 1.33,
+    "szz_reg_max": 1.18,
     "szz_reg_at": [
-     -0.2,
-     52.0,
-     19.1
+     14.8,
+     50.7,
+     19.9
     ],
-    "vm_p999": 2.67,
+    "vm_p999": 1.74,
     "strip": false,
     "bolt_kN": 2.69,
     "support": "clamped base",
@@ -217,56 +217,61 @@
      -0.66,
      0.27
     ],
-    "area_mm2": 650,
-    "szz_MPa": 8.34,
+    "area_mm2": 839,
+    "szz_MPa": 2.41,
     "szz_at": [
-     48.4,
-     40.6,
-     25.0
+     48.0,
+     39.5,
+     25.2
     ],
-    "vm_MPa": 4.79,
+    "vm_MPa": 4.25,
     "vm_at": [
-     50.3,
-     49.3,
-     24.3
+     37.2,
+     51.5,
+     18.2
     ],
-    "szz_p999": 3.21,
-    "szz_reg_max": 1.51,
+    "szz_p999": 1.93,
+    "szz_reg_max": 1.74,
     "szz_reg_at": [
-     48.9,
-     51.3,
-     21.9
+     46.9,
+     51.7,
+     21.2
     ],
-    "vm_p999": 3.56,
+    "vm_p999": 3.23,
     "strip": false,
     "bolt_kN": 2.45,
     "support": "clamped base",
-    "max_disp_mm": 0.044
+    "max_disp_mm": 0.042
    }
   ],
-  "szz_max": 3.21,
-  "vm_max": 3.56,
-  "szz_reg_max": 1.51,
-  "szz_peak": 8.34,
-  "vm_peak": 4.79,
+  "szz_max": 1.93,
+  "vm_max": 3.23,
+  "szz_reg_max": 1.74,
+  "szz_peak": 2.41,
+  "vm_peak": 4.25,
   "sustained": {
    "preload_N": 5000,
    "seat_mm2": 612,
-   "tension_p999": 2.65,
-   "tension_max": 3.29,
+   "tension_p999": 1.35,
+   "tension_max": 1.67,
    "at": [
-    12.7,
-    -8.7,
-    14.3
+    -14.2,
+    5.5,
+    14.8
    ],
    "seat_MPa": 8.2,
    "model": "washer pushed down, base on the wall"
   },
-  "ultimate_kN_est": 23.2,
+  "ultimate_kN_est": 27.5,
   "mesh_k": 1.1,
-  "szz_max_corr": 3.53,
-  "szz_reg_max_corr": 1.66,
-  "ultimate_kN_corr": 21.1
+  "szz_max_corr": 2.12,
+  "szz_reg_max_corr": 1.91,
+  "ultimate_kN_corr": 27.5
+ },
+ "comfort": {
+  "contact": 10.0,
+  "wrap": 6.0,
+  "cap": 2.5
  },
  "grade": {
   "0": 3.6,
@@ -282,11 +287,11 @@
  "repairs": [],
  "timing": [
   {
-   "hold": 4,
-   "mesh": 25,
-   "geometry": 1,
-   "fea": 22
+   "hold": 726,
+   "mesh": 1112,
+   "geometry": 41,
+   "fea": 36
   }
  ],
- "secs": 52.0
+ "secs": 1914.7
 }

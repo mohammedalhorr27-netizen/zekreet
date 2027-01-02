@@ -21,6 +21,43 @@ CREASE_GRIP_DEG = 20.0   # largest angle between neighbouring triangles where fi
 LIP_MIN = {'jug': 6.0, 'minijug': 5.0, 'finish': 5.0, 'edge': 4.2, 'undercling': 4.2, 'rail': 4.2, 'fingeredge': 4.0,
            'crimp': 3.5, 'micro': 3.3, 'chip': 2.2}
 
+# ---------------------------------------------------------------- edge comfort (Dec 2026, tester feedback on Set 04)
+# A tester found some holds, jugs above all, "too sharp on the outside": the lip was round enough, but the outer
+# shoulders, lip ends and theme relief (limestone pits, rose facets) were only held to R_MIN_ANY. comfort.py rounds
+# every convex edge of the finished shape with a morphological opening (a ball rolled over the outside), so concave
+# parts (the incut, pockets) and the mounting face stay as they are. Two radii per type, in mm:
+#   contact: where fingers or the palm load the hold (the grip zone); for crimps and edges this is their LIP_MIN, so
+#            the lip stays as crisp as the grade needs
+#   wrap:    everywhere else above the wall band: shoulders, sides, lip ends, back edges a thumb or palm wraps over
+# Sources: Bourne et al. 2011 (J Appl Biomech 27:40, fingertip skin pressure rises steeply as contact narrows);
+# Schweizer 2001 (J Biomech 34:217, crimping loads the A2 pulley about 3 x the fingertip force; open grips load it
+# less); Lattice Training, MXedge part 2 (front-edge radius is among the strongest comfort factors, 10 mm on their
+# test rung); EN 12572-3 (no sharp accessible edges). The numbers are ours, to be checked by hand on reprinted pilots.
+COMFORT_ON = True
+COMFORT = {
+    'jug':        {'contact': 8.0, 'wrap': 8.0},
+    'finish':     {'contact': 7.0, 'wrap': 7.0},
+    'minijug':    {'contact': 6.5, 'wrap': 6.0},
+    'rail':       {'contact': 5.0, 'wrap': 6.0},
+    'edge':       {'contact': 4.5, 'wrap': 5.0},
+    'undercling': {'contact': 4.5, 'wrap': 5.0},
+    'fingeredge': {'contact': 4.0, 'wrap': 5.0},
+    'crimp':      {'contact': 3.5, 'wrap': 4.0},
+    'micro':      {'contact': 3.3, 'wrap': 4.0},
+    'pinch':      {'contact': 4.0, 'wrap': 5.0},
+    'sloper':     {'contact': 10.0, 'wrap': 6.0},
+    'chip':       {'contact': 2.2, 'wrap': 3.0},
+    'smear':      {'contact': 2.0, 'wrap': 3.0},
+}
+COMFORT_CAP = 2.5        # where the full radius would take off more than this, use COMFORT_FALLBACK there (ours)
+COMFORT_FALLBACK = 2.5   # radius for thin details (towers, crystal tips, finger-edge walls) so they stay (ours)
+COMFORT_THIN_NEAR = 3.0  # thin details and this far round them get the fallback radius ...
+COMFORT_THIN_FAR = 20.0  # ... fading back to the full radius by here: a slow change of radius leaves no tight spot (ours)
+COMFORT_WALL_BAND = 4.0  # up to 4 mm above the wall the small COMFORT_FALLBACK radius: the footprint stays (ours) ...
+COMFORT_WALL_RAMP = 12.0 # ... changing to the full radius over the next 12 mm (ours)
+COMFORT_BLEND = 10.0     # mm over which the contact radius fades into the wrap radius outside the grip zone (ours)
+R_WRAP_CHECK = 2.0       # checks.py: smallest measured radius outside the grip zone once the pass is on (ours)
+
 # ---------------------------------------------------------------- hardware
 # bolt-on: M10 ISO 7380 button head on a DIN 9021 washer (30 x 2.5) PRESSED IN after printing (report 3.6): an open
 # 31 mm counterbore, 30.3 mm at the washer with three crush ribs to 29.7 mm. No print pause.
@@ -100,6 +137,31 @@ def mesh_k(r_corner):
 # ---------------------------------------------------------------- envelopes
 # dense: next-door T-nuts stay usable (141 mm diagonal grid) -> radius from the bolt <= 55; mainline (200 mm) <= 85;
 # screw-on holds sit off the grid: free, radius <= 70 from their screw centre
+# ---------------------------------------------------------------- rolled jug lip (Dec 18 2026, tester feedback on Set 04)
+# The tester, holding a printed Mesa Jug: the lip stood up like a wall, so even rounded it pressed into the fingers
+# where they wrap over it. On the jugs the ledge rose 20-30 deg to the lip and the face below it was nearly vertical:
+# the fingers wrapped a corner of about 60-70 deg. Now the top of the face leans back (k mm in per mm of height over
+# the top h mm, smoothed over e mm), so the lip falls away outward in a slope, and the incut is capped at a_max: the
+# corner the fingers wrap opens to about 100 deg or more. The depth lost to the lean is put back behind the ledge where
+# the body allows (spec.py). Numbers are ours, to be checked by hand on a reprinted jug.
+ROLL = {'jug':     dict(k=0.80, h=12.0, e=8.0, a_max=18.0, m=1.0),
+        'minijug': dict(k=0.90, h=8.0, e=6.0, a_max=14.0, m=1.0),
+        'finish':  dict(k=0.70, h=8.0, e=6.0, a_max=14.0, m=1.0)}
+ROLL_N_LOW = 2.0    # below the widest point the belly is a plain ellipse too, still thick at the bolt and screws
+ROLL_R_TOP, ROLL_R_FIL = 14.0, 10.0   # the hollow of the S: rounder top over the pocket and a softer pocket floor
+# Second look, same day: seen from the side the jug still read as a Z (lip, flat upright face, corner). The tester
+# wants an S: the pocket hollow on the inside and, outside, one round belly from the bottom of the hold to the lip,
+# with no upright face and no 90 deg corner. So the face is now part of an ellipse whose widest point (the full
+# thickness P) sits partway down the face; at the lip it has fallen back by roll_setback and leans back m mm per mm
+# of height (m = 1 is 45 deg). It reads a little more like a sloper, which the tester accepted.
+
+
+def roll_setback(typ):
+    """how far the lean moves the top of the lip back from the face (mm)"""
+    r = ROLL[typ]
+    return r['k'] * 0.5 * (r['h'] + math.sqrt(r['h'] ** 2 + r['e'] ** 2))
+
+
 ENV_R = {'dense': 55.0, 'mainline': 85.0, 'free': 70.0}
 # proud of the wall (report 3.3)
 # (ours: edges, underclings, rails and crimps 2 mm over the report's estimates, because the stricter stress check

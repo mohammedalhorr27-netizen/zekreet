@@ -182,6 +182,7 @@ class Hold:
         self.facets = []
         self.extra = []                   # dots, bosses
         self.boss = None
+        self.comfort = None               # edge-comfort pass (comfort.py), switched on by comfort.attach
         self.setup()
 
     # ------------------------------------------------------------------ parameters
@@ -456,7 +457,30 @@ class Hold:
         kf, kb = p['kf'], p['kb']
         zb = P - (d - 6.0 * kb) * (1 - ch)
         bul = p.get('bulge', 0.0) * (x / (self.half + 20)) ** 2 * ss(-10, -30, u)
-        front = (z - (P + kf * np.minimum(u, 0) - bul)) / math.sqrt(1 + kf * kf)
+        rk = p.get('roll_k', 0.0)
+        if p.get('roll_m', 0.0) > 0:       # round belly (rules.ROLL): the face is part of an ellipse, widest partway down
+            c0 = (P - p['roll_sb']) / P    # and fallen back by roll_sb at the lip, where it leans back roll_m per mm.
+            s0 = math.sqrt(1 - c0 * c0)    # Above the widest point a quarter ellipse (the roll over the lip); below it a
+            H1 = P * s0 / (p['roll_m'] * c0)   # fuller curve (exponent ROLL_N_LOW) that runs into the wall at -h_low
+            uc = -s0 * H1
+            H2 = max(p['h_low'] - s0 * H1, 0.5 * H1)
+            qx, qz = u - uc, np.maximum(z + bul, 0.0)
+            up = qx > 0
+            Hh = np.where(up, H1, H2)
+            n = np.where(up, 2.0, R.ROLL_N_LOW)
+            ax_, az = np.abs(qx) / Hh + 1e-9, qz / P + 1e-9
+            r = (ax_ ** n + az ** n) ** (1 / n)
+            gx = (ax_ / r) ** (n - 1) / Hh
+            gz = (az / r) ** (n - 1) / P
+            front = (r - 1) / np.sqrt(gx * gx + gz * gz)
+        elif rk > 0:                        # rolled lip (rules.ROLL): the top of the face leans back, so the lip falls away
+            t_ = u + p['roll_h']          # outward in a slope instead of standing up like a wall
+            q_ = np.sqrt(t_ * t_ + p['roll_e'] ** 2)
+            lean = rk * 0.5 * (t_ + q_)
+            dl = kf * (u < 0) - rk * 0.5 * (1 + t_ / q_)          # slope of the face, dz/du
+            front = (z - (P + kf * np.minimum(u, 0) - bul - lean)) / np.sqrt(1 + dl * dl)
+        else:
+            front = (z - (P + kf * np.minimum(u, 0) - bul)) / math.sqrt(1 + kf * kf)
         ledge = u * ca - (z - P) * sa
         lower = inter_ellip(front, ledge, p['lip_a'], p['lip_b'])     # elliptical lip: tight on the ledge, full on the face
         back = (z - (zb - kb * np.maximum(u, 0))) / math.sqrt(1 + kb * kb)
@@ -489,6 +513,9 @@ class Hold:
                     side = np.abs(x - xc) - (cw / 2 + 3)
                     top = u - p['h_up']
                     front = z - (p['P'] - 1.5)
+                    if p.get('roll_k', 0.0) > 0:    # the cheeks lean back with the face, so they never stand proud of the lip
+                        t_ = u + p['roll_h']
+                        front = (front + p['roll_k'] * 0.5 * (t_ + np.sqrt(t_ * t_ + p['roll_e'] ** 2))) / math.sqrt(1 + p['roll_k'] ** 2)
                     blk = inter_round(inter_round(side, top, 9.0), front, 7.0)
                     f = union_round(f, blk, p.get('r_cheek', max(4.0, p['r_fil'])))   # concave floor-to-wall corner
         elif fam == 'pocket':
@@ -683,11 +710,12 @@ class Hold:
     def sdf_nodetail(self, P3):
         return self.body_design(self.to_design(P3))
 
-    def sdf(self, P3):
-        zr = P3[:, 2].copy()
+    def body_field(self, P3):
+        """the hold's field in the bolt frame: shape, theme relief and extras, no recesses, no closing under the bed.
+        Below the bed it is a straight prism of the section at z = 0.15."""
         P3 = P3.copy()
-        P3[:, 2] = np.maximum(zr, 0.15)       # below the bed: a straight prism of the section at z = 0.15,
-        Q = self.to_design(P3)                # so the trim at z = 0 always cuts one clean wall (nothing above changes)
+        P3[:, 2] = np.maximum(P3[:, 2], 0.15)
+        Q = self.to_design(P3)
 
         def field(Q):
             f = self.body_design(Q)
@@ -700,9 +728,17 @@ class Hold:
             # centre holds: mirror-symmetric about the bolt's vertical line. The mean of the field and its mirror image
             # is smooth across the centre line (taking |x| would leave a crease there)
             Qm = Q.copy(); Qm[:, 0] = -Qm[:, 0]
-            f = 0.5 * (field(Q) + field(Qm))
-        else:
-            f = field(Q)
+            return 0.5 * (field(Q) + field(Qm))
+        return field(Q)
+
+    def sdf(self, P3):
+        zr = P3[:, 2].copy()
+        P3 = P3.copy()
+        P3[:, 2] = np.maximum(zr, 0.15)       # below the bed: a straight prism of the section at z = 0.15,
+                                              # so the trim at z = 0 always cuts one clean wall (nothing above changes)
+        f = self.body_field(P3)
+        if self.comfort is not None:          # edge-comfort pass: outside edges rounded to the type's minimum
+            f = self.comfort(P3, f)
         for q in self.hw:                     # round the rim of every recess, exact walls are cut later
             if q['t'] == 'bolt':
                 rr = R.CB_R + 0.25

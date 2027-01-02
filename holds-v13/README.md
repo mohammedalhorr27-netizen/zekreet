@@ -17,26 +17,26 @@ Set 04 replaces Set 03. It applies the research report "Zekreet Board Set 04: De
 - **40 foot chips and 12 smear pads** for the foot zone.
 
 **Difficulty at 0°** (estimated from the shapes; climbers' votes in the app set the real grades):
-- **Hand holds:** 52 easy (V0–V1), 60 V2, 66 V3 and 34 V4–V5.
+- **Hand holds:** 49 easy (V0–V1), 61 V2, 68 V3 and 34 V4–V5.
 - **The rest:** 52 feet.
 
 The board serves V0 at 0° and stays hard at 40°.
 
 | Type | Holds | Grip | Size (mm across) and weight (solid) | Tiers at 0° |
 | --- | --- | --- | --- | --- |
-| Jugs | 14 (2 centre) | 25–30 mm deep, 18–27° incut, lip R7.4–8.2, 70–94 mm wide | 125–150, 320–404 g | 14 easy |
-| Mini jugs | 28 (2 centre) | 18–26 mm deep, 11–20° incut, lip R5.9–6.5, 50–61 mm wide | 98–103, 165–214 g | 28 easy |
-| Finish jugs | 8 | 17–26 mm deep, 11–20° incut, lip R6.0–6.3, 73–81 mm wide | 122–144, 286–339 g | 6 easy, 2 V2 |
-| Edges | 34 (2 centre) | 13–20 mm deep, 1–14° incut, lip R4.5–5.2, 44–53 mm wide | 95–102, 150–200 g | 22 V2, 12 V3 |
-| Underclings | 16 | 12–18 mm deep, 7–14° incut, lip R4.8–5.1, 45–49 mm wide | 96–103, 147–186 g | 8 V2, 8 V3 |
-| Rails | 10 | 19–20 mm deep, 2–10° incut, lip R4.6–4.8, 116–131 mm wide | 149–162, 255–272 g | 4 easy, 6 V2 |
-| Crimps | 34 | 11–17 mm deep, 0–12° incut, lip R3.7–4.2, 46–52 mm wide | 96–103, 122–155 g | 6 V2, 24 V3, 4 V4–5 |
-| Micro crimps (screw-on) | 12 | 10–12 mm deep, 0–6° incut, lip R3.5–3.8, 63–70 mm wide | 89–98, 77–89 g | 12 V4–5 |
-| Finger edges | 8 | 4 two-finger, 4 three-finger (open between rounded side walls), 12–20 mm deep, -2–8° incut, lip R4.4–5.0 | 99–124, 188–281 g | 4 V3, 4 V4–5 |
-| Pinches | 30 (2 centre) | 66–70 mm wide at the top; easier ones have incut faces or a thumb catch, the hardest lean in up to 16° | 86–108, 133–330 g | 12 V2, 10 V3, 8 V4–5 |
+| Jugs | 14 (2 centre) | 28–31 mm deep, 8–11° incut, lip R7.4–8.2, 70–94 mm wide | 122–151, 300–370 g | 14 easy |
+| Mini jugs | 28 (2 centre) | 24–29 mm deep, 0–7° incut, lip R5.9–6.5, 50–61 mm wide | 97–103, 142–186 g | 27 easy, 1 V2 |
+| Finish jugs | 8 | 25–29 mm deep, 4–9° incut, lip R6.0–6.3, 73–81 mm wide | 118–144, 249–319 g | 8 easy |
+| Edges | 34 (2 centre) | 13–20 mm deep, 1–14° incut, lip R4.5–5.2, 44–53 mm wide | 94–102, 150–193 g | 20 V2, 14 V3 |
+| Underclings | 16 | 12–18 mm deep, 7–14° incut, lip R4.8–5.1, 45–49 mm wide | 96–103, 144–185 g | 8 V2, 8 V3 |
+| Rails | 10 | 19–20 mm deep, 2–9° incut, lip R4.6–4.8, 116–131 mm wide | 149–162, 254–269 g | 10 V2 |
+| Crimps | 34 | 11–17 mm deep, 0–10° incut, lip R3.7–4.2, 46–52 mm wide | 96–103, 121–160 g | 6 V2, 24 V3, 4 V4–5 |
+| Micro crimps (screw-on) | 12 | 10–12 mm deep, 0–5° incut, lip R3.5–3.8, 63–70 mm wide | 84–98, 74–89 g | 12 V4–5 |
+| Finger edges | 8 | 4 two-finger, 4 three-finger (open between rounded side walls), 12–20 mm deep, -2–10° incut, lip R4.4–5.0 | 99–123, 186–280 g | 4 V3, 4 V4–5 |
+| Pinches | 30 (2 centre) | 66–70 mm wide at the top; easier ones have incut faces or a thumb catch, the hardest lean in up to 16° | 86–108, 133–276 g | 12 V2, 10 V3, 8 V4–5 |
 | Slopers | 18 | 27–42° slope, rolled edge R12–19 | 120–147, 293–392 g | 4 V2, 8 V3, 6 V4–5 |
-| Foot chips (screw-on) | 40 | 8–12 mm deep, 0–9° incut, lip R2.4–2.6, 31–46 mm wide | 55–76, 28–58 g | feet |
-| Smear pads (screw-on) | 12 | face 12–24° off the wall, 8–9 mm thick | 72–98, 16–31 g | feet |
+| Foot chips (screw-on) | 40 | 9–13 mm deep, 0–9° incut, lip R2.4–2.6, 31–47 mm wide | 56–84, 28–47 g | feet |
+| Smear pads (screw-on) | 12 | face 12–24° off the wall, 8–9 mm thick | 72–98, 15–31 g | feet |
 
 Depth is the *effective* depth: from where the lip's round starts to the back of the ledge. A bigger lip round therefore never quietly makes a hold harder.
 
@@ -48,13 +48,13 @@ Depth is the *effective* depth: from where the lip's round starts to the back of
   - The bottom 0.45 m is a foot zone. The start zone (0.45–1.35 m) is kept mostly easy and V2. Row 18, the top row on the 2.44 × 3.66 m board, has eight matchable finish jugs.
 - **Labels.** The hold number and an "up" arrow are engraved into the base of every hold with room for them (264 of 264).
 - **Rounder grips.**
-  - **Lips:** every lip a hand loads is at least 3.2 mm round, 3.3–6 mm by type and larger on incut holds (Set 03: 1.5 mm). This is Tension's 1/8-inch rule. Smallest measured in the set: 2.74 mm.
+  - **Lips:** every lip a hand loads is at least 3.2 mm round, 3.3–6 mm by type and larger on incut holds (Set 03: 1.5 mm). This is Tension's 1/8-inch rule. Smallest measured in the set: 3.00 mm.
   - **Back corners:** every back corner is at least 3 mm round, or a quarter of the ledge depth, whichever is larger.
 - **No print pauses.** The DIN 9021 washer is pressed into the counterbore after printing.
-- **Fewer screws for more holds:** 411 for 264 holds, against 532 for 180 in Set 03.
-  - Bolt-on holds have one or two 6 mm pins: 117 holds have one pin, 83 have two, 0 have three. The pins alone carry the full EN rotation load; bolt friction is extra margin.
+- **Fewer screws for more holds:** 410 for 264 holds, against 532 for 180 in Set 03.
+  - Bolt-on holds have one or two 6 mm pins: 118 holds have one pin, 82 have two, 0 have three. The pins alone carry the full EN rotation load; bolt friction is extra margin.
   - Small holds screw on with two 5 mm screws and need no T-nut.
-- **Smaller holds:** 55–162 mm across (Set 03: 76–151), average 175 g printed solid (Set 03: 232 g). The whole set is 46 kg solid, because it has 84 more holds. With the light recipe below it would be about 28 kg, but that recipe must pass the pilot first.
+- **Smaller holds:** 56–162 mm across (Set 03: 76–151), average 169 g printed solid (Set 03: 232 g). The whole set is 45 kg solid, because it has 84 more holds. With the light recipe below it would be about 28 kg, but that recipe must pass the pilot first.
 - **A stricter stress check.** Set 03's own check found that the solver reads the stress at small back corners 10–25 % low. Set 04 multiplies that stress by a factor of 1.10–1.25 before applying the limits. The factor depends on the corner's radius.
 
 ## Files
@@ -108,13 +108,13 @@ The length of every bolt, pin and screw is in `holds.csv`:
 
 **Solid (as checked; use this until the pilot passes):**
 - 6 walls, 100 % infill, 7 top and 7 bottom layers.
-- 46 kg of ASA, about 1700 printer-hours.
+- 45 kg of ASA, about 1650 printer-hours.
 
 **Light (only if the pilot's light copies pass test 6):**
 - 8 walls, 20 % gyroid, 7 top and 7 bottom layers.
 - Add a 100 % infill modifier cylinder, 40 mm across, centred on the bolt hole, through the full height. It carries the washer.
 - Holds under 60 g and screw-on holds stay solid.
-- About 28 kg and 1050 printer-hours (estimate).
+- About 28 kg and 1000 printer-hours (estimate).
 
 **Grip texture:**
 - Fuzzy skin, Contour only, 0.3 mm thickness, 0.35 mm point distance. Then knock the peaks down with 120 grit.
@@ -129,15 +129,15 @@ The length of every bolt, pin and screw is in `holds.csv`:
 | --- | --- |
 | Solid file | One closed, watertight body; the holes equal the fixings |
 | Grip | Effective depth inside the type's range. The grade is measured on the finished file; 4 holds designed as V2 came out at V3.0–3.1 (`REVIEW.md`, point 6) |
-| Skin | Every surface a hand loads rounder than 3.2 mm (feet 2 mm), 15 % allowed for the measurement (smallest 2.74 mm). No crease over 20° where fingers go (18°) |
+| Skin | Every surface a hand loads rounder than 3.2 mm (feet 2 mm), 15 % allowed for the measurement (smallest 3.00 mm). No crease over 20° where fingers go (13°) |
 | Traps and points | No gap 8–25 mm wide deeper than 15 mm, with the bolt head in place; no point under 15 mm across sticking out over 40 mm (EN 12572-3) |
 | Envelope | Bolt-on footprints within 55 mm (dense) or 85 mm (mainline) of the bolt |
 | Insert force | At 1.5 kN the bolt needs less than 5 kN (3.1 kN) |
 | Rotation | The pins alone carry the EN rotation torque (1.5 kN at the most eccentric grip point), at 15 MPa bearing in the ASA |
-| Screw-on pull-out | At 2.4 kN no screw pulls more than 1.6 kN, the EC5 design withdrawal of a 5 mm screw with 15 mm in birch ply (1.55 kN) |
-| Strength at 2.4 kN | Finite elements, solid ASA, 2.4 kN on each grip area: down and 20° out, and both sidepulls. Foot chips: down along the wall and 30° to each side, since a foot pushes rather than pulls out. All stresses below include the mesh factor. Across the layers ≤ 7 MPa (7.0); largest nodal value ≤ 10 MPa (8.8); von Mises ≤ 12 MPa (11.8) |
-| Creep | Under bolt or screw preload alone, tension ≤ 4 MPa (4.0) |
-| Breaking load | Estimated at 7.2 kN or more after the mesh factor (lowest 7.5 kN, median 13.3 kN) |
+| Screw-on pull-out | At 2.4 kN no screw pulls more than 1.6 kN, the EC5 design withdrawal of a 5 mm screw with 15 mm in birch ply (1.57 kN) |
+| Strength at 2.4 kN | Finite elements, solid ASA, 2.4 kN on each grip area: down and 20° out, and both sidepulls. Foot chips: down along the wall and 30° to each side, since a foot pushes rather than pulls out. All stresses below include the mesh factor. Across the layers ≤ 7 MPa (7.0); largest nodal value ≤ 10 MPa (6.8); von Mises ≤ 12 MPa (11.8) |
+| Creep | Under bolt or screw preload alone, tension ≤ 4 MPa (3.8) |
+| Breaking load | Estimated at 7.2 kN or more after the mesh factor (lowest 7.5 kN, median 13.1 kN) |
 | Printing | No support needed |
 
 These are calculations on solid holds. The pilot is the proof.
