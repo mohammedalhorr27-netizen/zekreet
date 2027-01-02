@@ -218,7 +218,7 @@ round initials button next to it switches climber.
 - `build.mjs` builds `www/index.html` + `www/native.js` (phone) and `dist/zekreet-board-web.html` (web), plus
   `www/zk-firebase.js` when `cloud-config.json` is there (SYNC.md). `ZK_CLOUD_CONFIG` and `ZK_WEB_OUT` are for the
   checks (another config with emulator addresses, and an output folder of their own). The hold pictures
-  (`src/holds/<shape>.webp`, one per shape, from holdgen10 `app_pics10.py`) are copied to `www/holds/`; the web page carries them inline
+  (`src/holds/<id>.webp`, one per hold, from `tools/holds/set09/build09.py --pics`) are copied to `www/holds/`; the web page carries them inline
   (`ZK_PICS`, see `holdpics.js`). If `src/firmware/zekreet-leds-<x.y.z>.bin` exists (the owner copies it there after
   building the firmware), the newest is copied to `www/firmware/` and the phone page gets
   `FW_BUNDLED = { file, version }`; the web page has `null` and only the file picker.

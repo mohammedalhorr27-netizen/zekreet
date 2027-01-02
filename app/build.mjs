@@ -72,7 +72,7 @@ const appJs = [i18nJs, `const CLOUD_CFG = ${JSON.stringify(cloudCfg)};`, ...['da
 
 // hold pictures: the phone app reads src/holds/*.webp from www/holds; the web build is one file, so it carries them inline
 const picDir = path.join(root, 'src', 'holds');
-const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^[A-Z]\d{1,2}\.webp$/.test(f)).sort() : [];
+const picFiles = fs.existsSync(picDir) ? fs.readdirSync(picDir).filter(f => /^[A-Z]\d{1,2}(-\d{3})?\.webp$/.test(f)).sort() : [];
 const picsJs = 'const ZK_PICS = ' + JSON.stringify(Object.fromEntries(picFiles.map(f => [f.slice(0, -5), fs.readFileSync(path.join(picDir, f)).toString('base64')]))) + ';';
 
 // Controller firmware that comes with the phone app (ota.js): the newest src/firmware/zekreet-leds-<x.y.z>.bin, if the

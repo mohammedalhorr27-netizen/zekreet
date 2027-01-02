@@ -83,6 +83,10 @@ const PAGE = {
     if (!$('#panel').textContent.includes(t('Not tested for climbing yet'))) return 'no note on the Board tab';
     V.bt.sel = ZK.placed.find(h => h.hold.bolt).id; render(true); if (/\\d Nm/.test($('#panel .holdcard').textContent)) return 'a torque is shown';
     V.bt.sel = null; V.tab = 'climb'; render(true);`,
+  'every hold on the board has its picture': `
+    const bad = [];
+    for (const x of ZK.placed) { const u = holdPic(x.hold.shape || x.hold.id), i = new Image(); i.src = u; try { await i.decode(); } catch (e) { bad.push(x.hold.id); } }
+    return bad.length ? bad.length + ' without a picture, such as ' + bad.slice(0, 5).join(', ') : null;`,
   'open and log a problem': `
     const p = allProblems()[0]; A.open({ dataset: { id: p.id } }); if (V.route !== 'problem') return 'problem view did not open';
     A.log(); A.lRes({ dataset: { v: 'flash' } }); A.saveLog();
